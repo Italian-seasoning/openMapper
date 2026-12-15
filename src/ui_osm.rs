@@ -141,7 +141,7 @@ fn map_box(ed: &Editor) -> (DVec2, DVec2) {
 }
 
 /// The map's tiles as a box of latitudes and longitudes (south, west, north, east).
-fn bbox(ed: &Editor, g: &Georef) -> Option<[f64; 4]> {
+pub(crate) fn bbox(ed: &Editor, g: &Georef) -> Option<[f64; 4]> {
     let doc = ed.doc.as_ref()?;
     let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
     for k in doc.tiles.keys() {
@@ -203,10 +203,10 @@ impl OsmUi {
             ui.label(RichText::new(tr("The streets of the map's place built as roads with junctions where they meet, its bus stops, lines, trees and woods. Best on tiles with no roads yet: roads lying on ones the map has are left out.", "Улицы места карты, построенные дорогами с перекрёстками, её остановки, линии, деревья и леса. Лучше на тайлах без дорог: дороги поверх уже имеющихся пропускаются.")).small().color(pal().text_dim));
             ui.add_space(4.0);
             let Some(g) = georef else {
-                ui.label(RichText::new(tr("The map does not lie on the Earth yet: place it in Satellite and terrain (Map menu, I) first.", "Карта ещё не привязана к Земле: сначала разместите её в «Спутник и рельеф» (меню Карта, I).")).color(pal().warn));
+                ui.label(RichText::new(tr("The map does not lie on the Earth yet: place it in Real place (Map menu, I) first.", "Карта ещё не привязана к Земле: сначала разместите её в «Реальное место» (меню Карта, I).")).color(pal().warn));
                 return;
             };
-            ui.label(RichText::new(tr("Load the terrain heights first (Satellite and terrain): the roads follow the ground as it is when they are built.", "Сначала загрузите высоты рельефа («Спутник и рельеф»): дороги ложатся на землю такой, какая она при постройке.")).small().color(pal().text_dim));
+            ui.label(RichText::new(tr("Load the terrain heights first (Real place): the roads follow the ground as it is when they are built.", "Сначала загрузите высоты рельефа («Реальное место»): дороги ложатся на землю такой, какая она при постройке.")).small().color(pal().text_dim));
             let busy = self.rx.is_some();
             ui.horizontal(|ui| {
                 let r = ui.add_enabled(!busy && tiles > 0, egui::Button::new(icons::labelled(Icon::Import, tr("Download for the map's tiles", "Загрузить для тайлов карты"))));
@@ -274,7 +274,7 @@ impl OsmUi {
                 // one-way roads: the carriageways of a dual road, one-way streets
                 let n = roads.iter().filter(|r| r.oneway && self.include.get(&r.class).copied().unwrap_or(false)).count();
                 ui.vertical(|ui| {
-                    ui.label(tr("One-way roads", "Односторонние")).on_hover_text(tr("Each carriageway of a dual road and one-way streets: with a one-way road type they lie side by side as they should; with none chosen they get their kind's", "Каждая половина дороги с разделительной полосой и улицы с односторонним движением: с односторонним типом они лежат рядом, как надо; без выбора — тип своего вида"));
+                    ui.label(tr("One-way roads", "Односторонние")).on_hover_text(tr("Each carriageway of a dual road and one-way streets: with a one-way road type they lie side by side as they should; with none chosen they get their kind's", "Каждая половина дороги с разделительной полосой и улицы с односторонним движением: с односторонним типом они лежат рядом, как надо; без выбора: тип своего вида"));
                     ui.label(RichText::new(format!("{n}")).small().color(pal().text_dim));
                 });
                 let name = self.oneway_type.as_ref().map(|t| lib.find(t).map(|a| a.name.clone()).unwrap_or_else(|| t.clone())).unwrap_or_else(|| tr("as their kind", "как у их вида").into());

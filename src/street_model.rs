@@ -71,7 +71,13 @@ pub fn role(w: &RawWay) -> Option<Role> {
 }
 
 pub fn is_oneway(w: &RawWay) -> bool {
-    matches!(w.tag("oneway"), "yes" | "1" | "true") || w.tag("junction") == "roundabout"
+    // (a motorway is one-way in OSM unless tagged otherwise; `oneway=-1` ways are turned to
+    // run the way they are driven before they come here, see `mapgen::roads`)
+    match w.tag("oneway") {
+        "yes" | "1" | "true" | "-1" => true,
+        "no" | "false" | "0" => false,
+        _ => w.tag("junction") == "roundabout" || w.tag("highway") == "motorway" || w.tag("highway") == "motorway_link",
+    }
 }
 
 /// Default carriageway width (m) of a class when nothing better is known.
@@ -200,7 +206,9 @@ pub fn smooth(points: &[DVec2]) -> Vec<DVec2> {
         }
         out.extend(sm);
     }
-    simplify(&out, 0.25)
+    // (a street drawn as a zigzag of a couple of metres, each stretch of another width mapped on
+    // its own line, is one straight street: what bends less than this from the line is noise)
+    simplify(&out, 1.75)
 }
 
 /// The axis through `points` as straights and arcs, tangent-continuous everywhere: the node noise
@@ -318,6 +326,216 @@ pub struct Street {
     pub ends: [usize; 2],
     /// A slip road (`*_link`): it leaves or joins a road beside it, never across.
     pub link: bool,
+    /// Lanes forward and back where they are known (the tags, a measure): the road type is
+    /// made with them rather than guessed from the width.
+    pub lanes: Option<(u8, u8)>,
+    /// A piece of a roundabout's ring that is not built as a ring (not round enough, or not all
+    /// of it in the data): never made one junction with its neighbours.
+    pub ring: bool,
+}
+
+/// A roundabout OSM has (`junction=roundabout|circular`), round enough to be built as a ring
+/// (`crate::roundabout`): its circle, class and lanes. The roads that came into it end short
+/// of it and are brought in along its radius when it is laid.
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+pub struct Ring {
+    pub centre: DVec2,
+    pub radius: f64,
+    pub class: u8,
+    pub lanes: u8,
+    /// The ring's own ways (left out of the streets).
+    pub ways: Vec<i64>,
+}
+
+/// The smallest roundabout built as a ring (m): one tighter than this is a mini roundabout,
+/// made one junction plate of its arms.
+pub const RING_MIN: f64 = 6.5;
+/// The biggest built as a ring (m): a bigger "roundabout" is a gyratory of ordinary streets.
+pub const RING_MAX: f64 = 70.0;
+
+fn is_ring_way(w: &RawWay) -> bool {
+    matches!(w.tag("junction"), "roundabout" | "circular") && matches!(role(w), Some(Role::Carriageway(_)))
+}
+
+/// The roundabouts of the input: each group of ring ways that meet end to end and close into
+/// one loop, with a circle fitted to it (least squares). A loop that is not round (a point more
+/// than a quarter of the radius off the circle), too small, too big or not closed (part of it
+/// outside the data) is left out: its ways stay streets (marked `ring`).
+pub fn rings(ways: &[RawWay]) -> Vec<Ring> {
+    let ring: Vec<&RawWay> = ways.iter().filter(|w| is_ring_way(w) && w.nodes.len() == w.pts.len() && w.pts.len() >= 2).collect();
+    if ring.is_empty() {
+        return Vec::new();
+    }
+    // groups of ways sharing nodes
+    let mut root: Vec<usize> = (0..ring.len()).collect();
+    let mut first_of: HashMap<i64, usize> = HashMap::new();
+    for (i, w) in ring.iter().enumerate() {
+        for n in &w.nodes {
+            match first_of.get(n) {
+                Some(&j) => {
+                    let (a, b) = (union_root(&mut root, i), union_root(&mut root, j));
+                    if a != b {
+                        root[a] = b;
+                    }
+                }
+                None => {
+                    first_of.insert(*n, i);
+                }
+            }
+        }
+    }
+    let mut groups: HashMap<usize, Vec<usize>> = HashMap::new();
+    for i in 0..ring.len() {
+        let r = union_root(&mut root, i);
+        groups.entry(r).or_default().push(i);
+    }
+    let mut out = Vec::new();
+    let mut keys: Vec<usize> = groups.keys().copied().collect();
+    keys.sort_unstable();
+    for k in keys {
+        let g = &groups[&k];
+        // closed: every node of the group's segments used by exactly two of them
+        let mut deg: HashMap<i64, u32> = HashMap::new();
+        let mut pos: HashMap<i64, DVec2> = HashMap::new();
+        for &i in g {
+            let w = ring[i];
+            for (j, pair) in w.nodes.windows(2).enumerate() {
+                if pair[0] == pair[1] {
+                    continue;
+                }
+                *deg.entry(pair[0]).or_default() += 1;
+                *deg.entry(pair[1]).or_default() += 1;
+                pos.insert(pair[0], w.pts[j]);
+                pos.insert(pair[1], w.pts[j + 1]);
+            }
+        }
+        if deg.len() < 4 || deg.values().any(|d| *d != 2) {
+            continue;
+        }
+        let pts: Vec<DVec2> = {
+            let mut v: Vec<(i64, DVec2)> = pos.into_iter().collect();
+            v.sort_by_key(|x| x.0);
+            v.into_iter().map(|x| x.1).collect()
+        };
+        let Some((centre, radius)) = fit_circle(&pts) else { continue };
+        if !(RING_MIN..=RING_MAX).contains(&radius) || pts.iter().any(|p| ((*p - centre).length() - radius).abs() > radius * 0.25 + 1.0) {
+            continue;
+        }
+        let class = g.iter().filter_map(|&i| match role(ring[i]) { Some(Role::Carriageway(c)) => Some(c), _ => None }).min().unwrap_or(1);
+        let tagged = g.iter().filter_map(|&i| ring[i].tag("lanes").trim().parse::<u8>().ok()).max();
+        // (untagged: two lanes on a big ring of main roads, one elsewhere)
+        let lanes = tagged.unwrap_or(if class == 0 && radius >= 22.0 { 2 } else { 1 }).clamp(1, 3);
+        // (laid no tighter than the Roads tool lays a ring)
+        out.push(Ring { centre, radius: radius.max(crate::roundabout::MIN_RADIUS), class, lanes, ways: g.iter().map(|&i| ring[i].id).collect() });
+    }
+    out
+}
+
+/// The circle through points (least squares, Kåsa): centre and radius.
+pub fn fit_circle(p: &[DVec2]) -> Option<(DVec2, f64)> {
+    if p.len() < 3 {
+        return None;
+    }
+    let m = p.iter().copied().sum::<DVec2>() / p.len() as f64;
+    let (mut suu, mut svv, mut suv, mut suuu, mut svvv, mut suvv, mut svuu) = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+    for q in p {
+        let (u, v) = (q.x - m.x, q.y - m.y);
+        suu += u * u;
+        svv += v * v;
+        suv += u * v;
+        suuu += u * u * u;
+        svvv += v * v * v;
+        suvv += u * v * v;
+        svuu += v * u * u;
+    }
+    let det = suu * svv - suv * suv;
+    if det.abs() < 1e-9 {
+        return None;
+    }
+    let (a, b) = (0.5 * (suuu + suvv), 0.5 * (svvv + svuu));
+    let uc = (a * svv - b * suv) / det;
+    let vc = (b * suu - a * suv) / det;
+    let c = DVec2::new(m.x + uc, m.y + vc);
+    let r = p.iter().map(|q| (*q - c).length()).sum::<f64>() / p.len() as f64;
+    r.is_finite().then_some((c, r))
+}
+
+/// The ids of the nodes `without_rings` makes where it cuts a road short of a ring are below
+/// this: those ends are left free (brought in to the ring when it is laid), never joined to a
+/// road that happens to pass near.
+pub const RING_CUT: i64 = -7_000_000_000;
+
+/// The input made ready for the rings: their own ways left out, and every road that ran onto
+/// one cut back to end `gap` metres outside it (its end a node of its own, so roads that met at
+/// the ring are not joined to each other there). A road lying wholly inside a ring is left out.
+pub fn without_rings(ways: &[RawWay], rings: &[Ring], gap: f64) -> Vec<RawWay> {
+    let ring_ways: HashSet<i64> = rings.iter().flat_map(|r| r.ways.iter().copied()).collect();
+    let ring_nodes: HashSet<i64> = ways.iter().filter(|w| ring_ways.contains(&w.id)).flat_map(|w| w.nodes.iter().copied()).collect();
+    let mut out = Vec::with_capacity(ways.len());
+    let mut fresh: i64 = RING_CUT;
+    for w in ways {
+        if ring_ways.contains(&w.id) {
+            continue;
+        }
+        // (a road that ran onto a ring, and footways round it: the ring has its own sidewalks;
+        // anything else passing near, a bridge over it, is left as it is)
+        let touches = w.nodes.iter().any(|n| ring_nodes.contains(n));
+        if !touches && role(w) != Some(Role::Foot) {
+            out.push(w.clone());
+            continue;
+        }
+        // (a footway clear of the ring's own sidewalk; its stubs left between are no paths)
+        let foot = role(w) == Some(Role::Foot);
+        let gap = if foot { gap + 6.0 } else { gap };
+        let near: Vec<&Ring> = rings.iter().filter(|r| w.pts.iter().any(|p| (*p - r.centre).length() < r.radius + gap)).collect();
+        if near.is_empty() {
+            out.push(w.clone());
+            continue;
+        }
+        // (the runs of the way outside every ring's reach, each cut where it crosses the edge)
+        let outside = |p: DVec2| near.iter().all(|r| (p - r.centre).length() >= r.radius + gap);
+        let mut runs: Vec<(Vec<i64>, Vec<DVec2>)> = Vec::new();
+        let mut cur: (Vec<i64>, Vec<DVec2>) = (Vec::new(), Vec::new());
+        let edge = |a: DVec2, b: DVec2| -> DVec2 {
+            let (mut lo, mut hi) = (0.0, 1.0);
+            let out_a = outside(a);
+            for _ in 0..30 {
+                let m = (lo + hi) * 0.5;
+                if outside(a + (b - a) * m) == out_a { lo = m } else { hi = m }
+            }
+            a + (b - a) * ((lo + hi) * 0.5)
+        };
+        for i in 0..w.pts.len() {
+            let (p, n) = (w.pts[i], w.nodes[i]);
+            if outside(p) {
+                if cur.1.is_empty() && i > 0 {
+                    fresh -= 1;
+                    cur.0.push(fresh);
+                    cur.1.push(edge(w.pts[i - 1], p));
+                }
+                cur.0.push(n);
+                cur.1.push(p);
+            } else if !cur.1.is_empty() {
+                fresh -= 1;
+                cur.0.push(fresh);
+                cur.1.push(edge(w.pts[i - 1], p));
+                runs.push(std::mem::take(&mut cur));
+            }
+        }
+        if !cur.1.is_empty() {
+            runs.push(cur);
+        }
+        for (k, (nodes, pts)) in runs.into_iter().enumerate() {
+            let len: f64 = pts.windows(2).map(|q| (q[1] - q[0]).length()).sum();
+            if pts.len() < 2 || len < if foot { 8.0 } else { 2.0 } {
+                continue;
+            }
+            // (each run a way of its own: the first keeps the way's id)
+            let id = if k == 0 { w.id } else { w.id.wrapping_mul(1000).wrapping_sub(k as i64) };
+            out.push(RawWay { id, tags: w.tags.clone(), nodes, pts });
+        }
+    }
+    out
 }
 
 /// Where a one-way road joins another (a merge) or leaves it (a diverge) at a shallow angle:
@@ -353,6 +571,8 @@ pub struct Network {
     pub path_edges: Vec<(Vec<DVec2>, [usize; 2])>,
     /// Merges and diverges of one-way roads (see `Merge`).
     pub merges: Vec<Merge>,
+    /// Roundabouts built as rings (see `Ring`).
+    pub rings: Vec<Ring>,
 }
 
 impl Network {
@@ -443,16 +663,16 @@ impl Network {
 }
 
 /// The box a line lies in: (lowest corner, highest).
-fn bbox(line: &[DVec2]) -> (DVec2, DVec2) {
+pub(crate) fn bbox(line: &[DVec2]) -> (DVec2, DVec2) {
     line.iter().fold((DVec2::splat(f64::MAX), DVec2::splat(f64::MIN)), |(lo, hi), p| (lo.min(*p), hi.max(*p)))
 }
 
 /// Whether `p` lies farther than `r` outside the box: then every point of the line in it does.
-fn beyond(p: DVec2, b: (DVec2, DVec2), r: f64) -> bool {
+pub(crate) fn beyond(p: DVec2, b: (DVec2, DVec2), r: f64) -> bool {
     p.x < b.0.x - r || p.y < b.0.y - r || p.x > b.1.x + r || p.y > b.1.y + r
 }
 
-fn polyline_dist(p: DVec2, line: &[DVec2]) -> (f64, usize, f64) {
+pub(crate) fn polyline_dist(p: DVec2, line: &[DVec2]) -> (f64, usize, f64) {
     // (distance, segment, signed side: + right of the line's direction)
     let mut best = (f64::MAX, 0, 0.0);
     for (i, w) in line.windows(2).enumerate() {
@@ -486,6 +706,13 @@ fn resample(line: &[DVec2], step: f64) -> Vec<DVec2> {
 
 /// Layers A and B: the ways read into a network of streets.
 pub fn network(ways: &[RawWay]) -> Network {
+    network_cut(ways, &HashSet::new())
+}
+
+/// The network, its carriageways also cut at `cut` (OSM nodes where a road left out of it met
+/// them): a divided road's two carriageways are paired piece by piece between the cuts, as
+/// they were between its cross streets, though those are not built.
+pub fn network_cut(ways: &[RawWay], cut: &HashSet<i64>) -> Network {
     let mut net = Network::default();
     // nodes merged within 1.5 m
     let mut node_of: HashMap<i64, usize> = HashMap::new();
@@ -522,6 +749,12 @@ pub fn network(ways: &[RawWay]) -> Network {
         *uses.entry(w.nodes[0]).or_default() += 1;
         *uses.entry(*w.nodes.last().unwrap()).or_default() += 1;
     }
+    for n in cut {
+        if let Some(u) = uses.get_mut(n) {
+            *u += 1;
+        }
+    }
+    let mut cut_at: HashSet<usize> = HashSet::new();
     struct Edge {
         way: i64,
         class: u8,
@@ -543,6 +776,9 @@ pub fn network(ways: &[RawWay]) -> Network {
             if i == w.nodes.len() - 1 || uses[&w.nodes[i]] > 1 {
                 let a = add(w.nodes[start], w.pts[start], &mut net);
                 let b = add(w.nodes[i], w.pts[i], &mut net);
+                if cut.contains(&w.nodes[i]) {
+                    cut_at.insert(b);
+                }
                 let mut pts: Vec<DVec2> = w.pts[start..=i].to_vec();
                 pts[0] = net.nodes[a];
                 *pts.last_mut().unwrap() = net.nodes[b];
@@ -687,13 +923,15 @@ pub fn network(ways: &[RawWay]) -> Network {
             *deg_of.entry(n).or_default() += 1;
         }
     }
+    // (the ends of roads cut short of a roundabout's ring stay free: see `without_rings`)
+    let held: HashSet<usize> = ways.iter().flat_map(|w| w.nodes.iter().zip(&w.pts)).filter(|(id, _)| **id < RING_CUT).filter_map(|(_, p)| net.nodes.iter().position(|q| (*q - *p).length() < 1.6)).collect();
     let mut resume = 0;
     loop {
         let mut done = None;
         'find: for i in resume..edges.len() {
             for end in 0..2 {
                 let n = edges[i].nodes[end];
-                if deg_of.get(&n).copied().unwrap_or(0) != 1 {
+                if deg_of.get(&n).copied().unwrap_or(0) != 1 || held.contains(&n) {
                     continue;
                 }
                 let pts = &edges[i].pts;
@@ -711,7 +949,9 @@ pub fn network(ways: &[RawWay]) -> Network {
                     }
                     let (d, k, _) = polyline_dist(p, &edges[j].pts);
                     let reach = default_width(edges[j].class, edges[j].oneway) * 0.5 + my_half + 4.0;
-                    if d < 0.5 || d > reach {
+                    // (an end lying on the other one but not sharing a node with it, as OSM often
+                    // draws a street ending on another, is joined to it all the same)
+                    if d > reach {
                         continue;
                     }
                     let (a, b) = (edges[j].pts[k], edges[j].pts[k + 1]);
@@ -969,6 +1209,96 @@ pub fn network(ways: &[RawWay]) -> Network {
             edges[si].nodes = [far, m];
         }
     }
+    // a divided road's cross streets: one that joins only one carriageway (a right turn in
+    // and out) cuts that carriageway at a junction node, the other runs on past it. The other
+    // is cut across from it too (a node of its own, a break of the chain there), so the two
+    // carriageways end across from each other everywhere and are paired into one divided
+    // street piece by piece; the side road then meets the divided street at its middle node.
+    let mut breaks: HashSet<usize> = HashSet::new();
+    {
+        let inc = incidence(&edges, net.nodes.len());
+        let carriage = |e: &Edge| e.oneway && e.class <= 1 && !links.contains(&e.way);
+        let boxes: Vec<(DVec2, DVec2)> = edges.iter().map(|e| bbox(&e.pts)).collect();
+        // (edge, point on it, along its segment) to cut at
+        let mut cuts: Vec<(usize, usize, DVec2)> = Vec::new();
+        for n in 0..net.nodes.len() {
+            if inc[n].len() < 3 && !cut_at.contains(&n) {
+                continue;
+            }
+            let on: Vec<usize> = inc[n].iter().map(|x| x.0).filter(|&k| carriage(&edges[k])).collect();
+            // (where a slip road joins is a merge or a diverge of that carriageway alone)
+            if on.len() != 2 || edges[on[0]].class != edges[on[1]].class || inc[n].iter().any(|x| links.contains(&edges[x.0].way)) {
+                continue;
+            }
+            // (where a road left out met it: a break of the chain, as the road's node was)
+            if inc[n].len() == 2 {
+                breaks.insert(n);
+            }
+            let p = net.nodes[n];
+            // the carriageway's way through the node
+            let into = on.iter().find(|&&k| edges[k].nodes[1] == n).copied();
+            let Some(k_in) = into else { continue };
+            let q = &edges[k_in].pts;
+            let dir = (q[q.len() - 1] - q[q.len() - 2]).normalize_or_zero();
+            let mut best: Option<(usize, usize, DVec2, f64)> = None;
+            for (k, e) in edges.iter().enumerate() {
+                if on.contains(&k) || !carriage(e) || e.class != edges[on[0]].class || beyond(p, boxes[k], 40.0) {
+                    continue;
+                }
+                let (d, seg, _) = polyline_dist(p, &e.pts);
+                if !(6.0..=40.0).contains(&d) {
+                    continue;
+                }
+                let (a, b) = (e.pts[seg], e.pts[seg + 1]);
+                let ed = (b - a).normalize_or_zero();
+                if ed.dot(dir) > -0.8 {
+                    continue;
+                }
+                let t = ((p - a).dot(b - a) / (b - a).length_squared().max(1e-9)).clamp(0.0, 1.0);
+                let foot = a + (b - a) * t;
+                // (straight across, not ahead or behind)
+                if (foot - p).normalize_or_zero().dot(dir).abs() > 0.35 {
+                    continue;
+                }
+                if best.map_or(true, |x| d < x.3) {
+                    best = Some((k, seg, foot, d));
+                }
+            }
+            let Some((k, seg, foot, _)) = best else { continue };
+            // (a node of its own there already: that one is the break)
+            if let Some(&m) = edges[k].nodes.iter().find(|m| (net.nodes[**m] - foot).length() < 4.0) {
+                if inc[m].len() == 2 {
+                    breaks.insert(m);
+                }
+                continue;
+            }
+            cuts.push((k, seg, foot));
+        }
+        // the cuts, each edge's from its far end back (its segments' numbers stay right)
+        cuts.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then_with(|| {
+            let e = &edges[a.0].pts[a.1];
+            (b.2 - *e).length().total_cmp(&(a.2 - *e).length())
+        }));
+        cuts.dedup_by(|a, b| a.0 == b.0 && (a.2 - b.2).length() < 4.0);
+        for (k, seg, foot) in cuts {
+            let old = edges[k].clone_edge();
+            let mut first: Vec<DVec2> = old.pts[..=seg].to_vec();
+            if (*first.last().unwrap() - foot).length() < 0.1 {
+                first.pop();
+            }
+            first.push(foot);
+            let mut second = vec![foot];
+            second.extend(old.pts[seg + 1..].iter().copied().filter(|q| (*q - foot).length() >= 0.1));
+            if first.len() < 2 || second.len() < 2 {
+                continue;
+            }
+            net.nodes.push(foot);
+            let m = net.nodes.len() - 1;
+            breaks.insert(m);
+            edges[k] = Edge { way: old.way, class: old.class, oneway: old.oneway, name: old.name.clone(), nodes: [old.nodes[0], m], pts: first };
+            edges.push(Edge { way: old.way, class: old.class, oneway: old.oneway, name: old.name, nodes: [m, old.nodes[1]], pts: second });
+        }
+    }
     // streets: edges chained through degree-2 nodes of the same class (and name); a one-way
     // street only on along its own way (two one-way roads running into each other are two)
     struct Chain {
@@ -997,7 +1327,7 @@ pub fn network(ways: &[RawWay]) -> Network {
         for forward in [true, false] {
             loop {
                 let n = if forward { ends[1] } else { ends[0] };
-                if deg(n, &edges) != 2 {
+                if deg(n, &edges) != 2 || breaks.contains(&n) {
                     break;
                 }
                 let along = |k: usize| !e.oneway || (edges[k].nodes[0] == n) == forward;
@@ -1073,7 +1403,8 @@ pub fn network(ways: &[RawWay]) -> Network {
                 continue;
             }
             let near: Vec<f64> = si.iter().map(|p| polyline_dist(*p, &b.pts).0).collect();
-            let ok = near.iter().filter(|d| (6.0..30.0).contains(*d)).count();
+            let far = if a.class == 0 { 40.0 } else { 30.0 };
+            let ok = near.iter().filter(|d| (6.0..far).contains(*d)).count();
             if ok * 10 < si.len() * 7 {
                 continue;
             }
@@ -1097,6 +1428,43 @@ pub fn network(ways: &[RawWay]) -> Network {
                 if rx != ry {
                     root[rx] = ry;
                 }
+            }
+        }
+    }
+    // a street split short before a junction (a traffic island: the two one-way halves leave
+    // one fork node and end across from each other at the junction, too short and too close
+    // at the fork for the pairing above): one divided street too, so the junction has one arm
+    // there with an island in it, not two arms side by side
+    let short_ok = |c: &Chain| c.oneway && !c.link && c.class <= 1 && c.ends[0] != c.ends[1] && !c.name.is_empty() && !c.ends.iter().any(|n| link_at.contains(n)) && (12.0..90.0).contains(&poly_len(&c.pts));
+    for i in 0..chains.len() {
+        if partner.contains_key(&i) || !short_ok(&chains[i]) {
+            continue;
+        }
+        let a = &chains[i];
+        let mut best: Option<(usize, usize, usize, f64)> = None;
+        for (j, b) in chains.iter().enumerate() {
+            if i == j || partner.contains_key(&j) || !short_ok(b) || b.class != a.class || b.name != a.name {
+                continue;
+            }
+            // (a's start is b's end: the fork; a's end across from b's start; or the other way round)
+            let (x, y) = if a.ends[0] == b.ends[1] { (a.ends[1], b.ends[0]) } else if a.ends[1] == b.ends[0] { (a.ends[0], b.ends[1]) } else { continue };
+            let gap = (net.nodes[x] - net.nodes[y]).length();
+            if !(1.5..20.0).contains(&gap) {
+                continue;
+            }
+            if resample(&a.pts, 5.0).iter().any(|p| polyline_dist(*p, &b.pts).0 > 25.0) {
+                continue;
+            }
+            if best.map_or(true, |b| gap < b.3) {
+                best = Some((j, x, y, gap));
+            }
+        }
+        if let Some((j, x, y, _)) = best {
+            partner.insert(i, j);
+            partner.insert(j, i);
+            let (rx, ry) = (union_root(&mut root, x), union_root(&mut root, y));
+            if rx != ry {
+                root[rx] = ry;
             }
         }
     }
@@ -1157,11 +1525,122 @@ pub fn network(ways: &[RawWay]) -> Network {
             axis: pts,
             ends,
             link: c.link,
+            lanes: None,
+            ring: false,
         });
     }
+    // (where only a road left out met a street, or a carriageway was cut across from a side
+    // road of the other and the two were no pair after all: its pieces either side are one
+    // street, no plate between them)
+    let joints: HashSet<usize> = cut_at.iter().chain(breaks.iter()).map(|&n| union_root(&mut root, n)).collect();
+    join_divided_at(&mut net, &joints);
     net.merges = net.find_merges();
     net.paths_from(ways);
     net
+}
+
+/// At these nodes (where only roads left out met the streets): two one-way streets of one class
+/// between the same two of them, running opposite (a divided road's stretch between the two
+/// carriageways of a cross street left out, too short to be paired), made one divided street;
+/// then two streets of one class and kind meeting end to end and going on into each other
+/// (within 80°: one road bending there) made one street.
+fn join_divided_at(net: &mut Network, joints: &HashSet<usize>) {
+    let mut i = 0;
+    while i < net.streets.len() {
+        let a = &net.streets[i];
+        let pair = (a.oneway && a.median <= 0.0 && a.ends[0] != a.ends[1] && a.ends.iter().all(|n| joints.contains(n)))
+            .then(|| (i + 1..net.streets.len()).find(|&j| {
+                let b = &net.streets[j];
+                b.oneway && b.median <= 0.0 && b.class == a.class && b.ends == [a.ends[1], a.ends[0]]
+            }))
+            .flatten();
+        let Some(j) = pair else {
+            i += 1;
+            continue;
+        };
+        let other = net.streets[j].axis.clone();
+        let a = &net.streets[i];
+        let along = resample(&a.axis, 5.0);
+        let mid: Vec<DVec2> = along
+            .iter()
+            .map(|p| {
+                let (_, k, _) = polyline_dist(*p, &other);
+                let (q0, q1) = (other[k], other[k + 1]);
+                let t = ((*p - q0).dot(q1 - q0) / (q1 - q0).length_squared().max(1e-9)).clamp(0.0, 1.0);
+                (*p + q0 + (q1 - q0) * t) * 0.5
+            })
+            .collect();
+        let median = mid.iter().zip(&along).map(|(m, p)| (*m - *p).length() * 2.0).sum::<f64>() / mid.len().max(1) as f64;
+        let mut ways = a.ways.clone();
+        ways.extend(net.streets[j].ways.iter().copied().filter(|w| !a.ways.contains(w)));
+        let (n0, n1) = (a.ends[0], a.ends[1]);
+        let class = a.class;
+        let s = &mut net.streets[i];
+        let mut mid = mid;
+        let m = mid.len();
+        mid[0] = net.nodes[n0];
+        mid[m - 1] = net.nodes[n1];
+        s.axis = mid;
+        s.median = median.max(1.0);
+        s.oneway = false;
+        s.width = default_width(class, false);
+        s.ways = ways;
+        net.streets.remove(j);
+    }
+    loop {
+        let mut done = true;
+        for &node in joints {
+            let at: Vec<usize> = (0..net.streets.len()).filter(|&i| net.streets[i].ends.contains(&node)).collect();
+            if at.len() != 2 {
+                continue;
+            }
+            let (i, j) = (at[0], at[1]);
+            let (a, b) = (&net.streets[i], &net.streets[j]);
+            if (a.median > 0.0) != (b.median > 0.0) || a.oneway != b.oneway || a.class != b.class || a.ends[0] == a.ends[1] || b.ends[0] == b.ends[1] {
+                continue;
+            }
+            // (one-way: one running in, the other on out of it)
+            let (i, j) = if !a.oneway { (i, j) } else if a.ends[1] == node && b.ends[0] == node { (i, j) } else if b.ends[1] == node && a.ends[0] == node { (j, i) } else { continue };
+            let (a, b) = (&net.streets[i], &net.streets[j]);
+            // a running into the node, b out of it
+            let mut ax = a.axis.clone();
+            if a.ends[0] == node {
+                ax.reverse();
+            }
+            let mut bx = b.axis.clone();
+            if b.ends[1] == node {
+                bx.reverse();
+            }
+            if ax.len() < 2 || bx.len() < 2 {
+                continue;
+            }
+            let din = (ax[ax.len() - 1] - ax[ax.len() - 2]).normalize_or_zero();
+            let dout = (bx[1] - bx[0]).normalize_or_zero();
+            if din.dot(dout) < 80f64.to_radians().cos() {
+                continue;
+            }
+            let (la, lb) = (poly_len(&ax), poly_len(&bx));
+            let far_a = if a.ends[0] == node { a.ends[1] } else { a.ends[0] };
+            let far_b = if b.ends[0] == node { b.ends[1] } else { b.ends[0] };
+            let median = (a.median * la + b.median * lb) / (la + lb).max(1e-9);
+            let width = a.width.max(b.width);
+            let mut ways = a.ways.clone();
+            ways.extend(b.ways.iter().copied().filter(|w| !a.ways.contains(w)));
+            ax.extend_from_slice(&bx[1..]);
+            let s = &mut net.streets[i];
+            s.axis = ax;
+            s.ends = [far_a, far_b];
+            s.median = median;
+            s.width = width;
+            s.ways = ways;
+            net.streets.remove(j);
+            done = false;
+            break;
+        }
+        if done {
+            return;
+        }
+    }
 }
 
 impl Network {
@@ -1398,6 +1877,14 @@ impl Network {
             }
         }
         // (each piece starts and ends exactly at its nodes)
+        // (a short piece meeting no other path at either end: what is left of a sidewalk or a
+        // crossing drawn as a way of its own once the street took it in, lying loose in the grass)
+        let mut deg = vec![0usize; nodes.len()];
+        for (_, ab) in &edges {
+            deg[ab[0]] += 1;
+            deg[ab[1]] += 1;
+        }
+        edges.retain(|(p, ab)| !(deg[ab[0]] == 1 && deg[ab[1]] == 1 && poly_len(p) < 20.0));
         for (pts, ab) in edges.iter_mut() {
             pts[0] = nodes[ab[0]];
             *pts.last_mut().unwrap() = nodes[ab[1]];
@@ -1410,8 +1897,8 @@ impl Network {
 impl Network {
     /// The paths made to fit the streets as finally laid (after the imagery moved and widened
     /// them) and to run smoothly: an end inside a street's corridor is cut back to its edge, an
-    /// end stopping short of it (within 2.5 m) is carried on to it, so every path meets the
-    /// sidewalk at its outer edge and never the carriageway; then pieces meeting two at a node
+    /// end stopping short of it (within 4 m) is carried on to it, so every path meets the
+    /// sidewalk and never the carriageway; then pieces meeting two at a node
     /// are made one, so a path bends through such a point instead of being joined there at
     /// an angle.
     pub fn settle_paths(&mut self) {
@@ -1444,12 +1931,15 @@ impl Network {
             }
             best
         };
+        // (how far a path runs onto the sidewalk: the corridor is reckoned, the sidewalk the
+        // road's type lays may be a little narrower, and a path stopping short shows a gap)
+        const ONTO: f64 = 1.5;
         let mut out: Vec<Vec<DVec2>> = Vec::new();
         for (pts, _) in &self.path_edges {
             let mut r = resample(pts, 0.5);
             // cut back what lies inside a corridor, from either end
             for _ in 0..2 {
-                while r.len() >= 2 && street_at(r[r.len() - 1]).map(|x| x.0 > -0.05).unwrap_or(false) {
+                while r.len() >= 2 && street_at(r[r.len() - 1]).map(|x| x.0 > ONTO).unwrap_or(false) {
                     r.pop();
                 }
                 r.reverse();
@@ -1461,8 +1951,8 @@ impl Network {
             for _ in 0..2 {
                 let e = r[r.len() - 1];
                 if let Some((inside, q, d)) = street_at(e) {
-                    if inside < -0.05 && inside > -2.5 && d > 1e-6 {
-                        let to = e + (q - e) / d * (-inside + 0.05);
+                    if inside < ONTO - 0.05 && inside > -4.0 && d > 1e-6 {
+                        let to = e + (q - e) / d * (-inside + ONTO);
                         r.push(to);
                     }
                 }
@@ -1504,6 +1994,14 @@ impl Network {
             edges.remove(lo);
             edges.push((a, [a0, b1]));
         }
+        // (a short piece meeting no other path at either end: what is left of a sidewalk or a
+        // crossing drawn as a way of its own once the street took it in, lying loose in the grass)
+        let mut deg = vec![0usize; nodes.len()];
+        for (_, ab) in &edges {
+            deg[ab[0]] += 1;
+            deg[ab[1]] += 1;
+        }
+        edges.retain(|(p, ab)| !(deg[ab[0]] == 1 && deg[ab[1]] == 1 && poly_len(p) < 20.0));
         for (pts, ab) in edges.iter_mut() {
             pts[0] = nodes[ab[0]];
             *pts.last_mut().unwrap() = nodes[ab[1]];
@@ -1870,8 +2368,16 @@ mod imagery_tests;
 pub fn road_spec(s: &Street, asphalt: &std::path::Path, paving: &std::path::Path) -> crate::road_maker::RoadSpec {
     use crate::road_maker::{MarkStyle, Marking, RoadSpec, WHITE};
     let w = s.width.clamp(3.0, 24.0);
-    // (two-way: as many lanes each way)
-    let (fwd, back) = if s.oneway { (((w / 3.4).round() as u8).max(1), 0) } else { let k = ((w / 6.8).round() as u8).max(1); (k, k) };
+    // (the lanes the street is known to have; else from its width, as many each way)
+    let (fwd, back) = match s.lanes {
+        Some((f, _)) if s.oneway => (f.clamp(1, 6), 0),
+        Some((f, b)) => (f.clamp(1, 4), b.clamp(1, 4)),
+        None if s.oneway => (((w / 3.4).round() as u8).max(1), 0),
+        None => {
+            let k = ((w / 6.8).round() as u8).max(1);
+            (k, k)
+        }
+    };
     let lane = (w / (fwd + back) as f64).clamp(2.5, 3.9) as f32;
     let walk = |x: Option<f64>| -> f32 { if s.class < 2 { x.unwrap_or(3.0).clamp(1.5, 4.0) as f32 } else { x.map(|x| x.clamp(1.5, 3.0) as f32).unwrap_or(0.3) } };
     let (fl, fr) = (walk(s.sidewalk[0]), walk(s.sidewalk[1]));
@@ -1895,6 +2401,10 @@ pub fn road_spec(s: &Street, asphalt: &std::path::Path, paving: &std::path::Path
     let offset = spec.centerline();
     let line = |x: f32, style: MarkStyle| Marking { x, style, color: WHITE, ..Default::default() };
     let mut m = Vec::new();
+    if s.class == 0 || (s.class == 1 && (s.oneway || fwd + back >= 3)) {
+        m.push(line(-rw / 2.0 + 0.2, MarkStyle::Solid));
+        m.push(line(rw / 2.0 - 0.2, MarkStyle::Solid));
+    }
     if s.class < 2 {
         if fwd > 0 && back > 0 {
             let mid = spec.median_width();
@@ -1919,6 +2429,8 @@ pub fn road_spec(s: &Street, asphalt: &std::path::Path, paving: &std::path::Path
         }
     }
     spec.markings = m;
-    spec.name = format!("MN2018_{}{}_{}x{:.2}_m{:.1}_f{:.1}_{:.1}", ["main", "street", "yard"][s.class.min(2) as usize], if s.oneway { "_ow" } else { "" }, fwd + back, lane, spec.median, fl, fr).replace('.', "p");
+    // (lanes not as many each way: said in the name, 2+1 and 1+2 are other types)
+    let split = if back > 0 && fwd != back { format!("_{fwd}f{back}b") } else { String::new() };
+    spec.name = format!("MN2018_{}{}_{}x{:.2}{split}_m{:.1}_f{:.1}_{:.1}", ["main", "street", "yard"][s.class.min(2) as usize], if s.oneway { "_ow" } else { "" }, fwd + back, lane, spec.median, fl, fr).replace('.', "p");
     spec
 }

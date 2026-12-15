@@ -56,15 +56,18 @@ impl Default for Paint {
 
 impl Paint {
     /// A stop line: one wide solid line across the lane.
+    #[cfg(test)]
     pub fn stop_line() -> Paint {
         Paint { style: PaintStyle::Solid, color: WHITE, width: 0.4, ..Default::default() }
     }
 
     /// A pedestrian crossing: 0.5 m bars, 0.5 m apart, 3 m deep.
+    #[cfg(test)]
     pub fn crossing() -> Paint {
         Paint { style: PaintStyle::Zebra, color: WHITE, width: 3.0, dash: 0.5, gap: 0.5 }
     }
 
+    #[cfg(test)]
     pub fn yellow(mut self) -> Paint {
         self.color = YELLOW;
         self
@@ -84,7 +87,7 @@ impl Paint {
     const MARGIN: f32 = 0.04;
 
     /// The ribbon's width across (m).
-    fn ribbon(&self) -> f32 {
+    pub(crate) fn ribbon(&self) -> f32 {
         match self.style {
             PaintStyle::Solid | PaintStyle::Dashed => self.width + 2.0 * Self::MARGIN,
             PaintStyle::Double | PaintStyle::SolidDashed => 2.0 * self.width + Self::SPLIT + 2.0 * Self::MARGIN,
@@ -93,7 +96,7 @@ impl Paint {
     }
 
     /// How far along the texture runs before it repeats (m).
-    fn period(&self) -> f32 {
+    pub(crate) fn period(&self) -> f32 {
         match self.style {
             PaintStyle::Solid | PaintStyle::Double => 1.0,
             _ => self.dash + self.gap,

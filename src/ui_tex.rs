@@ -1,10 +1,8 @@
-//! Pictures of road textures for the editors' previews: read from their files once, kept as
-//! egui textures that repeat, and drawn onto bands whose corners are given.
+//! Pictures of road textures for the editors' previews: read from their files once and kept
+//! as egui textures that repeat.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-
-use egui::{Color32, Pos2};
 
 /// The textures the previews have read (None: could not be read).
 #[derive(Default)]
@@ -27,19 +25,4 @@ impl TexCache {
         });
         entry.as_ref().map(|t| t.id())
     }
-}
-
-/// A quad `corners` (in order round it) with the picture's `uvs` at them; flat grey where
-/// there is no picture.
-pub fn quad(painter: &egui::Painter, tex: Option<egui::TextureId>, corners: [Pos2; 4], uvs: [Pos2; 4], fallback: Color32) {
-    let mut mesh = match tex {
-        Some(t) => egui::epaint::Mesh::with_texture(t),
-        None => egui::epaint::Mesh::default(),
-    };
-    let col = if tex.is_some() { Color32::WHITE } else { fallback };
-    for (p, uv) in corners.iter().zip(uvs) {
-        mesh.vertices.push(egui::epaint::Vertex { pos: *p, uv: if tex.is_some() { uv } else { egui::epaint::WHITE_UV }, color: col });
-    }
-    mesh.indices.extend([0, 1, 2, 0, 2, 3]);
-    painter.add(egui::Shape::mesh(mesh));
 }

@@ -22,7 +22,8 @@ fn tool_of(s: &str) -> Result<Tool, String> {
         "terrain" => Tool::Terrain,
         "paint" => Tool::Paint,
         "tiles" => Tool::Tiles,
-        _ => return Err(format!("no tool {s}: select, roads, objects, logic, terrain, paint, tiles")),
+        "traffic" | "traffic_rules" => Tool::Traffic,
+        _ => return Err(format!("no tool {s}: select, roads, objects, logic, traffic, terrain, paint, tiles")),
     })
 }
 
@@ -37,7 +38,10 @@ fn terrain_mode_of(s: &str) -> Result<TerrainMode, String> {
         "water" | "lake" | "river" => TerrainMode::Water,
         "along_spline" | "alongspline" => TerrainMode::AlongSpline,
         "to_surface" | "surface" => TerrainMode::ToSurface,
-        _ => return Err(format!("no terrain mode {s}: raise, lower, smooth, flatten, roughen, ramp, water, along_spline, to_surface")),
+        "slope_limit" | "slope" => TerrainMode::SlopeLimit,
+        "stamp" => TerrainMode::Stamp,
+        "objects_to_ground" | "from_objects" => TerrainMode::FromObjects,
+        _ => return Err(format!("no terrain mode {s}: raise, lower, smooth, flatten, roughen, slope_limit, stamp, ramp, water, along_spline, to_surface, objects_to_ground")),
     })
 }
 
@@ -235,11 +239,25 @@ impl Server {
             "roundabout" => e.roundabout = flag()?,
             "bus_pocket" => e.bus_pocket = flag()?,
             "pocket_len" => e.pocket_len = num()?.max(1.0),
-            "pocket_width" => e.pocket_width = num()?.max(0.5) as f32,
+            "pocket_width" | "pocket_depth" => e.pocket_width = num()?.clamp(1.5, 6.0) as f32,
+            "pocket_taper_in" => e.pocket_in_m = num()?.clamp(5.0, 60.0),
+            "pocket_taper_out" => e.pocket_out_m = num()?.clamp(5.0, 60.0),
+            "pocket_marks" => e.pocket_marks = flag()?,
+            "pocket_stop" => e.pocket_stop = flag()?,
             "plant_brush" => e.plant_brush = flag()?,
             "plant_erase" => e.plant_erase = flag()?,
             "plant_area" => e.plant_area = flag()?,
             "plant_spacing" => e.plant_spacing = num()?.max(0.5),
+            "plant_line" => e.plant_line = flag()?,
+            "plant_options" => {
+                // (the keys given over the options as they are)
+                let mut cur = serde_json::to_value(&e.scatter).map_err(|x| x.to_string())?;
+                let add = v.as_object().ok_or("plant_options is an object of the brush's options")?;
+                for (k, x) in add {
+                    cur[k] = x.clone();
+                }
+                e.scatter = serde_json::from_value(cur).map_err(|x| format!("plant_options: {x}"))?;
+            }
             "stop_both_sides" => e.stop_both_sides = flag()?,
             "stop_kind" => e.stop_kind = stop_kind_of(&text()?),
             "parking_row" => e.parking_row = flag()?,
@@ -525,7 +543,7 @@ impl Server {
                         let scope = if c.str("scope") == Some("shared") { crate::trolley_kit::Scope::Shared } else { crate::trolley_kit::Scope::Map };
                         let r = crate::trolley_kit::KitRef { scope, stem: crate::trolley_kit::stem_of(&name) };
                         let old = crate::trolley_kit::load(&self.roots, &doc.dir, &r.id());
-                        crate::trolley_kit::save(&self.roots, &doc.dir, &r, &k).map_err(|e| e.to_string())?;
+                        let k = crate::trolley_kit::save(&self.roots, &doc.dir, &r, &k).map_err(|e| e.to_string())?;
                         let n = match (c.bool("renew").unwrap_or(false), old) {
                             (true, Some(old)) => crate::trolley_kit::renew(&mut self.ed, &self.roots, &old, &k),
                             _ => 0,
@@ -854,6 +872,13 @@ impl Server {
                 }
                 None => None,
             },
+            lights: Default::default(),
+            crossings: Vec::new(),
+            unmarked: Default::default(),
+            approaches: Default::default(),
+            midblock: Default::default(),
+            templates: a.bool("templates").unwrap_or(true).then(|| self.roots.clone()),
+            minis: Vec::new(),
         };
         // (a dry run: the model only, for looking at it)
         if a.bool("dry_run").unwrap_or(false) {
@@ -891,6 +916,8 @@ impl Server {
         self.ed.set_tool(Tool::Roads);
         self.ed.roundabout = false;
         self.ed.bus_pocket = false;
+        // (the road asked for, not the Multi-Spline set or a fork the window has on)
+        let tools = (std::mem::replace(&mut self.ed.multi.on, false), std::mem::replace(&mut self.ed.fork_tool, false));
         self.ed.road_type = Some(rel.clone());
         // `shape: "osm"`: laid as the OpenStreetMap import lays a way: straights, its corners
         // rounded into arcs (`corner` radius in metres, else the class's: 10 m service, 20 m
@@ -908,6 +935,7 @@ impl Server {
             let (n, j) = self.ed.build_osm(&mut self.assets, &[road], &[(class, rel.clone())], None);
             self.ed.osm_keep_overlaps = keep;
             self.restore(old);
+            (self.ed.multi.on, self.ed.fork_tool) = tools;
             return Ok(json!({ "type": rel, "built": n, "junctions": j }));
         }
         let keep = std::mem::replace(&mut self.ed.keep_drawing, true);
@@ -928,6 +956,7 @@ impl Server {
         }
         self.ed.keep_drawing = keep;
         self.restore(old);
+        (self.ed.multi.on, self.ed.fork_tool) = tools;
         Ok(json!({ "type": rel }))
     }
 
@@ -945,21 +974,35 @@ impl Server {
     pub fn bus_pocket(&mut self, a: Args) -> Done {
         let p = self.point(a.get("at").ok_or("`at` is needed")?)?;
         self.ed.set_tool(Tool::Roads);
-        if let Some(t) = a.str("type") {
-            let rel = self.resolve(t, Some(true))?;
-            self.wait_spline(&rel)?;
-            self.ed.pocket_type = Some(rel);
-        }
         if let Some(l) = a.f64("length") {
-            self.ed.pocket_len = l.max(1.0);
+            self.ed.pocket_len = l.clamp(4.0, 80.0);
         }
-        if let Some(w) = a.f64("width") {
-            self.ed.pocket_width = w.max(0.5) as f32;
+        if let Some(w) = a.f64("depth").or(a.f64("width")) {
+            self.ed.pocket_width = w.clamp(1.5, 6.0) as f32;
         }
+        let taper = (a.f64("taper_in"), a.f64("taper_out"));
+        if let Some(t) = taper.0 {
+            self.ed.pocket_in_m = t.clamp(5.0, 60.0);
+        }
+        if let Some(t) = taper.1 {
+            self.ed.pocket_out_m = t.clamp(5.0, 60.0);
+        }
+        self.ed.pocket_alike = taper.1.is_none() || taper.0 == taper.1;
+        if let Some(m) = a.bool("markings") {
+            self.ed.pocket_marks = m;
+        }
+        if let Some(s) = a.bool("stop") {
+            self.ed.pocket_stop = s;
+        }
+        let mark = self.ed.history.mark();
         self.ed.bus_pocket = true;
         self.hover(p);
-        self.ed.pocket_click(&mut self.assets);
+        self.ed.bay_click(&mut self.assets, &self.lib);
         self.ed.bus_pocket = false;
+        if self.ed.history.mark() == mark {
+            let why = self.ed.toasts.last().map(|t| t.text.clone()).unwrap_or_else(|| "no bay was laid".into());
+            return Err(why.into());
+        }
         Ok(json!({}))
     }
 
@@ -1268,8 +1311,8 @@ impl Server {
 
     pub fn terrain_brush(&mut self, a: Args) -> Done {
         let mode = terrain_mode_of(a.str("mode").ok_or("`mode` is needed")?)?;
-        if matches!(mode, TerrainMode::Ramp | TerrainMode::Water | TerrainMode::AlongSpline) {
-            return Err("for a ramp use `ramp`, for water `water`; this is raise, lower, smooth, flatten or roughen".into());
+        if matches!(mode, TerrainMode::Ramp | TerrainMode::Water | TerrainMode::AlongSpline | TerrainMode::Stamp | TerrainMode::FromObjects) {
+            return Err("for a ramp use `ramp`, for water `water`; this is raise, lower, smooth, flatten, roughen, slope_limit or to_surface".into());
         }
         let path = self.points(a, "path").or_else(|_| self.point(a.get("at").ok_or("`path` is needed")?).map(|p| vec![p]))?;
         self.ed.set_tool(Tool::Terrain);
@@ -1418,7 +1461,25 @@ impl Server {
         if let Some(s) = a.f64("spacing") {
             self.ed.plant_spacing = s.max(0.5);
         }
-        let r = if a.get("area").is_some() {
+        if let Some(o) = a.get("options") {
+            let mut cur = serde_json::to_value(&self.ed.scatter).map_err(|x| x.to_string())?;
+            for (k, x) in o.as_object().ok_or("options is an object of the brush's options")? {
+                cur[k] = x.clone();
+            }
+            self.ed.scatter = serde_json::from_value(cur).map_err(|x| format!("options: {x}"))?;
+        }
+        let r = if a.get("line").is_some() {
+            let pts = self.points(a, "line")?;
+            if pts.len() < 2 {
+                return Err("a line needs two points or more".into());
+            }
+            self.ed.plant_area = false;
+            self.ed.plant_line = true;
+            self.ed.cancel();
+            self.ed.plant_outline = pts;
+            let n = self.ed.finish_plant_outline(&mut self.assets);
+            json!({ "planted": n })
+        } else if a.get("area").is_some() {
             let pts = self.points(a, "area")?;
             if pts.len() < 3 {
                 return Err("an area needs three points or more".into());
@@ -1443,6 +1504,7 @@ impl Server {
         };
         self.ed.plant_brush = false;
         self.ed.plant_area = false;
+        self.ed.plant_line = false;
         self.ed.plant_erase = false;
         Ok(r)
     }
@@ -1552,7 +1614,6 @@ impl Server {
         doc.timetable.sync_stops(entries);
         let mut files = Files::new(roots);
         let net = Network::build(doc, &mut files);
-        let left = doc.global.left_hand_traffic;
         let line = doc.timetable.add_line(&name);
         let mut trips: Vec<(String, f32)> = Vec::new();
         let mut problems = Vec::new();
@@ -1561,23 +1622,21 @@ impl Server {
                 continue;
             }
             let (a0, b0) = (name_of(stops[0]).unwrap_or_default(), name_of(*stops.last().unwrap()).unwrap_or_default());
-            let trip = doc.timetable.add_trip(&line, &format!("{line}_{a0}-{b0}"), stops.clone());
+            let (trip, way) = route::add_trip(doc, &mut files, &net, &line, &format!("{line}_{a0}-{b0}"), stops);
             if let Some(t) = doc.timetable.trip_mut(&trip) {
                 t.terminus = b0.clone();
             }
-            let pos: Vec<Option<DVec3>> = stops.iter().map(|id| crate::timetable::stop_world(doc, &mut files, *id)).collect();
-            let r = route::find(&net, &pos, left, None);
-            if !r.ok() {
-                problems.push(format!("trip {trip}: no way found over the lanes: {:?}", r.problems));
-                continue;
-            }
-            let m = ((r.length() / 1000.0 / speed * 60.0) + 0.5 * stops.len() as f64).ceil().max(2.0) as f32;
-            let tt = &mut doc.timetable;
-            tt.set_route(&trip, r.track(&net, &doc.order), r.links(&net, &doc.order, stops));
-            if let Some(p) = tt.trip_mut(&trip).and_then(|x| x.profiles.first_mut()) {
+            let length = match way {
+                Ok(l) => l,
+                Err(p) => {
+                    problems.push(format!("trip {trip}: no way found over the lanes: {p:?}"));
+                    continue;
+                }
+            };
+            let m = ((length / 1000.0 / speed * 60.0) + 0.5 * stops.len() as f64).ceil().max(2.0) as f32;
+            if let Some(p) = doc.timetable.trip_mut(&trip).and_then(|x| x.profiles.first_mut()) {
                 p.factor = m;
             }
-            tt.reroute.remove(&trip.to_lowercase());
             trips.push((trip, m));
         }
         if trips.is_empty() || !problems.is_empty() {

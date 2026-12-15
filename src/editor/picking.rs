@@ -184,6 +184,10 @@ impl Editor {
     pub(super) fn dragged_splines(&self) -> Vec<(TileKey, i64)> {
         let Drag::Reshape(k, id, _) = self.drag else { return Vec::new() };
         let mut out = vec![(k, id)];
+        // (and the selected ones dragged along with it)
+        if let Drag::Reshape(_, _, h) = self.drag {
+            out.extend(self.grip_followers(k, id, h).into_iter().map(|f| f.0));
+        }
         if let Some(s) = self.doc.as_ref().and_then(|d| d.spline(k, id)) {
             for n in [s.prev_id, s.next_id] {
                 if n != 0 && !out.iter().any(|(_, o)| *o == n) {
@@ -551,7 +555,11 @@ impl Editor {
             log::warn!("pick {total:.0} ms: objects {t_obj:.0} (near {n_obj}), rows/attached {:.0}, copies {:.0}, splines {:.0} (swept {n_swept}), ground {gdist:.0} m", t_att1 - t_obj, t_att - t_att1, total - t_att);
         }
         stack.clear();
-        for (_, s) in all {
+        // (what is hidden, locked or outside the cordon is passed by: the next one behind it counts)
+        let skip = |s: Sel| self.passes_by(s);
+        best = best.filter(|b| !skip(b.1)).or_else(|| all.iter().copied().find(|(_, s)| !skip(*s) && matches!(s, Sel::Object(..) | Sel::Attached(..))));
+        sbest = sbest.filter(|b| !skip(b.3)).or_else(|| all.iter().find(|(_, s)| !skip(*s) && matches!(s, Sel::Spline(..))).map(|(t, s)| (*t, 0.0, 0.0, *s)));
+        for (_, s) in all.into_iter().filter(|(_, s)| !skip(*s)) {
             if !stack.contains(&s) {
                 stack.push(s);
             }
@@ -560,8 +568,8 @@ impl Editor {
         // place on the ground, however far behind it, so a spline drawn in front of a building
         // could not be picked until the building was moved off the ray. A few centimetres still
         // go to the object: the road under its foot can be met a hair sooner than the foot.
-        // More than that, and a spline lying over an object — a marking, a kerb, a cable a
-        // hand's breadth above a wall — is the one the click gives, not the object below it.)
+        // More than that, and a spline lying over an object, a marking, a kerb, a cable a
+        // hand's breadth above a wall, is the one the click gives, not the object below it.)
         match (best, sbest) {
             (Some((a, sel)), Some((b, _, _, ssel))) => Some(if a <= b + 0.05 { sel } else { ssel }),
             (Some((_, sel)), None) => Some(sel),

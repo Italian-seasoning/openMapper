@@ -90,6 +90,10 @@ impl Editor {
                 }
             }
             Tool::Objects => self.plan_object(assets, _lib),
+            // (Objects to ground picks objects with a click)
+            Tool::Terrain if self.terrain_mode == TerrainMode::FromObjects && self.drag == Drag::None => {
+                self.hover = self.pick(assets, o, d, g).filter(|s| !matches!(s, Sel::Spline(..)));
+            }
             _ => {}
         }
     }
@@ -120,6 +124,8 @@ impl Editor {
     /// Continuous work while a button is held (brushes, dragging).
     pub fn tick(&mut self, assets: &mut Assets, dt: f64, held: bool) {
         self.learn(assets);
+        self.multi_learn(assets);
+        self.lane_links_tick(assets);
         if let Some((k, id, length, radius)) = self.shape_request.take() {
             self.set_spline_shape(assets, k, id, length, radius);
         }
@@ -168,7 +174,9 @@ impl Editor {
                     self.history.commit();
                 }
                 Drag::MeshGizmo { started, .. } => {
-                    if let (true, Some(m)) = (started, self.mesh.as_mut()) {
+                    if let (true, Some(s)) = (started, self.shape.as_mut().filter(|s| s.editing)) {
+                        s.end_drag();
+                    } else if let (true, Some(m)) = (started, self.mesh.as_mut()) {
                         m.end_drag();
                     }
                 }
@@ -183,13 +191,22 @@ impl Editor {
                     }
                 }
                 Drag::Reshape(k, id, _) => self.finish_reshape(k, id),
-                Drag::Brush => self.history.commit(),
+                Drag::Brush => {
+                    self.plant_ground = None;
+                    // (the sizes a plant stroke gave are made by the app, in the stroke's step)
+                    if self.plant_scales.is_empty() {
+                        self.history.commit();
+                    } else {
+                        self.scale_requests.append(&mut self.plant_scales);
+                    }
+                }
             }
             return;
         }
         let Some(c) = self.cursor else { return };
         match self.drag {
             Drag::Brush => match self.tool {
+                Tool::Terrain if self.terrain_mode == TerrainMode::SlopeLimit => self.brush_slopes(assets, c.truncate(), dt),
                 Tool::Terrain => self.brush_terrain(assets, c.truncate(), dt),
                 Tool::Paint => self.brush_paint(c.truncate(), dt),
                 Tool::Objects => self.brush_plants(assets, c.truncate(), dt),
@@ -218,6 +235,7 @@ impl Editor {
                 self.set_selection_unique(now);
             }
             Drag::Gizmo { grab, started } => self.drag_gizmo(grab, started),
+            Drag::MeshGizmo { grab, started } if self.shape_editing() => self.shape_drag(grab, started),
             Drag::MeshGizmo { grab, started } => {
                 let (Some(view), Some(m)) = (self.gizmo_view.clone(), self.mesh.as_mut()) else { return };
                 if !started {
@@ -276,6 +294,12 @@ impl Editor {
                     Handle::Mid if ai => reshape::drag_mid(doc, k, id, p, &|_| true).or_else(|_| reshape::drag_mid(doc, k, id, p, &locked)),
                     Handle::Mid => reshape::drag_mid(doc, k, id, p, &locked),
                 });
+                // (several splines selected: the matching balls of the others beside it come along)
+                if !ai && matches!(self.reshape, Some(Ok(_))) {
+                    if let Some(Ok(plan)) = self.reshape.take() {
+                        self.reshape = Some(Ok(self.with_followers(plan, k, id, h, &locked)));
+                    }
+                }
             }
             Drag::None => {}
         }

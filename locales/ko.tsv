@@ -3513,3 +3513,2513 @@ Save the .sli inside your OMSI Splines folder to place it on the map	맵에 배�
 Hide trees	나무 숨기기
 Trees hidden: click to show trees in the view again	나무가 숨겨져 있습니다: 클릭하여 뷰에 다시 표시합니다
 Hide trees: hide 2D and 3D trees in the view so roads and crossings underneath are easy to see	나무 숨기기: 아래의 도로와 교차로가 잘 보이도록 뷰에서 2D 및 3D 나무를 숨깁니다
+Save the map first: a version is the map as saved	먼저 맵을 저장하세요: 버전은 저장된 상태의 맵입니다
+You are on branch	현재 브랜치:
+What are branches?	브랜치란?
+Unsaved changes: save the map before switching or merging.	저장하지 않은 변경 사항이 있습니다: 전환하거나 병합하기 전에 맵을 저장하세요.
+Switch branch	브랜치 전환
+(you are here)	(현재 위치)
+The map's files become the chosen branch's and the map is opened again. Nothing is lost: the branch you leave keeps its versions.	맵의 파일이 선택한 브랜치의 것으로 바뀌고 맵이 다시 열립니다. 잃는 것은 없습니다: 떠나는 브랜치는 자신의 버전을 유지합니다.
+A new branch starting from the map as it is now	지금 상태의 맵에서 시작하는 새 브랜치
+the latest version of	의 최신 버전:
+Merge into	병합 대상:
+Bring a branch's changes into the one you are on:	한 브랜치의 변경 사항을 현재 브랜치로 가져옵니다:
+nothing new	새로운 것 없음
+versions	버전
+There is no other branch to merge yet	아직 병합할 다른 브랜치가 없습니다
+Delete a branch	브랜치 삭제
+Only the branch you are on: it cannot be deleted	현재 브랜치뿐입니다: 삭제할 수 없습니다
+Send a branch as a proposal	브랜치를 제안으로 보내기
+Its changes, as one file someone else can open in their copy of the map	그 변경 사항을, 다른 사람이 자기 맵 사본에서 열 수 있는 하나의 파일로
+Delete the branch	브랜치 삭제
+Its versions that no other branch has are no longer shown.	다른 브랜치에 없는 버전은 더 이상 표시되지 않습니다.
+Branch deleted:	브랜치 삭제됨:
+Now on branch	현재 브랜치:
+New branch, starting from	새 브랜치, 시작:
+its name, e.g. new-district	이름, 예: new-district
+Switch to it now (your changes go on it)	바로 전환 (변경 사항이 그 브랜치에 들어갑니다)
+Type a name no other branch has	다른 브랜치에 없는 이름을 입력하세요
+Rename the branch	브랜치 이름 바꾸기
+Branch created; now on	브랜치 생성됨; 현재:
+Branch created:	브랜치 생성됨:
+New branch from here	여기서 새 브랜치
+A new branch that starts from this version	이 버전에서 시작하는 새 브랜치
+There is no content folder to write the bay's road types into	버스 베이의 도로 유형을 기록할 콘텐츠 폴더가 없습니다
+This side of the road has no kerb and footway to move out: a bay is cut in behind a kerb	도로의 이 쪽에는 옮길 연석과 보도가 없습니다. 버스 베이는 연석 뒤로 파내어 만듭니다
+A road type of the bay could not be read	버스 베이의 도로 유형을 읽을 수 없습니다
+There is a bay here already	여기에는 이미 버스 베이가 있습니다
+The road changes its type where the bay would be: put the bay where the road is all one type	버스 베이가 들어갈 곳에서 도로 유형이 바뀝니다. 도로 유형이 하나인 곳에 버스 베이를 놓으세요
+The road bends too tightly here for a bay of that size	이 크기의 버스 베이에는 여기 도로가 너무 급하게 굽어 있습니다
+The bay would reach off the map's tiles	버스 베이가 지도 타일 밖으로 나갑니다
+Point at a road, on the side the bay is to be	버스 베이를 만들 쪽의 도로를 가리키세요
+Bus bay	버스 베이
+No bus stop in the catalogue: the bay is laid without one	카탈로그에 정류장이 없습니다. 버스 베이는 정류장 없이 만들어집니다
+Bus bay laid on the right of the road	도로 오른쪽에 버스 베이를 만들었습니다
+Bus bay laid on the left of the road	도로 왼쪽에 버스 베이를 만들었습니다
+The road could not be cut where the bay starts and ends	버스 베이가 시작되고 끝나는 곳에서 도로를 자를 수 없습니다
+Bus Bay Tool	버스 베이 도구
+Tick it, then point at a road: the bay is shown on the side of the road the cursor is on, its stop where the cursor is along the road; press to lay it. The kerb moves out, never into the roadway; the road beside it keeps its type, and one undo takes the whole bay away. It stays on, bay after bay, until you untick it	체크한 뒤 도로를 가리키세요. 커서가 있는 도로 쪽에 버스 베이가, 도로를 따라 커서가 있는 곳에 그 정류장이 표시됩니다. 클릭하면 만들어집니다. 연석은 바깥쪽으로 밀리며 차도 안쪽으로는 절대 들어가지 않습니다. 옆 도로는 유형을 유지하고, 실행 취소 한 번으로 버스 베이 전체가 사라집니다. 체크를 해제할 때까지 버스 베이를 계속 만들 수 있습니다
+Stop length	정차 길이
+How long the stretch at the bay's full depth is, where a bus stands (an articulated bus needs 20 m)	버스가 서는, 버스 베이의 전체 깊이 구간의 길이 (굴절 버스는 20 m 필요)
+How far the kerb and the footway move out from the road's edge; the roadway itself stays as it is	연석과 보도를 도로 가장자리에서 얼마나 바깥으로 옮길지. 차도 자체는 그대로입니다
+How long along the road the kerb takes to move out to the bay's depth, where buses come in	버스가 들어오는 곳에서 연석이 버스 베이의 깊이까지 바깥으로 밀리는 데 도로를 따라 걸리는 길이
+Taper out	출구 테이퍼
+How long along the road the kerb takes to come back, where buses leave	버스가 나가는 곳에서 연석이 되돌아오는 데 도로를 따라 걸리는 길이
+Untick "Both tapers alike" to give it its own length	자체 길이를 지정하려면 "두 테이퍼 동일"의 체크를 해제하세요
+Both tapers alike	두 테이퍼 동일
+The taper out is as long as the taper in	출구 테이퍼는 입구 테이퍼와 길이가 같습니다
+Lay markings	표시 그리기
+A dashed line along the road's edge between the lane and the bay, laid as a marking spline over the asphalt (none unless this is ticked)	차선과 버스 베이 사이 도로 가장자리를 따라 아스팔트 위에 표시 스플라인으로 깔리는 점선 (체크하지 않으면 없음)
+Put a bus stop at it	정류장 놓기
+A bus stop on the footway beside the middle of the bay, as long as the stop, facing the bay's traffic (the stop chosen in the catalogue, else the first one there)	버스 베이 중앙 옆 보도에 놓는 정류장. 정류장 길이만큼이며 버스 베이의 교통 방향을 향합니다 (카탈로그에서 선택한 정류장, 없으면 첫 번째)
+not saved yet: its files are made when it is saved	아직 저장되지 않음: 파일은 저장할 때 만들어집니다
+the crossing piece	교차 장치
+Lay the wire again with its wire set	키트에 맞게 가선을 다시 놓기
+Straight	직선
+A two-way street wired both ways, a section insulator in one wire	양방향에 가선을 설치한 양방향 도로, 한쪽 선에 구분 절연기 하나
+A right-angle bend: the supports stand closer, so the wire keeps over the lane	직각 커브: 지주가 더 촘촘히 서서 가선이 차선 위에 유지됩니다
+A branch leaving the line: a frog where the wire splits	본선에서 갈라지는 분기: 가선이 갈라지는 곳에 분기 장치
+Two wired streets crossing: a crossing piece where the wires cross	가선이 있는 두 도로의 교차: 가선이 교차하는 곳에 교차 장치
+A T junction: right turns in and out, a frog at each	T자 교차로: 우회전 진출입, 각각에 분기 장치
+Drag: turn · scroll: nearer · double-click: back	드래그: 회전 · 스크롤: 가까이 · 더블 클릭: 되돌리기
+Masts with arms	암이 달린 지주
+Span wires	스팬 와이어
+Wires only	가선만
+A mast at the kerb beside each pair of wires, its arm reaching over them	각 가선 쌍 옆 연석에 지주를 세우고 암이 가선 위로 뻗습니다
+Two poles across the road with a wire between them; every pair of wires over the road hangs from it	도로를 가로지르는 두 전주와 그 사이의 와이어. 도로 위의 모든 가선 쌍이 여기에 매달립니다
+The wires alone, nothing holds them (under a bridge, or with masts already on the map)	가선만 있고 받치는 것은 없음(다리 아래, 또는 지도에 지주가 이미 있을 때)
+steel tube	강관
+concrete	콘크리트
+City span wires	도시 스팬 와이어
+Poles either side of the street, a wire across it every 30 m; the usual city line	거리 양쪽에 전주, 30 m마다 도로를 가로지르는 와이어. 일반적인 도시 선로
+Side masts with arms	측면 암 지주
+A green steel mast at the kerb, its arm over the wires; wide or quiet streets	연석 옆 녹색 강철 지주, 암이 가선 위로 뻗음. 넓거나 한적한 거리용
+Concrete masts	콘크리트 지주
+Grey square concrete posts with arms, a little higher wire; suburbs and depots	암이 달린 회색 사각 콘크리트 기둥, 가선이 약간 높음. 교외와 차고지용
+The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	분기 장치와 절연기가 있고 받치는 것은 없는 가선: 다리 아래, 또는 지도에 지주가 이미 있는 곳
+The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	트롤리버스가 달리는 가공선입니다. openMapper가 가선 스플라인, 지주, 분기 장치를 지도에 배치하고(OMSI 2가 표시), 지도 옆에 trolley.txt를 기록합니다(openOMSI의 트롤리버스가 이로 운행).
+Make the map's wire with its first section; then lay it over roads	첫 섹션과 함께 지도의 가선을 만든 다음 도로 위에 놓기
+A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	이미 가선이 스플라인(가는 선 한 쌍)으로 그려진 OMSI 2용 지도: openOMSI가 읽는 방식대로 각 스플라인을 따라 스팬 하나
+The wire set and laying the wire	키트와 가선 놓기
+Stretches fed by one substation, and the insulators between them	한 변전소가 급전하는 구간과 그 사이의 절연기
+The pieces of wire laid: picked in the view or in the list	놓은 가선 조각: 보기 또는 목록에서 선택
+How each frog is set: by current, indicator, radio or fixed	각 분기 장치를 바꾸는 방식: 전류, 방향지시등, 무선 또는 고정
+Pick	선택
+Wire set	가선 키트
+The chosen set on a straight street, as it will be laid	선택한 키트를 직선 도로에 놓은 모습
+None: the wire for openOMSI only	없음: openOMSI 전용 가선
+Nothing is laid on the map: trolley.txt alone, for openOMSI	지도에는 아무것도 놓지 않음: openOMSI용 trolley.txt만
+The wire set new wire is laid with	새 가선을 놓을 때 쓰는 키트
+Your own models	내 모델
+Nothing shows the wire on the map. Make a wire set naming your own models of the wire, its masts and frogs.	지도에 가선을 보여 주는 것이 없습니다. 직접 만든 가선, 지주, 분기 장치 모델로 가선 키트를 만드세요.
+New set	새 키트
+Make a wire set of your own models, seen as it will be laid	직접 만든 모델로 가선 키트를 만들고, 깔릴 모습 그대로 봅니다
+Change this set: its height, supports, pieces; then lay the map's wire again with it	이 키트 변경: 높이, 지지대, 부품. 그다음 이 키트로 지도의 가선을 다시 놓습니다
+Choose a set first	먼저 키트를 선택하세요
+its wire splines	키트의 가선 스플라인
+Lay the set's wire spline along the new wire (OMSI 2 draws it)	새 가선을 따라 키트의 가선 스플라인 놓기(OMSI 2가 그림)
+its supports	키트의 지지대
+Put the set's masts or span wires along roads	키트의 지주나 스팬 와이어를 도로를 따라 놓기
+The set has no supports	이 키트에는 지지대가 없습니다
+Along roads	도로를 따라
+Over the kerb lane of roads, following their bends: click roads in the view, or lay over the roads selected	도로의 연석 쪽 차선 위에 커브를 따라 놓기: 보기에서 도로를 클릭하거나 선택한 도로 위에 놓기
+Over the lanes of a junction you tick: turns that leave or join the line get frogs	체크한 교차로 차선 위에 놓기: 선에서 나가거나 합류하는 회전에 분기 장치가 생깁니다
+By hand	직접
+Draw a span point by point; started or ended on a span's middle it branches off with a frog	스팬을 점으로 그리기. 스팬 중간에서 시작하거나 끝내면 분기 장치와 함께 갈라집니다
+Frogs, section insulators and crossing pieces are put by themselves where the wire has them.	분기 장치, 구분 절연기, 교차 장치는 가선에 있는 곳에 자동으로 놓입니다.
+The wire set's height: change it in the set	키트의 높이: 키트에서 변경
+Which lanes of a road get the wire: both ways, or one	도로의 어느 차선에 가선을 놓을지: 양방향 또는 한쪽
+Click roads in the view	보기에서 도로 클릭
+While on, the road under the cursor shows the wire it would get (light blue); a click lays it over the whole road, up to its junctions	켜져 있는 동안 커서 아래 도로에 놓일 가선이 하늘색으로 표시됩니다. 클릭하면 교차로까지 도로 전체에 놓입니다
+Lay the wire over the roads selected now (shown light blue in the view)	지금 선택한 도로 위에 가선 놓기(보기에서 하늘색)
+Tick the lanes of the selected junction the wire goes over. Three spans meeting make a frog.	가선이 지나갈 선택한 교차로의 차선을 체크하세요. 스팬 세 개가 만나면 분기 장치가 생깁니다.
+Shown white in the view	보기에서 흰색으로 표시
+Lay the wire over the lanes ticked	체크한 차선 위에 가선 놓기
+Tick lanes first	먼저 차선을 체크하세요
+Select one junction in the view to lay the wire over its lanes.	차선 위에 가선을 놓으려면 보기에서 교차로 하나를 선택하세요.
+Draw a span	스팬 그리기
+Lay the span drawn	그린 스팬 놓기
+A span needs two points	스팬에는 점이 두 개 필요합니다
+Leave the span undrawn	스팬 그리기 취소
+The line's nominal voltage (600 V in most cities)	선로의 공칭 전압(대부분의 도시에서 600 V)
+The distance between the two wires the game's poles run on	게임의 집전봉이 달리는 두 가선 사이의 거리
+Everything laid goes; trolley.txt goes with the next save, and the game reads the map's wire splines again (undo brings it back)	놓은 것이 모두 삭제됩니다. trolley.txt는 다음 저장 때 삭제되고, 게임은 지도의 가선 스플라인을 다시 읽습니다(실행 취소로 복원)
+The section's name (its substation, say)	섹션 이름(예: 변전소 이름)
+A substation feeds it; off: a dead section	변전소가 급전합니다. 끔: 무전 섹션
+Delete the section (no span is in it)	섹션 삭제(스팬이 없음)
+A new section; choose it under Lay for the wire laid next	새 섹션. 다음에 놓을 가선은 '놓기'에서 선택하세요
+How long the dead stretch is	무전 구간의 길이
+pieces laid with	개 놓음, 키트:
+Change the wire set it is laid with	놓을 때 쓴 키트 변경
+This span's own distance between the wires, not the network's	이 스팬만의 가선 간격(선로 전체 값이 아님)
+The view goes to the span	보기가 스팬으로 이동합니다
+The span goes, with the wire splines and supports laid for it	스팬이 삭제되며, 그것을 위해 놓은 가선 스플라인과 지지대도 함께 삭제됩니다
+Pick a span in the view (Pick), select a mast or wire laid for it, or choose it in the list.	보기에서 스팬을 선택하거나('선택'), 그것을 위해 놓은 지주나 가선을 선택하거나, 목록에서 고르세요.
+Pick it and go there	선택하고 그곳으로 이동
+The view goes to the switch	보기가 전환기로 이동합니다
+Spans laid again:	다시 놓은 스팬:
+Wire set saved:	키트 저장됨:
+The section (substation) the wire is in	가선이 속한 섹션(변전소)
+A switch display on the map shows the switch of its name	지도의 전환기 표시판이 같은 이름의 전환기를 보여 줍니다
+What sets the switch as a bus comes	버스가 올 때 전환기를 바꾸는 것
+Where the contact plate that reads the bus is	버스를 읽는 접촉판이 있는 곳
+The current that counts as power on: the bus takes the branch	전원이 켜진 것으로 보는 전류: 버스가 분기로 갑니다
+Power on (or the indicator) goes straight, coasting takes the branch	전원(또는 방향지시등)이면 직진, 타력 주행이면 분기
+Only buses sending on this channel set it	이 채널로 송신하는 버스만 바꿀 수 있습니다
+How far from the frog a bus's request is heard	분기 장치에서 얼마나 떨어진 버스의 요청까지 들리는지
+A route code a bus sends	버스가 보내는 노선 코드
+The way that route takes	그 노선이 가는 방향
+Add a route code and the way it takes	노선 코드와 그 방향 추가
+What the set is called in the lists	목록에 표시되는 키트 이름
+The name is the set's file: make a copy to rename it	이름이 곧 키트 파일입니다: 이름을 바꾸려면 복사본을 만드세요
+Kept in the map's folder: only this map lists it	지도 폴더에 보관: 이 지도의 목록에만 표시됩니다
+Kept in the content folder: every map can use it	콘텐츠 폴더에 보관: 모든 지도에서 사용할 수 있습니다
+The set's .cfg file as text, to change it by hand	키트의 .cfg 파일을 텍스트로 표시, 직접 수정 가능
+openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper가 아래 수치로 OMSI 2와 openOMSI용 가선 스플라인, 지주, 분기 장치, 절연기, 교차 장치를 만듭니다
+My own models	내 모델
+Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Blender 등으로 만들어 콘텐츠 폴더에 넣은 나만의 가선 스플라인과 오브젝트 지정
+The wire	가선
+The wires over the road, at their middle; trolleybus wire hangs 5.5 to 6 m high	도로 위 가선(중앙 기준). 트롤리버스 가선은 높이 5.5~6 m에 걸립니다
+Between the wires	가선 사이
+The distance between the positive and the negative wire (0.6 m almost everywhere; openOMSI's buses take their poles' spread from it)	플러스 선과 마이너스 선 사이의 거리(거의 어디서나 0.6 m. openOMSI의 버스는 이로부터 집전봉의 벌어짐을 정합니다)
+A wire's thickness as drawn (a contact wire of 100 mm² is about 12 mm)	그려지는 가선의 굵기(100 mm² 접촉선은 약 12 mm)
+The wire's colour: copper brown, or grey for old wire	가선의 색: 구리 갈색, 오래된 선은 회색
+What holds it	지지 방식
+Metres between supports on a straight road	직선 도로에서 지지대 사이의 거리(미터)
+On bends	커브
+On a bend the supports stand so close that a straight wire between two strays at most this far off the lane (closer on tighter bends)	커브에서는 두 지지대 사이의 직선 가선이 차선에서 벗어나는 거리가 최대 이 값이 되도록 지지대가 촘촘히 섭니다(급커브일수록 더 촘촘히)
+within	이내
+Poles	전주
+What the poles are made of	전주의 재질
+The poles' kind	전주의 종류
+Pole height	전주 높이
+From the road to the pole's top; it stands at least a little over the arm or span wire	도로에서 전주 꼭대기까지. 암이나 스팬 와이어보다 최소한 조금은 높게 섭니다
+From the wires	가선에서
+From a pole's foot to the middle of the nearest pair of wires, across the road (the pole stands on the footway)	전주 밑동에서 도로를 가로질러 가장 가까운 가선 쌍의 중앙까지(전주는 보도에 섭니다)
+Pole colour	전주 색
+The poles' and arms' colour	전주와 암의 색
+Insulators on the hangers and arms	행어와 암의 절연기
+Dark insulators in every hanger, arm and span wire, as real ones have	실제와 같이 모든 행어, 암, 스팬 와이어에 어두운 절연기
+Pieces where the wire meets	가선이 만나는 곳의 부품
+Frogs	분기 장치
+Hung where three spans meet: the wire branches	스팬 세 개가 만나는 곳에 매닮: 가선이 갈라집니다
+Section insulators	구분 절연기
+Hung where two sections meet: the dead stretch between two substations	두 섹션이 만나는 곳에 매닮: 두 변전소 사이의 무전 구간
+Crossing pieces	교차 장치
+Hung where two wires cross without meeting	두 가선이 만나지 않고 교차하는 곳에 매닮
+They are put by themselves wherever the wire has them, and again after every change.	가선에 있는 곳에 자동으로 놓이며, 변경할 때마다 다시 놓입니다.
+frog	분기 장치
+frogs	분기 장치
+section insulator	구분 절연기
+section insulators	구분 절연기
+crossing piece	교차 장치
+crossing pieces	교차 장치
+Your own models are not drawn here: the grey posts show where your masts will stand, the wires where your wire spline has them.	내 모델은 여기에 그려지지 않습니다: 회색 기둥은 내 지주가 설 위치, 선은 내 가선 스플라인이 지나는 위치를 보여 줍니다.
+Write the set and make its files (the wire spline, the masts and pieces) in the content folder	키트를 기록하고 콘텐츠 폴더에 그 파일(가선 스플라인, 지주, 부품)을 만들기
+Write the set's file	키트 파일 기록
+Nothing changed	변경 사항 없음
+Save and lay the map's wire again	저장하고 지도의 가선 다시 놓기
+Save, then lay everything this set laid on the map again as the set now is (its height, supports and pieces), in one undo step	저장한 뒤, 이 키트가 지도에 놓은 모든 것을 키트의 현재 상태(높이, 지지대, 부품)로 한 번의 실행 취소 단계로 다시 놓기
+The map's wire is not laid with this set	지도의 가선이 이 키트로 놓인 것이 아닙니다
+Back to the set as it was saved	키트를 저장된 상태로 되돌리기
+A new set from this one (to rename it, or change it apart)	이 키트로 새 키트 만들기(이름을 바꾸거나 따로 변경하려면)
+The set's .cfg file in the file manager	파일 관리자에서 키트의 .cfg 파일 표시
+Your own models (made in Blender or anywhere, put into the content folder) that show the wire on the map.	지도에 가선을 보여 주는 나만의 모델(Blender 등으로 만들어 콘텐츠 폴더에 넣은 것).
+A .sco hung where two wires cross: its origin where they cross, y along one of them	두 가선이 교차하는 곳에 매다는 .sco: 원점은 교차점, y는 그중 한 가선을 따라
+How far apart masts stand along a road, and from the wire they hold	도로를 따라 지주가 서는 간격과 지주가 받치는 가선에서의 거리
+Metres between masts on a straight road	직선 도로에서 지주 사이의 거리(미터)
+Where your mast model's arm points	내 지주 모델의 암이 향하는 방향
+openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper는 이 종류의 파일을 가져올 수 없습니다 (폴더, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg 또는 이미지를 사용하세요)
+A large mesh slows the game down	큰 메시는 게임을 느리게 합니다
+Importing	가져오는 중
+Import:	가져오기:
+The import stopped unexpectedly	가져오기가 예기치 않게 중단되었습니다
+The file could not be read	파일을 읽을 수 없습니다
+ m	 m
+Next file	다음 파일
+Go on with the next file	다음 파일로 넘어가기
+Close the import	가져오기 닫기
+Reading the file	파일을 읽는 중
+Stop and close the import	가져오기를 중지하고 닫기
+Drag to turn it, scroll to come closer, double-click to look again from the front. Faces seen from behind are not drawn, as in the game.	드래그하면 회전, 스크롤하면 확대, 더블 클릭하면 다시 정면에서 봅니다. 게임과 마찬가지로 뒤에서 보이는 면은 그려지지 않습니다.
+m	m
+Width (east), depth (north) and height of the object as it will come out	가져온 뒤 오브젝트의 폭(동쪽), 깊이(북쪽), 높이
+Triangles:	삼각형:
+meshes:	메시:
+materials:	머티리얼:
+Very large: is the file in centimetres or millimetres? Choose its unit.	매우 큽니다: 파일이 센티미터나 밀리미터 단위인가요? 단위를 선택하세요.
+Very small: is the file in metres while the unit says less? Choose its unit.	매우 작습니다: 파일은 미터 단위인데 더 작은 단위로 설정되어 있나요? 단위를 선택하세요.
+Import	가져오기
+Write the object into the content folder and pick it to place on the map	오브젝트를 콘텐츠 폴더에 기록하고 맵에 놓을 수 있도록 선택합니다
+Close without importing	가져오지 않고 닫기
+Skip	건너뛰기
+Leave this file out and go on with the next	이 파일을 건너뛰고 다음으로 넘어가기
+the same way for the other files	나머지 파일도 같은 방식으로
+Import the files still to come at once, each with the options last used for its kind of file	남은 파일을 한꺼번에 가져옵니다. 각 파일은 해당 종류에 마지막으로 사용한 옵션을 씁니다
+The object's name: its folder and files are named after it (Latin letters, as OMSI 2 needs)	오브젝트 이름: 폴더와 파일 이름이 됩니다 (OMSI 2에 필요하므로 라틴 문자)
+Where in the content folder's Sceneryobjects the object goes	콘텐츠 폴더의 Sceneryobjects 안에서 오브젝트가 들어갈 위치
+Back to openMapper\\Imported	openMapper\\Imported로 되돌리기
+Collision	충돌
+buses and cars hit it	버스와 자동차가 부딪힘
+Its meshes are its collision mesh too, and it stands fixed: for walls, kiosks, barriers. Off for what vehicles pass through or over (signs high up, decals).	메시가 충돌 메시도 되며 고정됩니다: 벽, 매점, 방호벽 등에 사용합니다. 차량이 통과하거나 위를 지나가는 것(높은 표지판, 데칼)에는 끄세요.
+Format	형식
+as they are (PNG if OMSI 2 cannot read them)	그대로 (OMSI 2가 읽을 수 없으면 PNG)
+DDS, compressed	DDS, 압축
+Copied as they are where OMSI 2 reads their format (.dds .bmp .tga .jpg .png), the others written as PNG; or all as PNG, or as compressed DDS with mipmaps (smallest, loads fastest in OMSI 2)	OMSI 2가 읽을 수 있는 형식(.dds .bmp .tga .jpg .png)은 그대로 복사하고 나머지는 PNG로 기록합니다. 또는 모두 PNG로, 또는 밉맵이 포함된 압축 DDS로 (가장 작고 OMSI 2에서 가장 빨리 로드됨)
+Power of two	2의 거듭제곱
+keep the size	크기 유지
+nearest	가장 가까운 값
+up	올림
+down	내림
+Sides of 256, 512, 1024 ... texels: what OMSI 2 shows sharpest and every graphics card takes	변을 256, 512, 1024 ... 텍셀로: OMSI 2에서 가장 선명하게 보이고 모든 그래픽 카드가 지원합니다
+Largest side	최대 변 길이
+Larger textures are brought down to this size	이보다 큰 텍스처는 이 크기로 줄어듭니다
+Size and axes	크기와 축
+Unit	단위
+as the file says	파일 설정대로
+metres (the file does not say)	미터 (파일에 지정 없음)
+metres	미터
+centimetres	센티미터
+millimetres	밀리미터
+inches	인치
+feet	피트
+What one unit of the file is: the size under the preview shows what comes out	파일의 1단위가 무엇인지: 표시된 크기가 결과를 보여 줍니다
+Made this many times larger after the unit	단위 환산 후 이 배수만큼 키웁니다
+Scale 1	배율 1
+Up	위쪽
+as the file says (Y)	파일 설정대로 (Y)
+as the file says (Z)	파일 설정대로 (Z)
+Y up (glTF, Maya, most tools)	Y 위쪽 (glTF, Maya, 대부분의 도구)
+Z up (Blender, 3ds Max, SketchUp, CAD)	Z 위쪽 (Blender, 3ds Max, SketchUp, CAD)
+Which of the file's axes points up: a model lying on its back stands up with the other	파일의 어느 축이 위를 향하는지: 누워 있는 모델은 다른 쪽을 고르면 일어섭니다
+Front	앞쪽
+the usual one	일반
+The axis the model's front looks along in the file: it is turned to look south, as an object placed unturned does (the arrow in the preview)	파일에서 모델 앞면이 향하는 축: 회전 없이 놓은 오브젝트처럼 남쪽을 보도록 돌립니다 (미리보기의 화살표)
+Origin	원점
+bottom centre: stands on the ground	바닥 중앙: 지면에 섬
+centre	중심
+as in the file	파일 그대로
+Where the object's origin is: the point that is placed where you click and that it turns about	오브젝트 원점의 위치: 클릭한 곳에 놓이고 회전의 중심이 되는 점
+Node transforms	노드 변환
+apply	적용
+Each piece where the file puts it; off: every piece at the origin as it was modelled	각 부분을 파일이 지정한 위치에 둡니다. 끄면: 모든 부분이 모델링된 그대로 원점에 놓입니다
+Geometry	지오메트리
+Meshes	메시
+one for each piece	부분마다 하나
+all in one	모두 하나로
+one for each material	머티리얼마다 하나
+How the file's pieces become the object's meshes: separate ones can be hidden, edited and animated on their own; one mesh draws fastest	파일의 부분이 오브젝트 메시가 되는 방식: 나누면 각각 숨기고 편집하고 애니메이션할 수 있고, 메시 하나는 가장 빨리 그려집니다
+Normals	노멀
+from the file	파일에서
+recompute smooth	부드럽게 재계산
+recompute flat	평면으로 재계산
+From the file: smooth where its normals are, faces turned to agree with them. Recomputed: from the faces as they wind, smooth up to 60° or all flat.	파일에서: 파일의 노멀이 부드러운 곳은 부드럽게 하고 면 방향을 노멀에 맞춥니다. 재계산: 면의 감김 순서로 계산하며 60°까지 부드럽게 또는 모두 평면으로.
+turn inside out	안팎 뒤집기
+Every face turned round: for a model that shows its inside	모든 면을 뒤집습니다: 안쪽이 보이는 모델용
+Every face drawn from both sides (OMSI draws a face only from its front)	모든 면을 양쪽에서 그립니다 (OMSI는 면을 앞쪽에서만 그립니다)
+UV set	UV 세트
+the one each texture uses	각 텍스처가 쓰는 것
+The file has several texture layouts; OMSI uses one	파일에 UV 배치가 여러 개 있으며 OMSI는 하나만 사용합니다
+Vertex colours	정점 색상
+as a colour texture	색상 텍스처로
+OMSI does not show vertex colours: untextured faces get their colour from a small texture made of the colours used	OMSI는 정점 색상을 표시하지 않습니다: 텍스처 없는 면은 사용된 색으로 만든 작은 텍스처에서 색을 가져옵니다
+in the file	파일 안
+no texture	텍스처 없음
+transparency: auto	투명도: 자동
+cut out (leaves, fences)	잘라내기 (잎, 울타리)
+see-through (glass)	반투명 (유리)
+How the game treats the material's transparency ([matl_alpha]): auto takes what the file or the texture's alpha says	게임이 머티리얼의 투명도를 처리하는 방식([matl_alpha]): 자동은 파일이나 텍스처의 알파를 따릅니다
+auto (from the picture)	자동 (이미지 기준)
+How the game treats the picture's alpha: cut out draws a texel or not (sharp edges, no sorting trouble), see-through blends it	게임이 이미지 알파를 처리하는 방식: 잘라내기는 텍셀을 그리거나 그리지 않고(선명한 가장자리, 정렬 문제 없음), 반투명은 섞습니다
+Made into	만들 형태
+a sign standing upright	세워진 표지판
+a decal on the ground	지면의 데칼
+a standee cut to its outline	윤곽대로 자른 스탠디
+A sign or billboard stands up; a decal lies on the ground (markings, a manhole); a standee is cut to the picture's see-through outline and has a thickness	표지판이나 광고판은 세워지고, 데칼은 지면에 놓이며(노면 표시, 맨홀), 스탠디는 이미지의 투명한 윤곽대로 잘리고 두께가 있습니다
+Its width in metres	폭(미터)
+Its height in metres (its depth for a decal)	높이(미터, 데칼은 깊이)
+keep the picture's proportions	이미지 비율 유지
+The height follows the width as the picture is:	높이가 이미지 비율대로 폭을 따릅니다:
+How thick the standee is	스탠디의 두께
+Sides	면
+seen from both sides	양면에서 보임
+Its back shows the picture too (mirrored); off: seen from the front only	뒷면에도 이미지가 보입니다(좌우 반전). 끄면: 앞에서만 보임
+How high its lower edge is: a billboard on its posts	아래쪽 가장자리의 높이: 기둥 위 광고판 등
+Drawing	그림
+Lies	놓는 방식
+standing up, as a sign	표지판처럼 세움
+flat on the ground	지면에 평평하게
+Standing up faces south; on the ground its top looks north	세우면 남쪽을 향하고, 지면에서는 그림의 위쪽이 북쪽을 향합니다
+The drawing's width in metres: its height follows	그림의 폭(미터): 높이는 자동으로 따라갑니다
+Extruded this thick, holes kept, with walls round each shape; 0: flat	이 두께로 돌출하며 구멍은 유지되고 각 도형 둘레에 벽이 생깁니다. 0: 평면
+the outlines too	윤곽선도
+The drawing's lines (strokes) as well as its filled shapes	채운 도형뿐 아니라 그림의 선(스트로크)도
+Its back shows the drawing too (mirrored); off: seen from the front only	뒷면에도 그림이 보입니다(좌우 반전). 끄면: 앞에서만 보임
+Reading the model	모델을 읽는 중
+Texture not found:	텍스처를 찾을 수 없음:
+Reading the textures	텍스처를 읽는 중
+The texture cannot be read:	텍스처를 읽을 수 없음:
+The file has no meshes	파일에 메시가 없습니다
+Its animation and skinning are left out: it comes in as it stands	애니메이션과 스키닝은 제외됩니다: 현재 자세 그대로 가져옵니다
+Materials file not found:	머티리얼 파일을 찾을 수 없음:
+This is not a PLY file	PLY 파일이 아닙니다
+The PLY file has no faces (a point cloud cannot be imported)	PLY 파일에 면이 없습니다 (포인트 클라우드는 가져올 수 없음)
+The STL file has no triangles	STL 파일에 삼각형이 없습니다
+Its text is left out: turn it into paths (outlines) in the drawing program	텍스트는 제외됩니다: 그리기 프로그램에서 패스(윤곽선)로 변환하세요
+Pictures inside the drawing are left out	그림 안의 이미지는 제외됩니다
+The drawing has no filled shapes or lines	그림에 채운 도형이나 선이 없습니다
+openMapper cannot import this kind of file	openMapper는 이 종류의 파일을 가져올 수 없습니다
+Writing the textures	텍스처를 기록하는 중
+Writing the meshes	메시를 기록하는 중
+Imported:	가져옴:
+front	앞쪽
+Could not write the shape	셰이프를 기록할 수 없습니다
+Now a plain mesh: Tab edits it	이제 일반 메시입니다: Tab으로 편집
+Custom shape	커스텀 셰이프
+Edit custom shape	커스텀 셰이프 편집
+Back to moving the whole shape	셰이프 전체 이동으로 돌아가기
+Undo the last change of the shape	셰이프의 마지막 변경 실행 취소
+Redo the change of the shape	셰이프 변경 다시 실행
+The name the object has in the catalogue	카탈로그에 표시되는 오브젝트 이름
+Turn into a plain mesh	일반 메시로 변환
+Scale U, V (m)	크기 U, V (m)
+Metres one repeat of the texture covers along U	텍스처 한 번 반복이 U 방향으로 차지하는 미터
+Scale U and V together, keeping their ratio	비율을 유지하며 U와 V를 함께 조절
+Metres one repeat of the texture covers along V	텍스처 한 번 반복이 V 방향으로 차지하는 미터
+Offset U, V	오프셋 U, V
+Moves the texture along U (1 is one repeat)	텍스처를 U 방향으로 이동합니다(1은 한 번 반복)
+Moves the texture along V (1 is one repeat)	텍스처를 V 방향으로 이동합니다(1은 한 번 반복)
+Turns the texture on the shape	셰이프 위에서 텍스처를 회전합니다
+Turn the texture 90° to the left	텍스처를 왼쪽으로 90° 회전
+Turn the texture 90° to the right	텍스처를 오른쪽으로 90° 회전
+Mirror the texture along U	텍스처를 U 방향으로 대칭
+Mirror the texture along V	텍스처를 V 방향으로 대칭
+Fit once	한 번에 맞추기
+Scale and move the texture so that it covers the shape exactly once (its turn and mirroring kept)	텍스처가 셰이프를 정확히 한 번 덮도록 크기와 위치를 조정합니다(회전과 대칭은 유지)
+The texture back to 2 m a repeat, unturned and unmirrored	텍스처를 반복당 2 m, 회전 및 대칭 없음으로 되돌립니다
+Part of the road	도로의 일부
+A surface as a junction's plate ([surface]): buses roll on it, and it is drawn over the road it lies on instead of flickering with it. Off for a shape that stands up (a wall, a sign)	교차로 판과 같은 면([surface]): 버스가 그 위를 달리고, 아래 도로와 함께 깜빡이지 않고 그 위에 그려집니다. 세워진 셰이프(벽, 표지판)에서는 끄세요
+Two-sided	양면
+Seen from below as well (OMSI draws only the front of a face)	아래에서도 보입니다(OMSI는 면의 앞면만 그립니다)
+Fit To Mesh	메시에 맞추기
+Above it (m)	표면 위 높이 (m)
+How far above the surface it lies, so the two do not flicker through each other	표면보다 얼마나 위에 놓일지 정합니다. 둘이 서로 겹쳐 깜빡이지 않게 합니다
+Lay it now	지금 맞추기
+Lay the shape on what is under it again (after the road under it has changed)	셰이프를 아래에 있는 것에 다시 맞춥니다(아래 도로가 바뀐 뒤)
+Done (Tab)	완료 (Tab)
+Undo (Ctrl+Z)	실행 취소 (Ctrl+Z)
+Redo (Ctrl+Y)	다시 실행 (Ctrl+Y)
+Insert after	뒤에 삽입
+Height; with Fit To Mesh on it is laid on the surface again	높이. 메시에 맞추기가 켜져 있으면 다시 표면에 놓입니다
+The outline keeps three vertices at least	윤곽에는 정점이 최소 세 개 남습니다
+The shape lies outside the map	셰이프가 맵 밖에 있습니다
+Custom shape made: drag its vertices, Ctrl+click adds one, Tab when done	커스텀 셰이프를 만들었습니다: 정점을 드래그하고, Ctrl+클릭으로 정점을 추가하고, 다 되면 Tab
+Click the vertices on the ground or the road; the first one again or Enter closes the outline, a right click or Esc takes the last one back	지면이나 도로 위의 정점을 클릭하세요. 첫 정점을 다시 클릭하거나 Enter를 누르면 윤곽이 닫히고, 오른쪽 클릭이나 Esc는 마지막 정점을 되돌립니다
+A shape needs three vertices	셰이프에는 정점이 세 개 필요합니다
+Click its vertices on the ground or the road, as a lake's shore; the first one again or Enter closes it. Its vertices are then moved, added and taken away, and its texture turned, scaled, moved and mirrored. With Fit To Mesh it lies on the roads and ground under it as you drag it, curves and banking included	호수의 물가를 따라가듯 지면이나 도로 위에서 정점을 클릭하세요. 첫 정점을 다시 클릭하거나 Enter를 누르면 닫힙니다. 그 뒤 정점을 이동, 추가, 삭제하고 텍스처를 회전, 크기 조절, 이동, 대칭할 수 있습니다. 메시에 맞추기를 켜면 드래그하는 동안 아래의 도로와 지면에 맞춰 놓이며, 커브와 캔트도 따릅니다
+Done with the vertices (Tab)	정점 편집 마치기 (Tab)
+Edit the vertices (Tab)	정점 편집 (Tab)
+Move, add and delete the shape's vertices in the view, cut holes in it	뷰에서 셰이프의 정점을 이동, 추가, 삭제하고 구멍을 냅니다
+holes	구멍
+Let go of the shape's vertices: the object keeps its mesh as it is now and is edited as any other (Tab, modifiers, UV). The shape cannot be edited as a shape after that	셰이프의 정점을 놓아 줍니다. 오브젝트는 지금의 메시를 그대로 유지하고 다른 오브젝트처럼 편집됩니다(Tab, 모디파이어, UV). 그 뒤에는 셰이프로 편집할 수 없습니다
+While on, the shape lies on what is under it: roads and splines (their height, gradient and banking), objects, else the ground. It is laid again as you drag it or its vertices	켜져 있으면 셰이프가 아래에 있는 것 위에 놓입니다: 도로와 스플라인(높이, 경사, 캔트), 오브젝트, 그 밖에는 지면. 셰이프나 정점을 드래그하면 다시 놓입니다
+How finely it is cut to follow a curved or banked surface between its vertices: smaller is closer but more triangles	정점 사이의 굽거나 기울어진 면을 따라가도록 얼마나 잘게 나눌지 정합니다. 작을수록 정확하지만 삼각형이 많아집니다
+Click a vertex to pick it and drag it; Shift+click adds, a double click picks its whole outline or hole, a click on an edge both its ends, a drag on the ground a box. Ctrl+click on an edge puts a vertex in there, inside the shape a vertex for a relief, outside it a vertex of the outline. Delete removes, Tab or Esc: done	정점을 클릭하면 선택, 드래그하면 이동합니다. Shift+클릭은 추가, 더블 클릭은 그 윤곽이나 구멍 전체를 선택, 엣지를 클릭하면 양 끝을 선택, 지면을 드래그하면 상자로 선택합니다. 엣지를 Ctrl+클릭하면 그곳에 정점을 넣고, 셰이프 안에서는 기복 정점을, 밖에서는 윤곽 정점을 추가합니다. Delete는 삭제, Tab이나 Esc는 완료
+Leave the vertex mode	정점 모드 나가기
+A vertex after each picked one of the outline or a hole, halfway to the next (I)	윤곽이나 구멍에서 선택한 각 정점 뒤, 다음 정점과의 중간에 정점 추가 (I)
+Take the picked vertices away; the outline keeps three, a hole left with fewer goes (Delete)	선택한 정점 삭제. 윤곽에는 세 개가 남고, 그보다 적어진 구멍은 사라집니다 (Delete)
+Pick every vertex, or none if all are picked (A)	모든 정점 선택, 모두 선택되어 있으면 선택 해제 (A)
+Outline and holes	윤곽과 구멍
+Outline	윤곽
+Hole	구멍
+Pick its vertices	정점 선택
+Fill the hole again	구멍 다시 메우기
+Relief vertices inside	안쪽의 기복 정점
+Pick the vertices inside the shape	셰이프 안쪽의 정점 선택
+Cut a hole…	구멍 내기…
+Click the hole's vertices inside the shape; the first one again or Enter closes it	셰이프 안에서 구멍의 정점을 클릭하세요. 첫 정점을 다시 클릭하거나 Enter를 누르면 닫힙니다
+No vertex picked	선택된 정점 없음
+Vertex (world, m)	정점 (월드, m)
+Middle of the picked vertices (world, m)	선택한 정점의 중심 (월드, m)
+Type a place to move the picked vertices there	좌표를 입력하면 선택한 정점을 그곳으로 옮깁니다
+Edit this spline's .sli: its cross-section in 2D and 3D, faces, textures and their mapping, lanes and height profiles	이 스플라인의 .sli 편집: 2D와 3D의 단면, 면, 텍스처와 매핑, 차선, 높이 프로필
+Asphalt	아스팔트
+Concrete	포석
+Cobblestones	자갈길
+Dirt	흙
+Grass	풀
+Gravel	자갈
+Deep snow	깊은 눈
+Snowfall	강설
+Could not find the file	파일을 찾을 수 없습니다
+A new spline	새 스플라인
+Could not read the file	파일을 읽을 수 없습니다
+Not written	기록되지 않음
+Save the spline	스플라인 저장
+new spline	새 스플라인
+Start a new spline: one face 3 m wide with a lane	새 스플라인 시작: 차선이 있는 폭 3 m의 면 하나
+Open…	열기…
+Open a .sli file	.sli 파일 열기
+Selected road	선택한 도로
+Open the spline selected on the map:	지도에서 선택한 스플라인 열기:
+The other splines of this folder: pick one to open it	이 폴더의 다른 스플라인: 선택하여 열기
+Save the .sli (Ctrl+S). A spline of the OMSI 2 installation is saved into the content folder, at the same place	.sli 저장 (Ctrl+S). OMSI 2 설치 폴더의 스플라인은 같은 위치의 콘텐츠 폴더에 저장됩니다
+Save the .sli under another name	.sli를 다른 이름으로 저장
+Save, then lay this road on the map with the Roads tool	저장한 뒤 도로 도구로 이 도로를 지도에 배치
+Insert .sli…	.sli 삽입…
+Bring another spline's faces, textures and lanes in, beside this one on the right	다른 스플라인의 면, 텍스처, 차선을 이 스플라인 오른쪽에 가져오기
+2D + 3D	2D + 3D
+The cross-section and the road in 3D side by side	단면과 3D 도로를 나란히 표시
+Only the cross-section	단면만
+Only the road in 3D	3D 도로만
+The file's text, to read or edit by hand	파일의 텍스트: 읽거나 직접 편집
+Back to a window	창으로 되돌리기
+Fill the screen	전체 화면
+Read the text as the spline (one step of the history)	텍스트를 스플라인으로 읽기 (기록의 한 단계)
+The text has no [texture], [profile] or [path]	텍스트에 [texture], [profile], [path]가 없습니다
+Show the text as the spline is now	텍스트를 현재 스플라인 상태로 표시
+Changes not saved	변경 사항이 저장되지 않음
+This spline has changes that are not saved.	이 스플라인에 저장되지 않은 변경 사항이 있습니다.
+Save them, then go on	저장하고 계속
+Discard	버리기
+Drop the changes and go on	변경 사항을 버리고 계속
+Stay with this spline	이 스플라인에 머물기
+A click picks corners of the cross-section (1); in 3D a corner is the edge it draws along the road	클릭하여 단면의 모서리 선택 (1). 3D에서 모서리는 도로를 따라 그려지는 가장자리입니다
+A click picks faces, the strips between two corners (2)	클릭하여 면, 즉 두 모서리 사이의 스트립 선택 (2)
+Move joined corners together	연결된 모서리를 함께 이동
+Snap to grid	격자에 스냅
+Dragged corners land on the grid, turns go in 5° steps, scales in 5% (Ctrl while dragging: the other way)	끌어온 모서리는 격자에, 회전은 5° 단위, 크기는 5% 단위로 맞춥니다 (끄는 동안 Ctrl: 반대로)
+The grid's step	격자 간격
+Nothing selected: click a corner or a face, or draw a box	선택 없음: 모서리나 면을 클릭하거나 상자를 그리세요
+corners	모서리
+lanes	차선
+heights	높이
+no name in the file	파일에 이름 없음
+Strip	스트립
+The [profile] the selection is in, named by the comment the file has before it	선택이 속한 [profile]. 파일에서 그 앞에 있는 주석이 이름이 됩니다
+Select every corner or face (Ctrl+A)	모든 모서리 또는 면 선택 (Ctrl+A)
+Whole strips	스트립 전체
+Grow the selection to the whole strips ([profile]) it touches (L)	선택을 닿아 있는 스트립 ([profile]) 전체로 확장 (L)
+Select nothing (Esc)	선택 해제 (Esc)
+Across	가로 위치
+Where the selection's middle is, metres to the right of the spline's line: typed, the selection moves there	선택 중심의 위치: 스플라인 선에서 오른쪽으로 몇 미터. 입력하면 선택이 그곳으로 이동합니다
+The selection's middle above the spline's line	스플라인 선 위로 선택 중심의 높이
+The face's width across: its right corner moves, and with "push" the road to its right goes along	면의 가로 폭: 오른쪽 모서리가 움직이고, "밀기"를 켜면 오른쪽 도로도 함께 움직입니다
+push	밀기
+A wider face pushes everything to its right along, a narrower one pulls it in	면을 넓히면 오른쪽의 모든 것이 밀리고, 좁히면 당겨집니다
+How much higher the face's second corner is than its first (a kerb's height, a slope)	면의 두 번째 모서리가 첫 번째보다 얼마나 높은지 (연석 높이, 경사)
+Length · slope	길이 · 경사
+The angle the buttons turn by	버튼으로 회전하는 각도
+Turn the selection anticlockwise about its middle	선택을 중심을 기준으로 반시계 방향으로 회전
+Turn the selection clockwise about its middle	선택을 중심을 기준으로 시계 방향으로 회전
+Scale the selection about its middle by these factors	선택을 중심을 기준으로 이 배율로 크기 조절
+A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	선택의 복사본을 오른쪽 옆에 만들기 (Ctrl+D). 차선은 끝에 추가되므로 지도의 참조는 유지됩니다
+Mirror the selection in place, about its middle (M)	선택을 중심을 기준으로 제자리에서 대칭
+A mirrored copy on the other side of the spline's line: a footway on the left from the one on the right. Its lanes go the other way	스플라인 선 반대편에 대칭 복사본 만들기: 오른쪽 보도로 왼쪽 보도를 만듭니다. 차선 방향은 반대가 됩니다
+Halve each selected face with a new corner in its middle (right-click a face to split it where you click)	선택한 각 면을 가운데에 새 모서리를 넣어 반으로 나누기 (면을 우클릭하면 클릭한 곳에서 분할)
+Extend	연장
+A new face from the selected end corner of a strip, a metre on the way its last face goes	스트립의 선택한 끝 모서리에서 마지막 면이 향하는 방향으로 1 m의 새 면
+New face	새 면
+A new strip of one face, 3 m wide, to the right of everything, with the texture chosen below	선택한 아래 텍스처로, 모든 것의 오른쪽에 폭 3 m의 면 하나로 된 새 스트립
+Take the selection away (Del): a face cuts its strip, a corner joins the faces either side	선택 삭제 (Del): 면은 스트립을 자르고, 모서리는 양쪽 면을 잇습니다
+Faces UV mapping	면 UV 매핑
+Lay the texture evenly over the selected faces by their length, from its start over its width (a stretched mapping evened out)	텍스처를 선택한 면의 길이에 맞춰 시작점부터 폭 방향으로 고르게 입히기 (늘어난 매핑 보정)
+The texture once across the selected faces, from 0 to 1	텍스처를 선택한 면에 0에서 1까지 한 번 입히기
+Slide the texture to the left by the step	텍스처를 단계만큼 왼쪽으로 밀기
+Slide the texture to the right by the step	텍스처를 단계만큼 오른쪽으로 밀기
+The texture the other way round across the faces	면에서 텍스처를 반대 방향으로
+U start	U 시작
+Where across the texture the faces begin (0 its left edge, 1 its right)	면이 텍스처의 어디서 시작하는지 (0은 왼쪽 끝, 1은 오른쪽 끝)
+U scale	U 배율
+How much of the texture lies across the faces (1: once, 2: twice, negative: mirrored)	면에 텍스처가 얼마나 들어가는지 (1: 한 번, 2: 두 번, 음수: 반전)
+Keep U and V scale in step, so the texture keeps its proportions	U와 V 배율을 함께 조절하여 텍스처 비율 유지
+V scale	V 배율
+How many times the texture repeats per metre along the road (OMSI's fourth value of a [profilepnt])	도로를 따라 텍스처가 미터당 몇 번 반복되는지 (OMSI의 [profilepnt] 네 번째 값)
+How far the arrows slide the texture	화살표로 텍스처를 미는 양
+[scaleTexByLength]: the texture runs once over the whole spline, however long (sagging wires), instead of V scale times per metre. It is the texture's, for all its faces	[scaleTexByLength]: 길이와 관계없이 텍스처가 스플라인 전체에 한 번 입혀집니다 (늘어진 전선 등). V 배율 × 미터당이 아닙니다. 텍스처에 속하며 모든 면에 적용됩니다
+Texture properties	텍스처 속성
+No texture: add one in the strip below	텍스처 없음: 아래 스트립에서 추가하세요
+The texture's file as the .sli names it: looked for in the spline's texture folder, then in Texture	.sli에 적힌 텍스처 파일: 스플라인의 texture 폴더에서 먼저, 그다음 Texture에서 찾습니다
+Change main texture…	메인 텍스처 변경…
+Another picture for this texture (all its faces): one from the spline's texture folder or any (copied there)	이 텍스처(모든 면)의 다른 그림: 스플라인의 texture 폴더에 있는 것 또는 임의의 그림 (그곳에 복사됨)
+Alpha mode	알파 모드
+No alpha	알파 없음
+See-through	투명
+[matl_alpha]: the picture's alpha cuts holes in the face (a fence) or lets it be seen through (glass); none: solid	[matl_alpha]: 그림의 알파로 면에 구멍을 내거나 (울타리) 비쳐 보이게 합니다 (유리). 없음: 불투명
+[scaleTexByLength]: the texture runs once over the whole spline, however long, instead of per metre	[scaleTexByLength]: 길이와 관계없이 텍스처가 스플라인 전체에 한 번 입혀집니다. 미터당이 아닙니다
+In the texture's .cfg (for everything using this picture)	텍스처의 .cfg (이 그림을 사용하는 모든 곳에 적용)
+The picture is not found, so its .cfg cannot be set	그림을 찾을 수 없어 .cfg를 설정할 수 없습니다
+Moisture	습기
+[moisture]: the surface gets wet and dark in the rain	[moisture]: 비가 오면 표면이 젖어 어두워집니다
+Puddles	물웅덩이
+[puddles]: water stands on it in puddles in the rain	[puddles]: 비가 오면 물웅덩이가 생깁니다
+Terrain mapping	지형 매핑
+[terrainmapping]: the texture is laid by the map's coordinates, as the ground is, not along the road	[terrainmapping]: 텍스처를 도로를 따르지 않고 지면처럼 지도 좌표로 입힙니다
+with alpha	알파 포함
+[terrainmapping_alpha]: terrain mapping with the picture's alpha blending into the ground	[terrainmapping_alpha]: 그림의 알파가 지면과 섞이는 지형 매핑
+Not set (asphalt)	설정 안 됨 (아스팔트)
+[surface]: what the wheels roll on (their sound and grip; the scripts' Axle_SurfaceID)	[surface]: 바퀴가 구르는 노면 (소리와 접지력, 스크립트의 Axle_SurfaceID)
+Written with the next save	다음 저장 때 기록됨
+Season pictures (folders beside the texture)	계절 그림 (텍스처 옆 폴더)
+summer's	여름용
+Choose the picture OMSI shows in this season: it is copied into	OMSI가 이 계절에 보여 줄 그림을 선택: 복사되는 위치
+PBR settings… (openOMSI only)	PBR 설정… (openOMSI 전용)
+Normal, roughness and shadow maps made from this spline's textures. Only openOMSI draws them; OMSI 2 ignores them	이 스플라인의 텍스처로 만든 노멀, 거칠기, 그림자 맵. openOMSI만 그리며 OMSI 2는 무시합니다
+Patchwork chain	패치워크 체인
+[patchwork_chain]: the picture is cut lengthwise into parts that follow each other along the road in a random order, as the chain's letters allow	[patchwork_chain]: 그림을 세로로 잘라 체인의 글자가 허용하는 대로 무작위 순서로 도로를 따라 이어 붙입니다
+Part length	조각 길이
+About how many metres each part takes	각 조각이 차지하는 대략의 미터 수
+Chain	체인
+Letters: part i runs from letter i to letter i+1; parts meet where their letters match	글자: 조각 i는 글자 i에서 글자 i+1까지. 글자가 같은 곳에서 조각이 이어집니다
+Weights	가중치
+One digit per part: how often it is drawn	조각당 숫자 하나: 뽑히는 빈도
+Reversible	뒤집기 가능
+One 0 or 1 per part: whether it may also be laid backwards	조각당 0 또는 1 하나: 거꾸로도 깔 수 있는지
+OMSI leaves this chain out: it needs one weight and one 0/1 per part (one fewer than letters)	OMSI는 이 체인을 무시합니다: 조각마다 가중치 하나와 0/1 하나 (글자보다 하나 적게)가 필요합니다
+Lanes (paths)	차선 (경로)
+Show the lanes in the views	뷰에 차선 표시
+Add lane	차선 추가
+A new lane, 3.5 m wide, on the middle of the selection (or the spline's line), standing on the faces there. It is added at the end, so the numbers maps know the others by stay	선택 영역 (또는 스플라인 선)의 가운데, 그 아래 면 위에 폭 3.5 m의 새 차선. 끝에 추가되므로 지도가 다른 차선을 부르는 번호는 유지됩니다
+No lanes: nothing drives or walks on this spline	차선 없음: 이 스플라인 위로 다니는 것이 없습니다
+Select the lane (its number is how maps and timetables know it)	차선 선택 (지도와 시간표는 그 번호로 차선을 알아봅니다)
+Who uses the lane: cars and buses, people, trains and trams	차선 이용자: 자동차와 버스, 사람, 열차와 트램
+The lane's middle, metres to the right of the spline's line	차선의 가운데: 스플라인 선에서 오른쪽으로 몇 미터
+The lane's width	차선 폭
+↑ along the spline	↑ 스플라인 방향
+↓ against it	↓ 반대 방향
+↕ both ways	↕ 양방향
+Which way the lane is driven or walked	차선을 어느 방향으로 다니는지
+Take the lane away (the lanes after it get numbers one lower: maps that use them may need checking)	차선 제거 (뒤의 차선 번호가 하나씩 줄어듭니다. 이를 쓰는 지도는 확인이 필요할 수 있습니다)
+How high the lane runs above the spline's line	스플라인 선 위로 차선의 높이
+Written as [path_2], with a sixth value some add-ons use	[path_2]로 기록하며, 일부 애드온이 쓰는 여섯 번째 값 포함
+[path_2]'s sixth value	[path_2]의 여섯 번째 값
+Show the height profiles in the views (dashed, light blue)	뷰에 높이 프로필 표시 (파선, 하늘색)
+From the faces	면에서
+Make the height profiles anew from the top of the faces (walls left out): where vehicles drive and people walk. The ones there are replaced	면의 윗면 (벽 제외)에서 높이 프로필을 다시 만들기: 차량이 달리고 사람이 걷는 곳. 기존 것은 교체됩니다
+A height profile under each selected face (or a flat one 3 m wide)	선택한 각 면 아래에 높이 프로필 (또는 폭 3 m의 평평한 것)
+Select the height profile	높이 프로필 선택
+Where it starts across	가로 시작 위치
+Where it ends across	가로 끝 위치
+Its height at the start	시작점의 높이
+Its height at the end	끝점의 높이
+Take it away	제거
+Half cant width	캔트 폭의 절반
+[halfcantwidth]: half the width a cant (superelevation) is measured over; rails use the gauge's half	[halfcantwidth]: 캔트(편경사)를 재는 폭의 절반. 레일은 궤간의 절반을 사용합니다
+Only in the editor	에디터 전용
+[onlyeditor]: the spline is not drawn in the game (an AI path under a road)	[onlyeditor]: 스플라인이 게임에서 그려지지 않음 (도로 아래의 AI 경로 등)
+[length] as the file gives it	파일에 적힌 그대로의 [length]
+Rail values ([rail_enh], [third_rail])	레일 값 ([rail_enh], [third_rail])
+A value of the block, in the order the file writes them	파일이 적는 순서대로의 블록 값
+Terrain hole outlines	지형 구멍 윤곽
+[terrainholeprofile]: kept as they are (edit them in the Text view)	[terrainholeprofile]: 그대로 유지됨 (텍스트 보기에서 편집)
+Split the face here	여기서 면 분할
+A new corner in the face where you clicked	클릭한 면에 새 모서리 추가
+Select the whole strip	스트립 전체 선택
+Every face of this [profile] (double-click does it too)	이 [profile]의 모든 면 (더블클릭도 동일)
+Give this texture to the selected faces	이 텍스처를 선택한 면에 적용
+A copy beside it, to its right (Ctrl+D)	오른쪽 옆에 복사본 (Ctrl+D)
+Mirror copy to the other side	반대편에 대칭 복사
+A mirrored copy on the other side of the spline's line	스플라인 선 반대편에 대칭 복사본
+Mirror in place	제자리 대칭
+Mirror about the selection's middle (M)	선택의 중심을 기준으로 대칭 (M)
+Take the selection away (Del)	선택 삭제 (Del)
+Add a lane here	여기에 차선 추가
+A new lane, 3.5 m wide, where you clicked, on the faces there	클릭한 곳, 그 아래 면 위에 폭 3.5 m의 새 차선
+No textures: add one	텍스처 없음: 추가하세요
+TEXTURES	텍스처
+Add new	새로 추가
+Add a texture: one of the pictures in the spline's texture folder, or any picture (copied there)	텍스처 추가: 스플라인의 texture 폴더에 있는 그림 또는 임의의 그림 (그곳에 복사됨)
+Move the texture one place to the left (its faces keep their picture)	텍스처를 한 칸 왼쪽으로 이동 (면은 그림 유지)
+Move the texture one place to the right (its faces keep their picture)	텍스처를 한 칸 오른쪽으로 이동 (면은 그림 유지)
+Take the texture away: its faces take the texture before it	텍스처 제거: 해당 면은 앞의 텍스처를 사용합니다
+Take the texture away	텍스처 제거
+The picture is not found	그림을 찾을 수 없습니다
+Faces drawn with it:	이 텍스처로 그려진 면:
+Click: give it to the selected faces	클릭: 선택한 면에 적용
+Click: show its properties. Double-click: select its faces	클릭: 속성 표시. 더블클릭: 해당 면 선택
+The spline's texture folder has no pictures	스플라인의 texture 폴더에 그림이 없습니다
+In the spline's texture folder:	스플라인의 texture 폴더 안:
+Other picture…	다른 그림…
+Any picture: it is copied into the spline's texture folder	임의의 그림: 스플라인의 texture 폴더로 복사됩니다
+Turning (Ctrl: free)	회전 (Ctrl: 자유)
+Scaling (Ctrl: free)	크기 조절 (Ctrl: 자유)
+Pick corners of the cross-section (1). In 3D a corner is the edge it draws along the road	단면의 모서리 선택 (1). 3D에서 모서리는 도로를 따라 그려지는 가장자리입니다
+Pick faces: the strip between two corners along the road (2)	면 선택: 도로를 따라 두 모서리 사이의 스트립 (2)
+Move handles (W): drag an arrow to move along it, the circle to move freely	이동 핸들 (W): 화살표를 끌면 그 방향으로, 원을 끌면 자유롭게 이동
+Turn handle (E): drag the ring to turn the selection about its middle (in 5° steps while snapping)	회전 핸들 (E): 링을 끌어 선택을 중심 기준으로 회전 (스냅 중에는 5° 단위)
+Scale handles (R): drag a square to stretch along that axis, the circle for both	크기 핸들 (R): 사각형을 끌면 그 축으로 늘이고, 원은 양쪽 모두
+Show the whole cross-section (F)	단면 전체 보기 (F)
+Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	텍스처의 어떤 그림을 표시할지: OMSI는 계절 그림을 옆의 Winter, WinterSnow, WinterSnowfall 폴더에서 가져옵니다
+How long a stretch of the road the view shows (only the view)	뷰에 보이는 도로 구간의 길이 (뷰에만 적용)
+Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	이 반지름으로 구간을 휘어 곡선에서의 단면 보기: 오른쪽이 양수, 0은 직선 (뷰에만 적용)
+Look along the road from its start	도로를 시작점에서 따라 보기
+Two neighbouring arms are almost parallel: their kerbs are joined straight	이웃한 두 접속부가 거의 평행합니다: 연석을 직선으로 잇습니다
+A junction needs at least two arms	교차로에는 접속부가 최소 두 개 필요합니다
+Two arms are too close together: spread them out	두 접속부가 너무 가깝습니다: 간격을 벌리세요
+The roadway's outline crosses itself: make the corners smaller or the arms longer	차도 윤곽선이 스스로 교차합니다: 모서리를 줄이거나 접속부를 늘리세요
+A road is too short to reach its arm: make the arm longer or the corner smaller	도로가 너무 짧아 접속부에 닿지 않습니다: 접속부를 늘리거나 모서리를 줄이세요
+the junction's shape does not close	교차로 형태가 닫히지 않습니다
+Open a map first	먼저 지도를 여세요
+Every arm needs a road type	모든 접속부에 도로 유형이 필요합니다
+A junction made to measure where roads meet: its arms, rounded corners, zebra crossings and stop lines, with every lane joined	도로가 만나는 곳에 맞춘 교차로: 접속부, 둥근 모서리, 횡단보도, 정지선을 갖추고 모든 차선을 잇습니다
+1. Where	1. 위치
+Click the place in the view… (Esc: stop)	뷰에서 위치를 클릭하세요… (Esc: 중지)
+Pick another place	다른 위치 고르기
+Click the place on the map	지도에서 위치 클릭
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	도로가 만나는 곳을 클릭하세요. 근처의 도로 끝은 교차로의 접속부가 되고, 그곳을 지나는 도로는 둘로 잘리며, 그곳의 openMapper 교차로는 넘겨받습니다(여기서 만든 교차로는 편집용으로 열립니다)
+At the middle of the view	뷰 중앙에서
+Start at the point the view looks at, from the roads there	뷰가 바라보는 지점에서, 그곳의 도로로 시작합니다
+Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	교차로를 놓을 위치를 고르세요. 그곳의 도로는 자동으로 찾아집니다. 그런 다음 각 접속부를 설정하고 만드세요.
+joined to roads on the map	지도의 도로에 연결됨
+with a new road	새 도로 포함
+Takes the place of the junction that is there now	지금 그곳에 있는 교차로를 대체합니다
+2. Arms	2. 접속부
+Each road running out of the junction. Pick one to set it; it is marked orange in the view	교차로에서 뻗어 나가는 각 도로입니다. 하나를 골라 설정하세요. 뷰에 주황색으로 표시됩니다
+no road type	도로 유형 없음
+· road on the map	· 지도의 도로
+· new road	· 새 도로
+Pick this arm to set it	이 접속부를 골라 설정
+Add an arm	접속부 추가
+A new arm halfway round the widest gap, with a new road of its neighbour's type	가장 넓은 틈의 가운데에 새 접속부를 추가하고, 이웃과 같은 유형의 새 도로를 붙입니다
+Spread the new arms evenly	새 접속부를 고르게 배치
+The arms with a new road spread evenly over the room the roads on the map leave	새 도로가 있는 접속부를 지도의 도로가 남긴 공간에 고르게 배치합니다
+3. The whole junction	3. 교차로 전체
+How wide the zebra crossings are along the road	도로 방향으로 본 횡단보도 폭
+All on	모두 켜기
+A zebra crossing on every arm	모든 접속부에 횡단보도
+All off	모두 끄기
+No zebra crossings	횡단보도 없음
+Every corner	모든 모서리
+Set the kerb's radius of every corner at once	모든 모서리의 연석 반지름을 한 번에 설정
+Take back the last change made in the creator	교차로 편집기의 마지막 변경 취소
+Do again what was taken back	취소한 작업 다시 실행
+4. Build	4. 만들기
+Apply the changes	변경 적용
+Build the junction	교차로 만들기
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	교차로를 차선과 보도를 포함한 하나의 오브젝트로 지도에 놓습니다: 지도의 도로는 접속부까지 잘리거나 이어지고, 도로가 없는 접속부에는 이어갈 20 m 도로가 생기며, 지면이 교차로에 맞춰집니다. 한 단계이므로 Ctrl+Z로 되돌립니다
+Put right what is marked red first (every arm needs a road type)	먼저 빨간색으로 표시된 곳을 고치세요(모든 접속부에 도로 유형이 필요합니다)
+Forget this junction without building it (the map stays as it is)	이 교차로를 만들지 않고 버립니다(지도는 그대로입니다)
+In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	뷰에서: 노란 선은 차선, 파란 선은 보도, 점은 접속부의 끝입니다.
+This arm goes; a road of the map it joined stays as it is	이 접속부는 사라집니다. 연결된 지도의 도로는 그대로 남습니다
+The way the arm leaves the junction, in degrees clockwise from north	접속부가 교차로를 떠나는 방향, 북쪽에서 시계 방향 각도
+Turning an arm joined to a road bends the road's end onto it with a short piece	도로에 연결된 접속부를 돌리면 도로 끝이 짧은 구간으로 꺾여 이어집니다
+Drag or type the direction	드래그하거나 방향을 입력하세요
+Turn it 15° anticlockwise	반시계 방향으로 15° 회전
+Turn it 15° clockwise	시계 방향으로 15° 회전
+Corner to arm	모서리: 접속부
+The kerb's radius round the corner between this arm and the next one clockwise	이 접속부와 시계 방향으로 다음 접속부 사이 모서리의 연석 반지름
+Bigger: a wider, smoother turn and longer arms; 0: a sharp corner	크게: 더 넓고 부드러운 회전, 더 긴 접속부. 0: 날카로운 모서리
+From the junction's centre to the arm's end, where its road joins	교차로 중심에서 도로가 이어지는 접속부 끝까지
+Shortest	최단
+As short as its corners, crossing and stop line allow	모서리, 횡단보도, 정지선이 허용하는 만큼 짧게
+It is never shorter than its corners and markings need	모서리와 노면표시에 필요한 길이보다 짧아지지 않습니다
+Markings	노면표시
+Zebra crossing	횡단보도
+A zebra crossing over this arm, with a footway over it joining the corners' footways	이 접속부를 가로지르는 횡단보도, 모서리의 보도를 잇는 보도 포함
+A stop line across the lanes coming in	들어오는 차선을 가로지르는 정지선
+footways	보도
+kerb	연석
+Joined to the road on the map: its lanes and widths are that road's, so they line up. Another road type: build the junction, then change the road's type.	지도의 도로에 연결됨: 차선과 폭은 그 도로의 것이라 맞물립니다. 다른 도로 유형으로 하려면 교차로를 만든 뒤 도로의 유형을 바꾸세요.
+Road type (sets the lanes, widths and footways)	도로 유형(차선, 폭, 보도를 정함)
+Lanes in	진입 차선
+Search road types	도로 유형 검색
+Words of the road type's name or folder	도로 유형 이름이나 폴더의 단어
+No road type loaded so far fits: wait a moment, search, or make one	아직 맞는 도로 유형이 로드되지 않았습니다: 잠시 기다리거나, 검색하거나, 새로 만드세요
+Make a road type…	도로 유형 만들기…
+Opens the road types window, where a road of any lanes and widths is made; it then shows in this list	도로 유형 창을 엽니다. 원하는 차선과 폭의 도로를 만들면 이 목록에 나타납니다
+Built: one step, Ctrl+Z takes it back. Change it here and apply again, or close this window.	만들었습니다: 한 단계, Ctrl+Z로 되돌립니다. 여기서 바꾸고 다시 적용하거나 이 창을 닫으세요.
+Complex junction built	복합 교차로를 만들었습니다
+No road ends there: a new crossing of four arms to begin with	그곳에 도로 끝이 없습니다: 우선 접속부 네 개의 새 교차로로 시작합니다
+A road runs past there: it is cut in two, two arms. Add the others	그곳을 도로가 지나갑니다: 둘로 잘려 접속부 두 개가 됩니다. 나머지를 추가하세요
+road ends found: each is an arm	개의 도로 끝을 찾음: 각각 접속부가 됩니다
+Show only road types with so many lanes	이 차선 수의 도로 유형만 표시
+Change in the junction creator…	교차로 편집기에서 변경…
+Opens this junction in the complex junction creator: its arms, corners, crossings and road types	이 교차로를 복합 교차로 편집기에서 엽니다: 접속부, 모서리, 횡단보도, 도로 유형
+Make it a complex junction…	복합 교차로로 만들기…
+Opens the complex junction creator on the roads of this automatic junction: corners, crossings and markings of your own	이 자동 교차로의 도로로 복합 교차로 편집기를 엽니다: 직접 정하는 모서리, 횡단보도, 노면표시
+A slip lane needs a round corner: give the corner a radius	슬립 레인에는 둥근 모서리가 필요합니다: 모서리에 반지름을 지정하세요
+The slip lane's corner is too small for its island: make the corner's radius bigger or the slip lane narrower	슬립 레인의 모서리가 교통섬에 비해 너무 작습니다: 모서리 반지름을 키우거나 슬립 레인을 좁히세요
+A way through crosses an island: bend it round, or move the island	통과 경로가 교통섬을 가로지릅니다: 돌아가게 구부리거나 교통섬을 옮기세요
+a lane has no lane of the road to come from or go on in	차선에 이어지는 도로의 차선이 없습니다
+A junction keeps two arms at least	교차로에는 접속부가 최소 두 개 있어야 합니다
+An arm keeps one lane at least	접속부에는 차선이 최소 하나 있어야 합니다
+An island keeps three corners at least: delete the island instead	교통섬에는 모서리가 최소 세 개 있어야 합니다: 대신 교통섬을 삭제하세요
+Arms joined to roads on the map cannot be mirrored: mirror it before putting it on the map	맵의 도로에 연결된 접속부는 대칭 반전할 수 없습니다: 맵에 놓기 전에 반전하세요
+Crossroads	사거리
+Four arms at right angles	직각으로 만나는 접속부 네 개
+T junction	T자 교차로
+A road ending at another that runs on	계속 이어지는 다른 도로에 닿는 도로
+Y junction	Y자 교차로
+Three arms, two of them at a sharp angle	접속부 세 개, 그중 둘은 예각
+Five arms	접속부 다섯 개
+Five arms at uneven angles	각도가 고르지 않은 접속부 다섯 개
+Crossroads with turn lanes	회전 차선이 있는 사거리
+Every arm widens to a lane of its own for turning across, with a splitter island	모든 접속부가 맞은편을 가로질러 회전하기 위한 전용 차선으로 넓어지고, 분리 교통섬이 있습니다
+Crossroads with slip lanes	슬립 레인이 있는 사거리
+Every corner has a slip lane cut off by an island, with a crossing over it	모든 모서리에 교통섬으로 분리된 슬립 레인이 있고, 그 위에 횡단보도가 있습니다
+not on the map yet	아직 맵에 없음
+Junction editor	교차로 편집기
+Click where the roads meet: their ends become the junction's arms	도로가 만나는 곳을 클릭: 도로 끝이 교차로의 접속부가 됩니다
+Click where the junction goes: its arms join the roads they reach there	교차로를 놓을 곳을 클릭: 접속부가 그곳에 닿는 도로에 연결됩니다
+Back to the editor (Esc)	편집기로 돌아가기 (Esc)
+arms joined to roads there; the others get a new road	개의 접속부가 도로에 연결됨; 나머지는 새 도로가 생깁니다
+A new junction: put it on the map again to join it to the roads there	새 교차로: 그곳의 도로에 연결하려면 맵에 다시 놓으세요
+Start again from a template, with the road type of the arm picked (Ctrl+Z takes it back)	템플릿에서 다시 시작, 선택한 접속부의 도로 유형 사용 (Ctrl+Z로 되돌림)
+From the map…	맵에서…
+Click on the map where roads meet: their ends become the arms, a road running past is cut in two, a junction there is taken over (one made here opens to be changed)	도로가 만나는 맵 위치를 클릭: 도로 끝이 접속부가 되고, 지나가는 도로는 둘로 잘리며, 그곳의 교차로는 대체됩니다 (여기서 만든 것은 편집용으로 열립니다)
+Move on the map…	맵에서 이동…
+Put on the map…	맵에 놓기…
+Click on the map where the junction goes: each arm joins the road whose free end it reaches there (taking its direction and type), the others get a new road. Nothing is built until you build it	교차로를 놓을 맵 위치를 클릭: 각 접속부가 자유 끝이 닿는 도로에 연결되고 (그 방향과 유형을 따름) 나머지는 새 도로가 생깁니다. 건설하기 전에는 아무것도 만들어지지 않습니다
+Apply on the map	맵에 적용
+Build on the map	맵에 건설
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road, the ground is brought to it. One step: Ctrl+Z on the map takes it back	교차로를 차선과 보도가 있는 하나의 오브젝트로 맵에 놓습니다: 맵의 도로는 접속부까지 잘리거나 연장되고, 도로가 없는 접속부에는 20 m 도로가 생기며, 지면이 맞춰집니다. 한 단계: 맵에서 Ctrl+Z로 되돌립니다
+Put it on the map first	먼저 맵에 놓으세요
+Put right what the line at the bottom marks red first (every arm needs a road type)	먼저 아래 줄에 빨갛게 표시된 부분을 고치세요 (모든 접속부에 도로 유형이 필요합니다)
+Undo in the editor (Ctrl+Z)	편집기에서 실행 취소 (Ctrl+Z)
+Redo in the editor (Ctrl+Y)	편집기에서 다시 실행 (Ctrl+Y)
+Pick and drag (V): handles reshape, islands and crossings move	선택 및 드래그 (V): 핸들로 모양을 바꾸고, 교통섬과 횡단보도를 옮깁니다
+Draw a raised island with a kerb, corner by corner (I)	연석이 있는 높은 교통섬을 모서리 하나씩 그리기 (I)
+Draw a painted island: hatching on the road (H)	도색 교통섬 그리기: 도로 위 빗금 (H)
+Draw a zebra crossing anywhere, from footway or island to footway or island (C)	보도나 교통섬에서 보도나 교통섬까지 어디에나 횡단보도 그리기 (C)
+Draw a way through from a lane coming in to a lane going out (L)	들어오는 차선에서 나가는 차선으로 통과 경로 그리기 (L)
+Delete what is picked (Del): a way through is taken away, a corner goes back to round	선택한 항목 삭제 (Del): 통과 경로는 제거되고, 모서리는 둥근 모서리로 돌아갑니다
+Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	선택한 항목 복제 (Ctrl+D): 교통섬, 횡단보도, 차선, 접속부
+Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	대칭 (M): 선택한 교통섬과 횡단보도를 그 중심 기준으로; 선택한 것이 없으면 교차로 전체를 동서로
+The plan and the junction in 3D side by side	평면도와 3D 교차로를 나란히 표시
+Only the plan	평면도만
+Only the junction in 3D	3D 교차로만
+Show the traffic's ways through	차량 통과 경로 표시
+Show the footways' paths	보행 경로 표시
+Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	스냅: 점은 0.25 m 단위, 방향은 정수 도 단위 (드래그 중 Alt: 반대로)
+put it on the map to build it	건설하려면 맵에 놓으세요
+Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	건설됨: 맵에서 한 단계, 거기서 Ctrl+Z로 되돌립니다. 여기서 바꾸고 다시 적용하거나 이 창을 닫으세요.
+No road ends there: every arm gets a new road	그곳에는 도로 끝이 없습니다: 모든 접속부에 새 도로가 생깁니다
+Picked	선택됨
+things picked: Del deletes them, Ctrl+D duplicates, M mirrors	개 선택됨: Del 삭제, Ctrl+D 복제, M 대칭
+The junction	교차로
+ · road	 · 도로
+A new arm halfway round the widest gap, of its neighbour's road type	가장 넓은 틈의 가운데에 이웃 접속부의 도로 유형으로 새 접속부 추가
+Spread evenly	고르게 펼치기
+The arms not joined to roads on the map spread evenly over the room the others leave	맵의 도로에 연결되지 않은 접속부를 다른 접속부가 남긴 공간에 고르게 펼칩니다
+Turn it	회전
+Turn the arms not joined to roads on the map round the centre	맵의 도로에 연결되지 않은 접속부를 중심 둘레로 회전합니다
+Set the kerb's radius of every round corner at once	모든 둥근 모서리의 연석 반지름을 한 번에 지정
+How wide the zebra crossings are along the road (each arm may have its own)	도로를 따라 잰 횡단보도의 폭 (접속부마다 따로 지정할 수 있음)
+No zebra crossings over the arms	접속부에 횡단보도 없음
+Keeps left	좌측통행
+Which side traffic keeps: the kerb's lane turns toward the kerb. A junction on the map takes the map's	차량이 다니는 쪽: 연석 쪽 차선이 연석을 향해 회전합니다. 맵의 교차로는 맵의 설정을 따릅니다
+All ways through as the arrows give	모든 통과 경로를 화살표대로
+Forget the ways taken away, added and bent by hand	손으로 제거하거나 추가하거나 구부린 통과 경로를 잊기
+Another arm like this one, halfway into the wider gap beside it (Ctrl+D)	옆의 더 넓은 틈 가운데에 이것과 같은 접속부 하나 더 (Ctrl+D)
+Way out	방향
+Drag or type; or drag the arm's end in the plan	드래그하거나 입력; 또는 평면도에서 접속부 끝을 드래그
+Off the centre	중심에서 어긋남
+The arm's middle line this far right of the centre (looking out): roads that do not meet at one point	접속부 중심선이 중심에서 (바깥을 보고) 이만큼 오른쪽: 한 점에서 만나지 않는 도로용
+From the centre to the arm's end, where its road joins. It is never shorter than its corners, markings and lanes need	중심에서 도로가 연결되는 접속부 끝까지. 모서리, 노면 표시, 차선에 필요한 길이보다 짧아지지 않습니다
+Zebra	횡단보도
+A zebra crossing over this arm, joining the footways either side (drag it along the arm in the plan)	이 접속부를 가로질러 양쪽 보도를 잇는 횡단보도 (평면도에서 접속부를 따라 드래그)
+A stop line across the lanes coming in; the ways through begin at it	들어오는 차선을 가로지르는 정지선; 통과 경로는 여기서 시작합니다
+The road	도로
+Lanes at the stop line	정지선의 차선
+Pick this lane to set it	이 차선을 선택해 설정
+Turn lane across	가로질러 회전하는 차선
+A lane more coming in, by the middle, for turning across the traffic; the road widens to it over the taper	맞은편 차량을 가로질러 회전하기 위해 가운데 쪽에 들어오는 차선 하나 추가; 도로는 테이퍼 구간에서 그곳까지 넓어집니다
+Turn lane by the kerb	연석 쪽 회전 차선
+A lane more coming in, by the kerb, for turning toward it	연석 쪽으로 회전하기 위해 연석 쪽에 들어오는 차선 하나 추가
+Lanes as the road's	도로와 같은 차선
+Forget the lanes laid out here: the road's own run straight through	여기서 정한 차선을 잊기: 도로 자체의 차선이 그대로 이어집니다
+Held for	유지 구간
+As given	지정대로
+How far the lanes keep the stop line's layout past it (a turn lane's length)	정지선 뒤로 차선이 정지선의 배치를 얼마나 멀리 유지하는지 (회전 차선의 길이)
+Over how long the roadway turns from the stop line's lanes into the road's	차도가 정지선의 차선에서 도로의 차선으로 바뀌는 길이
+Joined to the road on the map: its type is that road's, so they line up. Another road type: build the junction, then change the road's type.	맵의 도로에 연결됨: 유형은 그 도로의 것이라 서로 맞습니다. 다른 도로 유형: 교차로를 건설한 뒤 도로의 유형을 바꾸세요.
+Road type	도로 유형
+Goes	방향
+In	진입
+Traffic on it comes into the junction	이 차선의 차량이 교차로로 들어옵니다
+Traffic on it leaves the junction	이 차선의 차량이 교차로에서 나갑니다
+Its middle, right of the arm's middle line looking out (or drag it in the plan)	그 가운데는 바깥을 볼 때 접속부 중심선의 오른쪽 (또는 평면도에서 드래그)
+How wide it is (or drag its edge's handle in the plan)	폭 (또는 평면도에서 가장자리 핸들을 드래그)
+Arrows: the ways traffic may go from it	화살표: 이 차선에서 갈 수 있는 방향
+Back the way it came (a U-turn)	온 방향으로 되돌아가기 (유턴)
+Turn left	좌회전
+Turn right	우회전
+As it lies	위치에 따라
+Given by where it lies: by the kerb it turns left, by the middle right, between straight on	위치로 정해짐: 연석 쪽은 좌회전, 가운데 쪽은 우회전, 그 사이는 직진
+Given by where it lies: by the kerb it turns right, by the middle left, between straight on	위치로 정해짐: 연석 쪽은 우회전, 가운데 쪽은 좌회전, 그 사이는 직진
+Lane on its left	왼쪽 차선
+A lane like it on its left (looking out along the arm); the lanes further left move over	그 왼쪽에 같은 차선 추가 (접속부를 따라 바깥을 볼 때); 더 왼쪽 차선은 밀려납니다
+Lane on its right	오른쪽 차선
+A lane like it on its right (looking out along the arm); the lanes further right move over	그 오른쪽에 같은 차선 추가 (접속부를 따라 바깥을 볼 때); 더 오른쪽 차선은 밀려납니다
+This lane goes; the roadway narrows to the others	이 차선을 없앱니다; 차도는 나머지 차선에 맞게 좁아집니다
+The arm's settings	접속부 설정
+Pick the arm this lane belongs to	이 차선이 속한 접속부 선택
+Corner between arms	접속부 사이의 모서리
+Round	원호
+An arc of one radius (drag its diamond in the plan)	반지름이 일정한 호 (평면도에서 마름모를 드래그)
+Free	자유
+A curve drawn freely: drag where it leaves each kerb and its two handles in the plan	자유롭게 그리는 곡선: 평면도에서 각 연석에서 갈라지는 점과 두 핸들을 드래그
+Leaves this arm at	이 접속부에서 갈라지는 위치
+How far out from the centre the kerb leaves this arm's line	연석이 이 접속부의 선에서 갈라지는, 중심으로부터의 거리
+Meets the next at	다음 접속부와 만나는 위치
+How far out from the centre the kerb meets the next arm's line	연석이 다음 접속부의 선과 만나는, 중심으로부터의 거리
+Pull	당김
+How far the curve runs on along this arm's kerb before it bends	구부러지기 전에 곡선이 이 접속부의 연석을 따라 얼마나 이어지는지
+How far it comes in along the next arm's kerb	다음 접속부의 연석을 따라 얼마나 들어오는지
+Slip lane	슬립 레인
+With an island	교통섬 있음
+Turning traffic takes a lane of its own round the corner, cut off from the junction by an island, with a zebra crossing over it	회전하는 차량이 교차로와 교통섬으로 분리된 전용 차선으로 모서리를 돌고, 그 위에 횡단보도가 있습니다
+How wide the slip lane is	슬립 레인의 폭
+The roads'	도로와 같게
+How wide the footway round this corner is; 0: none	이 모서리의 보도 폭; 0: 보도 없음
+crossing and stop line	횡단보도와 정지선
+A zebra crossing over this arm	이 접속부를 가로지르는 횡단보도
+At	위치
+By the corners	모서리 쪽
+Its near edge this far out from the centre (or drag it in the plan)	가까운 쪽 가장자리가 중심에서 이만큼 바깥 (또는 평면도에서 드래그)
+The junction's	교차로와 같게
+How wide it is along the road	도로를 따라 잰 폭
+After the crossing	횡단보도 뒤
+This far out from the centre (or drag it in the plan); the ways through begin at it	중심에서 이만큼 바깥 (또는 평면도에서 드래그); 통과 경로가 여기서 시작합니다
+Island	교통섬
+Raised	높음
+Raised with a kerb round it, paved like the footways; walkers may cross over it	둘레에 연석이 있고 보도처럼 포장됨; 보행자가 건널 수 있습니다
+Only painted on the road: an outline and hatching	도로에 도색만: 윤곽과 빗금
+Rounded	둥글림
+Its corners rounded this much	모서리를 이만큼 둥글립니다
+Corner	모서리
+East of the centre	중심에서 동쪽
+North of the centre	중심에서 북쪽
+drag them in the plan; Del removes the picked ones	평면도에서 드래그; Del로 선택한 것을 제거
+Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	양 끝이 그 위에 놓인 보도나 교통섬(3 m 이내)에 연결됩니다: 평면도에서 드래그하세요.
+Way through	통과 경로
+This way is taken away. Draw it again with the Connect tool, or delete nothing.	이 경로는 제거되었습니다. '경로' 도구로 다시 그리세요.
+Given by the lane's arrows	차선의 화살표대로
+Added by hand	손으로 추가됨
+Runs round the slip lane, along its kerb	슬립 레인을 따라 그 연석 옆으로 갑니다
+How far it runs on straight from the stop line before it turns	회전하기 전에 정지선에서 얼마나 직진하는지
+How far it comes in straight to the lane out	나가는 차선까지 얼마나 직진해 들어오는지
+As drawn by itself	스스로 그려진 대로
+Forget the bend: the smooth turn again	구부림 잊기: 다시 부드러운 회전
+Drag its two handles in the plan to bend it (round an island, say)	평면도에서 두 핸들을 드래그해 구부리세요 (예: 교통섬을 돌아서)
+No traffic goes this way (Del)	이 경로로는 차량이 가지 않습니다 (Del)
+Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	교통섬의 모서리를 클릭; 첫 모서리를 다시 클릭, 더블클릭 또는 Enter로 닫습니다. Backspace: 마지막 모서리 취소, Esc: 중지
+Drag from one footway or island across the road to the other: a zebra crossing	한 보도나 교통섬에서 도로 건너 다른 쪽으로 드래그: 횡단보도
+Drag from a lane coming in (at its stop line) to a lane going out: a new way through	들어오는 차선(정지선 위치)에서 나가는 차선으로 드래그: 새 통과 경로
+road	도로
+back	유턴
+way out	방향
+length	길이
+off the centre	중심에서 어긋남
+lanes hold for	차선 유지
+taper	테이퍼
+across	가로 방향
+radius	반지름
+pull	당김
+crossing at	횡단보도 위치
+stop line at	정지선 위치
+moved by	이동량
+Show the whole junction (F)	교차로 전체 보기 (F)
+Drag (or right drag): turn the view, middle drag: pan, wheel: zoom	드래그(또는 오른쪽 드래그): 시점 회전, 가운데 버튼 드래그: 이동, 휠: 확대/축소
+Span wire	횡단 지지선
+A .sco across the road: its origin in the road's middle, y along the road; put instead of masts, one for all the wires over the road	도로를 가로지르는 .sco: 원점은 도로 한가운데, y는 도로 방향. 지주 대신 놓으며, 도로 위 모든 가선에 하나만 씁니다
+No wire spline: nothing of the wire is shown on the map (openOMSI still runs on trolley.txt)	가선 스플라인 없음: 가선 자체는 맵에 표시되지 않습니다(openOMSI는 그래도 trolley.txt로 달립니다)
+No mast and no span wire: nothing holds the wire	지주도 횡단 지지선도 없음: 가선을 받치는 것이 없습니다
+No frog: nothing is hung where the wire branches	분기 장치 없음: 가선이 갈라지는 곳에 아무것도 걸리지 않습니다
+No insulator: nothing is hung where two sections meet	절연기 없음: 두 구간이 만나는 곳에 아무것도 걸리지 않습니다
+No crossing piece: nothing is hung where two wires cross	교차 장치 없음: 가선이 교차하는 곳에 아무것도 걸리지 않습니다
+Your own models (made in Blender or anywhere, put into the content folder) show the wire on the map. Choose a file for each part; a part left empty is not put.	맵의 가선은 직접 만든 모델(Blender 등에서 만들어 콘텐츠 폴더에 넣은 것)로 표시됩니다. 부품마다 파일을 고르세요. 비워 둔 부품은 놓이지 않습니다.
+The set's files	키트의 파일
+Not in the set yet	아직 키트에 없음
+Parts left empty are simply not put on the map	비워 둔 부품은 맵에 놓이지 않을 뿐입니다
+Where supports stand	지지물이 서는 곳
+How your mast stands: how far from the wire it holds, and which way its model's arm reaches	지주가 서는 방식: 자기 가선에서 얼마나 떨어져 받치는지, 모델의 암이 어느 쪽으로 뻗는지
+A span wire stands in the road's middle: masts are not put	횡단 지지선은 도로 한가운데 섭니다: 지주는 놓이지 않습니다
+none: not put	없음: 놓지 않음
+chosen	선택됨
+not there	찾을 수 없음
+choose…	고르기…
+Leave this part out of the set	이 부품을 키트에서 빼기
+search the catalogue	카탈로그 검색
+The content's spline types: type part of a name or a folder	콘텐츠의 스플라인 유형: 이름이나 폴더의 일부를 입력하세요
+The content's objects: type part of a name or a folder	콘텐츠의 오브젝트: 이름이나 폴더의 일부를 입력하세요
+Close the catalogue	카탈로그 닫기
+The catalogue is still being read…	카탈로그를 아직 읽는 중…
+Reading the models… the grey posts stand where they will be	모델을 읽는 중… 회색 기둥이 놓일 자리에 서 있습니다
+Save, then lay everything this set laid on the map again with its files as they now are (its wire spline, supports and pieces), in one undo step	저장한 다음, 이 키트로 맵에 깐 모든 것을 현재 파일(가선 스플라인, 지지물, 부품)로 다시 깝니다(실행 취소 한 번으로 되돌림)
+no wire spline	가선 스플라인 없음
+the wire spline is no pair of wires	가선 스플라인이 전선 한 쌍이 아님
+masts	지주
+span wires	횡단 지지선
+nothing holds it	받치는 것이 없음
+The selection	선택 항목
+What can be done to what is selected	선택 항목에 할 수 있는 작업
+Beside the map	맵 옆
+Nothing here	여기에는 아무것도 없습니다
+How high above the point the camera's eye is	이 지점에서 카메라 시점까지의 높이
+Words of its name or folder; empty: the same kind as this one	이름 또는 폴더의 단어. 비워 두면 이것과 같은 종류
+More: type more of its name	더 보기: 이름을 더 입력하세요
+Copy the file's path	파일 경로 복사
+Its path in the content folder, as the map's files name it	맵 파일이 부르는 방식의 콘텐츠 폴더 내 경로
+Hide	숨기기
+Lock	잠그기
+Show what is hidden	숨긴 항목 표시
+Unlock all	모두 잠금 해제
+Same type on this tile	이 타일의 같은 유형
+Same type on the map	맵 전체의 같은 유형
+Along the nearest road	가장 가까운 도로를 따라
+Reset rotation	회전 초기화
+Reset scale	크기 초기화
+Put on the nearest road	가장 가까운 도로에 놓기
+Level the ground under it	아래 지면 평탄화
+Open its folder	폴더 열기
+The whole road	도로 전체
+Join with the piece before	앞 조각과 연결
+Straighten	직선화
+Make a junction here	여기에 교차로 만들기
+Bus bay here	여기에 버스 베이
+Copy its profile	프로필 복사
+Same east	동쪽 맞추기
+Same north	북쪽 맞추기
+Save as preset…	프리셋으로 저장…
+Measure from here	여기서부터 측정
+Turn round this point	이 지점을 중심으로 회전
+East, north, height	동쪽, 북쪽, 높이
+Tile and place on it	타일과 그 위의 위치
+Add a tile here	여기에 타일 추가
+Tile properties	타일 속성
+Export as OBJ…	OBJ로 내보내기…
+Remove the tile	타일 제거
+Double-click	더블 클릭
+The selection to the clipboard	선택 항목을 클립보드로
+The selection to the clipboard, taken off the map	선택 항목을 클립보드로 (맵에서는 제거됨)
+What was copied, put where the click was	복사한 내용을 클릭한 위치에 놓습니다
+A copy of the selection beside it	선택 항목의 복사본을 바로 옆에 만듭니다
+The selection taken off the map (Undo brings it back)	선택 항목을 맵에서 제거합니다(실행 취소로 되돌릴 수 있음)
+Everything on the map	맵의 모든 것
+The view moves to the selection	뷰를 선택 항목으로 이동합니다
+Keep these together: a click on one selects all of them	함께 묶기: 하나를 클릭하면 모두 선택됩니다
+They are single things again	다시 각각 따로인 항목이 됩니다
+Left out of the view and of clicks until shown again or the map is closed; the map files are not changed	다시 표시하거나 맵을 닫을 때까지 뷰와 클릭에서 제외됩니다. 맵 파일은 바뀌지 않습니다
+Clicks and boxes in the view pass it by, so it cannot be moved by mistake; until unlocked or the map is closed	뷰의 클릭과 상자 선택이 이를 지나가므로 실수로 옮길 일이 없습니다. 잠금을 풀거나 맵을 닫을 때까지 유지됩니다
+Everything hidden from this menu is drawn again and selected	이 메뉴로 숨긴 모든 항목이 다시 보이고 선택됩니다
+Everything locked from this menu can be clicked again and is selected	이 메뉴로 잠근 모든 항목을 다시 클릭할 수 있고 선택됩니다
+Every one of this type on the tile it stands on	이것이 놓인 타일의 같은 유형 전부
+This object takes this one's place, where it stands, turned so	이 오브젝트가 이것이 있던 자리에 같은 방향으로 대신 놓입니다
+The selected roads become this type	선택한 도로가 이 유형이 됩니다
+Facing north and standing upright, as it was made	만들어진 그대로 북쪽을 향해 똑바로 섭니다
+Back to the object it was a scaled copy of	크기를 조절한 복사본의 원본 오브젝트로 되돌립니다
+It becomes part of the nearest road's objects and follows the road from then on	가장 가까운 도로의 오브젝트가 되어 이후 도로를 따라갑니다
+The paths of a crossing or junction object, its blocking and its traffic light program, edited on the map	교차로 오브젝트의 경로, 차단, 신호등 프로그램을 맵에서 편집합니다
+Its file shown in the file manager	파일 관리자에서 해당 파일을 표시합니다
+Two pieces where the click was, still joined	클릭한 위치에서 두 조각으로 나누되 연결은 유지됩니다
+One piece again with the one before it, where the two make one curve	둘이 하나의 곡선을 이룰 때, 앞 조각과 다시 한 조각으로 합칩니다
+A straight line between its two ends; a road joined to it keeps its own shape	양 끝을 잇는 직선으로 만듭니다. 연결된 도로는 자기 모양을 유지합니다
+A flat polygon object inside the selected splines (a square, a car park)	선택한 스플라인 안쪽의 평평한 다각형 오브젝트(광장, 주차장)
+Where roads meet or cross within 25 m of the click, a junction is made, as Auto-Junction makes them	클릭 지점 25 m 이내에서 도로가 만나거나 교차하는 곳에 자동 교차로처럼 교차로를 만듭니다
+A bus bay on the side of the road that was clicked, with the bay settings of the Roads tool	클릭한 쪽 도로변에 도로 도구의 베이 설정으로 버스 베이를 만듭니다
+Edit this spline's .sli: its cross-section, textures and paths	이 스플라인의 .sli 편집: 단면, 텍스처, 경로
+Remember its road type: Road type then offers it for other roads, and the Roads tool draws with it	도로 유형을 기억합니다. 이후 '도로 유형'에서 다른 도로에 제안하고 도로 도구도 이것으로 그립니다
+Each moved east or west to the east of the one in the properties (a column)	각각을 속성에 있는 것의 동쪽 좌표로 동서 방향 이동(열)
+Each moved north or south to the north of the one in the properties (a row)	각각을 속성에 있는 것의 북쪽 좌표로 남북 방향 이동(행)
+The selection kept to be placed again, here and in other maps	선택 항목을 저장해 이 맵과 다른 맵에서 다시 놓을 수 있습니다
+The selection written as a 3D model (OBJ, glTF, FBX and more)	선택 항목을 3D 모델로 저장합니다(OBJ, glTF, FBX 등)
+This object put where the click was	이 오브젝트를 클릭한 위치에 놓습니다
+The ground round the click made level at its height there, blending back 6 m further out	클릭 주변 지면을 그 지점 높이로 평탄화하고 6 m 바깥까지 부드럽게 이어 줍니다
+The ruler starts here: the next click ends it	여기서 측정을 시작합니다: 다음 클릭에서 끝납니다
+The camera turns round this point from now on, the eye staying where it is	이제부터 카메라가 이 지점을 중심으로 회전하며 시점은 그대로입니다
+The camera looks at this point from this height above it	카메라가 이 지점 위의 이 높이에서 지점을 바라봅니다
+The coordinates of the point clicked, to the clipboard	클릭한 지점의 좌표를 클립보드로
+Click the corners of a flat polygon object on the map	맵에서 평평한 다각형 오브젝트의 모서리를 클릭하세요
+An empty tile where the click was, next to the map	클릭한 위치, 맵 옆에 빈 타일
+The Tiles tool with this tile picked: its water, lamps and imagery on the right	이 타일을 선택한 타일 도구: 물, 가로등, 영상은 오른쪽에
+The tile's ground, roads and objects written as an OBJ model	타일의 지면, 도로, 오브젝트를 OBJ 모델로 저장합니다
+The tile and everything on it taken off the map (Undo brings it back)	타일과 그 위의 모든 것을 맵에서 제거합니다(실행 취소로 되돌릴 수 있음)
+Select more things like this one	이것과 비슷한 항목 더 선택
+Another object in its place: search the catalogue	그 자리에 다른 오브젝트: 카탈로그 검색
+Align	정렬
+Turn, lean and line up	회전, 기울이기, 줄 맞추기
+It hangs on another object	다른 오브젝트에 매달려 있습니다
+Not under a tree or a hanging object	나무나 매달린 오브젝트 아래가 아닙니다
+What it is: its type, file, place and size	정보: 유형, 파일, 위치, 크기
+Right-click on the road itself to cut it there	도로 자체를 오른쪽 클릭하면 그 위치에서 자릅니다
+Nothing runs on into its start	시작 부분으로 이어지는 것이 없습니다
+Another road type for the selected roads: search the catalogue	선택한 도로의 다른 도로 유형: 카탈로그 검색
+Straighten it, even its slope, lay it on the ground	직선화, 경사 고르기, 지면에 붙이기
+It is straight already	이미 직선입니다
+Height and grade	높이와 경사
+Heights, gradients, cant and headings at its two ends	양 끝의 높이, 경사, 캔트, 방향
+Rows of lamps, posts or trees along the road	도로를 따라 늘어선 가로등, 기둥, 나무 줄
+The models are not loaded yet	모델이 아직 로드되지 않았습니다
+Right-click on the road where the bay is to be	베이를 둘 위치의 도로를 오른쪽 클릭하세요
+Needs two or more roads in one chain	한 줄로 이어진 도로가 둘 이상 필요합니다
+What can be done to the selected roads	선택한 도로에 할 수 있는 작업
+Only objects can be hidden	오브젝트만 숨길 수 있습니다
+Level the ground here	여기 지면 평탄화
+The ground round the click made level, this far out	클릭 주변 지면을 이 범위까지 평탄화합니다
+The tile the click was on	클릭한 타일
+Right-click on the ground to paste there	지면을 오른쪽 클릭하면 그곳에 붙여넣습니다
+Select two or more things to group them	그룹화하려면 둘 이상을 선택하세요
+It stands upright already	이미 똑바로 서 있습니다
+It is not turned	회전되어 있지 않습니다
+It is not scaled	크기가 조절되지 않았습니다
+Needs three or more objects	오브젝트가 셋 이상 필요합니다
+Needs two or more things	둘 이상이 필요합니다
+Needs two or more objects	오브젝트가 둘 이상 필요합니다
+Place here	여기에 놓기
+The object chosen in the catalogue or one used lately, put where the click was	카탈로그에서 고른 오브젝트 또는 최근 사용한 것을 클릭한 위치에 놓습니다
+Look at this point from above, or turn round it	이 지점을 위에서 보거나 그 주위를 돕니다
+Copy coordinates	좌표 복사
+Where the click was, to the clipboard	클릭한 위치를 클립보드로
+Hidden:	숨김:
+Locked:	잠김:
+Shown again:	다시 표시됨:
+Unlocked:	잠금 해제됨:
+No roads meet or cross here	여기서 만나거나 교차하는 도로가 없습니다
+Profile copied: Road type offers it for other roads	프로필을 복사했습니다. '도로 유형'에서 다른 도로에 제안합니다
+Coordinates copied	좌표를 복사했습니다
+Tile added:	타일 추가됨:
+Its ends are too close together	양 끝이 너무 가깝습니다
+There is a tile here already	여기에 이미 타일이 있습니다
+Only a free object can go onto a road	자유 오브젝트만 도로에 놓을 수 있습니다
+files missing on this install:	이 설치본에 없는 파일:
+click to put it down; R or Ctrl+wheel turns it, Shift puts it freely, Esc ends	클릭해서 놓기, R 또는 Ctrl+휠로 회전, Shift로 자유 배치, Esc로 끝내기
+Place preset	프리셋 놓기
+put down:	놓음:
+the rest is off the map	나머지는 맵 밖
+joined to roads:	도로에 연결:
+Toolbox…	도구 상자…
+Crossings	횡단보도
+Nature	자연
+Street furniture	가로 시설물
+Select what to keep as a preset in the view first	먼저 뷰에서 프리셋으로 저장할 항목을 선택하세요
+Toolbox	도구 상자
+Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	뷰에서 선택한 항목을 프리셋으로 저장합니다: 오브젝트, 연결을 포함한 도로, 교차로, 신호, 경로
+Select what to keep in the view first	먼저 뷰에서 저장할 항목을 선택하세요
+Take in presets shared as .ompreset files	.ompreset 파일로 공유된 프리셋 가져오기
+openMapper preset	openMapper 프리셋
+Presets taken in:	가져온 프리셋:
+Read the presets folder again	프리셋 폴더 다시 읽기
+Search by name, category or tag	이름, 카테고리 또는 태그로 검색
+No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	아직 프리셋이 없습니다. 뷰에서 항목(쉼터가 있는 정류장, 신호등이 있는 교차로)을 선택해 프리셋으로 저장하세요.
+Shapes	도형
+Made by openMapper as objects of the map, to change after	openMapper가 맵 오브젝트로 만들며, 나중에 수정할 수 있습니다
+Putting down	놓는 중
+Stop putting it down (Esc)	놓기 중지 (Esc)
+Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	뷰를 클릭해 놓습니다. R / Shift+R 또는 Ctrl+휠로 회전하며, 가까이 간 도로의 열린 끝에 붙습니다(Shift: 자유 배치)
+Missing on this install:	이 설치본에 없음:
+Leave out what uses them	해당 파일을 쓰는 항목은 빼기
+Otherwise they go into the map all the same, shown as markers, and appear once the files are installed	끄면 그대로 맵에 들어가 마커로 표시되며, 파일을 설치하면 나타납니다
+Tags:	태그:
+objects:	오브젝트:
+splines:	스플라인:
+Files missing on this install:	이 설치본에 없는 파일:
+Click: put it down where you click. Drag onto the map: put it there. Right-click: more	클릭: 클릭한 곳에 놓기. 맵으로 드래그: 그곳에 놓기. 오른쪽 클릭: 더 보기
+Put down	놓기
+Click in the view to put it down, as often as wanted	뷰를 클릭해 원하는 만큼 놓습니다
+Not a favourite	즐겨찾기에서 제거
+Favourite	즐겨찾기에 추가
+Favourites are listed first	즐겨찾기가 맨 앞에 표시됩니다
+Rename, category, tags…	이름, 카테고리, 태그…
+Change its name, category, tags and description	이름, 카테고리, 태그, 설명 바꾸기
+Update from the selection…	선택 항목으로 업데이트…
+What is selected in the view becomes this preset's content (its name and category stay)	뷰에서 선택한 항목이 이 프리셋의 내용이 됩니다(이름과 카테고리는 유지)
+Select what it should hold in the view first	먼저 뷰에서 담을 항목을 선택하세요
+Save it as one .ompreset file to share	공유용 .ompreset 파일 하나로 저장
+Preset saved:	프리셋 저장됨:
+Move it to openMapper's bin	openMapper 휴지통으로 이동
+Update preset	프리셋 업데이트
+Save as preset	프리셋으로 저장
+drawing…	그리는 중…
+Picture from the view	뷰에서 이미지 가져오기
+Take the middle of the 3D view as the picture (frame the selection first: F looks at it)	3D 보기의 가운데를 이미지로 씁니다(먼저 선택 항목을 화면에 맞추세요: F로 바라보기)
+Plan picture	평면도
+Draw the picture from above again, as a plan	위에서 평면도로 이미지를 다시 그립니다
+Bus stop with shelter	쉼터가 있는 버스 정류장
+Category	카테고리
+Choose a category the toolbox has	도구 상자에 있는 카테고리 선택
+Tags	태그
+tram, shelter, city	트램, 쉼터, 도심
+Words to find it by, separated by commas	찾을 때 쓸 단어, 쉼표로 구분
+Keep it in the toolbox, for every map	도구 상자에 저장해 모든 맵에서 사용
+Give it a name first	먼저 이름을 지정하세요
+Preset updated	프리셋 업데이트됨
+Preset saved	프리셋 저장됨
+The preset could not be saved	프리셋을 저장할 수 없습니다
+Preset	프리셋
+Presets of one category are listed together	같은 카테고리의 프리셋은 함께 표시됩니다
+Keep the changes	변경 내용 저장
+Delete preset	프리셋 삭제
+goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	openMapper 휴지통(content/openMapper/bin/presets)으로 이동하며, 거기서 되돌릴 수 있습니다.
+Move the preset to the bin	프리셋을 휴지통으로 이동
+Keep the preset	프리셋 유지
+N	북
+Painted paving	칠한 포장
+Verges and lawns	갓길과 잔디
+Squares and car parks	광장과 주차장
+Pavements and footpaths	보도와 오솔길
+Carriageways	차도
+Rail and tram tracks	철도와 트램 선로
+Tram and trolleybus wires	트램과 트롤리버스 가선
+Bus lines' ways	노선 경로
+Stop names	정류장 이름
+Street names	거리 이름
+Legend	범례
+Scale bar	축척 막대
+North arrow	방위표
+Title	제목
+Ground painted with asphalt, cobbles or gravel: the streets and yards some maps paint on the terrain instead of laying roads	아스팔트, 돌포장, 자갈로 칠한 땅: 일부 맵이 도로를 놓는 대신 지형에 칠해서 만든 거리와 마당
+Lakes and rivers: where the ground lies under a tile's water, and splines laid with a water texture	호수와 강: 타일의 수면보다 땅이 낮은 곳, 그리고 물 텍스처를 입힌 스플라인
+The grass strips of roads and objects (verges, central reservations, lawns)	도로와 오브젝트의 잔디 띠(갓길, 중앙분리대, 잔디밭)
+Paved ground with no traffic lanes: squares, car parks, yards	차로가 없는 포장된 땅: 광장, 주차장, 마당
+Pavements, kerbs and footpaths, as the roads' and objects' profiles lay them	도로와 오브젝트의 프로파일대로 놓인 보도, 연석, 오솔길
+The carriageways at their real width, from the roads' profiles and the junction and street objects	실제 폭으로 그린 차도: 도로의 프로파일과 교차로·거리 오브젝트에서 가져옵니다
+Each track's centre line, where its rail path runs	각 선로의 중심선(레일 경로가 지나는 곳)
+Footprints of the houses: the roofs of the map's objects seen from above	집의 윤곽: 위에서 본 맵 오브젝트의 지붕
+Each tree as a crown of its size	각 나무를 그 크기의 수관으로 표시
+Overhead wires: wire splines and openOMSI's trolleybus spans	가선: 전선 스플라인과 openOMSI의 트롤리버스 가선 스팬
+Each line's way along the roads, in its own colour	도로를 따라가는 각 노선의 경로를 노선별 색으로 표시
+The edges of the map's tiles	맵 타일의 경계
+A dot at every bus stop	모든 정류장에 점 하나
+Each stop's name, once for the stops on both sides of a road	각 정류장 이름(도로 양쪽 정류장은 한 번만)
+The names street signs carry, written along their streets	도로 표지판의 이름을 그 거리를 따라 표시
+The key of the lines' colours and the layers shown	노선 색과 표시된 레이어의 범례
+A bar of a round length and the scale (1:N)	딱 떨어지는 길이의 막대와 축척(1:N)
+An arrow pointing north	북쪽을 가리키는 화살표
+The map's name above the plan	평면도 위에 표시할 맵 이름
+None (transparent)	없음(투명)
+Solid colour	단색
+Tile fill	타일 채우기
+Fit to the area	영역에 맞춤
+Portrait	세로
+Landscape	가로
+Sans serif	산세리프
+Serif	세리프
+Condensed	좁은 글꼴
+Monospace	고정폭
+Detailed plan	상세 평면도
+Clean schematic	깔끔한 개략도
+Transit map	교통 노선도
+Blueprint	청사진
+Print-friendly	인쇄용
+Plan of the map	맵 평면도
+The map seen from above, as it is built: each road at its width with its pavements, the junctions and streets made of objects, houses, water, tracks, the lines and the stops. Saved as an SVG with a layer for each kind of thing, or as a PNG.	위에서 본 맵을 만든 그대로 보여 줍니다: 보도를 포함한 실제 폭의 각 도로, 오브젝트로 만든 교차로와 거리, 집, 물, 선로, 노선, 정류장. 종류마다 레이어를 나눈 SVG나 PNG로 저장합니다.
+Area and page	영역과 페이지
+Background	배경
+Line colours	노선 색상
+Style	스타일
+A style that comes with openMapper	openMapper에 포함된 스타일
+A style you saved	저장한 스타일
+Start from a ready style: every setting below changes to it (the area stays)	준비된 스타일로 시작: 아래 설정이 모두 그 스타일 값으로 바뀝니다(영역은 그대로)
+Name of your style	스타일 이름
+The name the style is saved under	스타일을 저장할 이름
+Save style	스타일 저장
+Keep these settings as a style of your own, offered in the list from now on (one of the same name is replaced)	이 설정을 내 스타일로 저장해 앞으로 목록에 표시합니다(이름이 같은 스타일은 대체됩니다)
+Delete this style of yours from the list	내 스타일을 목록에서 삭제
+Save SVG…	SVG 저장…
+Save the plan as an SVG drawing: each layer a group of its own to edit in Inkscape or Illustrator, at its size on paper	평면도를 SVG 도면으로 저장: 레이어마다 별도 그룹이라 Inkscape나 Illustrator에서 편집할 수 있고, 크기는 종이 위 실제 크기입니다
+Save PNG…	PNG 저장…
+Save the plan as a picture at the resolution beside	옆의 해상도로 평면도를 이미지로 저장
+Dots per inch of the PNG: 96 for a screen, 300 for print	PNG의 인치당 도트 수: 화면용은 96, 인쇄용은 300
+Page	페이지
+The page's size on paper and its scale; the PNG's longer side in pixels (at most 14000: a bigger page is made at a lower resolution)	종이 위 페이지 크기와 축척, PNG 긴 변의 픽셀 수(최대 14000: 더 큰 페이지는 더 낮은 해상도로 만듭니다)
+Whole map	맵 전체
+Every tile of the map	맵의 모든 타일
+Pick no tile (the whole map is shown until you pick one)	타일 선택 안 함(고르기 전까지 맵 전체 표시)
+Forget the rectangle (the whole map is shown until you draw one)	직사각형 지우기(그리기 전까지 맵 전체 표시)
+Paper	용지
+The page's size: as big as the area at the scale, or a paper size the plan is fitted onto	페이지 크기: 축척에 맞춘 영역 크기, 또는 평면도를 맞춰 넣을 용지 크기
+Orientation	방향
+Which way the paper lies; Automatic turns it to suit the area	용지를 놓는 방향. "자동"은 영역에 맞게 돌립니다
+Automatic (1:5000)	자동(1:5000)
+Fit to the paper	용지에 맞춤
+On: the area fills the paper (with Fit to the area: 1:5000). Off: the scale you give, the page centred on the area	켬: 영역이 용지를 채웁니다("영역에 맞춤"이면 1:5000). 끔: 지정한 축척을 쓰고, 페이지는 영역 가운데에 놓입니다
+Common scales	자주 쓰는 축척
+Margin	여백
+The empty border round the plan	평면도 둘레의 빈 테두리
+The map's name	맵 이름
+The words above the plan (the map's name when left empty)	평면도 위의 문구(비워 두면 맵 이름)
+No background: the plan on a transparent page, to lay over something else	배경 없음: 투명한 페이지 위의 평면도로, 다른 것 위에 겹칠 수 있습니다
+The paper's colour all over, the tiles not marked	전체를 종이 색으로, 타일은 표시하지 않음
+The paper's colour, and the map's tiles filled with a colour of their own	종이 색에 더해 맵 타일을 별도의 색으로 채움
+The paper's colour (also the halo round the words)	종이 색(글자 둘레의 테두리 색이기도 함)
+The colour the tiles are filled with	타일을 채울 색
+The colour of the tiles' edges	타일 경계선 색
+Only the map's tiles	맵 타일만
+Fill the tiles the map has; where it has none stays paper	맵에 있는 타일을 채웁니다. 타일이 없는 곳은 종이 그대로입니다
+The whole rectangle	직사각형 전체
+Fill every tile of the rectangle round the map, the gaps too	맵을 둘러싼 직사각형의 모든 타일을 빈 곳까지 채웁니다
+Fill colour	채우기 색
+Edge colour	테두리 색
+Edge width on paper (0: none)	종이 위 테두리 두께(0: 없음)
+Line colour	선 색
+Line width on paper	종이 위 선 두께
+Text colour	글자 색
+The legend's panel	범례 배경
+Its words and edge	글자와 테두리
+Edge width on paper	종이 위 테두리 두께
+The smallest a tree is drawn (bigger crowns at their size)	나무를 그리는 최소 크기(더 큰 수관은 실제 크기)
+The dot's size on paper	종이 위 점 크기
+Text size in points	글자 크기(포인트)
+One edge round all the carriageways	모든 차도에 하나의 윤곽선
+On: the carriageways' edge is drawn under all of them, so pieces and junctions join without seams. Off: each piece has its own edge	켬: 차도 윤곽선을 모든 차도 아래에 그려 구간과 교차로가 이음매 없이 이어집니다. 끔: 구간마다 따로 윤곽선이 있습니다
+A line's colour (taken in turn)	노선 색(차례로 사용)
+Colour of line	이 색의 노선
+Default colours	기본 색상
+Give the lines the twenty colours they start with	노선을 처음의 스무 가지 색으로 되돌립니다
+Font	글꼴
+The typeface the SVG asks for (the preview and the PNG use the editor's own)	SVG가 지정하는 서체(미리보기와 PNG는 편집기 자체 글꼴 사용)
+Stop names in bold	정류장 이름 굵게
+Write the stops' names in bold letters	정류장 이름을 굵은 글씨로 씁니다
+Leave out labels that overlap	겹치는 라벨 생략
+On: a name that would cover one already written (or a stop) is moved or left out. Off: every name is written	켬: 이미 쓴 이름(또는 정류장)을 가릴 이름은 옮기거나 생략합니다. 끔: 모든 이름을 씁니다
+The plan as it will be saved	저장될 모습의 평면도
+The whole map: pick tiles or drag a rectangle to say what goes on the page	맵 전체: 타일을 고르거나 직사각형을 드래그해 페이지에 들어갈 부분을 정하세요
+Look closer at the page (scroll to move about)	페이지 확대해서 보기(스크롤로 이동)
+Read the map again	맵 다시 읽기
+Read the map again for its plan (after editing it with the window open)	평면도를 위해 맵을 다시 읽습니다(창을 연 채로 맵을 편집한 뒤)
+Reading the map's roads, objects and houses…	맵의 도로, 오브젝트, 집을 읽는 중…
+Opening…	여는 중…
+The whole map goes on the page. Choose Tiles or Rectangle to pick a part of it.	맵 전체가 페이지에 들어갑니다. 일부만 고르려면 "타일"이나 "직사각형"을 선택하세요.
+Click tiles to add them to the plan or take them away.	타일을 클릭해 평면도에 넣거나 뺍니다.
+Drag a rectangle round what goes on the page.	페이지에 넣을 부분을 직사각형으로 드래그해 둘러싸세요.
+Click a tile to pick it or let it go	타일을 클릭해 선택하거나 해제
+Drag to draw the rectangle	드래그해서 직사각형 그리기
+The whole map	맵 전체
+Only the tiles you pick: click them on the Map area tab of the preview	고른 타일만: 미리보기의 "맵 영역" 탭에서 클릭하세요
+A rectangle you draw: drag it out on the Map area tab of the preview	직접 그리는 직사각형: 미리보기의 "맵 영역" 탭에서 드래그하세요
+Tiles picked:	선택한 타일:
+Drag a rectangle on the Map area tab	"맵 영역" 탭에서 직사각형을 드래그하세요
+Plan scale	평면도 축척
+How many times smaller the plan is than the map (1:1000: a metre is a millimetre on paper; 1:5000: a fifth of one)	평면도가 맵보다 몇 배 작은지(1:1000: 1미터가 종이 위에서 1밀리미터, 1:5000: 그 5분의 1)
+Map area	맵 영역
+Export UV layout	UV 레이아웃 내보내기
+UV layout written; part of the shape lies outside the picture (Fit once lays it on it once)	UV 레이아웃을 저장했습니다. 셰이프 일부가 그림 밖에 있습니다("한 번에 맞추기"로 그림 위에 한 번 맞춰 놓을 수 있습니다)
+UV layout written	UV 레이아웃을 저장했습니다
+Export UV grid	UV 격자 내보내기
+UV grid written	UV 격자를 저장했습니다
+UV grid	UV 격자
+No texture: the UV grid, whose named cells show how a texture would lie	텍스처 없음: 이름 붙은 칸으로 텍스처가 어떻게 놓일지 보여 주는 UV 격자
+The UV grid's picture, pixels a side: cells A1 to H8, A1 to P16 from 2048	UV 격자 그림의 한 변 픽셀 수: 칸은 A1~H8, 2048부터는 A1~P16
+UV layout	UV 레이아웃
+The size of the pictures exported, pixels a side	내보낼 그림의 한 변 픽셀 수
+Over the grid	격자 위에
+The layout drawn over the UV grid, else on a clear ground	레이아웃을 UV 격자 위에 그립니다. 끄면 투명한 바탕에 그립니다
+Export UV layout…	UV 레이아웃 내보내기…
+Export UV grid…	UV 격자 내보내기…
+The UV grid itself as a PNG picture	UV 격자 자체를 PNG 그림으로
+Choose the main texture first: a season's picture stands in for it	먼저 기본 텍스처를 선택하세요: 계절 그림이 그것을 대신합니다
+Choose the season's picture	계절 그림 선택
+Season's picture set	계절 그림을 설정했습니다
+Pick a road, two lines (kerbs, road edges) or the splines round an outline first	먼저 도로, 두 선(연석, 도로 가장자리) 또는 윤곽을 둘러싼 스플라인을 선택하세요
+That spline has no width to make a shape of	그 스플라인에는 셰이프를 만들 폭이 없습니다
+The picked splines do not make one outline: they have to join end to end (or pick two lines)	선택한 스플라인이 하나의 윤곽을 이루지 않습니다: 끝과 끝이 이어져야 합니다(또는 두 선을 선택하세요)
+Export to o3d	o3d로 내보내기
+Exported to o3d	o3d로 내보냈습니다
+Create shape from edges	엣지로 셰이프 만들기
+A shape between the picked roads and splines: one road, its whole width along it; two lines (kerbs, road edges), the space between them; splines joining round an outline, what they close	선택한 도로와 스플라인 사이의 셰이프: 도로 하나면 그 도로를 따라 전체 폭, 두 선(연석, 도로 가장자리)이면 그 사이 공간, 윤곽을 둘러 이어진 스플라인이면 그것이 닫는 영역
+Draw shape	셰이프 그리기
+Mesh resolution (m)	메시 해상도 (m)
+The shape's mesh as an .o3d, OMSI's own model format, its textures beside it	셰이프의 메시를 OMSI 고유 모델 형식인 .o3d로, 텍스처는 그 옆에
+Shape selection	셰이프 선택
+A click picks a vertex	클릭으로 정점 선택
+A click picks an edge (both its ends)	클릭으로 엣지 선택(양 끝)
+A click picks a face: its own texture and mapping are given to it with Assign or a texture of the strip	클릭으로 면 선택: "적용" 또는 스트립의 텍스처로 그 면만의 텍스처와 매핑을 줍니다
+Whole mesh	메시 전체
+A click picks every vertex: the whole mesh moves together	클릭으로 모든 정점 선택: 메시 전체가 함께 움직입니다
+The whole shape (pick faces for their own)	셰이프 전체 (면별로 지정하려면 면을 선택)
+faces picked	면 선택됨
+Give the picked faces this mapping and the texture picked in the strip below (or the main one)	선택한 면에 이 매핑과 아래 스트립에서 선택한 텍스처(또는 기본 텍스처)를 줍니다
+The picked faces back to the shape's own texture and mapping	선택한 면을 셰이프 자체의 텍스처와 매핑으로 되돌립니다
+Move the texture left by an eighth	텍스처를 왼쪽으로 1/8 이동
+Move the texture right by an eighth	텍스처를 오른쪽으로 1/8 이동
+Move the texture up by an eighth	텍스처를 위로 1/8 이동
+Move the texture down by an eighth	텍스처를 아래로 1/8 이동
+No presets	프리셋 없음
+Load preset	프리셋 불러오기
+Use this texture mapping	이 텍스처 매핑 사용
+Texture mapping presets kept under a name, for every map	이름으로 저장한 텍스처 매핑 프리셋, 모든 맵에서 사용
+Preset name	프리셋 이름
+The name to keep the mapping under	매핑을 저장할 이름
+Save preset	프리셋 저장
+Keep this texture mapping under that name (one of the same name is replaced)	이 텍스처 매핑을 그 이름으로 저장합니다(같은 이름은 대체됨)
+It gets wet and shines in the rain ([moisture] in the texture's .cfg)	비에 젖어 반짝입니다(텍스처 .cfg의 [moisture])
+Puddles stand on it in the rain ([puddles])	비가 오면 물웅덩이가 생깁니다([puddles])
+The game lays the texture by the world's place, as the ground's, not by the shape's own mapping ([terrainmapping])	게임이 텍스처를 셰이프 자체의 매핑이 아니라 지면처럼 세계 위치에 따라 입힙니다([terrainmapping])
+How the picture's transparency is drawn ([matl_alpha]): not at all, cut out where it is clear, or blended	그림의 투명도를 그리는 방식([matl_alpha]): 없음, 투명한 곳을 잘라냄, 또는 블렌드
+Surface mode	노면 모드
+What it is made of for the wheels: their grip and sound ([surface] in the texture's .cfg)	바퀴에 대한 재질: 접지력과 소리(텍스처 .cfg의 [surface])
+No texture: the shape shows its look (below). Change main texture, or add one to the strip	텍스처 없음: 셰이프가 자신의 모양(아래)으로 표시됩니다. 기본 텍스처를 변경하거나 스트립에 추가하세요
+Change main texture	기본 텍스처 변경
+Choose a picture or a texture for the whole shape (it is copied beside the object and added to the strip)	셰이프 전체에 쓸 그림이나 텍스처 선택(오브젝트 옆에 복사되고 스트립에 추가됨)
+Change winter texture	겨울 텍스처 변경
+The picture the texture shows in winter without snow (in the Winter folder beside it, as OMSI 2 looks for it)	눈이 없는 겨울에 텍스처가 보여 주는 그림(옆의 Winter 폴더, OMSI 2가 찾는 곳)
+Change snow texture	눈 텍스처 변경
+The picture the texture shows in winter under snow (the WinterSnow folder)	눈 덮인 겨울에 텍스처가 보여 주는 그림(WinterSnow 폴더)
+Change winter snowfall texture	강설 텍스처 변경
+The picture the texture shows while snow falls (the WinterSnowfall folder)	눈이 내리는 동안 텍스처가 보여 주는 그림(WinterSnowfall 폴더)
+PBR settings	PBR 설정
+openOMSI's PBR maps of the object's textures (normal, roughness and metal), made from the pictures	그림으로 만든 오브젝트 텍스처용 openOMSI PBR 맵(노멀, 거칠기, 금속)
+Without a texture	텍스처 없을 때
+rainbow	무지개
+Rainbow bands along U: where the shape narrows or stretches they squeeze or fan out, so the mapping shows at a glance	U 방향 무지개 띠: 셰이프가 좁아지거나 늘어나는 곳에서 띠가 조여지거나 퍼져 매핑이 한눈에 보입니다
+The shape's triangles drawn where they lie on the texture, as PNG or SVG: paint a texture over it in any image editor and add it back (Fit once first makes the shape cover the picture once)	셰이프의 삼각형을 텍스처 위 위치에 그린 PNG 또는 SVG: 아무 이미지 편집기에서 그 위에 텍스처를 그린 뒤 다시 추가하세요(먼저 "한 번에 맞추기"로 셰이프가 그림을 한 번 덮게 합니다)
+Fit shape	셰이프 맞추기
+Click: give it to the picked faces	클릭: 선택한 면에 적용
+Click: the whole shape wears it (the main texture)	클릭: 셰이프 전체에 사용(기본 텍스처)
+Add a picture or a texture to the shape's textures (it is copied beside the object); the picked faces get it	그림이나 텍스처를 셰이프의 텍스처에 추가(오브젝트 옆에 복사됨). 선택한 면이 그것을 받습니다
+Take the picked texture away: what wore it wears the main texture	선택한 텍스처 제거: 그것을 쓰던 곳은 기본 텍스처를 씁니다
+Give the junction a name first	먼저 교차로에 이름을 지정하세요
+T junction on a main road	간선도로의 T자 교차로
+The road running through goes first; the side road gives way	직진하는 도로가 먼저 가고, 샛길은 양보합니다
+Crossroads with traffic lights	신호등이 있는 사거리
+Turn lanes on every arm and lights in two stages, opposite arms together	모든 접속부에 회전 차선, 신호등은 2단계로 마주 보는 접속부가 함께
+not saved	저장 안 됨
+No junction saved yet	저장된 교차로가 아직 없습니다
+Open a junction saved before, to change it (every copy on the maps changes with it), or take one from the roads on the map	이전에 저장한 교차로를 열어 변경하거나(지도의 모든 사본이 함께 바뀝니다), 지도의 도로에서 가져오기
+Save the junction as one object of its own in the content folder (Ctrl+S): its surfaces, every lane's and footway's path, its lights and the points roads join it at. It shows in the objects' catalogue and is placed like any object, as many times as you like; saved again, every copy changes	교차로를 하나의 오브젝트로 콘텐츠 폴더에 저장 (Ctrl+S): 표면, 모든 차선과 보도의 경로, 신호등, 도로가 접속하는 지점. 오브젝트 카탈로그에 표시되며 다른 오브젝트처럼 원하는 만큼 배치할 수 있습니다. 다시 저장하면 모든 사본이 바뀝니다
+Save it under another name: a junction of its own	다른 이름으로 저장: 별도의 교차로
+Place on the map	지도에 배치
+Save it, then place copies with the Objects tool: each clicks onto the road ends near it, turned to meet them	저장한 뒤 '오브젝트' 도구로 사본을 배치: 각각 가까운 도로 끝에 방향을 맞춰 붙습니다
+Click on the map to place the junction: it clicks onto the road ends near it	지도를 클릭해 교차로를 배치: 가까운 도로 끝에 붙습니다
+Build into the roads	도로에 포함
+One junction made for one place: the roads there are cut back or carried on to it	한 곳 전용 교차로: 그곳의 도로가 잘리거나 교차로까지 연장됩니다
+Instead of a saved object: build this junction into the roads at one place on the map	저장된 오브젝트 대신: 지도의 한 곳에서 교차로를 도로에 포함
+Junction saved	교차로를 저장했습니다
+Save the junction	교차로 저장
+Its name (the object's file is named after it):	이름 (오브젝트 파일 이름이 됩니다):
+Letters, digits, spaces; it shows in the objects' catalogue	문자, 숫자, 공백. 오브젝트 카탈로그에 이 이름으로 표시됩니다
+A junction of this name is saved already: saving replaces it, and every copy of it on the maps	이 이름의 교차로가 이미 저장되어 있습니다: 저장하면 그 교차로와 지도의 모든 사본이 교체됩니다
+Save it under this name	이 이름으로 저장
+Do not save	저장 안 함
+Could not read the junction	교차로를 읽을 수 없습니다
+Change this junction (every copy)…	이 교차로 변경 (모든 사본)…
+Opens the saved junction in the junction editor: saved again, every copy of it on the maps changes	저장된 교차로를 교차로 편집기에서 엽니다: 다시 저장하면 지도의 모든 사본이 바뀝니다
+name it to save it	저장하려면 이름을 지정하세요
+The name it is saved under and shows by in the objects' catalogue	저장되는 이름이며 오브젝트 카탈로그에 표시됩니다
+Surfaces and kerbs	표면과 연석
+Roadway	차도
+The roadway's picture: any texture file (copied beside the junction when it is saved); none: the editor's junction asphalt	차도 텍스처: 임의의 파일 (저장 시 교차로 옆에 복사됩니다). 없음: 편집기의 교차로 아스팔트
+Kerbs lowered at crossings	횡단보도의 연석 낮춤
+Where a zebra crossing meets the footway the kerb comes down nearly to the road, with a ramp either side, for prams and wheelchairs	횡단보도가 보도와 만나는 곳에서는 연석이 도로 높이 가까이 내려가고 양쪽에 경사로가 생깁니다 (유모차와 휠체어용)
+Trams turn too	트램도 회전
+Tram tracks run from every arm with track into every other; off: only straight on	선로가 있는 각 접속부에서 다른 모든 접속부로 선로가 이어집니다. 끔: 직진만
+as given	기본값
+Back to the picture given	기본 텍스처로 되돌리기
+Who goes first	누가 먼저 가나
+Nobody	없음
+No signs or lights: ways that cross block each other, who comes first goes first	표지도 신호등도 없음: 교차하는 경로는 서로 막고, 먼저 온 쪽이 먼저 갑니다
+The arms ticked below are the main road: their traffic goes first, the others give way; turning across gives way to traffic straight on	아래에서 체크한 접속부가 주도로: 그 교통이 먼저 가고 나머지는 양보합니다. 맞은편을 가로질러 회전하는 차는 직진 차에 양보합니다
+A light for each arm's lanes in, green in the stages below; turning across gives way to traffic straight on. Signal heads placed near the junction take their light from it	각 접속부의 진입 차선마다 신호등, 아래 단계에서 녹색. 맞은편을 가로질러 회전하는 차는 직진 차에 양보합니다. 근처에 놓은 신호등 헤드는 여기서 신호를 받습니다
+Main road:	주도로:
+This arm is part of the main road	이 접속부는 주도로의 일부
+Tick the arms of the main road	주도로의 접속부를 체크하세요
+Stage	단계
+This arm's lanes in have green in this stage	이 접속부의 진입 차선은 이 단계에서 녹색
+How long its green lasts	녹색이 지속되는 시간
+Remove this stage	이 단계 제거
+Another stage at the end of the cycle	주기 끝에 단계 추가
+Opposite arms together	맞은편 함께
+Back to the program given: arms facing each other green together, every other arm alone	기본 프로그램으로 되돌리기: 마주 보는 접속부는 함께 녹색, 나머지는 하나씩
+How long the yellow shows after green	녹색 뒤 황색이 켜지는 시간
+Red all round	전방향 적색
+Between stages, red for everyone so the junction clears (its last second red and yellow for the next)	단계 사이에 모두 적색으로 두어 교차로를 비웁니다 (마지막 1초: 다음 방향의 적색과 황색)
+An arm has green in no stage: its traffic never goes	어떤 단계에서도 녹색이 없는 접속부가 있습니다: 그 교통은 가지 못합니다
+Climbs	경사
+How the arm climbs going out from the centre (− falls): arms at different heights. Its end, where the road joins, is that much higher	접속부가 중심에서 바깥으로 올라가는 정도 (−는 내려감): 높이가 다른 접속부. 도로가 접속하는 끝이 그만큼 높아집니다
+A lane for all traffic	모든 교통용 차선
+Buses	버스
+A bus lane: its surface red by the stop line	버스 차선: 정지선 근처를 빨갛게 칠함
+Bicycles	자전거
+A cycle lane: its surface green; no car's way runs along it (OMSI has no cyclists)	자전거 차선: 초록색으로 칠함. 차량 경로는 지나지 않음 (OMSI에는 자전거 타는 사람이 없습니다)
+How high the kerb round this corner stands over the road; 0: level	이 모서리 둘레의 연석이 도로 위로 솟은 높이. 0: 같은 높이
+A patch of another surface laid on the road: cobbles, a coloured box, a tram's track bed	도로 위에 까는 다른 표면 조각: 돌바닥, 색 구역, 트램 궤도 바닥
+Its top's picture: any texture file (copied beside the junction when it is saved); none: the footways'	윗면 텍스처: 임의의 파일 (저장 시 교차로 옆에 복사됩니다). 없음: 보도와 같음
+main road	주도로
+give way	양보
+never green	녹색 없음
+green in stage	녹색 단계
+Editing	편집
+Rotation fields, dragged	회전 칸 드래그
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	X, Y, Z 칸 위에서 마우스가 1픽셀 움직일 때마다 오브젝트의 회전이 몇 도 바뀌는지입니다. 직접 입력한 숫자는 항상 정확합니다.
+The default	기본값
+Edit in spline editor…	스플라인 편집기에서 편집…
+Open this spline's .sli in the spline editor	이 스플라인의 .sli를 스플라인 편집기에서 열기
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	새 스플라인으로 스플라인 편집기 열기: 단면을 그리고 텍스처와 차로를 주고 저장한 뒤 그것으로 건설
+Edit…	편집…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	이 도로 유형을 스플라인 편집기에서 열기: 면, 텍스처, 차로, 높이 (OMSI 2 설치의 스플라인은 콘텐츠 폴더에 저장됩니다)
+Draw roads of this type with the Roads tool	이 유형의 도로를 도로 도구로 그리기
+Pick a road type on the left, or start a new spline.	왼쪽에서 도로 유형을 고르거나 새 스플라인을 시작하세요.
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	이 도로 유형에 가장 먼저 제안되는 교차로 부품: 설치에 있는 것 또는 openMapper가 치수에 맞춰 만드는 것
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	끔: 이 유형의 도로는 교차로 없이 다른 도로 위를 지나갑니다 (다리, 고속도로)
+How large the kerb's curve is at this road type's junction corners	이 도로 유형의 교차로 모서리에서 연석 곡선의 크기
+Its junctions get traffic lights and their program when they are made	교차로를 만들 때 신호등과 그 프로그램을 받습니다
+Its junctions get a zebra crossing with its paths on each road coming in	교차로의 들어오는 각 도로에 경로가 있는 횡단보도를 받습니다
+Preview of the road type	도로 유형 미리 보기
+Pick a road type in the list below to see it here.	여기서 보려면 아래 목록에서 도로 유형을 고르세요.
+tracks	선로
+no lanes	차로 없음
+Could not read the spline's file	스플라인 파일을 읽을 수 없습니다
+Drag to turn the road round	끌어서 도로 돌리기
+Nothing drawn: a spline only the AI uses	보이는 것 없음: AI 전용 스플라인
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	그림이 있는 목록에서 콘텐츠의 스플라인 고르기 (또는 아무 곳의 .sli 파일)
+Search by name or folder	이름이나 폴더로 검색
+Letters of the spline's name or of its folder	스플라인 이름이나 폴더의 글자
+Clear the search	검색 지우기
+Every spline	모든 스플라인
+Which splines to list: roads, tracks, footpaths, fences or every one	표시할 스플라인: 도로, 선로, 보도, 울타리 또는 전부
+Mine	내 것
+Only the content folder's own splines: mods, imports and those made in the spline editor	콘텐츠 폴더 자체의 스플라인만: 모드, 가져온 것, 스플라인 편집기에서 만든 것
+Nothing found: try fewer letters, or every spline	찾지 못했습니다: 글자를 줄이거나 모든 스플라인을 시도하세요
+Open a spline	스플라인 열기
+Pick a spline on the left to see it here.	여기서 보려면 왼쪽에서 스플라인을 고르세요.
+Open the picked spline in the spline editor (a double click on it does the same)	고른 스플라인을 스플라인 편집기에서 열기 (두 번 클릭해도 같습니다)
+From a file…	파일에서…
+Choose a .sli file anywhere on the disk	디스크 아무 곳의 .sli 파일 고르기
+Close without opening anything	아무것도 열지 않고 닫기
+Click: show it · double-click: open it · right-click: more	클릭: 보기 · 두 번 클릭: 열기 · 오른쪽 클릭: 더 보기
+Starred splines are listed first	즐겨찾기 스플라인이 먼저 나열됩니다
+along	정방향
+against	역방향
+both ways	양방향
+More of the bar's buttons: the window is too narrow for them	바의 다른 버튼: 창이 너무 좁아 표시할 수 없습니다
+Customize the bar: add, remove and order its buttons (or right-click the bar)	바 사용자 지정: 버튼 추가, 제거, 순서 변경(또는 바를 오른쪽 클릭)
+(empty: add commands to it in Customize)	(비어 있음: 사용자 지정에서 명령을 추가하세요)
+Remove from the bar	바에서 제거
+Customize the bar…	바 사용자 지정…
+Names by the icons	아이콘 옆에 이름
+Reset the bar to default	바를 기본값으로 되돌리기
+Standard	표준
+Customize the top bar	상단 바 사용자 지정
+Commands	명령
+Adding to the group	그룹에 추가 중
+Adding to the bar, before its right end	바의 오른쪽 끝 앞에 추가 중
+Switches on and off: shown pressed while on	켜고 끔: 켜져 있는 동안 눌린 상태로 표시
+Already in the bar	이미 바에 있음
+Click + or double-click to add it	+를 클릭하거나 두 번 클릭하여 추가
+The bar	바
+Names by the icons (icon and text)	아이콘 옆에 이름(아이콘과 텍스트)
+Drag the handles to change the order; right-click a command to put it in a group	핸들을 끌어 순서를 바꾸고, 명령을 오른쪽 클릭하여 그룹에 넣습니다
+Separator	구분선
+A line between buttons	버튼 사이의 선
+A button that opens a menu of commands: choose it, then add commands to it	명령 메뉴를 여는 버튼: 선택한 뒤 명령을 추가하세요
+Right end	오른쪽 끝
+What comes after it stands at the bar's right end	그 뒤에 오는 것은 바의 오른쪽 끝에 놓입니다
+Reset to default	기본값으로 되돌리기
+The bar's buttons as openMapper first had them	openMapper에 처음 있던 바의 버튼
+Layout	레이아웃
+A new layout, starting from this one: switch between them by right-clicking the bar	이것을 바탕으로 한 새 레이아웃: 바를 오른쪽 클릭하여 전환합니다
+Delete this layout	이 레이아웃 삭제
+Right end: what follows stands at the bar's right end	오른쪽 끝: 다음 항목은 바의 오른쪽 끝에 놓입니다
+The bar is empty: add commands from the list on the left	바가 비어 있습니다: 왼쪽 목록에서 명령을 추가하세요
+Drag to move it	끌어서 이동
+no such command	해당 명령 없음
+Its name is shown by its icon: click for the icon only	이름이 아이콘 옆에 표시됨: 클릭하면 아이콘만 표시
+Show its name by its icon	아이콘 옆에 이름 표시
+No groups yet: add one below	아직 그룹이 없습니다: 아래에서 추가하세요
+Into the group	그룹으로
+The group's name, in its button's help	그룹 이름(버튼 도움말에 표시)
+Remove the group and its commands from the bar	그룹과 그 명령을 바에서 제거
+Commands chosen on the left go into this group: click to add to the bar instead	왼쪽에서 고른 명령이 이 그룹에 들어갑니다: 클릭하면 바에 추가
+Add the commands chosen on the left to this group	왼쪽에서 고른 명령을 이 그룹에 추가
+Add here	여기에 추가
+Remove from the group	그룹에서 제거
+Take it out of the group, onto the bar	그룹에서 꺼내 바로
+Empty: choose Add here, then commands on the left	비어 있음: '여기에 추가'를 누른 뒤 왼쪽 명령을 고르세요
+In the panels	패널 안
+Keyboard commands	키보드 명령
+Hide objects	오브젝트 숨기기
+Hide roads and splines	도로와 스플라인 숨기기
+Plant along a line	선을 따라 심기
+Avenue	가로수길
+Scrub on slopes	경사면 덤불
+Wood	숲
+Put the palette's items down	팔레트 항목 배치
+Take items away; what goes is chosen below	항목 제거. 무엇을 제거할지는 아래에서 선택
+Paint with the mouse held down; Shift+wheel: size	마우스를 누른 채 칠하기. Shift+휠: 크기
+Along a line	선을 따라
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	클릭으로 선을 그립니다(가로수길, 생울타리, 기둥 줄). Enter 또는 마지막 점을 클릭하면 선을 따라 항목을 배치합니다
+How far the items stand from one another: the less, the denser	항목 사이의 거리: 작을수록 빽빽합니다
+Falloff	감쇠
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	원의 바깥 부분(점선 고리가 시작 위치를 표시)은 더 듬성듬성 심고 더 천천히 지웁니다
+Flow	흐름
+How fast the brush fills or clears while held: at 100 % it clears at once	누르고 있는 동안 브러시가 채우거나 지우는 속도: 100 %이면 즉시 지웁니다
+None kept yet	아직 없음
+keeps the palette	팔레트 유지
+in the palette	개 팔레트 항목
+Brushes kept under a name: the palette and every setting	이름으로 저장한 브러시: 팔레트와 모든 설정
+Keep the brush as a preset…	브러시를 프리셋으로 저장…
+Throw a preset away	프리셋 삭제
+Name of the preset	프리셋 이름
+Keep (a preset of this name is replaced)	저장(같은 이름의 프리셋은 교체됨)
+Preset kept	프리셋 저장됨
+Only the palette	팔레트만
+Trees and the palette	나무와 팔레트
+Every object	모든 오브젝트
+Takes:	대상:
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	'모든 오브젝트'도 시작점, 다른 오브젝트가 붙어 있는 오브젝트, 교통 경로가 있는 오브젝트(정류장, 주차장)는 남깁니다
+How often it is picked against the others; 0: never	다른 항목에 비해 선택되는 빈도. 0: 선택 안 됨
+Along the line	선을 따라
+From the line	선에서 거리
+Rows this far from the line; 0: on the line itself	선에서 이 거리만큼 떨어진 줄. 0: 선 위
+Sideways	옆으로
+Each item shifted sideways at random up to this far	각 항목을 최대 이 거리까지 무작위로 옆으로 이동
+Rows on both sides	양쪽에 줄
+A row either side of the line (else only on its right)	선의 양쪽에 한 줄씩(아니면 오른쪽만)
+Turned along the line	선 방향으로 회전
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	각 항목이 선 방향을 향하고 왼쪽 줄은 반대 방향을 향합니다(R로 회전 추가). 아니면 아래 회전 설정을 따릅니다
+How items stand	항목 놓는 방식
+Turn ±	회전 ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	각 항목을 향한 방향에서 양쪽으로 최대 이 각도까지 무작위 회전(R로 회전). 180°: 아무 방향
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	각 항목의 크기는 이 범위에서 0.1 단위로 무작위: 각 크기는 오브젝트 파일의 크기 조정 사본입니다
+Lean	기울기
+Each item leant at random up to this far	각 항목을 최대 이 각도까지 무작위로 기울임
+Tilted with the slope	경사에 맞춰 기울이기
+Items lean as the ground under them does (else they stand upright: trees grow upright)	항목이 아래 지면처럼 기웁니다(아니면 똑바로 섭니다. 나무는 똑바로 자랍니다)
+Where items go	항목 위치
+Not on roads, nor within	도로 위와 주변 제외
+Keeps off roads, rails and paths, and this far round them	도로, 선로, 길과 그 주변 이 거리 안에는 놓지 않습니다
+Not in water	물속 제외
+Keeps off where a tile's water covers the ground	타일의 물이 지면을 덮는 곳에는 놓지 않습니다
+Not on objects, nor within	오브젝트 위와 주변 제외
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	다른 오브젝트(건물, 정류장, 울타리)의 바닥 영역과 그 주변 이 거리 안에는 놓지 않습니다
+Not where the ground is steeper than this; 90°: anywhere	지면이 이보다 가파른 곳은 제외. 90°: 어디든
+Only between heights	높이 범위 안만
+Only where the ground is between these heights (above the sea, as the map gives them)	지면이 이 높이 사이인 곳만(맵에 주어진 해발 높이)
+Only on these ground textures:	다음 지면 텍스처에만:
+None ticked: on any ground. A texture shows where it is painted over half	아무것도 체크하지 않으면 모든 지면. 텍스처는 절반 넘게 칠해진 곳으로 판정합니다
+The map has no ground textures	맵에 지면 텍스처가 없습니다
+not on this map (left out)	개는 이 맵에 없음(제외)
+Forget them	목록에서 지우기
+Objects turned into ground:	지면으로 바꾼 오브젝트:
+Turn into ground…	지면으로 바꾸기…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	선택한 것에 지형 도구의 '오브젝트를 지면으로'를 적용합니다. 지면이 그 윗면 모양을 따르고 그 아래가 칠해집니다
+Slope limit	경사 제한
+Stamp	스탬프
+Objects to ground	오브젝트를 지면으로
+Choose a picture for the stamp first	먼저 스탬프용 이미지를 고르세요
+Flatten to	평탄화 높이
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	먼저 오브젝트를 고르세요. 이 모드에서 클릭하거나(Shift: 추가) 선택 도구로 선택하세요
+Nothing to do: turn on shaping the ground or painting it	할 일이 없습니다. 지면 형태 만들기나 칠하기를 켜세요
+The picked objects have no top to take: no model, or no face that looks up	고른 오브젝트에 가져올 윗면이 없습니다. 모델이 없거나 위를 향한 면이 없습니다
+The objects are too large to turn into ground at once	오브젝트가 너무 커서 한 번에 지면으로 바꿀 수 없습니다
+The objects' top covers no ground	오브젝트의 윗면이 지면을 덮지 않습니다
+Hill	언덕
+Plateau	고원
+Crater	크레이터
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	브러시 폭의 둥근 언덕으로, 가운데가 가장 높습니다. 높이가 0보다 낮으면 움푹한 곳이 됩니다
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	브러시 절반에 걸친 평평한 윗면과 지면까지 완만하게 내려가는 가장자리: 경사지의 테라스나 평평한 마당. 윗면은 가운데 지면 높이에 스탬프 높이를 더한 값입니다
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	높이만큼 깊게 판 사발 모양과 그 둘레의 솟은 테두리(연못 자리, 채석장)
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	브러시 폭으로 지면에 찍는 회색 이미지: 흰색은 최대 높이, 검은색은 변화 없음. 각도로 회전합니다
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	브러시를 드래그하세요. 설정한 경사보다 가파른 지면이 그 경사까지 무너져, 푸석한 흙처럼 위는 낮아지고 아래는 메워집니다. 오래 누를수록 더 강해집니다
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	클릭하면 브러시 폭의 모양을 지면에 찍습니다: 언덕, 고원, 크레이터, 회색 이미지. 클릭 한 번이 실행 취소 한 번입니다
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	오브젝트를 지면으로 바꿉니다. 오브젝트를 클릭하거나(Shift: 추가) 선택 도구로 선택하세요. 지면이 그 윗면 모양을 따르고 그 아래가 지면 레이어로 칠해지며, 오브젝트는 제거할 수 있습니다
+Steepest slope	최대 경사
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	브러시 아래 지면이 유지할 수 있는 가장 가파른 경사입니다. 더 가파른 지면은 이 경사까지 무너집니다. 30°는 푸석한 흙, 45°는 단단한 지반, 15°는 완만한 둑
+Embankment sides	비탈면
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	켜짐: 노반은 가로로 평평하고, 비탈면이 설정한 경사로 내려가거나(성토) 올라가(절토) 얼마나 멀든 지면과 만날 때까지 이어집니다. 꺼짐: 브러시 가장자리에서 지면이 완만하게 원래대로 돌아갑니다
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	비탈면 경사: 33.7°는 도로 성토에 흔한 1 : 1.5, 26.6°는 1 : 2
+Pick a height	높이 가져오기
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	이것을 클릭한 뒤 뷰에서 지면을 클릭하세요. 평탄화가 그곳의 높이로 맞춥니다(Esc로 취소)
+Click the ground whose height to take	높이를 가져올 지면을 클릭하세요
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	스탬프가 가장 높은 곳에서 지면을 올리는 높이(0보다 낮으면 팝니다). 고원의 윗면은 가운데 지면보다 이만큼 높고, 크레이터는 이 깊이로 파입니다
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	회색 이미지(PNG, TIFF, BMP, JPEG): 흰색은 최대 높이, 검은색은 변화 없음. 16-bit 이미지가 가장 매끄러운 지면을 만듭니다
+The picture turned anticlockwise; the square it fills is drawn on the ground	이미지를 시계 반대 방향으로 돌린 각도. 이미지가 차지하는 정사각형이 지면에 그려집니다
+The line over the ground shows the shape the next click leaves.	지면 위의 선은 다음 클릭이 남길 모양을 보여 줍니다.
+A picture for the stamp	스탬프용 이미지
+Objects picked:	고른 오브젝트:
+Shape the ground	지면 형태 만들기
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	오브젝트 아래 지면이 그 윗면(위를 향한 면)의 높이를 따르고, 둘레는 원래 높이로 완만하게 돌아갑니다
+Height offset	높이 오프셋
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	윗면 높이에 더해집니다. 0보다 조금 낮으면 남겨 둔 오브젝트의 표면이 지면 위로 보입니다
+Blend width	전환 폭
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	오브젝트 가장자리에서 지면이 원래 높이로 완만하게 돌아가는 범위(0: 가장자리에 단차)
+Paint the ground	지면 칠하기
+The ground under the objects is painted with the ground layer chosen	오브젝트 아래 지면을 고른 지면 레이어로 칠합니다
+Material	머티리얼
+One of the map's ground layers (the Paint tool adds more)	맵의 지면 레이어 중 하나(칠하기 도구에서 더 추가)
+Paint edge	칠 가장자리
+How far out the paint fades round the objects' edge (0: a sharp edge)	오브젝트 가장자리 바깥으로 칠이 흐려지는 범위(0: 선명한 가장자리)
+Remove the objects afterwards	나중에 오브젝트 제거
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	켜짐: 지면이 오브젝트 모양을 따르면 오브젝트를 제거합니다. 꺼짐: 제자리에 남습니다(지면에 서 있는 것은 높이를 유지)
+Turn into ground	지면으로 바꾸기
+The picked objects become the ground, as set above. One undo step	고른 오브젝트가 위 설정대로 지면이 됩니다. 실행 취소 한 번
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	안쪽 줄에 비해 굴곡이 너무 급합니다. 더 크게 그리거나 줄 간격을 좁히세요
+Add the spline types of the set first (pick one in the catalogue, then Add)	먼저 세트의 스플라인 유형을 추가하세요(카탈로그에서 유형을 고른 뒤 추가)
+Splines laid side by side:	나란히 놓은 스플라인:
+The set leaves the map: add tiles there first	세트가 맵 밖으로 나갑니다. 먼저 그곳에 타일을 추가하세요
+Build splines side by side	스플라인 나란히 만들기
+Select the reference spline first, then the others	먼저 기준 스플라인을 선택한 뒤 나머지를 선택하세요
+Make parallel	평행하게 만들기
+No room between the reference and the farthest spline for those between	기준과 가장 먼 스플라인 사이에 그 사이 스플라인을 놓을 자리가 없습니다
+The reference spline is not selected	기준 스플라인이 선택되지 않았습니다
+Select the reference and at least one other road that is not linked to it	기준 도로와, 그것에 연결되지 않은 다른 도로를 하나 이상 선택하세요
+A selected spline lies on the reference: move it to one side first	선택한 스플라인이 기준 위에 놓여 있습니다. 먼저 한쪽으로 옮기세요
+A selected spline runs across the reference, not along it	선택한 스플라인이 기준을 따라가지 않고 가로지릅니다
+A bend of the reference is too tight for a spline that far on its inner side	기준의 굴곡이 너무 급해 안쪽으로 그만큼 떨어진 스플라인을 놓을 수 없습니다
+The spline would leave the map: add tiles there first	스플라인이 맵 밖으로 나갑니다. 먼저 그곳에 타일을 추가하세요
+A set needs two rows or more	세트에는 두 줄 이상이 필요합니다
+The rows alone are wider than that	줄만으로도 그보다 넓습니다
+Multi-Spline Tool	다중 스플라인 도구
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	여러 스플라인을 한 번에 나란히 그립니다(보도, 도로, 트램 선로, 보도). 스플라인 유형을 왼쪽에서 오른쪽 순으로 사이 간격과 함께 나열한 뒤, 세트가 시작하는 곳과 향하는 곳을 클릭하세요. 각 줄은 굴곡까지 그린 선과 정확히 평행하게, 같은 높이로 놓입니다. 도로의 열린 끝에 닿은 끝은 그 도로에 연결됩니다. 실행 취소 한 번으로 세트 전체가 사라집니다
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	세트가 시작하는 곳과 향하는 곳을 클릭하세요. 도로의 열린 끝에서 시작하면 그 도로를 이어 갑니다. Shift: 직진. 오른쪽 클릭 또는 Esc로 멈춤
+Sets kept by name	이름으로 저장한 세트
+No sets kept yet	저장한 세트가 아직 없습니다
+Kept sets…	저장한 세트…
+Put a set kept before in place of the one shown	표시된 세트 대신 전에 저장한 세트를 불러옵니다
+The name the set is kept under	세트를 저장할 이름
+Keep this set under the name (one of that name is replaced)	이 세트를 이 이름으로 저장(같은 이름의 세트는 대체됩니다)
+Forget the set of this name	이 이름으로 저장한 세트 삭제
+No content folder	콘텐츠 폴더 없음
+Set kept:	세트 저장됨:
+Set forgotten:	세트 삭제됨:
+The sets could not be written:	세트를 기록하지 못했습니다:
+Splines from left to right across the way you draw:	그리는 방향을 가로질러 왼쪽에서 오른쪽 순의 스플라인:
+Free space between this row's edge and the edge of the row before it	이 줄의 가장자리와 앞 줄의 가장자리 사이 빈 공간
+Distance from the centre line of the row before it to this one's	앞 줄의 중심선에서 이 줄의 중심선까지의 거리
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	좌우 반전: 왼쪽과 오른쪽을 바꿉니다(보도의 연석이 도로를 향하게)
+Runs against the way you draw (the other carriageway, the other track)	그리는 방향과 반대로 진행합니다(반대 차로, 다른 쪽 선로)
+One place to the left	왼쪽으로 한 칸
+One place to the right	오른쪽으로 한 칸
+Make it the type chosen in the catalogue	카탈로그에서 고른 유형으로 바꾸기
+Take this row out of the set	이 줄을 세트에서 빼기
+Add the chosen type	고른 유형 추가
+Add the spline type chosen in the catalogue as a new row on the right of the set	카탈로그에서 고른 스플라인 유형을 세트 오른쪽에 새 줄로 추가합니다
+Pick a spline type in the catalogue first	먼저 카탈로그에서 스플라인 유형을 고르세요
+Each gap is the free space from one row's edge to the next one's	각 간격은 한 줄의 가장자리에서 다음 줄의 가장자리까지의 빈 공간입니다
+Each gap is the distance from one row's centre line to the next one's	각 간격은 한 줄의 중심선에서 다음 줄의 중심선까지의 거리입니다
+Line drawn	그리는 선
+middle of the set	세트 가운데
+row	줄
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	마우스로 그리는 선: 세트 전체의 가운데 또는 한 줄의 중심선
+Same gap for all	모두 같은 간격
+The gap to give every row	모든 줄에 적용할 간격
+Give every row this gap	모든 줄에 이 간격 적용
+Total width	전체 폭
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	세트 전체의 폭: 바깥 가장자리에서 바깥 가장자리까지(가장자리 사이로 간격을 잴 때) 또는 첫 중심선에서 마지막 중심선까지
+Make the gaps equal so the set is this wide	세트가 이 폭이 되도록 간격을 고르게 맞추기
+Width of the set:	세트 폭:
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	선택한 다른 도로와 스플라인을 처음 선택한 것(기준)과 나란히 달리는 구간에서 기준과 정확히 평행하게 다시 놓습니다. 손으로 그린 보도, 선로, 차로가 가지런해집니다. 각각 유형, 방향, 연결은 그대로 유지합니다
+none (select a spline first)	없음(먼저 스플라인 선택)
+Reference:	기준:
+The spline selected first stays as it is; the others line up with it	처음 선택한 스플라인은 그대로 두고, 나머지를 그에 맞춰 정렬합니다
+Keep distances	거리 유지
+Each stays about as far from the reference as it is now, made exactly parallel	각각 기준에서 지금과 거의 같은 거리를 유지하며 정확히 평행해집니다
+At steps	일정 간격
+On each side, one after another at the gap given from the reference and from each other	각 쪽에서 기준과 서로 사이에 지정한 간격을 두고 차례로 놓습니다
+Equal gaps	균등 간격
+The farthest on each side stays where it is; those between are spread at equal gaps	각 쪽에서 가장 먼 것은 그대로 두고, 그 사이의 것들을 같은 간격으로 배치합니다
+The gap from the reference to the first on each side, and between the next ones	기준에서 각 쪽 첫 번째까지의 간격, 그리고 그다음 것들 사이의 간격
+Gaps are the free space between the splines' edges	간격은 스플라인 가장자리 사이의 빈 공간입니다
+Gaps are the distances between the splines' centre lines	간격은 스플라인 중심선 사이의 거리입니다
+Take the reference's heights	기준의 높이 따르기
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	각각 옆에 있는 기준의 높이에 놓이며 기준의 가로 경사를 이어받습니다. 끄면 기준보다 높거나 낮은 정도를 그대로 유지합니다
+Show where they go	놓일 자리 보기
+Draw the splines as they would be, in blue, before you make them so	적용하기 전에 스플라인이 놓일 모습을 파란색으로 그립니다
+To line up:	정렬할 대상:
+How far each will lie right of the reference (negative: left), the way the reference runs	각각이 기준의 오른쪽에 놓일 거리(음수: 왼쪽), 기준의 진행 방향 기준
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	선택한 다른 스플라인을 표시된 대로 기준 옆에 다시 놓습니다. 실행 취소 한 번으로 되돌아갑니다
+Made parallel:	평행하게 만듦:
+Gaps measured	간격 측정
+edge to edge	가장자리에서 가장자리
+centre to centre	중심선에서 중심선
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG 크기: 1×는 화면에서 보이는 페이지 그대로, 2×는 큰 화면이나 고해상도 화면에서 선명하게, 3× 이상은 인쇄용입니다. 픽셀 크기는 아래에 표시됩니다
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	자동 정렬이 객체를 도로 쪽으로 끌어당기는 거리 (객체 자체 깊이를 넘어선 거리; 정류장, 주차장, 교차로 조각은 그 절반 이내)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	페이지를 더 가까이 보기 (페이지 위에서 Ctrl + 휠로도 가능; 스크롤로 이동)
+Own:	직접 입력:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	각도 간격: 방향이 맞춰지는 각도와 R로 회전하는 양 (하나를 고르거나 목록 아래에 직접 입력)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	격자 간격: 객체와 점이 맞춰지는 자리 사이의 거리 (하나를 고르거나 목록 아래에 직접 입력)
+Type any value (or drag)	아무 값이나 입력 (또는 드래그)
+Priority road	우선 도로
+Give way	양보
+No sign	표지 없음
+Overtaking ban	앞지르기 금지
+This road has no lanes for cars	이 도로에는 자동차 차선이 없습니다
+The road has that already	도로에 이미 있습니다
+Road pieces changed:	바뀐 도로 구간:
+The arm has that sign already	이 진입로에는 이미 그 표지가 있습니다
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	openMapper가 만든 교차로로 들어가는 곳에서 도로를 클릭하거나 표지를 끌어다 놓으세요
+Traffic rules	교통 규칙
+No overtaking	앞지르기 금지
+Right of way	통행 우선권
+Overtaking	앞지르기
+Its traffic straight on and round the kerb goes first	직진과 연석 쪽 회전이 먼저 갑니다
+Its traffic waits for the others	다른 차를 기다립니다
+No rule: who comes first goes first	규칙 없음: 먼저 온 차가 먼저 갑니다
+As the junction's main road gives it: the road through goes first, the others give way	교차로의 주도로가 정한 대로: 관통하는 도로가 먼저 가고 나머지는 양보합니다
+Junctions made before have no right of way written until they are made again	전에 만든 교차로는 다시 만들 때까지 통행 우선권이 기록되지 않습니다
+A click bans overtaking on the road's lanes for cars	클릭하면 도로의 자동차 차선에서 앞지르기를 금지합니다
+Eraser: a click takes the rule away	지우개: 클릭하면 규칙을 없앱니다
+The whole road (or Shift + click, double-click)	도로 전체 (또는 Shift + 클릭, 더블클릭)
+Lanes coloured by	차선 색 기준
+Traffic density	교통 밀도
+whole road	도로 전체
+No trucks	트럭 금지
+Traffic rules of a road type	도로 유형의 교통 규칙
+Traffic rules for it	이 도로의 교통 규칙
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	교통 규칙은 콘텐츠 폴더의 도로 유형(여기서 만들었거나 스플라인 편집기로 그곳에 저장한 것)에 줄 수 있습니다. 설치본 유형의 도로는 각 도로에 설정된 규칙을 유지합니다.
+Every lane	모든 차로
+Not set	설정 안 함
+As every lane	모든 차로와 같게
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	지금부터 건설하는 이 유형의 도로(그리기, 복사, 자르기, 가져오기)에 각 차로의 경로 번호별로 붙습니다. 반전된 도로도 같은 차로에 붙습니다. 도로에 이미 있는 규칙(직접 설정했거나 잘라낸 원래 도로에서 이어받은 것)은 그대로 남습니다.
+Apply to all roads of this type	이 유형의 모든 도로에 적용
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	이 규칙을 지도에 있는 이 유형의 모든 도로에 한 단계로 붙입니다: 같은 종류의 기존 규칙을 대신합니다
+Traffic rules set on road pieces:	교통 규칙을 설정한 도로 조각:
+Lanes through the junction	교차로를 지나는 차선
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	들어오는 차선(점)을 클릭한 다음 나가는 차선(고리)을 클릭하면 둘을 잇거나 그 사이의 경로를 없앱니다. 들어오는 차선에는 그에 맞는 화살표가 칠해집니다.
+Automatic: each lane leads on as the junction matches them	자동: 각 차선은 교차로가 짝지은 대로 이어집니다
+Lanes coming in that lead nowhere:	아무 데도 이어지지 않는 들어오는 차선:
+Reset to automatic	자동으로 되돌리기
+Junction lanes leading nowhere	아무 데도 이어지지 않는 교차로 차선
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper 교차로를 지나는 차선을 직접 골랐는데, 들어오는 차선 하나가 어떤 나가는 차선으로도 이어지지 않습니다. 그 차선의 차량은 교차로에서 멈춰 섭니다. 교차로를 선택하고 「교차로를 지나는 차선」에서 그 차선을 나가는 차선에 잇거나, 자동으로 되돌리세요.
+lane from the right	오른쪽부터 차선
+no lane beside it: the car stays put	옆에 차선 없음: 차가 그대로 서 있습니다
+in the lane	차선 위
+on the wrong side of the lane	차선의 반대쪽
+from the lane	차선에서
+facing against the traffic	교통 흐름과 반대 방향
+to the lane	차선 기준
+at a lane's end	차선 끝
+beside a lane closed to cars	차량 통행이 막힌 차선 옆
+car park	주차 공간
+row of car parks	주차 공간 줄
+car parks stay empty	주차 공간이 비어 있음
+not installed, in	설치되지 않음, 위치:
+Car parks openOMSI's cars cannot use	openOMSI 차량이 쓰지 못하는 주차 공간
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	openOMSI 차량은 공간이 가장 가까운 차선의 오른쪽 1.2~4.2 m(좌측 통행에서는 왼쪽)에 있고, 차선이 가는 방향을 향하며(12° 이내), 차선 시작에서 8 m 이상 뒤, 끝에서 4 m 이상 앞에 있고, 차선이 차량에 열려 있을 때만 그 공간에 주차하고 다시 나옵니다. 도로 조각마다 별도의 차선이므로 두 조각의 이음매 옆 공간은 차선 끝에 있습니다: 몇 미터 옮기세요. 차선 위의 차는 교통을 막습니다. 옆에 차선이 없는 공간은 차를 영원히 그대로 두는데, 길에서 떨어진 주차장이라면 괜찮습니다. "수정"은 공간을 교통 방향으로 돌리거나 연석으로 옮깁니다.
+Parking lists	주차 목록
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	주차 공간은 지도의 주차 목록(parklist_p.txt, 또는 첫 문자열이 n인 주차 공간은 parklist_p_n.txt)에서 차를 가져옵니다. 목록이 없거나 비어 있으면 주차 공간은 비어 있습니다. 목록에 있지만 설치되지 않은 차는 빠집니다. 목록은 지도 > 트래픽 및 AI에서 편집하거나, "수정"으로 OMSI 2 기본 지도의 목록(설치된 차량)을 복사합니다.
+Parking list from OMSI 2's maps	OMSI 2 지도의 주차 목록
+Contour lines	등고선
+Show contour lines	등고선 표시
+Spacing by the zoom	확대에 따른 간격
+Colour by height	높이별 색
+ground	지면
+Contour lines over the terrain (right-click: spacing)	지형 위 등고선 (오른쪽 클릭: 간격)
+thick every	굵은 선 간격
+turning off	분기 방향
+straight on	직진
+switch	분기기
+New signal route	새 신호 경로
+Pick it in the view	보기에서 선택
+Ends at	끝
+the next signal	다음 신호
+the signal	신호
+the track piece	선로 구간
+Overlap	과주 여유
+Track pieces past the target signal the route keeps clear too	목표 신호 너머에서도 경로가 비워 두는 선로 구간
+Ways over the rails (the one chosen in orange):	레일 위 경로 (선택한 것은 주황색):
+There may be more ways: pick a track piece to end at for another one.	경로가 더 있을 수 있습니다: 다른 경로를 보려면 끝낼 선로 구간을 고르세요.
+No rail runs beside the signal (within 6 m) in the way it faces.	신호 옆(6 m 이내)에 신호가 향한 방향으로 가는 레일이 없습니다.
+The target has no rail beside it.	목표 옆에 레일이 없습니다.
+No way within 5 km.	5 km 안에 경로가 없습니다.
+No rail leads there from the signal in the way it faces.	신호가 향한 방향에서 그곳으로 가는 레일이 없습니다.
+Pick the signal in the view.	보기에서 신호를 선택하세요.
+Create route	경로 만들기
+No track there: click on a rail	그곳에 선로가 없습니다: 레일을 클릭하세요
+Not a signal: click on one	신호가 아닙니다: 신호를 클릭하세요
+signal	신호
+New route from a signal…	신호에서 새 경로…
+Pick the signal, and the rails are searched from it for the ways to the next signal	신호를 고르면 거기서부터 레일을 따라 다음 신호까지의 경로를 찾습니다
+Make the junctions of a road type again	도로 유형의 교차로 다시 만들기
+Rows of objects of a road type	도로 유형의 오브젝트 줄
+its rows of objects changed: lay them on all roads of this type in the Road types window	오브젝트 줄이 바뀌었습니다: 도로 유형 창에서 이 유형의 모든 도로에 놓으세요
+no car park object in the catalogue for its parking lanes	주차 차로에 쓸 주차장 오브젝트가 카탈로그에 없습니다
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	예전 모양으로 만든 지도의 교차로 (도로 유형: 이 유형의 교차로 다시 만들기):
+Bike lane	자전거 차로
+Parking lane	주차 차로
+Tram track	트램 궤도
+Asphalt grey	아스팔트 회색
+No line	선 없음
+Solid line	실선
+Lanes of a kind	특수 차로
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	고유한 색, 25 m마다 그린 자전거, 차도 쪽의 굵은 선. 경로 없음: 자동차가 들어가지 않습니다 (OMSI에는 자전거가 없음).
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	차도의 아스팔트와 가는 선, 경로 없음. 주차된 차는 도로 유형이 도로를 지을 때 그 옆에 놓는 주차장 줄입니다: 스플라인을 콘텐츠 폴더에 저장하면 도로 유형 창이 그 줄을 보관합니다.
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	아스팔트에 묻힌 홈 레일과 레일 경로. 자동차 차로 위에서는 둘이 함께 쓰고 각자 경로가 있습니다. 전용 차로에서는 자동차도 다닐 수 있습니다.
+Car lane	자동차 차로
+A lane of its own	전용 차로
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	궤도를 자동차 차로에 놓거나 (자동차와 트램이 함께 씀) 전용 차로를 넣기
+Goes in at	넣을 위치
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	가로로 넣을 위치, 스플라인 선에서 오른쪽으로 미터: 그 너머는 폭만큼 바깥으로 밀립니다
+The lane lies right of that place	차로가 그 위치의 오른쪽에 놓임
+The lane lies left of that place	차로가 그 위치의 왼쪽에 놓임
+Roadway's edge	차도 가장자리
+The edge of the roadway on that side, where its kerb starts	그쪽 차도의 가장자리, 연석이 시작되는 곳
+Selected corner	선택한 꼭짓점
+Where the selected corner stands across	선택한 꼭짓점이 가로로 서 있는 곳
+Way	방향
+A bike painted on it	그린 자전거
+Cars drive on it too	자동차도 다님
+A car path along the track as well, the way the trams run	궤도를 따라 트램과 같은 방향으로 자동차 경로도
+Put it in	넣기
+Put the lane into the cross-section (Ctrl+Z takes it back)	차로를 횡단면에 넣기 (Ctrl+Z로 되돌림)
+The spline's line	스플라인 선
+Left edge	왼쪽 가장자리
+Right edge	오른쪽 가장자리
+Lane	차로
+From there, to the right of the road type's way; negative: left	거기서 도로 유형 방향의 오른쪽으로; 음수: 왼쪽
+Free at each end	양 끝의 여유
+Kept free at the start and the end of each road	각 도로의 시작과 끝에 비워 둠
+Objects along its roads	도로를 따라 놓는 오브젝트
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	오브젝트 줄은 콘텐츠 폴더의 도로 유형에 줄 수 있습니다 (여기서 만들었거나 스플라인 편집기로 그곳에 저장한 것).
+car parks of a parking lane	주차 차로의 주차장
+Use the object chosen in the catalogue for this row	이 줄에 카탈로그에서 고른 오브젝트 쓰기
+Take the row away (laying the rows on all roads again takes it off them)	줄 삭제 (모든 도로에 줄을 다시 놓으면 거기서 빠짐)
+Across the road type:	도로 유형 가로 방향:
+Add a row of	줄 추가:
+A row of the object chosen in the catalogue, beside the right edge of the road type	카탈로그에서 고른 오브젝트의 줄, 도로 유형의 오른쪽 가장자리 옆
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	줄을 추가하려면 오브젝트 도구의 카탈로그에서 오브젝트(나무, 가로등, 볼라드)를 고르세요.
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	지금부터 지을 이 유형의 도로를 따라 유형에 있는 대로 각 쪽에 놓입니다: 뒤집힌 도로에는 반대쪽에 놓입니다. 이 유형의 모든 도로에 놓으면 유형이 전에 놓은 줄은 바뀌고 손으로 놓은 줄은 남습니다.
+Lay on all roads of this type	이 유형의 모든 도로에 놓기
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	이 줄들을 지도의 이 유형 모든 도로를 따라 한 번에 놓기: 거기 있는 이 유형의 줄 대신
+Rebuild junctions of this type	이 유형의 교차로 다시 만들기
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	도로 유형을 바꾼 뒤 (폭, 차로, 연석): 그 도로가 들어가는 openMapper 교차로를 지금의 유형에 맞게 한 번에 다시 만들기
+No junction of openMapper's has a road of this type	이 유형의 도로가 들어가는 openMapper 교차로가 없습니다
+Traffic light conflicts	신호 충돌
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	교차로의 신호 프로그램이 서로 교차하는 흐름을 동시에 보내거나, 한 흐름의 녹색과 그것을 가로지르는 흐름의 녹색 사이에 시간을 너무 적게 두거나, 어떤 흐름을 한 번도 보내지 않습니다. 교차로를 선택해 신호 계획을 보거나 교차로 편집기에서 여세요. 타임라인에 위치가 표시됩니다.
+The crossing's plate needs a content folder to be written into	횡단보도 판을 기록할 콘텐츠 폴더가 필요합니다
+A crossing goes into a road, not a track or a path	횡단보도는 도로에 놓습니다. 선로나 오솔길에는 놓을 수 없습니다
+Insert crossing	횡단보도 삽입
+Crossing put in: cars give way to people on it	횡단보도를 넣었습니다: 차는 그 위의 사람에게 양보합니다
+There is no room for a crossing here: too near the road's end or a junction	여기에는 횡단보도를 놓을 자리가 없습니다: 도로 끝이나 교차로에 너무 가깝습니다
+{a} and {b} go at the same time, {s} s a cycle	{a}와 {b}가 동시에 진행합니다, 주기마다 {s}초
+{a} and {b} cross on one light	{a}와 {b}가 한 신호에서 교차합니다
+Only {s} s from {a} to {b} (at least {n} s)	{a}에서 {b}까지 {s}초뿐입니다 (최소 {n}초)
+{a} is never green	{a}는 녹색이 되지 않습니다
+Two phases	2현시
+Two phases and a turning phase	2현시와 회전 현시
+Three phases (T junction)	3현시 (T자 교차로)
+Crossing on request	요청식 횡단보도
+Walk across road {}	도로 {} 횡단 보행자
+Main road, turning	간선도로, 회전
+Side roads	부도로
+Pedestrians	보행자
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	체크한 뒤 도로를 누르면 같은 도로의 짧은 구간이 그곳에 들어갑니다. 얼룩말 줄무늬, 낮춘 연석, 양쪽 보도에 이어지는 가로지르는 길이 있습니다. 차는 그 위의 사람에게 양보합니다. 실행 취소 한 번이면 없어지고, 속성에서 신호를 달거나 다시 뺄 수 있습니다
+With lights on request	요청식 신호 포함
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	횡단보도에서 기다리는 사람이 요청할 때까지 차량에 녹색을 유지하는 신호. 차량용과 양쪽 연석의 보행자용 신호등 포함
+Signal plan	신호 계획
+proposed	제안
+Green, stage	녹색, 현시
+All red	전체 적색
+Remove the plan	계획 제거
+Take the crossing out	횡단보도 빼기
+The piece goes and the road is joined across the gap again	구간이 없어지고 도로가 틈을 건너 다시 이어집니다
+They cross	교차함
+They merge	합류함
+The turn gives way	회전 차량이 양보
+No conflicts: no two crossing streams are green at once	충돌 없음: 교차하는 두 흐름이 동시에 녹색이 되지 않습니다
+Conflicts	충돌
+A road with tracks gets no turning lane or island here	궤도가 있는 도로에는 여기서 회전 차로나 교통섬을 만들지 않습니다
+Only a road with traffic both ways gets a turning lane	회전 차로는 양방향 통행 도로에만 만들어집니다
+The road's lanes each way do not lie side by side	도로의 양방향 차선이 나란히 있지 않습니다
+This road has no raised median to end as an island	이 도로에는 교통섬으로 끝낼 높은 중앙분리대가 없습니다
+The road is too short before the junction for the turning lane	교차로 앞 도로가 회전 차로에 비해 너무 짧습니다
+Right-turn lanes	우회전 차로
+Left-turn lanes	좌회전 차로
+How long the road takes to widen for the lane	차로를 위해 도로가 넓어지는 구간의 길이
+Storage	대기 구간
+How long the lane runs at its full width, for the cars waiting to turn	회전을 기다리는 차를 위해 차로가 전체 폭으로 이어지는 길이
+Usual lengths	보통 길이
+Median ends as an island	중앙분리대를 교통섬으로 끝냄
+The median stops short of the junction with a rounded, kerbed nose	중앙분리대가 교차로 앞에서 연석이 둘린 둥근 끝으로 멈춥니다
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	도로가 테이퍼와 대기 구간만큼 짧아지고 그 자리를 교차로가 차지합니다. 더 넓어지고 차로가 표시되며, 화살표는 교차로를 지나는 차선에 맞춰집니다
+Tool: Traffic rules	도구: 교통 규칙
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	왼쪽에서 표지판을 고른 뒤 도로나 교차로 접속부를 클릭하거나 표지판을 그 위로 끌어다 놓으세요. Shift+클릭하면 도로 전체에 설정됩니다
+km/h	km/h
+Density	밀도
+End of the speed limit	속도 제한 해제
+End of the overtaking ban	앞지르기 금지 해제
+Density as the map's own	맵 기본 밀도
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI는 도로의 차량 차선에서 이보다 빨리 달리지 않습니다. 플레이어의 버스에 제한이 표시됩니다
+The AI does not overtake on the road's lanes for cars	AI는 도로의 차량 차선에서 앞지르지 않습니다
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	차선이 받는 AI 교통량(맵 기본값의 배수): 0 없음, 2 두 배
+A click takes the rule off the road	클릭하면 도로에서 규칙이 제거됩니다
+Speed	속도
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	도로를 클릭해 차량 차선에 제한을 설정하거나 표지판을 그 위로 끌어다 놓으세요
+Click a road to set how much AI traffic its lanes get	도로를 클릭해 그 차선이 받는 AI 교통량을 설정하세요
+Main	우선
+Auto	자동
+Ban	금지
+Own speed	사용자 속도
+ km/h	 km/h
+Own factor	사용자 계수
+Put on	적용 범위
+This piece	이 구간
+Only the road piece clicked (between two of its points)	클릭한 도로 구간만(두 점 사이)
+Every piece of the road of that type, up to its junctions	그 유형 도로의 모든 구간, 교차로까지
+Shift+click or a double-click: the whole road	Shift+클릭 또는 더블 클릭: 도로 전체
+In the view	뷰에 표시
+speed	속도
+density	밀도
+Signs on the lanes: speed limits and bans	차선 위 표지판: 속도 제한과 금지
+Beside the cursor: the rules of the road under it	커서 옆: 그 아래 도로의 규칙
+Rules by lane	차선별 규칙
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	선택 도구로 도로를 선택하면(Shift+클릭으로 추가) 그 한 차선에 규칙을 설정하거나, 차선의 규칙을 다른 차선에 복사하거나, 프리셋으로 저장할 수 있습니다
+More for traffic	교통 추가 기능
+Rules of road types…	도로 유형 규칙…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	도로 유형에 저장되는 속도 제한, 밀도, 버스 차선(그 유형의 모든 도로에 적용)
+Traffic lights and their phases…	신호등과 현시…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	교차로 편집기: 어느 방향이 언제 가는지, 계획의 충돌, 보행자 신호등
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	교차로를 가로지르는 차선 연결, 회전 차선, 맞춤 제작한 교차로 표지판과 신호등
+The map's vehicles and how many of them drive, by the hour	맵의 차량과 시간대별 운행 대수
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	그 밖에: 어디로도 이어지지 않는 차선, 충돌하는 신호, 게임이 쓸 수 없는 주차장
+no speed limit	속도 제한 없음
+no overtaking	앞지르기 금지
+priority	우선순위
+trucks	트럭
+buses only	버스 전용
+no cars	승용차 없음
+now	현재
+set by hand	수동 설정
+from the main road	주도로 기준
+No lanes for cars	차량용 차선 없음
+Click	클릭
+Quick actions	빠른 작업
+Ticked: on the top bar	체크됨: 상단 바에 표시
+Close this crossing	이 교차로 닫기
+Save and close it	저장하고 닫기
+Close it without saving	저장하지 않고 닫기
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	이 오브젝트 편집을 끝내고 맵의 교차로 목록으로 돌아가기 (변경 사항이 있으면 먼저 물어봄)
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	이 맵의 차고지 파일은 맵 폴더가 아니라 게임이 마찬가지로 찾는 곳, 버스 폴더나 콘텐츠의 HOFs에 있습니다:
+Copy into the map to edit	편집하도록 맵에 복사
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	맵을 저장할 때 사본이 맵 폴더(와 콘텐츠의 HOFs)에 들어갑니다. 버스 자체 파일은 건드리지 않습니다
+Signs of the roads' rules, a row on each piece	도로 규칙 표지, 구간마다 한 줄
+Crossing editor: traffic lights…	교차로 편집기: 신호등…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	교차로 신호의 현시는 교차로 편집기의 신호등 페이지에서 편집합니다: 어느 방향이 언제 가는지, 계획의 충돌, 보행자 신호. 먼저 교차로를 선택하거나 거기 목록에서 고르세요
+no arm of a junction made by openMapper here	여기에는 openMapper가 만든 교차로 진입로가 없습니다
+The arm under the cursor:	커서 아래 진입로:
+automatic, from the main road	자동, 주도로에 따름
+Point at a junction's arm: the tile of what it has now gets a tick	교차로 진입로를 가리키면 지금 설정된 타일에 체크가 표시됩니다
+Reload automatically	자동 다시 불러오기
+Keys of other programs	다른 프로그램의 단축키
+On the map	맵에 있는 것
+Or choose what to do next:	또는 다음에 할 일을 고르세요:
+Draw roads, tracks and paths	도로, 선로, 길 그리기
+Place buildings, trees, signs and other objects	건물, 나무, 표지판 등 오브젝트 배치
+Bus stops, start points, car parks and AI paths	정류장, 시작 지점, 주차장, AI 경로
+Right of way, speed limits and other rules of the roads	우선권, 속도 제한 등 도로 규칙
+Raise, lower and smooth the ground	지면 올리기, 내리기, 다듬기
+Paint the ground with textures	지면에 텍스처 칠하기
+Grow the map; water and imagery of a tile	맵 확장, 타일의 물과 항공 사진
+Automation	자동화
+What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	만드는 동안 openMapper가 스스로 하는 일. 지금부터 만드는 것에만 적용되며 이미 있는 것은 바뀌지 않습니다
+Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	자동화: 만드는 동안 openMapper가 스스로 하는 일 (교차로, 폭 전환, 분기기, 지형 따르기, 오브젝트 정렬)
+A global.cfg from anywhere on the disk	디스크 어디에 있든 global.cfg
+First steps	첫걸음
+Make a new map or open one	새 맵을 만들거나 엽니다
+Draw the streets with Roads	도로 도구로 거리를 그립니다
+Place buildings and trees with Objects	오브젝트 도구로 건물과 나무를 놓습니다
+Add a start point and bus stops with Game logic	게임 로직으로 시작 지점과 정류장을 추가합니다
+Drive it in openOMSI with Test drive	시험 주행으로 openOMSI에서 달려 봅니다
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	만드는 것이 지면을 따라갑니다. 도로, 경로, 선로가 지면 높이를 따릅니다(끄면 시작 높이로 평평하게 진행)
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	정점 스냅: 선택한 스플라인의 소스 정점을 클릭합니다 (취소하려면 Esc).
+Edge snap: click a source edge on the selected spline (Esc to cancel)	가장자리 스냅: 선택한 스플라인의 소스 가장자리를 클릭합니다 (취소하려면 Esc).
+Parallel splines move with this one:	평행 스플라인이 이것과 함께 움직입니다:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	양 끝이 나란한 선택된 스플라인(가로 약 0.3–45 m, 높이 차 약 3 m 이내, 같은 방향 또는 반대 방향). 같은 도로의 다음 구간은 포함되지 않습니다. 길이, 반지름, 양 끝, 드래그한 공이 함께 바뀝니다
+Snap a vertex of this spline to another vertex	이 스플라인의 정점을 다른 정점에 스냅
+Snap an edge of this spline to another edge or road	이 스플라인의 가장자리를 다른 가장자리나 도로에 스냅
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	이 줄의 가장자리와 앞 줄의 가장자리 사이 빈 간격. 음수: 줄이 겹침
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	앞 줄의 중심선에서 이 줄까지의 거리. 음수: 이 줄의 중심이 왼쪽
+Add spline types and the set is shown here in 3D	스플라인 종류를 추가하면 세트가 여기에 3D로 표시됩니다
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	놓일 모습의 세트. 끌면 회전하고, 휠은 확대하며, 두 번 클릭하면 다시 맞춥니다. 노란 선은 그리는 선이고, 각 숫자는 한 줄입니다
+UV layout of the building	건물의 UV 레이아웃
+Export the building	건물 내보내기
+Files written:	기록한 파일:
+the selected building is now a copy of its own to paint (Textures and looks puts the painted picture on)	선택한 건물은 이제 칠하기 위한 자체 복사본입니다 (텍스처와 외형에서 칠한 그림을 입힙니다)
+The building could not be exported	건물을 내보내지 못했습니다
+Select an object to change its textures	텍스처를 바꿀 오브젝트를 선택하세요
+Look put on:	외형을 적용:
+Look deleted; back to the original:	외형을 삭제함; 원래대로:
+The look could not be deleted	외형을 삭제하지 못했습니다
+Export tiles	타일 내보내기
+This object has no openMapper source	이 오브젝트에는 openMapper 원본이 없습니다
+painted	칠함
+Hide the selection	선택 숨기기
+Hide everything else (isolate the selection)	나머지 모두 숨기기 (선택만 남기기)
+Show everything hidden	숨긴 것 모두 표시
+Paste special: copies with an offset, turn and size step…	특수 붙여넣기: 오프셋, 회전, 크기 단계가 있는 복사본…
+Hide everything else	나머지 모두 숨기기
+Paste special…	특수 붙여넣기…
+Randomize…	무작위로 흩기…
+Cordon to the selection	선택에 코르돈
+Cordon off: the whole map	코르돈 끄기: 지도 전체
+Paths through this junction…	이 교차로를 지나는 경로…
+Textures and looks…	텍스처와 외형…
+Export the building (OBJ)…	건물 내보내기 (OBJ)…
+UV layout to paint…	칠하기용 UV 레이아웃…
+Export as OBJ or .x…	OBJ 또는 .x로 내보내기…
+Back as last saved	마지막 저장 상태로 되돌리기
+Only the selection stays in sight, as Hammer's isolate; the map files are not changed	Hammer의 isolate처럼 선택만 보이고, 지도 파일은 바뀌지 않습니다
+Everything hidden is drawn again (and selected, when it is a handful)	숨겼던 것이 다시 그려집니다 (적으면 선택됩니다)
+Copies of the selection with an offset, a turn and a size step, or along a road; one undo step	선택을 오프셋, 회전, 크기 단계로, 또는 도로를 따라 복사합니다. 실행 취소는 한 단계
+Each selected object turned, tilted, grown and moved by its own random amount	선택한 각 오브젝트를 저마다의 무작위 양만큼 회전, 기울임, 확대, 이동합니다
+Outside a box round the selection nothing is drawn or picked; only the view, the map is saved whole	선택 주위 상자 밖은 그려지지도 골라지지도 않습니다. 보기만 줄고, 지도는 통째로 저장됩니다
+The cordon box goes: everything is drawn again	코르돈 상자가 사라지고, 모두가 다시 그려집니다
+Its looks (texture variants) side by side; one click puts one on, or change a picture of it	외형(텍스처 변형)을 나란히 둡니다. 한 번 클릭하면 하나가 적용되고, 그림도 바꿀 수 있습니다
+The made building as a Wavefront OBJ with its textures (PNG)	만든 건물을 텍스처(PNG)와 함께 Wavefront OBJ로
+This building becomes a copy of its own with one texture; its UV layout (2048 px PNG) and that texture are written to paint on	이 건물은 텍스처 하나인 자체 복사본이 됩니다. UV 레이아웃(2048 px PNG)과 그 텍스처가 칠하기용으로 기록됩니다
+The tile's ground, roads and objects written as an OBJ or DirectX .x model	타일의 지면, 도로, 오브젝트를 OBJ 또는 DirectX .x 모델로 기록합니다
+This tile alone read again from the saved map: its changes since go, the other tiles keep theirs (Undo brings them back)	이 타일만 저장된 지도에서 다시 읽습니다. 그 뒤의 변경은 사라지고, 다른 타일은 그대로입니다 (실행 취소로 돌아옵니다)
+No changes since it was saved	저장한 뒤 변경이 없습니다
+Visibility	표시
+Hide it, hide everything else, lock it, cut the view down to it	숨기기, 나머지 모두 숨기기, 잠그기, 보기를 그것만으로 자르기
+The view is cut down to the cordon; the status bar turns it off	보기가 코르돈으로 잘려 있습니다. 상태 표시줄에서 끕니다
+No road within 60 m to put the copies along	복사본을 따라 놓을 도로가 60 m 안에 없습니다
+No copies to make	만들 복사본이 없습니다
+Paste special	특수 붙여넣기
+Randomize	무작위로 흩기
+Cordon: click one corner on the map, then the other (or drag); Esc calls it off	코르돈: 지도에서 한 모서리를 클릭한 다음 다른 모서리(또는 드래그). Esc는 취소
+The cordon box is too small	코르돈 상자가 너무 작습니다
+Set	세트
+Stops placed:	놓은 정류장:
+already there:	이미 있었음:
+no road near:	근처에 도로 없음:
+off the map:	지도 밖:
+trips:	운행:
+found their way:	경로를 찾음:
+tours:	운행 순번:
+departures:	출발:
+Stops from GTFS	GTFS에서 온 정류장
+Import GTFS	GTFS 가져오기
+Lines from GTFS	GTFS에서 온 노선
+not given	지정되지 않음
+latitude / longitude	위도 / 경도
+not supported: placed at the view	지원되지 않음: 보기 중심에 놓입니다
+never classified	한 번도 분류되지 않음
+unclassified	미분류
+low vegetation	낮은 식생
+medium vegetation	중간 식생
+high vegetation	높은 식생
+building	건물
+noise	잡음
+rail	레일
+road surface	노면
+bridge deck	교량 상판
+high noise	강한 잡음
+class	등급
+the cloud cannot be placed on the map	점군을 지도에 놓을 수 없습니다
+the cloud is empty	점군이 비어 있습니다
+the cloud lies outside the map's tiles	점군이 지도 타일 밖에 있습니다
+Import LiDAR	LiDAR 가져오기
+Road type from LiDAR	LiDAR로 본 도로 유형
+street lamps	가로등
+benches	벤치
+bins	쓰레기통
+hydrants	소화전
+bollards	볼라드
+post boxes	우체통
+bicycle stands	자전거 거치대
+fields	밭
+grass	잔디
+forest floor	숲 바닥
+sand	모래
+gravel	자갈
+Ground from LiDAR	LiDAR로 본 지형
+No asphalt texture was found in the installation's Texture folder: roads were left out	설치의 Texture 폴더에 아스팔트 텍스처가 없습니다. 도로는 빠졌습니다
+No track spline in the catalogue: rails and tram tracks were left out	카탈로그에 선로 스플라인이 없습니다. 레일과 노면 궤도 선로는 빠졌습니다
+Map generator: objects	지도 생성기: 오브젝트
+Map generator	지도 생성기
+Ground layer for the map generator	지도 생성기용 지면 레이어
+Ground by land use	토지 이용에 따른 지면
+roads	도로
+divided	분리됨
+made	생성
+water areas	수역
+crossings	횡단
+fences and walls	울타리와 담
+ground areas painted	칠한 지면
+Vegetation	식생
+Street lamps, furniture and street trees	가로등, 가로 시설, 가로수
+Plan ready	계획이 준비됨
+Roads:	도로:
+lamps and furniture:	가로등과 시설:
+fences and walls:	울타리와 담:
+tracks:	선로:
+buildings made:	생성한 건물:
+ground painted by land use	토지 이용에 따라 지면을 칠함
+streets	거리
+divided (two carriageways made one)	분리 (두 차도를 하나로 만듦)
+lanes from tags	태그에서 차선
+measured on LiDAR	LiDAR에서 측정
+Slip roads merging:	합류하는 진출로:
+[switch] but no path sets the points ([switchdir])	[switch]는 있지만 분기기를 정하는 경로가 없음 ([switchdir])
+[switchdir] on path	경로의 [switchdir]
+that is no track	선로가 아님
+only one path sets the points: the train cannot be sent the other way	분기기를 정하는 경로가 하나뿐임: 열차를 다른 방향으로 보낼 수 없음
+every [switchdir] is	모든 [switchdir]은
+the points never change	분기기는 절대 바뀌지 않음
+the paths that set the points do not part at one point	분기기를 정하는 경로가 한 점에서 갈라지지 않음
+tracks go on, no switch sets which	선로는 이어지는데 어느 쪽인지 정하는 분기기가 없음
+Tracks ending in the open	허공에서 끝나는 선로
+Switch branches leading nowhere	아무 데도 이어지지 않는 분기기 가지
+Switches whose data cannot work	데이터가 작동할 수 없는 분기기
+Tracks parting without a switch	분기기 없이 갈라지는 선로
+A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	선로가 여기서 끝나고 다른 선로와 이어지지 않습니다(끝은 1.5 m 안에서 만나야 하고, 진행은 40° 안에서 이어져야 합니다). 지도 가장자리와 어떤 차막이에서도 떨어져 있습니다. 노면전차나 열차가 끝에서 벗어납니다. 이어져야 할 선로에 연결하거나 그곳에 차막이를 두세요.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	분기기 오브젝트의 가지가 어떤 선로로도 이어지지 않습니다. 그쪽으로 보낸 열차는 끝에서 벗어납니다. 가지에서 선로를 놓거나, 다른 선로에서 그려 openMapper가 분기기를 놓게 하세요.
+A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	분기기 오브젝트의 파일이 올바르지 않습니다. 경로가 분기기를 ([path] 다음의 [switchdir]) 게임이 열차를 양방향으로 보낼 수 없게 정합니다. 선단에서 갈라지는 선로가 적어도 두 개 필요하고, 각각 [switch]의 위치 안에 자기 [switchdir]가 있어야 합니다. 다른 분기기를 쓰거나 파일을 고치세요.
+Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	한 선로의 끝에서 둘 이상의 선로가 이어지고, 어느 쪽인지 정하는 분기기 오브젝트가 없습니다. 노면전차와 열차를 어느 한쪽으로도 보낼 수 없습니다. 선로 도구로 선로에서 가지를 그리거나(분기기를 놓습니다), 그곳에 분기기 오브젝트를 두고 선로를 연결하세요.
+Tile back as saved	타일을 저장한 대로 되돌리기
+The tile has no saved file to go back to	이 타일에는 되돌릴 저장 파일이 없습니다
+Tile back as saved:	타일을 저장한 대로 되돌리기:
+Tools (the left bar)	도구 (왼쪽 막대)
+Toolbox of presets…	프리셋 도구 상자…
+Save the selection as a preset…	선택 영역을 프리셋으로 저장…
+Editors	편집기
+Paths through a junction object…	교차로 오브젝트를 지나는 경로…
+The top bar	위쪽 막대
+From the real world	실제 세계에서
+Real place: satellite, terrain, OSM…	실제 장소: 위성, 지형, OSM…
+Import LiDAR…	LiDAR 가져오기…
+This map	이 맵
+Check and fix	검사하고 고치기
+Road types from LiDAR…	LiDAR에서 도로 유형…
+Drive it	주행하기
+Transit	대중교통
+Import GTFS (stops, lines, timetable)…	GTFS 가져오기 (정류장, 노선, 시간표)…
+On the road	도로 위
+Draw custom shape	사용자 모양 그리기
+Primitives and lamps	기본 도형과 램프
+Export tiles as OBJ or DirectX .x…	타일을 OBJ 또는 DirectX .x로 내보내기…
+Click a tile, Shift+click to add more. Writes the ground and every object, road and row of objects on those tiles into one OBJ for Blender, or one DirectX .x (choose the type in the file dialog).	타일을 클릭하고 Shift+클릭으로 더 추가합니다. 그 타일의 지면과 모든 오브젝트, 도로, 오브젝트 열을 Blender용 OBJ 하나 또는 DirectX .x 하나로 씁니다 (종류는 파일 대화상자에서 선택).
+Spray brush: paint trees or any objects	스프레이 브러시: 나무나 아무 오브젝트나 칠하기
+Change the object's pictures or put on another look of it: one model, as many looks as you like, for one object or every one of its kind	오브젝트의 그림을 바꾸거나 다른 모습을 입히기: 모델 하나에 원하는 만큼의 모습, 오브젝트 하나 또는 같은 종류 전부
+Export OBJ…	OBJ 내보내기…
+The building as a Wavefront OBJ with its textures (PNG)	건물을 텍스처가 있는 Wavefront OBJ로 (PNG)
+UV layout…	UV 레이아웃…
+The selected building becomes a copy of its own with one texture (its look baked in; the others of its kind stay as they are), and its UV layout is written as a 2048 px PNG with that texture beside it: paint it, then put it on in Textures and looks	선택한 건물은 텍스처가 하나인 자기 복사본이 됩니다(모습은 구워지고, 같은 종류의 나머지는 그대로). UV 레이아웃은 2048 px PNG로, 그 텍스처와 나란히 쓰입니다. 칠한 뒤 텍스처와 모양에서 입히세요
+Texture offset	텍스처 오프셋
+Where along its textures the spline starts: the markings, sleepers or kerb stones slide along it (OMSI counts it on along a linked road)	텍스처를 따라 스플라인이 시작되는 위치: 표시, 침목 또는 연석이 그 방향으로 밀립니다 (OMSI는 연결된 도로를 따라 계속 셉니다)
+Spray it with the brush	브러시로 뿌리기
+Paint it over the map with the mouse held down, scattered and turned at random (the Objects tool's spray brush)	마우스를 누른 채 맵 위에 칠하면 흩뿌려지고 임의로 회전합니다 (오브젝트 도구의 스프레이 브러시)
+Add to the spray mix	스프레이 혼합에 추가
+Shift+click more assets in the grid to spray a mix	격자의 자산을 Shift+클릭하여 섞어 뿌립니다
+Play the program: the drawing and the signal heads on the map show each second of it	프로그램 재생: 그림과 맵의 신호등이 매초를 보여 줍니다
+Stop: the map shows the lights as the game runs them again	중지: 맵이 게임이 켜는 대로 불을 다시 보여 줍니다
+Drag a ball of one of them: the matching balls of the others beside it come along, and splines lying side by side stay parallel	하나의 공을 드래그하면 옆의 다른 것들의 맞는 공도 따라오고, 나란한 스플라인은 평행을 유지합니다
+Custom shape between them	그들 사이의 사용자 모양
+A custom shape filling the space between the selected splines (two kerbs, road edges), or what they close when they join round an outline. Its vertices, texture and Flip UV are then on the right	선택한 스플라인 사이의 공간을 채우는 사용자 모양(연석 둘, 도로 가장자리), 또는 윤곽을 둘러 만날 때 닫는 범위. 꼭짓점, 텍스처, UV 뒤집기는 그다음 오른쪽에 있습니다
+Place the map on the Earth first (Real place: satellite, terrain, OSM…)	먼저 맵을 지구 위에 놓으세요 (실제 장소: 위성, 지형, OSM…)
+Real place: satellite, terrain, OSM	실제 장소: 위성, 지형, OSM
+Take out single-pixel spikes and pits	한 픽셀짜리 돌기와 웅덩이 제거
+A point of the data far above or below all the points round it (a building, a bridge or a hole the satellite saw) takes their height	주변의 모든 점보다 훨씬 위나 아래인 데이터 한 점(위성이 본 건물, 다리, 구멍)은 그 높이를 받습니다
+Lay lakes and rivers flat at their banks (OpenStreetMap)	호수와 강을 둑 높이에 맞춰 평평하게 놓기 (OpenStreetMap)
+The water areas of OpenStreetMap are fetched with the heights; the ground under each is laid flat at the height of its banks	OpenStreetMap의 수역은 높이와 함께 가져옵니다. 각 수역 아래의 지면은 둑 높이에 맞춰 평평하게 놓입니다
+Generate the map from OpenStreetMap (+ LiDAR)	OpenStreetMap에서 맵 생성 (+ LiDAR)
+Precise placement	정밀 배치
+Map point	맵 지점
+The middle of what is selected in the view	보기에서 선택된 것의 가운데
+lies at	위치
+latitude, longitude (paste from a web map)	위도, 경도 (웹 지도에서 붙여넣기)
+Put it there	거기에 두기
+The map moves so that this point lies at these coordinates; its turn and scale stay	이 점이 이 좌표에 오도록 맵이 움직입니다. 회전과 축척은 그대로입니다
+Keep as point 1	점 1로 두기
+Keep as point 2	점 2로 두기
+Fit turn and scale to the two points	두 점에 맞춰 회전과 축척 맞추기
+scale	축척
+The two points lie on one another	두 점이 서로 겹침
+Move the map by	맵을 이동할 거리
+South	남
+West	서
+Metres on the ground to a metre of the map (1: true size)	지도 1미터당 지면의 미터 (1: 실제 크기)
+True size	실제 크기
+tiles show imagery made for an earlier placement.	타일이 이전 배치용으로 만든 영상을 보여 줍니다.
+Make it again	다시 만들기
+Bus	버스
+Trolleybus	트롤리버스
+Tram	노면전차
+Monday	월요일
+Tuesday	화요일
+Wednesday	수요일
+Thursday	목요일
+Friday	금요일
+Saturday	토요일
+Sunday	일요일
+Reading the feed…	피드를 읽는 중…
+stops near the map	맵 근처의 정류장
+routes through it	그곳을 지나는 노선
+Could not read the feed	피드를 읽을 수 없습니다
+A transit agency's GTFS timetable (a .zip): its stops put down at the roads of the map, its routes made lines with their trips, and its departures of a day the lines' tours. Build the roads first.	교통기관의 GTFS 시간표(.zip): 정류장은 맵의 도로에 놓이고, 경로는 운행이 있는 노선이 되며, 하루의 출발은 노선의 운행 순번이 됩니다. 먼저 도로를 만드세요.
+The map does not lie on the Earth yet: place it in Real place (Map menu, I) first.	맵이 아직 지구 위에 없습니다. 먼저 실제 장소에서 놓으세요 (맵 메뉴, I).
+Open a GTFS zip…	GTFS zip 열기…
+A folder…	폴더…
+A GTFS feed unpacked into a folder	폴더로 푼 GTFS 피드
+Day	날
+The busiest weekday, every day	가장 붐비는 평일, 매일
+The weekday of the feed with the most trips; its tours run every day	피드에서 운행이 가장 많은 평일. 그 운행 순번은 매일 다닙니다
+Weekdays, Saturday and Sunday	평일, 토요일, 일요일
+The busiest of each, each with its own tours (Sunday's on holidays too)	각각의 가장 붐비는 날, 각자 자기 운행 순번 (일요일 것은 공휴일에도)
+On a date	날짜에
+No such day in the feed's calendar	피드 달력에 그 날이 없습니다
+Place stops at the nearest road	가장 가까운 도로에 정류장 놓기
+Each stop at the kerb of the road beside it, on the side its buses go, as one placed by hand; a stop with no road within 25 m is left out. Off: each where the feed has it.	각 정류장은 옆 도로의 연석, 버스가 가는 쪽에 손으로 놓은 것처럼 놓입니다. 25 m 안에 도로가 없는 정류장은 빠집니다. 끔: 피드에 있는 위치 그대로.
+Leave out stops nearer the map's edge than	지도 가장자리에 이보다 가까운 정류장은 빼기
+Make lines, trips and tours	노선, 운행, 운행 순번 만들기
+A line for each route, a trip for each way it goes through the map's stops (the way found along the roads), and the day's departures put into tours	경로마다 노선, 지도 정류장을 지나는 각 방식마다 운행(경로는 도로를 따라 찾음), 그날의 출발은 운행 순번에 넣습니다
+Timetable from stop_times (exact)	stop_times의 시각표 (정확)
+Each departure at the feed's own time, the times at the stops too	각 출발은 피드 자신의 시각, 정류장 시각도 같음
+By headway (first to last, evenly)	배차간격으로 (첫차부터 막차까지 균등)
+As many departures as the feed has, spread evenly from its first to its last	피드와 같은 수의 출발을 첫차부터 막차까지 균등하게
+Stop object	정류장 오브젝트
+none in the catalogue	카탈로그에 없음
+Stops on the map:	지도의 정류장:
+off it	지도 밖
+None of the chosen routes' stops on that day lie on the map	그날 고른 경로의 정류장은 하나도 지도에 없습니다
+A real place? Map > Real place: find it, load the satellite and the terrain, then Generate the map from OpenStreetMap (+ LiDAR) builds its roads, buildings, trees, water and stops.	실제 장소인가요? 맵 > 실제 장소: 찾은 뒤 위성과 지형을 불러오면, OpenStreetMap에서 맵 생성 (+ LiDAR)이 도로, 건물, 나무, 물, 정류장을 만듭니다.
+The selection copied again and again, each copy a step on from the one before: the green ghosts show where they go	선택이 반복해서 복사되고, 각 사본은 이전보다 한 걸음 더 갑니다. 초록 고스트가 위치를 보여 줍니다
+From one copy to the next: east, north and up	한 사본에서 다음으로: 동쪽, 북쪽, 위
+Each copy turned this much more than the one before, round its own middle	각 사본은 이전보다 이만큼 더, 자기 중심을 축으로 회전
+Grow each	각각 키우기
+Each object copy this much bigger than the one before (scaled copies of its type are made, as the scale handles make them)	각 오브젝트 사본은 이전보다 이만큼 큽니다(유형의 배율 사본이 크기 핸들과 같이 만들어집니다)
+The copies follow a road and turn as it does: the selected road (it is not copied), else the nearest one	사본은 도로를 따르며 함께 회전합니다. 선택한 도로(복사되지 않음), 없으면 가장 가까운 도로
+every 	매 
+selected	선택됨
+copies, one undo step	사본, 실행 취소 한 단계
+Make the copies	사본 만들기
+Select what is to be copied	복사할 것을 선택하세요
+Made:	생성:
+Each selected object turned, tilted, grown and moved by its own random amount, up to these (a wood, rocks, a car park that looks lived in)	선택한 각 오브젝트를 저마다의 무작위 양만큼 회전, 기울임, 확대, 이동합니다. 이 한계까지입니다(숲, 바위, 사람이 있는 주차장)
+Tilt	기울기
+From the smaller to the larger, 1 being as it is (scaled copies of its type are made)	작은 쪽에서 큰 쪽으로, 1은 그대로입니다(유형의 배율 사본이 만들어집니다)
+One undo step; again for another throw	실행 취소 한 단계. 다시 하면 다른 무작위
+Select some objects	오브젝트를 몇 개 선택하세요
+Randomized:	무작위화:
+Select what is to stay in sight first	먼저 계속 보일 것을 선택하세요
+shows it all again	모든 것을 다시 표시
+Choose an object in the catalogue first	먼저 카탈로그에서 오브젝트를 고르세요
+Copies of the selection with an offset, a turn and a size step, or along a road	선택의 사본. 오프셋, 회전, 크기 단계 또는 도로를 따라
+Random turns, tilts, sizes and places for the selected objects	선택한 오브젝트의 무작위 회전, 기울기, 크기, 위치
+Replace with the chosen asset	선택한 에셋으로 바꾸기
+The selected objects become the object chosen in the catalogue, where they stand and turned as they were	선택한 오브젝트는 카탈로그에서 고른 오브젝트가 됩니다. 서 있는 곳과 회전은 그대로입니다
+Not drawn and not picked until shown again; the map files are not changed	다시 보일 때까지 그려지지 않고 집을 수 없습니다. 지도 파일은 바뀌지 않습니다
+Only the selection stays in sight (isolate it)	선택만 보입니다(분리)
+Everything hidden is drawn again	숨긴 것이 모두 다시 그려집니다
+Hidden things	숨긴 것
+Cordon	코르돈
+A box on the map: outside it nothing is drawn or picked. Only the view; the map is saved whole	지도 위의 상자. 밖은 그려지지 않고 집을 수 없습니다. 보기만 해당하며 지도는 통째로 저장됩니다
+Cordon on	코르돈 켜짐
+Draw a cordon box first	먼저 코르돈 상자를 그리세요
+Draw a cordon box	코르돈 상자 그리기
+Click two corners on the map, or drag from one to the other	지도에서 두 모서리를 클릭하거나, 하나에서 다른 쪽으로 끌어 주세요
+The box round what is selected, 10 m more each way	선택 둘레의 상자. 각 방향으로 10 m 더
+Clear the cordon	코르돈 지우기
+The whole map in sight again	지도 전체가 다시 보입니다
+Click to show them all again	클릭하면 모두 다시 표시
+cordon	코르돈
+The view is cut down to the cordon box. Click to see the whole map (right-click: more)	보기가 코르돈 상자로 잘렸습니다. 클릭하면 지도 전체(오른쪽 클릭: 더보기)
+The cordon is off. Click to cut the view down to its box again (right-click: more)	코르돈이 꺼져 있습니다. 클릭하면 보기가 다시 상자로 잘립니다(오른쪽 클릭: 더보기)
+A point cloud (LAS, LAZ, XYZ) or an elevation GeoTIFF laid on the map as its ground	점군(LAS, LAZ, XYZ) 또는 고도 GeoTIFF를 지도의 지면으로 얹기
+Road types…	도로 유형…
+The roads whose type does not fit what the LiDAR measured	유형이 LiDAR 측정과 맞지 않는 도로
+LiDAR point clouds or elevation rasters	LiDAR 점군 또는 고도 래스터
+Reading the files…	파일을 읽는 중…
+By its coordinates on the map's place on the Earth	지구에서 지도가 있는 자리의 좌표로
+By its coordinates, moved by hand	좌표에 따르되 손으로 옮김
+Its middle on the view's middle	그 가운데를 보기 가운데에
+Its coordinate system is not known: its middle goes on the view's middle	좌표계를 모릅니다. 가운데를 보기 가운데에 둡니다
+The map is not placed on the Earth (Real place): its middle goes on the view's middle	지도가 지구에 놓여 있지 않습니다(실제 장소). 가운데를 보기 가운데에 둡니다
+The map has no tiles	지도에 타일이 없습니다
+no ground points fell on the map's tiles	지면 점이 지도 타일에 하나도 떨어지지 않음
+Gathering the points…	점을 모으는 중…
+The LiDAR import stopped	LiDAR 가져오기가 멈췄습니다
+The LiDAR could not be imported	LiDAR를 가져오지 못했습니다
+The LiDAR surface could not be kept with the map	LiDAR 표면을 지도와 함께 남기지 못했습니다
+The cloud covers none of the map's terrain	점군이 지도 지형을 전혀 덮지 않습니다
+LiDAR laid on	LiDAR를 얹은
+cells of ground	지면 칸
+Road types from LiDAR	LiDAR로 본 도로 유형
+Choose files…	파일 선택…
+Choose one or more files of one area. Classified clouds (ground = class 2) give the cleanest ground; LAZ is read as it is.	한 지역의 파일을 하나 이상 고르세요. 분류된 점군(지면 = 클래스 2)이 가장 깨끗한 지면을 줍니다. LAZ는 그대로 읽습니다.
+points/m²	점/m²
+Coordinates	좌표
+No ground class: the lowest point of each cell is taken as the ground	지면 등급이 없음: 각 칸의 가장 낮은 점을 지면으로 삼음
+Classes	등급
+Placement	배치
+By coordinates	좌표로
+Move by	이동
+east 	동쪽 
+north 	북쪽 
+Blend at the edges	가장자리 혼합
+Heights	높이
+The map's (base taken off)	지도의 (기준을 뺀)
+The height the map's fetched terrain was lowered by (or an earlier LiDAR import's) is taken off, so the ground lies near 0 m	지도가 가져온 지형(또는 이전 LiDAR 가져오기)을 낮춘 높이를 빼서, 지면이 0 m 근처에 놓입니다
+Above the sea	해발
+Raise by	높이기
+Detail	상세
+Ground points only (class 2)	지면 점만 (클래스 2)
+Roads and objects keep their heights: best done before building. The fine surface is kept with the map for the road types' fit.	도로와 오브젝트는 높이를 유지합니다. 만들기 전에 하는 것이 좋습니다. 세밀한 표면은 도로 유형 맞춤을 위해 지도와 함께 남습니다.
+Measured:	측정:
+Few kerbs found: the edges are read from the asphalt	연석이 적음: 가장자리는 아스팔트에서 읽음
+Recommended:	권장:
+The road's type fits	도로 유형이 맞습니다
+▾ other fits	▾ 다른 적합
+ · now	 · 현재
+The map has no LiDAR yet: Terrain tool > Import LiDAR…	지도에 아직 LiDAR가 없습니다: 지형 도구 > LiDAR 가져오기…
+Look at every road	모든 도로 살펴보기
+Apply all	모두 적용
+Roads given another type:	다른 유형이 된 도로:
+Each road read across every 3 m: kerbs, the asphalt's width and the footways, compared with the road types of the catalogue	각 도로를 3 m마다 가로질러 읽기: 연석, 아스팔트 폭, 보도를 카탈로그의 도로 유형과 비교
+Every road the LiDAR covers has a type that fits	LiDAR가 덮는 모든 도로에 맞는 유형이 있습니다
+Measured	측정
+Recommended	권장
+Download OSM for the map's area	지도 영역의 OSM 다운로드
+Find the map's place above first	먼저 위에서 지도의 위치를 찾으세요
+Open a file (.osm, .json)…	파일 열기 (.osm, .json)…
+areas	영역
+the map's surface is used (heights of ground, buildings and trees)	지도 표면을 씁니다(지면, 건물, 나무의 높이)
+LiDAR: none for this map (Map → LiDAR… imports it); OSM alone is used	LiDAR: 이 지도에는 없음(지도 → LiDAR… 로 가져옴). OSM만 사용
+Reading the installation's models	설치본의 모델을 읽는 중
+building models	건물 모델
+tree models	나무 모델
+street furniture models	가로 시설물 모델
+ground textures	지면 텍스처
+asphalt found	아스팔트 있음
+no asphalt texture	아스팔트 텍스처 없음
+A street lamp model was found	가로등 모델이 있습니다
+No street lamp model: openMapper's own lamp is made	가로등 모델이 없습니다. openMapper 자체의 가로등을 만듭니다
+What to make	만들 항목
+Roads and junctions	도로와 교차로
+Footpaths and cycleways	보도와 자전거 도로
+Zebra crossings at junctions	교차로의 횡단보도
+Street lamps	가로등
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	모든 도로의 연석을 따라, 넓거나 분리된 도로는 양쪽에 둡니다. 도로에 OSM 자체의 가로등이 있으면 그것을 따릅니다. 설치본에 가로등 모델이 없으면 밤에 켜지는 openMapper 자체의 가로등입니다
+Benches, bins, hydrants, bollards, post boxes	벤치, 쓰레기통, 소화전, 볼라드, 우체통
+Where OSM has them, turned to the street; each with a fitting model of the installation	OSM에 있는 곳에 도로를 향해 둡니다. 각각 설치본의 알맞은 모델로
+Fences and walls	울타리와 벽
+Where OSM draws them, with the installation's fence and wall splines; cut where they would cross a road	OSM이 그린 곳에 설치본의 울타리와 벽 스플라인으로 둡니다. 도로를 가로지를 곳은 잘라 냅니다
+Bus and tram stops	버스와 트램 정류장
+Buildings from OSM footprints (with their parts)	OSM 윤곽의 건물 (부분 포함)
+Make 3D buildings (heights, roof shapes)	3D 건물 만들기 (높이, 지붕 형태)
+library models where they fit	맞는 곳에 라이브러리 모델
+0: every building made from its footprint. Higher: a model of the installation is put where its size fits the footprint this well	0: 모든 건물을 윤곽으로 만듭니다. 높을수록 크기가 윤곽에 이만큼 맞는 곳에 설치본 모델을 놓습니다
+Woods, parks, tree rows, hedges	숲, 공원, 가로수, 산울타리
+trees a hectare in woods	숲에서 헥타르당 나무
+Where LiDAR does not show the crowns themselves	LiDAR가 수관 자체를 보여 주지 않는 곳
+Trees along residential streets	주거 도로를 따른 나무
+In the verge behind the sidewalk, where there is room before the houses	보도 뒤 녹지에서, 집 앞에 자리가 있는 곳
+Paint the ground by land use	토지 이용에 따라 지면을 칠하기
+Grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways: with the installation's ground textures, each on its own layer	공원과 잔디의 풀, 숲의 숲바닥, 밭, 모래, 철로 옆 자갈. 설치본의 지면 텍스처로, 각각 자기 레이어에
+The map has no LiDAR surface (Map → LiDAR…)	맵에 LiDAR 지표면이 없습니다 (맵 → LiDAR…)
+Left-hand traffic	좌측 통행
+Variation 	변형 
+The same variation gives the same map every time; another one picks other models and turns	같은 변형은 매번 같은 맵을 만듭니다. 다른 번호는 다른 모델과 방향을 고릅니다
+Plan, then generate	계획한 다음 생성
+Work out the plan	계획을 세우기
+How it was read	읽은 방식
+Generate (one undo step)	생성 (실행 취소 한 단계)
+Import roads by hand instead (types per road class, bus lines)…	대신 도로를 손으로 가져오기 (도로 등급별 유형, 버스 노선)…
+Download failed:	다운로드 실패:
+The plan could not be made (see the log)	계획을 만들 수 없습니다 (로그를 보세요)
+LiDAR	LiDAR
+Load the terrain heights first (Real place): the roads follow the ground as it is when they are built.	먼저 지형 높이를 불러오세요 (실제 장소): 도로는 만들어질 때의 지면을 따릅니다.
+Objects only	오브젝트만
+Splines	스플라인
+Roads and splines only	도로와 스플라인만
+hidden	숨김
+Show all	모두 표시
+Selection sets	선택 세트
+Save the selection as a set	선택을 세트로 저장
+Kept until the map is closed: a click selects it again (Shift: adds it). Unlike a group, its things are picked one by one as before	맵을 닫을 때까지 남습니다. 클릭하면 다시 선택합니다 (Shift: 추가). 그룹과 달리 항목은 이전처럼 하나씩 골라집니다
+Select something first	먼저 무언가를 선택하세요
+Select it again (Shift: add it to the selection)	다시 선택 (Shift: 선택에 추가)
+Forget this set	이 세트 지우기
+Saved as	다음으로 저장
+Hidden: click to show it	숨김: 클릭하면 표시
+Partly hidden: click to hide all of it	일부 숨김: 클릭하면 모두 숨깁니다
+Click to hide it in the view (the map files are not changed)	클릭하면 보기에서 숨깁니다 (맵 파일은 바뀌지 않습니다)
+Hide or show it	숨기거나 표시
+Hide or show all of them	모두 숨기거나 표시
+Replace the selection with the chosen asset	선택을 고른 에셋으로 바꾸기
+Custom shape: draw on the map	사용자 모양: 맵에 그리기
+Custom shape from the selected splines	선택한 스플라인으로 사용자 모양
+Generate the map from OpenStreetMap…	OpenStreetMap에서 맵 생성…
+Import GTFS…	GTFS 가져오기…
+Cordon on / off	코르동 켜기 / 끄기
+Suggest types for all roads from LiDAR	LiDAR로 모든 도로의 유형 제안
+Original	원본
+look:	룩:
+Looks — click one to put it on	룩 — 클릭하면 씌웁니다
+Put on:	씌울 대상:
+all of this kind on the map	맵에 있는 이 종류 전부
+Every object on the map of the same file as the selected ones	선택한 것과 같은 파일인 맵의 모든 오브젝트
+Select the objects to put the look on first	먼저 룩을 씌울 오브젝트를 선택하세요
+This object has no textures to change.	이 오브젝트에는 바꿀 텍스처가 없습니다.
+Before	이전
+After	이후
+Another picture…	다른 그림…
+Put a picture of your own in its place (or drop one onto this window): it is made the original's size	그 자리에 자신의 그림을 넣으세요 (또는 이 창에 하나 놓으세요). 원본 크기로 맞춰집니다
+Own picture off	자기 그림 끄기
+Hue	색조
+Saturation	채도
+Brightness	밝기
+Contrast	대비
+Laid over the picture, its light and dark kept: a white sign takes the colour, its black letters stay black	그림 위에 겹치고 명암은 유지합니다. 흰 표지는 색을 받고, 검은 글자는 검게 남습니다
+left–right	왼쪽–오른쪽
+up–down	위–아래
+As the original	원본처럼
+New look:	새 룩:
+The pictures as changed here saved as a look of their own (the original is not touched) and put on the objects chosen above	여기서 바꾼 그림은 자체 룩으로 저장되고 (원본은 건드리지 않습니다) 위에서 고른 오브젝트에 씌워집니다
+Save as new look	새 룩으로 저장
+A look of that name is there already	그 이름의 룩이 이미 있습니다
+Look saved:	룩 저장됨:
+Every object wearing this look changes with it	이 룩을 입은 모든 오브젝트가 함께 바뀝니다
+Save into	다음에 저장
+Delete look	룩 삭제
+The objects wearing it go back to the original	그것을 입은 오브젝트는 원본으로 돌아갑니다
+Delete its files?	그 파일을 삭제할까요?
+The original stays as it is: changes are saved as a look of its own.	원본은 그대로입니다. 변경은 자체 룩으로 저장됩니다.
+Custom shapes	사용자 모양
+A surface of your own (a square, a platform, a pavement, an island): click its outline on the map, or pick roads or kerbs first and make it between them. Its vertices, texture, Flip UV and Fit To Mesh are on the right once it is made	자신의 면 (광장, 승강장, 보도, 섬): 맵에서 윤곽을 클릭하거나, 먼저 도로나 연석을 골라 그 사이에 만듭니다. 만들어지면 꼭짓점, 텍스처, Flip UV, Fit To Mesh는 오른쪽에 있습니다
+Click the hole's vertices inside the shape, one after another round it	모양 안에서 구멍의 꼭짓점을 둘레를 따라 하나씩 클릭하세요
+Click the shape's vertices on the ground or a road, one after another round it	지면이나 도로 위에서 모양의 꼭짓점을 둘레를 따라 하나씩 클릭하세요
+The first vertex clicked again, or Enter, closes the outline. A right click, Esc or Backspace takes the last vertex back	첫 꼭짓점을 다시 클릭하거나 Enter로 윤곽을 닫습니다. 오른쪽 클릭, Esc 또는 Backspace는 마지막 꼭짓점을 되돌립니다
+Vertices:	꼭짓점:
+Close the outline (Enter)	윤곽 닫기 (Enter)
+Last vertex back (Esc)	마지막 꼭짓점 되돌리기 (Esc)
+Stop drawing: no shape is made	그리기 중지: 모양이 만들어지지 않습니다
+Then: drag its vertices, Ctrl+click on an edge adds one, Tab when done. Its texture, Flip UV and Fit To Mesh are in the properties on the right	그다음: 꼭짓점을 드래그하고, 모서리를 Ctrl+클릭하면 하나가 추가되며, 끝나면 Tab. 텍스처, Flip UV, Fit To Mesh는 오른쪽 속성에 있습니다
+Flip U	Flip U
+Flip the texture left to right (mirror along U); again to put it back	텍스처를 왼쪽에서 오른쪽으로 뒤집기 (U를 따라 거울). 다시 하면 되돌립니다
+Flip V	Flip V
+Flip the texture top to bottom (mirror along V); again to put it back	텍스처를 위에서 아래로 뒤집기 (V를 따라 거울). 다시 하면 되돌립니다
+Place the map on the Earth first (Map > Real place)	먼저 맵을 지구 위에 놓으세요 (맵 > 실제 장소)
+all	전체
+Only the roads of the bus lines:	버스 노선의 도로만:
+No bus lines in the data (an older download, or none mapped here): download OSM again	데이터에 버스 노선이 없습니다(이전 다운로드이거나 여기에 등록된 노선이 없음): OSM을 다시 다운로드하세요
+The ring is wider than the roundabout: no room for its middle island	회전 차로가 회전교차로보다 넓어 중앙 교통섬을 둘 자리가 없습니다
+The arms are too close together round the ring: make it bigger or the corners smaller	회전 차로 둘레의 진입로가 너무 가깝습니다: 회전교차로를 키우거나 모서리를 줄이세요
+Roundabouts built as rings:	회전 차로로 만든 회전교차로:
+By kind	종류별
+Only where buses run	버스가 다니는 곳만
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	데이터에 버스 노선이 없습니다: OSM을 다시 다운로드하세요 (이전 다운로드와 relation이 없는 파일에는 없습니다)
+every line	모든 노선
+lines	노선
+None ticked: every line	선택 없음: 모든 노선
+Motorways, trunk, primary and secondary roads	고속도로, 간선도로, 주요 도로와 보조 도로
+Tertiary	3차 도로
+Tertiary and unclassified roads	3차 도로와 미분류 도로
+Residential	주거지
+Residential and living streets	주거지 도로와 생활도로
+Service	서비스 도로
+Yards, car parks' ways in, depots	마당, 주차장 진입로, 차고지
+Railways and tram tracks	철도와 트램 선로
+Laid as single splines, without switches or junctions: a start to finish by hand	분기기나 교차 없이 단일 스플라인으로 깔립니다: 손으로 마무리할 출발점
+Connect these two paths	이 두 경로를 연결
+Select one path, then the other with Shift+click	경로 하나를 고른 뒤 Shift+클릭으로 다른 하나
+A new spline is laid between a free path of each, so those paths meet. The splines themselves are not linked. This is not J	각각의 빈 경로 사이에 새 스플라인이 놓여 경로가 만납니다. 스플라인 자체는 연결되지 않습니다. 이것은 J가 아닙니다
+These two have no path	이 둘에는 경로가 없습니다
+Move the node closer to the road to keep it connected	연결을 유지하려면 노드를 도로에 더 가깝게 이동하세요
+Could not reconnect the junction	교차로를 다시 연결할 수 없습니다
+Move junction node	교차로 노드 이동
+Groups of short ramps simplified:	단순화한 짧은 연결로 그룹 수:
+Six arms	육거리
+Three roads crossing at 60°	도로 세 개가 60°로 교차
+Eight arms	팔거리
+Four roads crossing at 45°	도로 네 개가 45°로 교차
+Staggered junction	엇갈린 교차로
+Two side streets offset by eight metres	양쪽 도로가 8미터 어긋난 교차로
+Drag a blue square to move a road node. Drag the circle to change direction.	파란 사각형을 드래그하여 도로 노드를 이동하세요. 원을 드래그하여 방향을 바꾸세요.
+Cannot read the junction or its connected roads	교차로 또는 연결된 도로를 읽을 수 없습니다
+Edit junction nodes…	교차로 노드 편집…
+Select tool · drag a blue node on the map or click to edit.	선택 도구 · 지도에서 파란 노드를 드래그하거나 클릭하여 편집하세요.
+Cannot find all attached roads	연결된 도로를 모두 찾을 수 없습니다
+Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	도로 끝의 사각형을 드래그하면 방향을 유지한 채 연결 지점을 이동할 수 있습니다. 회전하려면 원을 드래그하세요.

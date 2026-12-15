@@ -25,7 +25,31 @@ fn echo_of_out_of_memory(message: &str) -> bool {
     RAN_OUT_ONCE.load(std::sync::atomic::Ordering::Relaxed) && message.contains("is invalid")
 }
 
+/// A buffer holding `contents`, in place of wgpu's `create_buffer_init`. That one maps the new
+/// buffer and writes into it, and mapping a buffer whose creation failed (the graphics memory
+/// ran out, the device was lost) is a panic wgpu does not pass to the error handler: the editor
+/// closed with "Buffer with 'material' label is invalid". Written through the queue, a failed
+/// buffer is only one more error the handler passes over, and what it held is not drawn.
+pub fn buffer_with(device: &wgpu::Device, queue: &wgpu::Queue, label: &str, contents: &[u8], usage: wgpu::BufferUsages) -> wgpu::Buffer {
+    // (the queue writes whole 4-byte words; a buffer is never empty, as with create_buffer_init)
+    let size = (contents.len() as u64).next_multiple_of(wgpu::COPY_BUFFER_ALIGNMENT).max(wgpu::COPY_BUFFER_ALIGNMENT);
+    let buf = device.create_buffer(&wgpu::BufferDescriptor { label: Some(label), size, usage: usage | wgpu::BufferUsages::COPY_DST, mapped_at_creation: false });
+    if contents.len() as u64 == size {
+        queue.write_buffer(&buf, 0, contents);
+    } else if !contents.is_empty() {
+        let mut padded = contents.to_vec();
+        padded.resize(size as usize, 0);
+        queue.write_buffer(&buf, 0, &padded);
+    }
+    buf
+}
+
+#[cfg(any(windows, test))]
+mod startup;
+
 pub struct Gpu {
+    #[cfg(windows)]
+    startup: Option<startup::Record>,
     /// The window's surface (none for pictures drawn without a window: the MCP `shot`).
     pub surface: Option<wgpu::Surface<'static>>,
     pub device: wgpu::Device,
@@ -125,10 +149,22 @@ impl Gpu {
     pub fn new(window: Arc<Window>, api: Api) -> anyhow::Result<Gpu> {
         // OPENMAPPER_BACKEND=dx12|vulkan|metal|gl: this run only, over the setting
         let api = std::env::var("OPENMAPPER_BACKEND").ok().map(|c| Api::of(&c)).unwrap_or(api);
+        #[cfg(not(windows))]
         let attempts = attempts(api);
+        #[cfg(windows)]
+        let (attempts, mut startup) = {
+            let path = crate::install::openomsi_data_dir().join("graphics-startup");
+            let record = if std::env::var_os("OPENMAPPER_BACKEND").is_none() { startup::Record::open(&path) } else { None };
+            (startup::order(api, record.as_ref()), record)
+        };
         let mut found = None;
         let mut last = anyhow::anyhow!("no graphics adapter");
         for (backends, fallback) in attempts {
+            log::info!("starting graphics {backends:?} (software {fallback})");
+            #[cfg(windows)]
+            if let Some(record) = &mut startup {
+                record.begin(api, (backends, fallback));
+            }
             let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
             descriptor.backends = backends;
             let instance = wgpu::Instance::new(descriptor);
@@ -147,6 +183,11 @@ impl Gpu {
                 ..Default::default()
             })) {
                 Ok(adapter) => {
+                    let caps = surface.get_capabilities(&adapter);
+                    if caps.formats.is_empty() || caps.alpha_modes.is_empty() {
+                        last = anyhow::anyhow!("no compatible surface formats on {backends:?}");
+                        continue;
+                    }
                     match pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
                         label: Some("openMapper"),
                         required_features: wgpu::Features::empty(),
@@ -156,7 +197,7 @@ impl Gpu {
                         ..Default::default()
                     })) {
                         Ok((device, queue)) => {
-                            found = Some((surface, adapter, device, queue));
+                            found = Some((surface, adapter, device, queue, caps));
                             break;
                         }
                         Err(e) => {
@@ -171,7 +212,7 @@ impl Gpu {
                 }
             }
         }
-        let Some((surface, adapter, device, queue)) = found else { return Err(last) };
+        let Some((surface, adapter, device, queue, caps)) = found else { return Err(last) };
         let info = adapter.get_info();
         log::info!("GPU: {} ({:?})", info.name, info.backend);
         // (running out of graphics memory is not a reason to close the editor: the renderer
@@ -187,7 +228,6 @@ impl Gpu {
             other => panic!("wgpu error: {other}"),
         }));
         let size = window.inner_size();
-        let caps = surface.get_capabilities(&adapter);
         // (8 bits a channel first: a surface may also list formats such as Rgba16Unorm, which
         // need device features this editor does not ask for; the native Wayland path leads with one)
         let usable = |f: &wgpu::TextureFormat| device.features().contains(f.required_features());
@@ -228,7 +268,7 @@ impl Gpu {
         let max_samples = [8u32, 4, 2].into_iter().find(|n| colour.contains(n) && depth_counts.contains(n)).unwrap_or(1);
         let samples = max_samples.min(4);
         let (depth, msaa) = targets(&device, &config, scene_format, samples);
-        Ok(Gpu { surface: Some(surface), device, queue, config, scene_format, adapter_name: format!("{} ({:?})", info.name, info.backend), depth, msaa, samples, max_samples })
+        Ok(Gpu { #[cfg(windows)] startup, surface: Some(surface), device, queue, config, scene_format, adapter_name: format!("{} ({:?})", info.name, info.backend), depth, msaa, samples, max_samples })
     }
 
     /// A device with no window: the 3D view drawn into a picture of `w` × `h` (the MCP
@@ -285,9 +325,16 @@ impl Gpu {
             let max_samples = [8u32, 4, 2].into_iter().find(|n| colour.contains(n) && depth_counts.contains(n)).unwrap_or(1);
             let samples = samples.clamp(1, max_samples);
             let (depth, msaa) = targets(&device, &config, scene_format, samples);
-            return Ok(Gpu { surface: None, device, queue, config, scene_format, adapter_name: format!("{} ({:?})", info.name, info.backend), depth, msaa, samples, max_samples });
+            return Ok(Gpu { #[cfg(windows)] startup: None, surface: None, device, queue, config, scene_format, adapter_name: format!("{} ({:?})", info.name, info.backend), depth, msaa, samples, max_samples });
         }
         Err(last)
+    }
+
+    #[cfg(windows)]
+    pub fn startup_complete(&mut self) {
+        if let Some(record) = self.startup.take() {
+            record.success();
+        }
     }
 
     pub fn resize(&mut self, w: u32, h: u32) {

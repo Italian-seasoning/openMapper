@@ -1171,7 +1171,7 @@ gradient	斜度
 cant	超高
 The direction the road runs at this end, degrees. Dragging it rotates the end; the road joined there turns with it.	道路在此端的行進方向（度）。拖動它會旋轉端點；相連的道路會一併轉過去。
 Surface	表面
-A road drawn or a spline's end dragged onto a road lands on its edge (the ground just beside it counts, so an edge is easy to hold) and at the road's own height; over an object it lands on the object's own face (a kerb, a pavement, a bridge's deck, a platform - a ring marks the place).	畫出的道路或拖到路上的Spline端點會落在路邊（路邊的地面也算，方便抓到邊）並採用該路的高度；在物件上方則落在物件本身的面上（路緣、行人路、橋面、月台——圓圈標出該處）。
+A road drawn or a spline's end dragged onto a road lands on its edge (the ground just beside it counts, so an edge is easy to hold) and at the road's own height; over an object it lands on the object's own face (a kerb, a pavement, a bridge's deck, a platform - a ring marks the place).	畫出的道路或拖到路上的Spline端點會落在路邊（路邊的地面也算，方便抓到邊）並採用該路的高度；在物件上方則落在物件本身的面上（路緣、行人路、橋面、月台：圓圈標出該處）。
 Snap to road edges and surfaces	貼齊道路邊緣或物件表面
 What is drawn beside a road starts on its edge; over an object it starts on the object's own face, at that height	在路旁畫的東西從路邊開始；在物件上方則從物件本身的面、以該高度開始
 Banking across the road, %: positive lowers its right side (into a right bend)	道路橫向傾斜，%：正值使右側降低（用於右彎）
@@ -3509,3 +3509,2510 @@ Save the .sli inside your OMSI Splines folder to place it on the map	請將 .sli
 Hide trees	隱藏樹木
 Trees hidden: click to show trees in the view again	已隱藏樹木：點擊可於畫面重新顯示樹木
 Hide trees: hide 2D and 3D trees in the view so roads and crossings underneath are easy to see	隱藏樹木：於畫面隱藏 2D 及 3D 樹木，方便檢視底下的道路及路口
+Save the map first: a version is the map as saved	請先儲存地圖：版本就是儲存時的地圖
+You are on branch	目前分支：
+What are branches?	什麼是分支？
+Unsaved changes: save the map before switching or merging.	有未儲存的變更：切換或合併前請先儲存地圖。
+Switch branch	切換分支
+(you are here)	（目前所在）
+The map's files become the chosen branch's and the map is opened again. Nothing is lost: the branch you leave keeps its versions.	地圖的檔案會變成所選分支的檔案，地圖會重新開啟。不會遺失任何內容：你離開的分支保留它的版本。
+A new branch starting from the map as it is now	從地圖目前狀態開始的新分支
+the latest version of	的最新版本：
+Merge into	合併到
+Bring a branch's changes into the one you are on:	把一個分支的變更帶入你所在的分支：
+nothing new	沒有新內容
+versions	個版本
+There is no other branch to merge yet	還沒有可合併的其他分支
+Delete a branch	刪除分支
+Only the branch you are on: it cannot be deleted	只有你所在的分支：它不能被刪除
+Send a branch as a proposal	將分支作為提案傳送
+Its changes, as one file someone else can open in their copy of the map	它的變更，作為一個檔案，別人可以在自己的地圖副本中開啟
+Delete the branch	刪除該分支
+Its versions that no other branch has are no longer shown.	其他分支沒有的版本將不再顯示。
+Branch deleted:	分支已刪除：
+Now on branch	現在位於分支
+New branch, starting from	新分支，起點：
+its name, e.g. new-district	分支名稱，例如 new-district
+Switch to it now (your changes go on it)	立即切換到它（你的變更會進入它）
+Type a name no other branch has	請輸入其他分支沒有用過的名稱
+Rename the branch	重新命名分支
+Branch created; now on	分支已建立；現在位於
+Branch created:	分支已建立：
+New branch from here	從這裡新增分支
+A new branch that starts from this version	從此版本開始的新分支
+There is no content folder to write the bay's road types into	沒有內容資料夾可寫入巴士停車灣的道路類型
+This side of the road has no kerb and footway to move out: a bay is cut in behind a kerb	道路這一側沒有可外移的路緣和行人路：巴士停車灣要做在路緣後面
+A road type of the bay could not be read	無法讀取巴士停車灣的一個道路類型
+There is a bay here already	這裡已經有巴士停車灣
+The road changes its type where the bay would be: put the bay where the road is all one type	巴士停車灣所在位置道路類型發生變化：請把巴士停車灣放在道路類型一致的地方
+The road bends too tightly here for a bay of that size	這裡的道路彎得太急，容不下這種大小的巴士停車灣
+The bay would reach off the map's tiles	巴士停車灣會超出地圖的圖塊
+Point at a road, on the side the bay is to be	請指向一條道路，位於要放巴士停車灣的那一側
+Bus bay	巴士停車灣
+No bus stop in the catalogue: the bay is laid without one	目錄中沒有站牌：巴士停車灣不帶站牌建立
+Bus bay laid on the right of the road	已在道路右側建立巴士停車灣
+Bus bay laid on the left of the road	已在道路左側建立巴士停車灣
+The road could not be cut where the bay starts and ends	無法在巴士停車灣起訖處切開道路
+Bus Bay Tool	巴士停車灣工具
+Tick it, then point at a road: the bay is shown on the side of the road the cursor is on, its stop where the cursor is along the road; press to lay it. The kerb moves out, never into the roadway; the road beside it keeps its type, and one undo takes the whole bay away. It stays on, bay after bay, until you untick it	勾選後指向一條道路：巴士停車灣顯示在游標所在的道路一側，其站牌位於游標沿道路的位置；點擊即可建立。路緣向外移動，絕不會移進行車線；旁邊的道路保持原有類型，一次復原即可移除整個巴士停車灣。它會一直開啟，一個接一個地建立，直到你取消勾選
+Stop length	站牌長度
+How long the stretch at the bay's full depth is, where a bus stands (an articulated bus needs 20 m)	停靠灣全深度路段（巴士停靠處）的長度（鉸接巴士需要 20 m）
+How far the kerb and the footway move out from the road's edge; the roadway itself stays as it is	路緣和行人路從道路邊緣外移多遠；行車線本身保持不變
+How long along the road the kerb takes to move out to the bay's depth, where buses come in	沿道路方向，路緣外移到停靠灣深度需要多長，即巴士駛入處
+Taper out	出口錐化
+How long along the road the kerb takes to come back, where buses leave	沿道路方向，路緣折回需要多長，即巴士駛出處
+Untick "Both tapers alike" to give it its own length	取消勾選「兩端錐化相同」可單獨設定其長度
+Both tapers alike	兩端錐化相同
+The taper out is as long as the taper in	出口錐化與入口錐化一樣長
+Lay markings	鋪設標線
+A dashed line along the road's edge between the lane and the bay, laid as a marking spline over the asphalt (none unless this is ticked)	沿道路邊緣、在行車線與巴士停車灣之間的一條虛線，作為標線 Spline 鋪設在瀝青之上（不勾選則沒有）
+Put a bus stop at it	放置站牌
+A bus stop on the footway beside the middle of the bay, as long as the stop, facing the bay's traffic (the stop chosen in the catalogue, else the first one there)	停靠灣中部旁行人路上的一個站牌，長度與站牌相同，朝向停靠灣內的車流（目錄中選定的站牌，否則取其中第一個）
+not saved yet: its files are made when it is saved	尚未儲存：其檔案會在儲存時產生
+the crossing piece	交叉件
+Lay the wire again with its wire set	依其套件重新鋪設架空線
+Straight	直線
+A two-way street wired both ways, a section insulator in one wire	雙向都架線的雙向街道，其中一條線上有一個分段絕緣器
+A right-angle bend: the supports stand closer, so the wire keeps over the lane	直角轉彎：支柱排得更密，使架空線保持在行車線上方
+A branch leaving the line: a frog where the wire splits	從線路分出的支線：架空線分開處設一個分線器
+Two wired streets crossing: a crossing piece where the wires cross	兩條有架空線的街道相交：兩線交叉處設一個交叉件
+A T junction: right turns in and out, a frog at each	T 形路口：右轉進出，各設一個分線器
+Drag: turn · scroll: nearer · double-click: back	拖動：旋轉 · 滾輪：拉近 · 按兩下：還原
+Masts with arms	附懸臂的立柱
+Span wires	橫跨線
+Wires only	僅架空線
+A mast at the kerb beside each pair of wires, its arm reaching over them	每對架空線旁的路緣處立一根立柱，其懸臂伸到線的上方
+Two poles across the road with a wire between them; every pair of wires over the road hangs from it	橫越道路的兩根電桿，中間拉一條鋼索；道路上方所有成對的架空線都懸掛在它上面
+The wires alone, nothing holds them (under a bridge, or with masts already on the map)	只有架空線，沒有任何支撐（在橋下，或地圖上已有立柱時）
+steel tube	鋼管
+concrete	混凝土
+City span wires	城市橫跨線
+Poles either side of the street, a wire across it every 30 m; the usual city line	街道兩側立電桿，每 30 m 橫越街道拉一條線；常見的城市線路
+Side masts with arms	側立懸臂立柱
+A green steel mast at the kerb, its arm over the wires; wide or quiet streets	路緣處的綠色鋼製立柱，懸臂伸到線上方；適用於寬闊或安靜的街道
+Concrete masts	混凝土立柱
+Grey square concrete posts with arms, a little higher wire; suburbs and depots	附懸臂的灰色方形混凝土柱，架空線稍高；適用於郊區和車庫
+The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	附分線器和絕緣器、沒有任何支撐的架空線：用於橋下，或地圖上已有立柱的位置
+The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	無軌電車行駛其下的架空線。openMapper 在地圖上鋪設架空線Spline、立柱和分線器（OMSI 2 會顯示），並在地圖旁寫入 trolley.txt（openOMSI 的無軌電車據此運行）。
+Make the map's wire with its first section; then lay it over roads	建立地圖的架空線網及其第一個分區；然後將它鋪設到道路上方
+A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	為 OMSI 2 製作、已用Spline（一對細線）繪出架空線的地圖：沿每條Spline產生一條線段，與 openOMSI 的讀取方式一致
+The wire set and laying the wire	套件與鋪設架空線
+Stretches fed by one substation, and the insulators between them	由同一變電站供電的區段，以及它們之間的絕緣器
+The pieces of wire laid: picked in the view or in the list	已鋪設的架空線部件：在檢視中或清單中選取
+How each frog is set: by current, indicator, radio or fixed	每個分線器如何轉換：電流、指揮燈、無線電或固定
+Pick	選取
+Wire set	架空線套件
+The chosen set on a straight street, as it will be laid	所選套件在直線街道上的樣子，即鋪設後的效果
+None: the wire for openOMSI only	無：架空線僅供 openOMSI 使用
+Nothing is laid on the map: trolley.txt alone, for openOMSI	不在地圖上鋪設任何東西：僅為 openOMSI 產生 trolley.txt
+The wire set new wire is laid with	鋪設新架空線所用的套件
+Your own models	自有模型
+Nothing shows the wire on the map. Make a wire set naming your own models of the wire, its masts and frogs.	地圖上沒有任何東西顯示架空線。請用你自己的架空線、立柱和分線器模型製作一個架空線套件。
+New set	新增套件
+Make a wire set of your own models, seen as it will be laid	用自己的模型製作架空線套件，並看到它鋪設後的樣子
+Change this set: its height, supports, pieces; then lay the map's wire again with it	修改此套件：高度、支撐、部件；然後用它重新鋪設地圖的架空線
+Choose a set first	請先選擇一個套件
+its wire splines	其架空線Spline
+Lay the set's wire spline along the new wire (OMSI 2 draws it)	沿新架空線鋪設套件的架空線Spline（由 OMSI 2 繪製）
+its supports	其支撐
+Put the set's masts or span wires along roads	沿道路放置套件的立柱或橫跨線
+The set has no supports	此套件沒有支撐
+Along roads	沿道路
+Over the kerb lane of roads, following their bends: click roads in the view, or lay over the roads selected	鋪設在道路最外側行車線上方並隨道路彎曲：在檢視中點擊道路，或鋪設到目前選取的道路上方
+Over the lanes of a junction you tick: turns that leave or join the line get frogs	鋪設在你勾選的路口行車線上方：離開或匯入線路的轉彎處會設分線器
+By hand	手動
+Draw a span point by point; started or ended on a span's middle it branches off with a frog	逐點繪製線段；從線段中間開始或結束時，會帶分線器分出支線
+Frogs, section insulators and crossing pieces are put by themselves where the wire has them.	分線器、分段絕緣器和交叉件會在架空線上有這些部件的位置自動放置。
+The wire set's height: change it in the set	套件的高度：在套件中修改
+Which lanes of a road get the wire: both ways, or one	道路的哪些行車線架線：雙向，或單向
+Click roads in the view	在檢視中點擊道路
+While on, the road under the cursor shows the wire it would get (light blue); a click lays it over the whole road, up to its junctions	開啟時，游標下的道路會以淺藍色顯示它將得到的架空線；點擊即鋪設到整條道路，直至路口
+Lay the wire over the roads selected now (shown light blue in the view)	把架空線鋪設到目前選取的道路上方（檢視中以淺藍色顯示）
+Tick the lanes of the selected junction the wire goes over. Three spans meeting make a frog.	勾選架空線經過的所選路口的行車線。三條線段相交處會形成分線器。
+Shown white in the view	檢視中以白色顯示
+Lay the wire over the lanes ticked	把架空線鋪設到已勾選的行車線上方
+Tick lanes first	請先勾選行車線
+Select one junction in the view to lay the wire over its lanes.	在檢視中選擇一個路口，以便在其行車線上方鋪設架空線。
+Draw a span	繪製線段
+Lay the span drawn	鋪設已繪製的線段
+A span needs two points	線段需要兩個點
+Leave the span undrawn	放棄繪製線段
+The line's nominal voltage (600 V in most cities)	線路的標稱電壓（多數城市為 600 V）
+The distance between the two wires the game's poles run on	遊戲中集電桿所在的兩條線之間的距離
+Everything laid goes; trolley.txt goes with the next save, and the game reads the map's wire splines again (undo brings it back)	所有已鋪設的內容都會被清除；trolley.txt 將在下次儲存時刪除，遊戲會重新讀取地圖的架空線Spline（復原可還原）
+The section's name (its substation, say)	分區的名稱（例如其變電站）
+A substation feeds it; off: a dead section	由變電站供電；關閉：無電分區
+Delete the section (no span is in it)	刪除該分區（其中沒有線段）
+A new section; choose it under Lay for the wire laid next	新增分區；在「鋪設」下選擇它，用於接下來鋪設的架空線
+How long the dead stretch is	無電區段的長度
+pieces laid with	個部件，鋪設所用套件：
+Change the wire set it is laid with	變更鋪設它所用的套件
+This span's own distance between the wires, not the network's	此線段自己的兩線間距，而非線網的間距
+The view goes to the span	檢視跳到該線段
+The span goes, with the wire splines and supports laid for it	刪除該線段，連同為它鋪設的架空線Spline和支撐
+Pick a span in the view (Pick), select a mast or wire laid for it, or choose it in the list.	在檢視中選取線段（「選取」），選取為它鋪設的立柱或架空線，或在清單中選擇。
+Pick it and go there	選取並跳到那裡
+The view goes to the switch	檢視跳到該轉轍器
+Spans laid again:	已重新鋪設的線段：
+Wire set saved:	套件已儲存：
+The section (substation) the wire is in	架空線所在的分區（變電站）
+A switch display on the map shows the switch of its name	地圖上的轉轍器顯示牌顯示同名的轉轍器
+What sets the switch as a bus comes	無軌電車駛來時由什麼來轉換轉轍器
+Where the contact plate that reads the bus is	讀取無軌電車的接觸板在哪裡
+The current that counts as power on: the bus takes the branch	視為有電的電流：無軌電車駛入支線
+Power on (or the indicator) goes straight, coasting takes the branch	有電（或開指揮燈）直行，滑行駛入支線
+Only buses sending on this channel set it	只有在此頻道上發送的無軌電車才能轉換它
+How far from the frog a bus's request is heard	離分線器多遠能聽到無軌電車的請求
+A route code a bus sends	無軌電車發送的路線代碼
+The way that route takes	該路線所走的方向
+Add a route code and the way it takes	新增路線代碼及其所走的方向
+What the set is called in the lists	套件在清單中的名稱
+The name is the set's file: make a copy to rename it	名稱即套件的檔名：要改名請先建立副本
+Kept in the map's folder: only this map lists it	儲存在地圖資料夾中：僅此地圖的清單中可見
+Kept in the content folder: every map can use it	儲存在內容資料夾中：所有地圖都可以使用
+The set's .cfg file as text, to change it by hand	套件的 .cfg 檔案（文字形式），可手動修改
+openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper 根據下面的數值，為 OMSI 2 和 openOMSI 產生架空線Spline、立柱、分線器、絕緣器和交叉件
+My own models	我自己的模型
+Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	指定你自己的架空線Spline和物件，在 Blender 或其他軟體中製作並放入內容資料夾
+The wire	架空線
+The wires over the road, at their middle; trolleybus wire hangs 5.5 to 6 m high	道路上方的架空線（取其中間）；無軌電車架空線懸掛高度為 5.5 至 6 m
+Between the wires	兩線之間
+The distance between the positive and the negative wire (0.6 m almost everywhere; openOMSI's buses take their poles' spread from it)	正線與負線之間的距離（幾乎各處都是 0.6 m；openOMSI 的車輛據此決定集電桿的張開角度）
+A wire's thickness as drawn (a contact wire of 100 mm² is about 12 mm)	繪製出的架空線粗細（100 mm² 的接觸線約 12 mm）
+The wire's colour: copper brown, or grey for old wire	架空線的顏色：銅褐色，舊線用灰色
+What holds it	由什麼支撐
+Metres between supports on a straight road	直線道路上相鄰支撐之間的距離，單位為公尺
+On bends	彎道處
+On a bend the supports stand so close that a straight wire between two strays at most this far off the lane (closer on tighter bends)	在彎道處支撐排得很密，使兩支撐之間的直線架空線偏離行車線不超過此距離（彎越急越密）
+within	不超過
+Poles	電桿
+What the poles are made of	電桿的材質
+The poles' kind	電桿的類型
+Pole height	電桿高度
+From the road to the pole's top; it stands at least a little over the arm or span wire	從路面到電桿頂端；它至少比懸臂或橫跨線稍高
+From the wires	距架空線
+From a pole's foot to the middle of the nearest pair of wires, across the road (the pole stands on the footway)	從電桿根部橫越道路到最近一對架空線的中間（電桿立在行人路上）
+Pole colour	電桿顏色
+The poles' and arms' colour	電桿和懸臂的顏色
+Insulators on the hangers and arms	吊線和懸臂上的絕緣器
+Dark insulators in every hanger, arm and span wire, as real ones have	每條吊線、懸臂和橫跨線上都有深色絕緣器，與真實線路一樣
+Pieces where the wire meets	架空線交會處的部件
+Frogs	分線器
+Hung where three spans meet: the wire branches	掛在三條線段相交處：架空線在此分岔
+Section insulators	分段絕緣器
+Hung where two sections meet: the dead stretch between two substations	掛在兩個分區相接處：兩個變電站之間的無電區段
+Crossing pieces	交叉件
+Hung where two wires cross without meeting	掛在兩條線交叉但不相連處
+They are put by themselves wherever the wire has them, and again after every change.	架空線上有這些部件的地方會自動放置，每次修改後也會重新放置。
+frog	分線器
+frogs	分線器
+section insulator	分段絕緣器
+section insulators	分段絕緣器
+crossing piece	交叉件
+crossing pieces	交叉件
+Your own models are not drawn here: the grey posts show where your masts will stand, the wires where your wire spline has them.	此處不繪製你自己的模型：灰色柱子表示你的立柱將立在何處，線表示你的架空線Spline所在的位置。
+Write the set and make its files (the wire spline, the masts and pieces) in the content folder	寫入套件，並在內容資料夾中產生其檔案（架空線Spline、立柱和部件）
+Write the set's file	寫入套件檔案
+Nothing changed	沒有任何變更
+Save and lay the map's wire again	儲存並重新鋪設地圖的架空線
+Save, then lay everything this set laid on the map again as the set now is (its height, supports and pieces), in one undo step	儲存，然後依套件現在的樣子（高度、支撐和部件）重新鋪設此套件在地圖上鋪設的全部內容，作為一步復原
+The map's wire is not laid with this set	地圖的架空線不是用此套件鋪設的
+Back to the set as it was saved	恢復到套件儲存時的樣子
+A new set from this one (to rename it, or change it apart)	以此套件建立新套件（用於改名，或單獨修改）
+The set's .cfg file in the file manager	在檔案管理員中顯示套件的 .cfg 檔案
+Your own models (made in Blender or anywhere, put into the content folder) that show the wire on the map.	在地圖上顯示架空線的你自己的模型（在 Blender 或其他軟體中製作，放入內容資料夾）。
+A .sco hung where two wires cross: its origin where they cross, y along one of them	掛在兩條線交叉處的 .sco：原點在兩線交叉處，y 沿其中一條線
+How far apart masts stand along a road, and from the wire they hold	立柱沿道路的間距，以及與其所托架空線的距離
+Metres between masts on a straight road	直線道路上立柱之間的距離，單位為公尺
+Where your mast model's arm points	你的立柱模型的懸臂指向哪裡
+openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper 無法匯入此類檔案（請使用資料夾、.zip、.obj、.gltf、.glb、.fbx、.stl、.ply、.x、.o3d、.svg 或圖片）
+A large mesh slows the game down	大型網格會拖慢遊戲
+Importing	正在匯入
+Import:	匯入：
+The import stopped unexpectedly	匯入意外中止
+The file could not be read	無法讀取檔案
+ m	 m
+Next file	下一個檔案
+Go on with the next file	繼續下一個檔案
+Close the import	關閉匯入
+Reading the file	正在讀取檔案
+Stop and close the import	停止並關閉匯入
+Drag to turn it, scroll to come closer, double-click to look again from the front. Faces seen from behind are not drawn, as in the game.	拖動可旋轉，捲動可拉近，按兩下回到正面視角。與遊戲中相同，從背面看到的面不會繪製。
+m	m
+Width (east), depth (north) and height of the object as it will come out	匯入後物件的闊度（東）、深度（北）與高度
+Triangles:	三角形：
+meshes:	網格：
+materials:	材質：
+Very large: is the file in centimetres or millimetres? Choose its unit.	非常大：檔案是否以公分或公釐為單位？請選擇其單位。
+Very small: is the file in metres while the unit says less? Choose its unit.	非常小：檔案是否以公尺為單位，而單位設得較小？請選擇其單位。
+Import	匯入
+Write the object into the content folder and pick it to place on the map	將物件寫入內容資料夾，並選取它以放置到地圖上
+Close without importing	不匯入直接關閉
+Skip	略過
+Leave this file out and go on with the next	略過此檔案並繼續下一個
+the same way for the other files	其餘檔案也以相同方式處理
+Import the files still to come at once, each with the options last used for its kind of file	一次匯入其餘檔案，每個檔案沿用該類型上次使用的選項
+The object's name: its folder and files are named after it (Latin letters, as OMSI 2 needs)	物件名稱：其資料夾和檔案以此命名（依 OMSI 2 要求使用拉丁字母）
+Where in the content folder's Sceneryobjects the object goes	物件放在內容資料夾 Sceneryobjects 中的位置
+Back to openMapper\\Imported	還原為 openMapper\\Imported
+Collision	碰撞
+buses and cars hit it	巴士和汽車會撞上
+Its meshes are its collision mesh too, and it stands fixed: for walls, kiosks, barriers. Off for what vehicles pass through or over (signs high up, decals).	其網格同時作為碰撞網格，且物件固定不動：適用於牆、書報攤、護欄。車輛會穿過或駛過的物件（高處的標誌、貼花）請關閉。
+Format	格式
+as they are (PNG if OMSI 2 cannot read them)	維持原樣（OMSI 2 無法讀取時轉為 PNG）
+DDS, compressed	DDS（壓縮）
+Copied as they are where OMSI 2 reads their format (.dds .bmp .tga .jpg .png), the others written as PNG; or all as PNG, or as compressed DDS with mipmaps (smallest, loads fastest in OMSI 2)	OMSI 2 能讀取的格式（.dds .bmp .tga .jpg .png）按原樣複製，其餘寫成 PNG；或全部寫成 PNG，或寫成含 mipmap 的壓縮 DDS（檔案最小，在 OMSI 2 中載入最快）
+Power of two	2 的次方
+keep the size	保持尺寸
+nearest	最接近
+up	向上取整
+down	向下取整
+Sides of 256, 512, 1024 ... texels: what OMSI 2 shows sharpest and every graphics card takes	邊長為 256、512、1024 ... 紋素：OMSI 2 顯示最清晰，所有顯示卡都支援
+Largest side	最大邊長
+Larger textures are brought down to this size	較大的貼圖會縮小到此尺寸
+Size and axes	尺寸與軸向
+Unit	單位
+as the file says	依檔案設定
+metres (the file does not say)	公尺（檔案未指定）
+metres	公尺
+centimetres	公分
+millimetres	公釐
+inches	英吋
+feet	英呎
+What one unit of the file is: the size under the preview shows what comes out	檔案的一個單位代表多少：顯示的尺寸即為匯入結果
+Made this many times larger after the unit	單位換算後放大的倍數
+Scale 1	縮放 1
+Up	上方
+as the file says (Y)	依檔案設定（Y）
+as the file says (Z)	依檔案設定（Z）
+Y up (glTF, Maya, most tools)	Y 朝上（glTF、Maya 及大多數工具）
+Z up (Blender, 3ds Max, SketchUp, CAD)	Z 朝上（Blender、3ds Max、SketchUp、CAD）
+Which of the file's axes points up: a model lying on its back stands up with the other	檔案的哪個軸朝上：若模型仰躺，改選另一個即可立起
+Front	正面
+the usual one	一般
+The axis the model's front looks along in the file: it is turned to look south, as an object placed unturned does (the arrow in the preview)	檔案中模型正面朝向的軸：模型會轉為面朝南，與未旋轉放置的物件一致（預覽中的箭頭）
+Origin	原點
+bottom centre: stands on the ground	底部中心：立於地面
+centre	中心
+as in the file	與檔案相同
+Where the object's origin is: the point that is placed where you click and that it turns about	物件原點的位置：放置時對準點擊處，也是旋轉的中心
+Node transforms	節點變換
+apply	套用
+Each piece where the file puts it; off: every piece at the origin as it was modelled	每個部件放在檔案指定的位置；關閉：所有部件依建模時的樣子位於原點
+Geometry	幾何
+Meshes	網格
+one for each piece	每個部件一個
+all in one	全部合併
+one for each material	每種材質一個
+How the file's pieces become the object's meshes: separate ones can be hidden, edited and animated on their own; one mesh draws fastest	檔案的部件如何變成物件的網格：分開的網格可個別隱藏、編輯和製作動畫；單一網格繪製最快
+Normals	法線
+from the file	來自檔案
+recompute smooth	重新計算（平滑）
+recompute flat	重新計算（平面）
+From the file: smooth where its normals are, faces turned to agree with them. Recomputed: from the faces as they wind, smooth up to 60° or all flat.	來自檔案：檔案法線平滑處即平滑，面的朝向依法線調整。重新計算：依面的繞序計算，60° 以內平滑或全部平面。
+turn inside out	內外翻轉
+Every face turned round: for a model that shows its inside	翻轉每個面：用於顯示出內側的模型
+Every face drawn from both sides (OMSI draws a face only from its front)	每個面都從兩側繪製（OMSI 只從正面繪製面）
+UV set	UV 集
+the one each texture uses	各貼圖所用的
+The file has several texture layouts; OMSI uses one	檔案有多套貼圖展開；OMSI 只使用一套
+Vertex colours	頂點顏色
+as a colour texture	作為顏色貼圖
+OMSI does not show vertex colours: untextured faces get their colour from a small texture made of the colours used	OMSI 不顯示頂點顏色：無貼圖的面從以所用顏色產生的小貼圖中取色
+in the file	檔案中
+no texture	無貼圖
+transparency: auto	透明度：自動
+cut out (leaves, fences)	鏤空（樹葉、圍欄）
+see-through (glass)	半透明（玻璃）
+How the game treats the material's transparency ([matl_alpha]): auto takes what the file or the texture's alpha says	遊戲如何處理材質的透明度（[matl_alpha]）：自動會採用檔案或貼圖 Alpha 的設定
+auto (from the picture)	自動（依圖片）
+How the game treats the picture's alpha: cut out draws a texel or not (sharp edges, no sorting trouble), see-through blends it	遊戲如何處理圖片的 Alpha：鏤空只決定紋素畫或不畫（邊緣清晰，無排序問題），半透明則進行混合
+Made into	製作為
+a sign standing upright	直立標牌
+a decal on the ground	地面貼花
+a standee cut to its outline	依輪廓裁切的立牌
+A sign or billboard stands up; a decal lies on the ground (markings, a manhole); a standee is cut to the picture's see-through outline and has a thickness	標牌或廣告看板直立；貼花平鋪於地面（標線、人孔蓋）；立牌依圖片的透明輪廓裁切並具有厚度
+Its width in metres	闊度（公尺）
+Its height in metres (its depth for a decal)	高度（公尺；貼花為深度）
+keep the picture's proportions	保持圖片比例
+The height follows the width as the picture is:	高度依圖片比例隨闊度變化：
+How thick the standee is	立牌的厚度
+Sides	顯示面
+seen from both sides	雙面可見
+Its back shows the picture too (mirrored); off: seen from the front only	背面也顯示圖片（鏡像）；關閉：僅正面可見
+How high its lower edge is: a billboard on its posts	下緣的高度：如立在支柱上的廣告看板
+Drawing	圖形
+Lies	擺放
+standing up, as a sign	像標牌一樣直立
+flat on the ground	平鋪於地面
+Standing up faces south; on the ground its top looks north	直立時面朝南；平鋪於地面時圖形頂部朝北
+The drawing's width in metres: its height follows	圖形闊度（公尺）：高度隨之變化
+Extruded this thick, holes kept, with walls round each shape; 0: flat	依此厚度擠出，保留孔洞，每個形狀周圍產生側壁；0：平面
+the outlines too	包括描邊
+The drawing's lines (strokes) as well as its filled shapes	除填色形狀外，也包括圖形的線條（描邊）
+Its back shows the drawing too (mirrored); off: seen from the front only	背面也顯示圖形（鏡像）；關閉：僅正面可見
+Reading the model	正在讀取模型
+Texture not found:	找不到貼圖：
+Reading the textures	正在讀取貼圖
+The texture cannot be read:	無法讀取貼圖：
+The file has no meshes	檔案中沒有網格
+Its animation and skinning are left out: it comes in as it stands	動畫和蒙皮將被略過：依原有姿態匯入
+Materials file not found:	找不到材質檔案：
+This is not a PLY file	這不是 PLY 檔案
+The PLY file has no faces (a point cloud cannot be imported)	PLY 檔案中沒有面（無法匯入點雲）
+The STL file has no triangles	STL 檔案中沒有三角形
+Its text is left out: turn it into paths (outlines) in the drawing program	文字將被略過：請在繪圖軟體中將其轉為路徑（外框）
+Pictures inside the drawing are left out	圖形中的圖片將被略過
+The drawing has no filled shapes or lines	圖形中沒有填色形狀或線條
+openMapper cannot import this kind of file	openMapper 無法匯入此類檔案
+Writing the textures	正在寫入貼圖
+Writing the meshes	正在寫入網格
+Imported:	已匯入：
+front	正面
+Could not write the shape	無法寫入形狀
+Now a plain mesh: Tab edits it	現已是一般網格：按 Tab 編輯
+Custom shape	自訂形狀
+Edit custom shape	編輯自訂形狀
+Back to moving the whole shape	返回移動整個形狀
+Undo the last change of the shape	復原形狀的上一次變更
+Redo the change of the shape	重做形狀的變更
+The name the object has in the catalogue	物件在目錄中的名稱
+Turn into a plain mesh	轉為一般網格
+Scale U, V (m)	縮放 U, V (m)
+Metres one repeat of the texture covers along U	貼圖重複一次在 U 方向涵蓋的公尺數
+Scale U and V together, keeping their ratio	同時縮放 U 和 V，保持比例
+Metres one repeat of the texture covers along V	貼圖重複一次在 V 方向涵蓋的公尺數
+Offset U, V	偏移 U, V
+Moves the texture along U (1 is one repeat)	沿 U 移動貼圖（1 為一次重複）
+Moves the texture along V (1 is one repeat)	沿 V 移動貼圖（1 為一次重複）
+Turns the texture on the shape	在形狀上旋轉貼圖
+Turn the texture 90° to the left	將貼圖向左旋轉 90°
+Turn the texture 90° to the right	將貼圖向右旋轉 90°
+Mirror the texture along U	沿 U 鏡射貼圖
+Mirror the texture along V	沿 V 鏡射貼圖
+Fit once	鋪滿一次
+Scale and move the texture so that it covers the shape exactly once (its turn and mirroring kept)	縮放並移動貼圖，使其恰好覆蓋形狀一次（保留旋轉與鏡射）
+The texture back to 2 m a repeat, unturned and unmirrored	將貼圖還原為每次重複 2 m，不旋轉、不鏡射
+Part of the road	道路的一部分
+A surface as a junction's plate ([surface]): buses roll on it, and it is drawn over the road it lies on instead of flickering with it. Off for a shape that stands up (a wall, a sign)	像路口鋪面一樣的表面（[surface]）：巴士可在上面行駛，並繪製在所在道路之上，而不會與道路一起閃爍。豎立的形狀（牆、標誌）請關閉
+Two-sided	雙面
+Seen from below as well (OMSI draws only the front of a face)	從下方也看得到（OMSI 只繪製面的正面）
+Fit To Mesh	貼合網格
+Above it (m)	高出表面 (m)
+How far above the surface it lies, so the two do not flicker through each other	高出表面多少，讓兩者不會互相穿插閃爍
+Lay it now	立即貼合
+Lay the shape on what is under it again (after the road under it has changed)	將形狀重新貼合到其下方的表面（下方道路變更之後）
+Done (Tab)	完成 (Tab)
+Undo (Ctrl+Z)	復原 (Ctrl+Z)
+Redo (Ctrl+Y)	重做 (Ctrl+Y)
+Insert after	在後面插入
+Height; with Fit To Mesh on it is laid on the surface again	高度；開啟貼合網格時會重新鋪到表面上
+The outline keeps three vertices at least	輪廓至少保留三個頂點
+The shape lies outside the map	形狀位於地圖之外
+Custom shape made: drag its vertices, Ctrl+click adds one, Tab when done	已建立自訂形狀：拖動其頂點，按住 Ctrl 點選可新增頂點，完成後按 Tab
+Click the vertices on the ground or the road; the first one again or Enter closes the outline, a right click or Esc takes the last one back	在地面或道路上點選頂點；再次點選第一個頂點或按 Enter 封閉輪廓，按右鍵或 Esc 收回最後一個頂點
+A shape needs three vertices	形狀需要三個頂點
+Click its vertices on the ground or the road, as a lake's shore; the first one again or Enter closes it. Its vertices are then moved, added and taken away, and its texture turned, scaled, moved and mirrored. With Fit To Mesh it lies on the roads and ground under it as you drag it, curves and banking included	像描湖岸一樣，在地面或道路上點選它的頂點；再次點選第一個頂點或按 Enter 封閉。之後可移動、新增和刪除頂點，並旋轉、縮放、移動和鏡射貼圖。開啟貼合網格後，拖動時它會貼合在下方的道路和地面上，包括彎道和超高
+Done with the vertices (Tab)	完成頂點編輯 (Tab)
+Edit the vertices (Tab)	編輯頂點 (Tab)
+Move, add and delete the shape's vertices in the view, cut holes in it	在檢視中移動、新增和刪除形狀的頂點，並在其中挖洞
+holes	個洞
+Let go of the shape's vertices: the object keeps its mesh as it is now and is edited as any other (Tab, modifiers, UV). The shape cannot be edited as a shape after that	放開形狀的頂點：物件保留目前的網格，並像其他物件一樣編輯（Tab、修改器、UV）。之後就無法再當作形狀編輯
+While on, the shape lies on what is under it: roads and splines (their height, gradient and banking), objects, else the ground. It is laid again as you drag it or its vertices	開啟時，形狀會貼合在其下方的東西上：道路和 Spline（其高度、斜度和超高）、物件，否則為地面。拖動形狀或其頂點時會重新貼合
+How finely it is cut to follow a curved or banked surface between its vertices: smaller is closer but more triangles	為貼合頂點之間彎曲或傾斜的表面而細分的程度：越小越精確，但三角形越多
+Click a vertex to pick it and drag it; Shift+click adds, a double click picks its whole outline or hole, a click on an edge both its ends, a drag on the ground a box. Ctrl+click on an edge puts a vertex in there, inside the shape a vertex for a relief, outside it a vertex of the outline. Delete removes, Tab or Esc: done	點選頂點可選取，拖動可移動；Shift+點選加入選取，按兩下選取其整個輪廓或洞，點選邊選取其兩端，在地面上拖動可框選。按住 Ctrl 點選邊可在該處插入頂點，在形狀內部點選新增起伏頂點，在外部點選新增輪廓頂點。Delete 刪除，Tab 或 Esc 完成
+Leave the vertex mode	離開頂點模式
+A vertex after each picked one of the outline or a hole, halfway to the next (I)	在輪廓或洞中每個選取的頂點之後、到下一個頂點的中點處新增頂點 (I)
+Take the picked vertices away; the outline keeps three, a hole left with fewer goes (Delete)	刪除選取的頂點；輪廓至少保留三個，少於三個的洞會被移除 (Delete)
+Pick every vertex, or none if all are picked (A)	選取所有頂點，若已全部選取則取消選取 (A)
+Outline and holes	輪廓與洞
+Outline	輪廓
+Hole	洞
+Pick its vertices	選取其頂點
+Fill the hole again	重新填補該洞
+Relief vertices inside	內部的起伏頂點
+Pick the vertices inside the shape	選取形狀內部的頂點
+Cut a hole…	挖洞…
+Click the hole's vertices inside the shape; the first one again or Enter closes it	在形狀內部點選洞的頂點；再次點選第一個頂點或按 Enter 封閉
+No vertex picked	未選取頂點
+Vertex (world, m)	頂點（世界，m）
+Middle of the picked vertices (world, m)	選取頂點的中心（世界，m）
+Type a place to move the picked vertices there	輸入座標，將選取的頂點移到該處
+Edit this spline's .sli: its cross-section in 2D and 3D, faces, textures and their mapping, lanes and height profiles	編輯此 Spline 的 .sli：2D 與 3D 的橫斷面、面、貼圖及其對應、行車線和高度剖面
+Asphalt	瀝青
+Concrete	混凝土
+Cobblestones	鵝卵石路
+Dirt	泥土
+Grass	草地
+Gravel	碎石
+Deep snow	深雪
+Snowfall	降雪
+Could not find the file	找不到檔案
+A new spline	新 Spline
+Could not read the file	無法讀取檔案
+Not written	未寫入
+Save the spline	儲存 Spline
+new spline	新 Spline
+Start a new spline: one face 3 m wide with a lane	開始新 Spline：一個寬 3 m、附行車線的面
+Open…	開啟…
+Open a .sli file	開啟 .sli 檔案
+Selected road	所選道路
+Open the spline selected on the map:	開啟地圖上選取的 Spline：
+The other splines of this folder: pick one to open it	此資料夾中的其他 Spline：選擇一個開啟
+Save the .sli (Ctrl+S). A spline of the OMSI 2 installation is saved into the content folder, at the same place	儲存 .sli (Ctrl+S)。OMSI 2 安裝目錄中的 Spline 會儲存到同一位置的內容資料夾
+Save the .sli under another name	將 .sli 另存為其他名稱
+Save, then lay this road on the map with the Roads tool	先儲存，再用「道路」工具把這條道路鋪到地圖上
+Insert .sli…	插入 .sli…
+Bring another spline's faces, textures and lanes in, beside this one on the right	把另一個 Spline 的面、貼圖和行車線帶入，放在此 Spline 右側
+2D + 3D	2D + 3D
+The cross-section and the road in 3D side by side	橫斷面與 3D 道路並排顯示
+Only the cross-section	僅橫斷面
+Only the road in 3D	僅 3D 道路
+The file's text, to read or edit by hand	檔案的文字：可閱讀或手動編輯
+Back to a window	還原為視窗
+Fill the screen	全螢幕
+Read the text as the spline (one step of the history)	將文字讀取為 Spline（歷程記錄的一步）
+The text has no [texture], [profile] or [path]	文字中沒有 [texture]、[profile] 或 [path]
+Show the text as the spline is now	依 Spline 目前的狀態顯示文字
+Changes not saved	變更未儲存
+This spline has changes that are not saved.	此 Spline 有未儲存的變更。
+Save them, then go on	儲存後繼續
+Discard	捨棄
+Drop the changes and go on	捨棄變更並繼續
+Stay with this spline	留在此 Spline
+A click picks corners of the cross-section (1); in 3D a corner is the edge it draws along the road	點擊選取橫斷面的轉角 (1)；在 3D 中，轉角是沿道路繪出的邊
+A click picks faces, the strips between two corners (2)	點擊選取面，即兩個轉角之間的條帶 (2)
+Move joined corners together	相連的轉角一起移動
+Snap to grid	吸附到格線
+Dragged corners land on the grid, turns go in 5° steps, scales in 5% (Ctrl while dragging: the other way)	拖動的轉角落在格線上，旋轉以 5° 為單位，縮放以 5% 為單位（拖動時按 Ctrl：相反）
+The grid's step	格線間距
+Nothing selected: click a corner or a face, or draw a box	未選取任何項目：點擊轉角或面，或拉出一個方框
+corners	轉角
+lanes	行車線
+heights	高度
+no name in the file	檔案中無名稱
+Strip	條帶
+The [profile] the selection is in, named by the comment the file has before it	所選項目所在的 [profile]，以檔案中它前面的註解命名
+Select every corner or face (Ctrl+A)	全選轉角或面 (Ctrl+A)
+Whole strips	整條條帶
+Grow the selection to the whole strips ([profile]) it touches (L)	將選取範圍擴大到其接觸的整條條帶 ([profile]) (L)
+Select nothing (Esc)	取消選取 (Esc)
+Across	橫向位置
+Where the selection's middle is, metres to the right of the spline's line: typed, the selection moves there	所選項目中心的位置：在 Spline 線右側多少公尺。輸入後所選項目會移到該處
+The selection's middle above the spline's line	所選項目中心高出 Spline 線的高度
+The face's width across: its right corner moves, and with "push" the road to its right goes along	面的橫向闊度：其右側轉角移動，勾選「推動」時其右側的道路一起移動
+push	推動
+A wider face pushes everything to its right along, a narrower one pulls it in	面變寬會把右側所有項目一起推走，變窄則拉近
+How much higher the face's second corner is than its first (a kerb's height, a slope)	面的第二個轉角比第一個高多少（路緣高度、斜度）
+Length · slope	長度 · 斜度
+The angle the buttons turn by	按鈕每次旋轉的角度
+Turn the selection anticlockwise about its middle	將所選項目繞其中心逆時針旋轉
+Turn the selection clockwise about its middle	將所選項目繞其中心順時針旋轉
+Scale the selection about its middle by these factors	依這些係數繞中心縮放所選項目
+A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	在所選項目右側複製一份 (Ctrl+D)。行車線加在最後，所以地圖中的參照不變
+Mirror the selection in place, about its middle (M)	將所選項目繞其中心就地鏡射 (M)
+A mirrored copy on the other side of the spline's line: a footway on the left from the one on the right. Its lanes go the other way	在 Spline 線另一側產生鏡射副本：由右側行人路得到左側行人路。其行車線方向相反
+Halve each selected face with a new corner in its middle (right-click a face to split it where you click)	在每個選取的面中間加一個新轉角，將其一分為二（在面上按右鍵可在點擊處分割）
+Extend	延伸
+A new face from the selected end corner of a strip, a metre on the way its last face goes	從條帶選取的末端轉角起，沿最後一個面的走向新增 1 m 的面
+New face	新增面
+A new strip of one face, 3 m wide, to the right of everything, with the texture chosen below	在所有項目右側新增一條含一個寬 3 m 面的條帶，使用下方選取的貼圖
+Take the selection away (Del): a face cuts its strip, a corner joins the faces either side	刪除所選項目 (Del)：刪除面會截斷條帶，刪除轉角會連接兩側的面
+Faces UV mapping	面的 UV 對應
+Lay the texture evenly over the selected faces by their length, from its start over its width (a stretched mapping evened out)	依所選面的長度，從起點沿闊度方向均勻鋪上貼圖（拉伸的對應被拉勻）
+The texture once across the selected faces, from 0 to 1	在所選面上將貼圖鋪一次，從 0 到 1
+Slide the texture to the left by the step	將貼圖向左滑動一個間距
+Slide the texture to the right by the step	將貼圖向右滑動一個間距
+The texture the other way round across the faces	貼圖在面上反向
+U start	U 起點
+Where across the texture the faces begin (0 its left edge, 1 its right)	面從貼圖的哪個位置開始（0 為左邊緣，1 為右邊緣）
+U scale	U 縮放
+How much of the texture lies across the faces (1: once, 2: twice, negative: mirrored)	面上有多少貼圖（1：一次，2：兩次，負值：鏡射）
+Keep U and V scale in step, so the texture keeps its proportions	同步 U 和 V 縮放，使貼圖保持比例
+V scale	V 縮放
+How many times the texture repeats per metre along the road (OMSI's fourth value of a [profilepnt])	貼圖沿道路每公尺重複多少次（OMSI 的 [profilepnt] 第四個值）
+How far the arrows slide the texture	箭頭滑動貼圖的距離
+[scaleTexByLength]: the texture runs once over the whole spline, however long (sagging wires), instead of V scale times per metre. It is the texture's, for all its faces	[scaleTexByLength]：無論多長，貼圖在整條 Spline 上只鋪一次（下垂的電線），而不是每公尺 V 縮放次。它屬於貼圖，對其所有面生效
+Texture properties	貼圖屬性
+No texture: add one in the strip below	沒有貼圖：請在下方條帶中新增
+The texture's file as the .sli names it: looked for in the spline's texture folder, then in Texture	.sli 中寫的貼圖檔案：先在 Spline 的 texture 資料夾中尋找，再到 Texture 中尋找
+Change main texture…	變更主貼圖…
+Another picture for this texture (all its faces): one from the spline's texture folder or any (copied there)	此貼圖（其所有面）的另一張圖片：Spline texture 資料夾中的一張或任意圖片（會複製到那裡）
+Alpha mode	Alpha 模式
+No alpha	無 Alpha
+See-through	透明
+[matl_alpha]: the picture's alpha cuts holes in the face (a fence) or lets it be seen through (glass); none: solid	[matl_alpha]：圖片的 Alpha 在面上挖出孔洞（圍籬）或使其透明（玻璃）；無：不透明
+[scaleTexByLength]: the texture runs once over the whole spline, however long, instead of per metre	[scaleTexByLength]：無論多長，貼圖在整條 Spline 上只鋪一次，而不是每公尺一次
+In the texture's .cfg (for everything using this picture)	在貼圖的 .cfg 中（對所有使用此圖片的項目生效）
+The picture is not found, so its .cfg cannot be set	找不到圖片，因此無法設定其 .cfg
+Moisture	濕度
+[moisture]: the surface gets wet and dark in the rain	[moisture]：下雨時表面會變濕變暗
+Puddles	水坑
+[puddles]: water stands on it in puddles in the rain	[puddles]：下雨時會積水成坑
+Terrain mapping	地形對應
+[terrainmapping]: the texture is laid by the map's coordinates, as the ground is, not along the road	[terrainmapping]：貼圖依地圖座標鋪設，像地面一樣，而不是沿道路
+with alpha	含 Alpha
+[terrainmapping_alpha]: terrain mapping with the picture's alpha blending into the ground	[terrainmapping_alpha]：地形對應，圖片的 Alpha 與地面混合
+Not set (asphalt)	未設定（瀝青）
+[surface]: what the wheels roll on (their sound and grip; the scripts' Axle_SurfaceID)	[surface]：車輪行駛的路面（聲音和抓地力；腳本的 Axle_SurfaceID）
+Written with the next save	下次儲存時寫入
+Season pictures (folders beside the texture)	季節圖片（貼圖旁的資料夾）
+summer's	夏季的
+Choose the picture OMSI shows in this season: it is copied into	選擇 OMSI 在此季節顯示的圖片：它會被複製到
+PBR settings… (openOMSI only)	PBR 設定…（僅 openOMSI）
+Normal, roughness and shadow maps made from this spline's textures. Only openOMSI draws them; OMSI 2 ignores them	由此 Spline 的貼圖產生的法線、粗糙度和陰影貼圖。只有 openOMSI 會繪製，OMSI 2 會忽略
+Patchwork chain	拼接鏈
+[patchwork_chain]: the picture is cut lengthwise into parts that follow each other along the road in a random order, as the chain's letters allow	[patchwork_chain]：圖片被縱向切成若干部分，依鏈的字母允許的方式以隨機順序沿道路依次排列
+Part length	部分長度
+About how many metres each part takes	每個部分大約多少公尺
+Chain	鏈
+Letters: part i runs from letter i to letter i+1; parts meet where their letters match	字母：第 i 部分從字母 i 到字母 i+1；字母相同處部分相接
+Weights	權重
+One digit per part: how often it is drawn	每個部分一個數字：被抽中的頻率
+Reversible	可反向
+One 0 or 1 per part: whether it may also be laid backwards	每個部分一個 0 或 1：是否也可以反向鋪設
+OMSI leaves this chain out: it needs one weight and one 0/1 per part (one fewer than letters)	OMSI 會忽略此鏈：每個部分需要一個權重和一個 0/1（比字母少一個）
+Lanes (paths)	行車線（路徑）
+Show the lanes in the views	在檢視中顯示行車線
+Add lane	新增行車線
+A new lane, 3.5 m wide, on the middle of the selection (or the spline's line), standing on the faces there. It is added at the end, so the numbers maps know the others by stay	在所選項目（或 Spline 線）的中間新增一條寬 3.5 m 的行車線，位於該處的面上。加在最後，所以地圖用來識別其他行車線的編號不變
+No lanes: nothing drives or walks on this spline	沒有行車線：沒有車輛或行人會在此 Spline 上通行
+Select the lane (its number is how maps and timetables know it)	選取行車線（地圖和時刻表靠其編號識別它）
+Who uses the lane: cars and buses, people, trains and trams	誰使用行車線：汽車和巴士、行人、列車和電車
+The lane's middle, metres to the right of the spline's line	行車線的中心，在 Spline 線右側多少公尺
+The lane's width	行車線的闊度
+↑ along the spline	↑ 沿 Spline 方向
+↓ against it	↓ 逆 Spline 方向
+↕ both ways	↕ 雙向
+Which way the lane is driven or walked	行車線通行的方向
+Take the lane away (the lanes after it get numbers one lower: maps that use them may need checking)	移除行車線（其後的行車線編號減一：使用它們的地圖可能需要檢查）
+How high the lane runs above the spline's line	行車線高出 Spline 線的高度
+Written as [path_2], with a sixth value some add-ons use	寫為 [path_2]，帶有某些附加元件使用的第六個值
+[path_2]'s sixth value	[path_2] 的第六個值
+Show the height profiles in the views (dashed, light blue)	在檢視中顯示高度剖面（虛線，淺藍色）
+From the faces	來自面
+Make the height profiles anew from the top of the faces (walls left out): where vehicles drive and people walk. The ones there are replaced	由面的頂部（不含牆）重新產生高度剖面：車輛行駛和行人行走的地方。現有的會被取代
+A height profile under each selected face (or a flat one 3 m wide)	在每個選取的面下產生一個高度剖面（或一個寬 3 m 的平坦剖面）
+Select the height profile	選取高度剖面
+Where it starts across	橫向起點
+Where it ends across	橫向終點
+Its height at the start	起點的高度
+Its height at the end	終點的高度
+Take it away	移除
+Half cant width	半超高闊度
+[halfcantwidth]: half the width a cant (superelevation) is measured over; rails use the gauge's half	[halfcantwidth]：測量超高 (cant) 所用闊度的一半；鐵路使用軌距的一半
+Only in the editor	僅編輯器
+[onlyeditor]: the spline is not drawn in the game (an AI path under a road)	[onlyeditor]：此 Spline 不在遊戲中繪製（道路下的 AI 路徑）
+[length] as the file gives it	檔案中給出的 [length]
+Rail values ([rail_enh], [third_rail])	軌道值 ([rail_enh], [third_rail])
+A value of the block, in the order the file writes them	該區塊的一個值，依檔案寫入的順序
+Terrain hole outlines	地形孔輪廓
+[terrainholeprofile]: kept as they are (edit them in the Text view)	[terrainholeprofile]：保持原樣（在文字檢視中編輯）
+Split the face here	在此分割面
+A new corner in the face where you clicked	在點擊處的面上新增一個轉角
+Select the whole strip	選取整條條帶
+Every face of this [profile] (double-click does it too)	此 [profile] 的每個面（按兩下也可）
+Give this texture to the selected faces	將此貼圖指定給所選面
+A copy beside it, to its right (Ctrl+D)	在右側複製一份 (Ctrl+D)
+Mirror copy to the other side	鏡射複製到另一側
+A mirrored copy on the other side of the spline's line	在 Spline 線另一側產生鏡射副本
+Mirror in place	就地鏡射
+Mirror about the selection's middle (M)	繞所選項目的中心鏡射 (M)
+Take the selection away (Del)	刪除所選項目 (Del)
+Add a lane here	在此新增行車線
+A new lane, 3.5 m wide, where you clicked, on the faces there	在點擊處的面上新增一條寬 3.5 m 的行車線
+No textures: add one	沒有貼圖：請新增
+TEXTURES	貼圖
+Add new	新增
+Add a texture: one of the pictures in the spline's texture folder, or any picture (copied there)	新增貼圖：Spline texture 資料夾中的一張圖片或任意圖片（會複製到那裡）
+Move the texture one place to the left (its faces keep their picture)	將貼圖左移一位（其面保留其圖片）
+Move the texture one place to the right (its faces keep their picture)	將貼圖右移一位（其面保留其圖片）
+Take the texture away: its faces take the texture before it	移除貼圖：其面改用前一個貼圖
+Take the texture away	移除貼圖
+The picture is not found	找不到圖片
+Faces drawn with it:	使用它繪製的面：
+Click: give it to the selected faces	點擊：指定給所選面
+Click: show its properties. Double-click: select its faces	點擊：顯示其屬性。按兩下：選取其面
+The spline's texture folder has no pictures	Spline 的 texture 資料夾中沒有圖片
+In the spline's texture folder:	在 Spline 的 texture 資料夾中：
+Other picture…	其他圖片…
+Any picture: it is copied into the spline's texture folder	任意圖片：會複製到 Spline 的 texture 資料夾
+Turning (Ctrl: free)	旋轉（Ctrl：自由）
+Scaling (Ctrl: free)	縮放（Ctrl：自由）
+Pick corners of the cross-section (1). In 3D a corner is the edge it draws along the road	選取橫斷面的轉角 (1)。在 3D 中，轉角是沿道路繪出的邊
+Pick faces: the strip between two corners along the road (2)	選取面：沿道路兩個轉角之間的條帶 (2)
+Move handles (W): drag an arrow to move along it, the circle to move freely	移動控制點 (W)：拖動箭頭沿其方向移動，拖動圓圈自由移動
+Turn handle (E): drag the ring to turn the selection about its middle (in 5° steps while snapping)	旋轉控制點 (E)：拖動圓環使所選項目繞中心旋轉（吸附時以 5° 為單位）
+Scale handles (R): drag a square to stretch along that axis, the circle for both	縮放控制點 (R)：拖動方塊沿該軸拉伸，圓圈則兩軸同時
+Show the whole cross-section (F)	顯示整個橫斷面 (F)
+Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	顯示貼圖的哪些圖片：OMSI 從其旁的 Winter、WinterSnow 和 WinterSnowfall 資料夾取季節圖片
+How long a stretch of the road the view shows (only the view)	檢視顯示多長一段道路（僅檢視）
+Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	將該段彎成此半徑，以在彎道中檢視橫斷面：向右為正，0 為直（僅檢視）
+Look along the road from its start	從起點沿道路向前看
+Two neighbouring arms are almost parallel: their kerbs are joined straight	兩個相鄰進出口幾乎平行：其路緣以直線相連
+A junction needs at least two arms	路口至少需要兩個進出口
+Two arms are too close together: spread them out	兩個進出口太近：請把它們分開
+The roadway's outline crosses itself: make the corners smaller or the arms longer	行車道輪廓自我相交：請縮小轉角或加長進出口
+A road is too short to reach its arm: make the arm longer or the corner smaller	道路太短，無法到達其進出口：請加長進出口或縮小轉角
+the junction's shape does not close	路口形狀無法閉合
+Open a map first	請先開啟地圖
+Every arm needs a road type	每個進出口都需要道路類型
+A junction made to measure where roads meet: its arms, rounded corners, zebra crossings and stop lines, with every lane joined	在道路交會處量身打造的路口：進出口、圓角、斑馬線與停止線，所有行車線皆相連
+1. Where	1. 位置
+Click the place in the view… (Esc: stop)	在視圖中點擊位置…（Esc：停止）
+Pick another place	另選位置
+Click the place on the map	在地圖上點擊位置
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	點擊道路交會處。附近的道路端點會成為路口的進出口，從旁經過的道路會被一分為二，該處的 openMapper 路口將被接管（在此建立的路口會開啟以供修改）
+At the middle of the view	在視圖中心
+Start at the point the view looks at, from the roads there	從視圖所對的點開始，使用該處的道路
+Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	選擇路口所在位置。該處的道路會被自動找到；接著設定每個進出口並建造。
+joined to roads on the map	連接到地圖上的道路
+with a new road	附新道路
+Takes the place of the junction that is there now	取代目前在該處的路口
+2. Arms	2. 進出口
+Each road running out of the junction. Pick one to set it; it is marked orange in the view	從路口延伸出去的每條道路。選取一個以設定；它在視圖中以橙色標示
+no road type	無道路類型
+· road on the map	· 地圖上的道路
+· new road	· 新道路
+Pick this arm to set it	選取此進出口以設定
+Add an arm	新增進出口
+A new arm halfway round the widest gap, with a new road of its neighbour's type	在最寬空隙的中間新增一個進出口，並附上一條與相鄰者同類型的新道路
+Spread the new arms evenly	平均分布新進出口
+The arms with a new road spread evenly over the room the roads on the map leave	將附新道路的進出口平均分布在地圖道路留下的空間中
+3. The whole junction	3. 整個路口
+How wide the zebra crossings are along the road	斑馬線沿道路方向的闊度
+All on	全部開啟
+A zebra crossing on every arm	每個進出口都有斑馬線
+All off	全部關閉
+No zebra crossings	無斑馬線
+Every corner	所有轉角
+Set the kerb's radius of every corner at once	一次設定所有轉角的路緣半徑
+Take back the last change made in the creator	復原在建立工具中的最後一次變更
+Do again what was taken back	重做已復原的動作
+4. Build	4. 建造
+Apply the changes	套用變更
+Build the junction	建造路口
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	將路口以一個含行車線與行人路的物件放到地圖上：地圖上的道路會被截短或延長到其進出口，沒有道路的進出口會得到一段 20 m 的道路以便接續，地面會貼合路口。只算一步：Ctrl+Z 可復原
+Put right what is marked red first (every arm needs a road type)	請先修正標紅的部分（每個進出口都需要道路類型）
+Forget this junction without building it (the map stays as it is)	不建造，捨棄此路口（地圖維持不變）
+In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	視圖中：黃線為行車線，藍線為行人路，圓點為進出口端點。
+This arm goes; a road of the map it joined stays as it is	此進出口將被移除；它所連接的地圖道路維持原狀
+The way the arm leaves the junction, in degrees clockwise from north	進出口離開路口的方向，以正北起順時針的度數表示
+Turning an arm joined to a road bends the road's end onto it with a short piece	旋轉連接道路的進出口時，道路末端會以一小段彎過來接上
+Turn it 15° anticlockwise	逆時針旋轉 15°
+Turn it 15° clockwise	順時針旋轉 15°
+Corner to arm	轉角至進出口
+The kerb's radius round the corner between this arm and the next one clockwise	此進出口與順時針下一個進出口之間轉角的路緣半徑
+Bigger: a wider, smoother turn and longer arms; 0: a sharp corner	越大：轉彎越寬越平順，進出口越長；0：尖角
+From the junction's centre to the arm's end, where its road joins	從路口中心到進出口末端（其道路連接處）
+Shortest	最短
+As short as its corners, crossing and stop line allow	在轉角、斑馬線與停止線允許的範圍內盡量短
+It is never shorter than its corners and markings need	絕不會短於轉角與標線所需的長度
+Markings	標線
+Zebra crossing	斑馬線
+A zebra crossing over this arm, with a footway over it joining the corners' footways	橫越此進出口的斑馬線，附一條連接各轉角行人路的行人路
+A stop line across the lanes coming in	橫越駛入行車線的停止線
+footways	行人路
+kerb	路緣
+Joined to the road on the map: its lanes and widths are that road's, so they line up. Another road type: build the junction, then change the road's type.	已連接到地圖上的道路：行車線與闊度取自該道路，以便對齊。要換道路類型：先建造路口，再變更道路的類型。
+Road type (sets the lanes, widths and footways)	道路類型（決定行車線、闊度與行人路）
+Lanes in	駛入行車線
+Search road types	搜尋道路類型
+Words of the road type's name or folder	道路類型名稱或資料夾中的字詞
+No road type loaded so far fits: wait a moment, search, or make one	目前已載入的道路類型都不合適：請稍候、搜尋或自行建立
+Make a road type…	建立道路類型…
+Opens the road types window, where a road of any lanes and widths is made; it then shows in this list	開啟道路類型視窗，可在其中製作任意行車線與闊度的道路；之後它會出現在此清單中
+Built: one step, Ctrl+Z takes it back. Change it here and apply again, or close this window.	已建造：只算一步，Ctrl+Z 可復原。可在此修改後再次套用，或關閉此視窗。
+Complex junction built	複合路口已建造
+No road ends there: a new crossing of four arms to begin with	該處沒有道路端點：先從一個四進出口的新路口開始
+A road runs past there: it is cut in two, two arms. Add the others	該處有道路經過：它會被一分為二，成為兩個進出口。請新增其他進出口
+road ends found: each is an arm	個道路端點已找到：每個都成為進出口
+Show only road types with so many lanes	只顯示具有此行車線數的道路類型
+Change in the junction creator…	在路口建立工具中變更…
+Opens this junction in the complex junction creator: its arms, corners, crossings and road types	在複合路口建立工具中開啟此路口：進出口、轉角、斑馬線與道路類型
+Make it a complex junction…	改為複合路口…
+Opens the complex junction creator on the roads of this automatic junction: corners, crossings and markings of your own	在此自動路口的道路上開啟複合路口建立工具：自訂轉角、斑馬線與標線
+A slip lane needs a round corner: give the corner a radius	分流線需要圓角：請為轉角設定半徑
+The slip lane's corner is too small for its island: make the corner's radius bigger or the slip lane narrower	分流線的轉角對其交通島來說太小：請加大轉角半徑或把分流線收窄
+A way through crosses an island: bend it round, or move the island	通行路徑穿過了交通島：請把它彎繞過去，或移動交通島
+a lane has no lane of the road to come from or go on in	行車線沒有可接入或可駛向的道路行車線
+A junction keeps two arms at least	路口至少保留兩個進出口
+An arm keeps one lane at least	進出口至少保留一條行車線
+An island keeps three corners at least: delete the island instead	交通島至少保留三個轉角：請直接刪除交通島
+Arms joined to roads on the map cannot be mirrored: mirror it before putting it on the map	連接到地圖道路的進出口不能鏡像：請在放到地圖上之前鏡像
+Crossroads	十字路口
+Four arms at right angles	四個進出口成直角
+T junction	T 形路口
+A road ending at another that runs on	一條道路止於另一條繼續延伸的道路
+Y junction	Y 形路口
+Three arms, two of them at a sharp angle	三個進出口，其中兩個成銳角
+Five arms	五個進出口
+Five arms at uneven angles	五個進出口，角度不均
+Crossroads with turn lanes	設轉彎行車線的十字路口
+Every arm widens to a lane of its own for turning across, with a splitter island	每個進出口都擴闊出一條專用行車線，用於穿越對向車流轉彎，並設分隔交通島
+Crossroads with slip lanes	設分流線的十字路口
+Every corner has a slip lane cut off by an island, with a crossing over it	每個轉角都有一條由交通島隔開的分流線，上面設有斑馬線
+not on the map yet	尚未放到地圖上
+Junction editor	路口編輯器
+Click where the roads meet: their ends become the junction's arms	按一下道路交匯處：道路的端點會成為路口的進出口
+Click where the junction goes: its arms join the roads they reach there	按一下路口的位置：其進出口會連接到那裏的道路
+Back to the editor (Esc)	返回編輯器 (Esc)
+arms joined to roads there; the others get a new road	個進出口已連接到道路；其餘的會生成新道路
+A new junction: put it on the map again to join it to the roads there	新路口：請再次放到地圖上，以連接到那裏的道路
+Start again from a template, with the road type of the arm picked (Ctrl+Z takes it back)	從範本重新開始，使用所選進出口的道路類型 (Ctrl+Z 可復原)
+From the map…	從地圖…
+Click on the map where roads meet: their ends become the arms, a road running past is cut in two, a junction there is taken over (one made here opens to be changed)	在地圖上按一下道路交匯處：道路端點會成為進出口，從旁經過的道路會被切成兩段，那裏的路口會被取代（在此建立的路口會打開供修改）
+Move on the map…	在地圖上移動…
+Put on the map…	放到地圖上…
+Click on the map where the junction goes: each arm joins the road whose free end it reaches there (taking its direction and type), the others get a new road. Nothing is built until you build it	在地圖上按一下路口的位置：每個進出口會連接到其自由端能夠到達的道路（沿用該道路的方向和類型），其餘的生成新道路。在你執行建造之前不會建造任何東西
+Apply on the map	套用到地圖
+Build on the map	在地圖上建造
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road, the ground is brought to it. One step: Ctrl+Z on the map takes it back	把路口作為一個帶行車線和行人路的整體放到地圖上：地圖上的道路會被截短或延伸到進出口，沒有道路的進出口會生成 20 m 道路，地面會被調整。只算一步：在地圖上按 Ctrl+Z 即可復原
+Put it on the map first	請先放到地圖上
+Put right what the line at the bottom marks red first (every arm needs a road type)	請先修正底部一行用紅色標出的問題（每個進出口都需要道路類型）
+Undo in the editor (Ctrl+Z)	在編輯器中復原 (Ctrl+Z)
+Redo in the editor (Ctrl+Y)	在編輯器中重做 (Ctrl+Y)
+Pick and drag (V): handles reshape, islands and crossings move	選取並拖動 (V)：控點可改變形狀，交通島和斑馬線可移動
+Draw a raised island with a kerb, corner by corner (I)	逐個轉角繪製帶路緣的凸起交通島 (I)
+Draw a painted island: hatching on the road (H)	繪製劃線交通島：路面上的斜紋線 (H)
+Draw a zebra crossing anywhere, from footway or island to footway or island (C)	在任意位置繪製斑馬線，從行人路或交通島到行人路或交通島 (C)
+Draw a way through from a lane coming in to a lane going out (L)	繪製從駛入行車線到駛出行車線的通行路徑 (L)
+Delete what is picked (Del): a way through is taken away, a corner goes back to round	刪除所選內容 (Del)：通行路徑會被移除，轉角恢復為圓角
+Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	複製所選內容 (Ctrl+D)：交通島、斑馬線、行車線、進出口
+Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	鏡射 (M)：所選的交通島和斑馬線繞其中心鏡射；未選這些時，整個路口東西鏡射
+The plan and the junction in 3D side by side	平面圖和 3D 路口並排顯示
+Only the plan	只顯示平面圖
+Only the junction in 3D	只顯示 3D 路口
+Show the traffic's ways through	顯示車輛通行路徑
+Show the footways' paths	顯示行人路徑
+Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	貼齊：點貼齊到四分之一米，方向貼齊到整數度（拖動時按 Alt：相反）
+put it on the map to build it	放到地圖上才能建造
+Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	已建造：在地圖上算一步，在那裏按 Ctrl+Z 可復原。可在此修改後再次套用，或關閉此視窗。
+No road ends there: every arm gets a new road	那裏沒有道路端點：每個進出口都會生成新道路
+Picked	已選取
+things picked: Del deletes them, Ctrl+D duplicates, M mirrors	個物件已選取：Del 刪除，Ctrl+D 複製，M 鏡射
+The junction	路口
+ · road	 · 道路
+A new arm halfway round the widest gap, of its neighbour's road type	在最闊空隙的正中新增進出口，道路類型與相鄰進出口相同
+Spread evenly	平均分佈
+The arms not joined to roads on the map spread evenly over the room the others leave	未連接到地圖道路的進出口會平均分佈在其他進出口留下的空間裏
+Turn it	旋轉
+Turn the arms not joined to roads on the map round the centre	讓未連接到地圖道路的進出口繞中心旋轉
+Set the kerb's radius of every round corner at once	一次設定所有圓角的路緣半徑
+How wide the zebra crossings are along the road (each arm may have its own)	斑馬線沿道路方向的闊度（每個進出口可單獨設定）
+No zebra crossings over the arms	進出口上沒有斑馬線
+Keeps left	靠左行駛
+Which side traffic keeps: the kerb's lane turns toward the kerb. A junction on the map takes the map's	車輛靠哪一邊行駛：路緣一側的行車線向路緣方向轉彎。地圖上的路口沿用地圖的設定
+All ways through as the arrows give	所有通行路徑按箭嘴生成
+Forget the ways taken away, added and bent by hand	忘掉手動移除、新增和彎曲過的通行路徑
+Another arm like this one, halfway into the wider gap beside it (Ctrl+D)	在旁邊較闊的空隙正中再新增一個相同的進出口 (Ctrl+D)
+Way out	朝向
+Drag or type; or drag the arm's end in the plan	拖動或輸入；也可在平面圖中拖動進出口的端點
+Off the centre	偏離中心
+The arm's middle line this far right of the centre (looking out): roads that do not meet at one point	進出口的中線在中心右側這麼遠（朝外看）：用於不交於一點的道路
+From the centre to the arm's end, where its road joins. It is never shorter than its corners, markings and lanes need	從中心到進出口端點，即道路連接處。不會短於轉角、標線和行車線所需的長度
+Zebra	斑馬線
+A zebra crossing over this arm, joining the footways either side (drag it along the arm in the plan)	穿過此進出口、連接兩側行人路的斑馬線（在平面圖中沿進出口拖動）
+A stop line across the lanes coming in; the ways through begin at it	橫跨駛入行車線的停止線；通行路徑從這裏開始
+The road	道路
+Lanes at the stop line	停止線處的行車線
+Pick this lane to set it	選取此行車線以進行設定
+Turn lane across	穿越對向轉彎行車線
+A lane more coming in, by the middle, for turning across the traffic; the road widens to it over the taper	在中間一側再加一條駛入行車線，用於穿越對向車流轉彎；道路在漸變段內擴闊到它
+Turn lane by the kerb	路緣側轉彎行車線
+A lane more coming in, by the kerb, for turning toward it	在路緣側再加一條駛入行車線，用於向路緣方向轉彎
+Lanes as the road's	行車線與道路相同
+Forget the lanes laid out here: the road's own run straight through	忘掉在此設定的行車線：使用道路本身的行車線直通
+Held for	保持長度
+As given	按設定
+How far the lanes keep the stop line's layout past it (a turn lane's length)	行車線在停止線之後保持停止線佈局的距離（轉彎行車線的長度）
+Over how long the roadway turns from the stop line's lanes into the road's	行車道從停止線處的行車線過渡到道路行車線所用的長度
+Joined to the road on the map: its type is that road's, so they line up. Another road type: build the junction, then change the road's type.	已連接到地圖上的道路：類型取自該道路，以便對齊。要用其他道路類型：先建造路口，再更改道路的類型。
+Road type	道路類型
+Goes	方向
+In	駛入
+Traffic on it comes into the junction	其上的車輛駛入路口
+Traffic on it leaves the junction	其上的車輛駛出路口
+Its middle, right of the arm's middle line looking out (or drag it in the plan)	其中心位於進出口中線右側（朝外看）（或在平面圖中拖動）
+How wide it is (or drag its edge's handle in the plan)	它的闊度（或在平面圖中拖動其邊緣的控點）
+Arrows: the ways traffic may go from it	箭嘴：從此行車線可以行駛的方向
+Back the way it came (a U-turn)	沿來路返回（掉頭）
+Turn left	左轉
+Turn right	右轉
+As it lies	按位置
+Given by where it lies: by the kerb it turns left, by the middle right, between straight on	按位置決定：靠路緣左轉，靠中間右轉，居中直行
+Given by where it lies: by the kerb it turns right, by the middle left, between straight on	按位置決定：靠路緣右轉，靠中間左轉，居中直行
+Lane on its left	左側行車線
+A lane like it on its left (looking out along the arm); the lanes further left move over	在其左側新增一條相同的行車線（沿進出口朝外看）；更左邊的行車線依次移開
+Lane on its right	右側行車線
+A lane like it on its right (looking out along the arm); the lanes further right move over	在其右側新增一條相同的行車線（沿進出口朝外看）；更右邊的行車線依次移開
+This lane goes; the roadway narrows to the others	移除此行車線；行車道收窄到其餘行車線
+The arm's settings	進出口設定
+Pick the arm this lane belongs to	選取此行車線所屬的進出口
+Corner between arms	進出口之間的轉角
+Round	圓弧
+An arc of one radius (drag its diamond in the plan)	單一半徑的圓弧（在平面圖中拖動菱形）
+Free	自由
+A curve drawn freely: drag where it leaves each kerb and its two handles in the plan	自由繪製的曲線：在平面圖中拖動它離開各路緣的位置和它的兩個控點
+Leaves this arm at	離開此進出口的位置
+How far out from the centre the kerb leaves this arm's line	路緣離開此進出口中線的位置，距中心的距離
+Meets the next at	與下一個進出口相接的位置
+How far out from the centre the kerb meets the next arm's line	路緣與下一個進出口中線相接的位置，距中心的距離
+Pull	拉力
+How far the curve runs on along this arm's kerb before it bends	曲線彎曲之前沿此進出口路緣延伸多遠
+How far it comes in along the next arm's kerb	它沿下一個進出口的路緣延伸進來多遠
+Slip lane	分流線
+With an island	設交通島
+Turning traffic takes a lane of its own round the corner, cut off from the junction by an island, with a zebra crossing over it	轉彎車輛在轉角處走專用行車線，由交通島與路口隔開，上面設有斑馬線
+How wide the slip lane is	分流線的闊度
+The roads'	與道路相同
+How wide the footway round this corner is; 0: none	此轉角處行人路的闊度；0：沒有行人路
+crossing and stop line	斑馬線和停止線
+A zebra crossing over this arm	穿過此進出口的斑馬線
+At	位置
+By the corners	靠近轉角
+Its near edge this far out from the centre (or drag it in the plan)	其近側邊緣距中心這麼遠（或在平面圖中拖動）
+The junction's	與路口相同
+How wide it is along the road	它沿道路方向的闊度
+After the crossing	斑馬線之後
+This far out from the centre (or drag it in the plan); the ways through begin at it	距中心這麼遠（或在平面圖中拖動）；通行路徑從這裏開始
+Island	交通島
+Raised	凸起
+Raised with a kerb round it, paved like the footways; walkers may cross over it	周圍有路緣，鋪裝與行人路相同；行人可以從上面通過
+Only painted on the road: an outline and hatching	只在路面上劃線：輪廓和斜紋線
+Rounded	圓角
+Its corners rounded this much	其轉角圓化的程度
+Corner	轉角
+East of the centre	中心以東
+North of the centre	中心以北
+drag them in the plan; Del removes the picked ones	在平面圖中拖動；Del 移除所選的轉角
+Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	其兩端會連接到所在的行人路或交通島（3 m 以內）：請在平面圖中拖動。
+Way through	通行路徑
+This way is taken away. Draw it again with the Connect tool, or delete nothing.	此路徑已被移除。請用「路徑」工具重新繪製。
+Given by the lane's arrows	按行車線箭嘴生成
+Added by hand	手動新增
+Runs round the slip lane, along its kerb	沿分流線、貼着其路緣行駛
+How far it runs on straight from the stop line before it turns	轉彎之前從停止線直行多遠
+How far it comes in straight to the lane out	直行進入駛出行車線多遠
+As drawn by itself	按其自身繪製
+Forget the bend: the smooth turn again	忘掉彎曲：恢復平滑轉彎
+Drag its two handles in the plan to bend it (round an island, say)	在平面圖中拖動它的兩個控點來彎曲它（例如繞過交通島）
+No traffic goes this way (Del)	沒有車輛走這條路徑 (Del)
+Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	按一下交通島的各個轉角；再次按一下第一個、連按兩下或按 Enter 即可閉合。Backspace：撤回上一個轉角，Esc：停止
+Drag from one footway or island across the road to the other: a zebra crossing	從一條行人路或交通島橫過道路拖到另一側：斑馬線
+Drag from a lane coming in (at its stop line) to a lane going out: a new way through	從駛入行車線（在其停止線處）拖到駛出行車線：新的通行路徑
+road	道路
+back	掉頭
+way out	朝向
+length	長度
+off the centre	偏離中心
+lanes hold for	行車線保持長度
+taper	漸變段
+across	橫向
+radius	半徑
+pull	拉力
+crossing at	斑馬線位置
+stop line at	停止線位置
+moved by	移動量
+Show the whole junction (F)	顯示整個路口 (F)
+Drag (or right drag): turn the view, middle drag: pan, wheel: zoom	拖動（或右鍵拖動）：旋轉視角，中鍵拖動：平移，滾輪：縮放
+Span wire	橫向拉線
+A .sco across the road: its origin in the road's middle, y along the road; put instead of masts, one for all the wires over the road	橫跨道路的 .sco：原點在道路中間，y 沿道路方向；代替電線桿放置，道路上方所有電線共用一個
+No wire spline: nothing of the wire is shown on the map (openOMSI still runs on trolley.txt)	沒有電線Spline：地圖上不會顯示電線本身（openOMSI 仍依 trolley.txt 行駛）
+No mast and no span wire: nothing holds the wire	沒有電線桿也沒有橫向拉線：電線無物支撐
+No frog: nothing is hung where the wire branches	沒有分線器：電線分岔處不會掛任何東西
+No insulator: nothing is hung where two sections meet	沒有絕緣器：兩個分段相接處不會掛任何東西
+No crossing piece: nothing is hung where two wires cross	沒有交叉件：電線交叉處不會掛任何東西
+Your own models (made in Blender or anywhere, put into the content folder) show the wire on the map. Choose a file for each part; a part left empty is not put.	地圖上的電線由你自己的模型顯示（用 Blender 或其他方式製作，放入內容資料夾）。為每個部件選取一個檔案；留空的部件不會放置。
+The set's files	套件的檔案
+Not in the set yet	套件中暫無
+Parts left empty are simply not put on the map	留空的部件不會放到地圖上
+Where supports stand	支撐物的位置
+How your mast stands: how far from the wire it holds, and which way its model's arm reaches	你的電線桿如何擺放：離它所托的電線多遠，以及模型的懸臂伸向哪一側
+A span wire stands in the road's middle: masts are not put	橫向拉線位於道路中間：不放置電線桿
+none: not put	無：不放置
+chosen	已選取
+not there	找不到
+choose…	選取…
+Leave this part out of the set	將此部件從套件中移除
+search the catalogue	搜尋目錄
+The content's spline types: type part of a name or a folder	內容中的Spline類型：輸入名稱或資料夾的一部分
+The content's objects: type part of a name or a folder	內容中的物件：輸入名稱或資料夾的一部分
+Close the catalogue	關閉目錄
+The catalogue is still being read…	目錄仍在讀取中…
+Reading the models… the grey posts stand where they will be	正在讀取模型… 灰色柱子立在它們將來的位置
+Save, then lay everything this set laid on the map again with its files as they now are (its wire spline, supports and pieces), in one undo step	儲存，然後用目前的檔案（電線Spline、支撐物和部件）重新鋪設此套件在地圖上鋪設的全部內容，作為一步復原
+no wire spline	沒有電線Spline
+the wire spline is no pair of wires	電線Spline不是一對電線
+masts	電線桿
+span wires	橫向拉線
+nothing holds it	無物支撐
+The selection	選取內容
+What can be done to what is selected	可對選取內容執行的操作
+Beside the map	地圖旁邊
+Nothing here	此處沒有內容
+How high above the point the camera's eye is	攝影機視點在該點上方的高度
+Words of its name or folder; empty: the same kind as this one	名稱或資料夾中的字詞；留空：與此相同的類型
+More: type more of its name	更多：請輸入更多名稱
+Copy the file's path	複製檔案路徑
+Its path in the content folder, as the map's files name it	其在內容資料夾中的路徑，即地圖檔案所用的名稱
+Hide	隱藏
+Lock	鎖定
+Show what is hidden	顯示已隱藏項目
+Unlock all	全部解鎖
+Same type on this tile	此圖塊上的同類型
+Same type on the map	整張地圖上的同類型
+Along the nearest road	沿最近的道路
+Reset rotation	重設旋轉
+Reset scale	重設縮放
+Put on the nearest road	放到最近的道路上
+Level the ground under it	整平其下方的地面
+Open its folder	開啟其資料夾
+The whole road	整條道路
+Join with the piece before	與前一段連接
+Straighten	拉直
+Make a junction here	在此建立路口
+Bus bay here	此處建巴士灣
+Copy its profile	複製其斷面
+Same east	東向對齊
+Same north	北向對齊
+Save as preset…	另存為預設…
+Measure from here	從此處量度
+Turn round this point	繞此點旋轉
+East, north, height	東、北、高度
+Tile and place on it	圖塊及其上的位置
+Add a tile here	在此新增圖塊
+Tile properties	圖塊內容
+Export as OBJ…	匯出為 OBJ…
+Remove the tile	移除圖塊
+Double-click	按兩下
+The selection to the clipboard	將選取內容複製到剪貼簿
+The selection to the clipboard, taken off the map	將選取內容剪下到剪貼簿（從地圖上移除）
+What was copied, put where the click was	將複製的內容放到點擊處
+A copy of the selection beside it	在旁邊建立選取內容的副本
+The selection taken off the map (Undo brings it back)	將選取內容從地圖上移除（復原可還原）
+Everything on the map	地圖上的全部內容
+The view moves to the selection	檢視移動到選取內容
+Keep these together: a click on one selects all of them	將它們綁在一起：點擊其中一個即選取全部
+They are single things again	重新變回單獨的個體
+Left out of the view and of clicks until shown again or the map is closed; the map files are not changed	從檢視和點擊中排除，直至重新顯示或關閉地圖；地圖檔案不會更改
+Clicks and boxes in the view pass it by, so it cannot be moved by mistake; until unlocked or the map is closed	檢視中的點擊和框選會穿過它，因此不會被誤移動；直至解鎖或關閉地圖
+Everything hidden from this menu is drawn again and selected	透過此選單隱藏的全部內容將重新顯示並被選取
+Everything locked from this menu can be clicked again and is selected	透過此選單鎖定的全部內容可再次點擊並被選取
+Every one of this type on the tile it stands on	它所在圖塊上的所有同類型物件
+This object takes this one's place, where it stands, turned so	此物件將按相同朝向取代它在原位的位置
+The selected roads become this type	選取的道路將變為此類型
+Facing north and standing upright, as it was made	如出廠時那樣朝北並保持直立
+Back to the object it was a scaled copy of	還原為它所縮放自的原物件
+It becomes part of the nearest road's objects and follows the road from then on	成為最近道路的物件之一，此後跟隨該道路
+The paths of a crossing or junction object, its blocking and its traffic light program, edited on the map	在地圖上編輯路口物件的路徑、阻擋及紅綠燈程式
+Its file shown in the file manager	在檔案管理員中顯示其檔案
+Two pieces where the click was, still joined	在點擊處分成兩段，仍保持連接
+One piece again with the one before it, where the two make one curve	若兩段構成同一條曲線，則與前一段重新合為一段
+A straight line between its two ends; a road joined to it keeps its own shape	兩端之間的直線；與其相連的道路保持自身形狀
+A flat polygon object inside the selected splines (a square, a car park)	在選取的Spline內部建立平面多邊形物件（廣場、停車場）
+Where roads meet or cross within 25 m of the click, a junction is made, as Auto-Junction makes them	在點擊處 25 m 範圍內道路相遇或交叉的位置建立路口，與自動路口相同
+A bus bay on the side of the road that was clicked, with the bay settings of the Roads tool	在點擊所在側的道路旁建立巴士灣，使用「道路」工具的巴士灣設定
+Edit this spline's .sli: its cross-section, textures and paths	編輯此Spline的 .sli：斷面、貼圖和路徑
+Remember its road type: Road type then offers it for other roads, and the Roads tool draws with it	記住其道路類型：「道路類型」會將其提供給其他道路，「道路」工具也用它繪製
+Each moved east or west to the east of the one in the properties (a column)	各自沿東西方向移動到內容中那一個的東座標（一列）
+Each moved north or south to the north of the one in the properties (a row)	各自沿南北方向移動到內容中那一個的北座標（一行）
+The selection kept to be placed again, here and in other maps	儲存選取內容，以便在此地圖及其他地圖中再次放置
+The selection written as a 3D model (OBJ, glTF, FBX and more)	將選取內容寫出為 3D 模型（OBJ、glTF、FBX 等）
+This object put where the click was	將此物件放到點擊處
+The ground round the click made level at its height there, blending back 6 m further out	將點擊處周圍的地面整平到該處高度，並在向外 6 m 處平滑過渡
+The ruler starts here: the next click ends it	從此處開始量度：下次點擊結束
+The camera turns round this point from now on, the eye staying where it is	此後攝影機繞此點旋轉，視點位置保持不變
+The camera looks at this point from this height above it	攝影機從該點上方此高度望向該點
+The coordinates of the point clicked, to the clipboard	將點擊點的座標複製到剪貼簿
+Click the corners of a flat polygon object on the map	在地圖上點擊平面多邊形物件的各個角點
+An empty tile where the click was, next to the map	在點擊處、地圖旁邊建立空圖塊
+The Tiles tool with this tile picked: its water, lamps and imagery on the right	選中此圖塊的「圖塊」工具：其水體、燈具和影像在右側
+The tile's ground, roads and objects written as an OBJ model	將圖塊的地面、道路和物件寫出為 OBJ 模型
+The tile and everything on it taken off the map (Undo brings it back)	將圖塊及其上全部內容從地圖上移除（復原可還原）
+Select more things like this one	選取更多類似的項目
+Another object in its place: search the catalogue	在其位置換另一個物件：搜尋目錄
+Align	對齊
+Turn, lean and line up	旋轉、傾斜和排列
+It hangs on another object	它懸掛在另一個物件上
+Not under a tree or a hanging object	不在樹木或懸掛物件之下
+What it is: its type, file, place and size	它是什麼：類型、檔案、位置和大小
+Right-click on the road itself to cut it there	在道路本身上按右鍵即可在該處切斷
+Nothing runs on into its start	沒有道路接入其起點
+Another road type for the selected roads: search the catalogue	為選取的道路換另一種道路類型：搜尋目錄
+Straighten it, even its slope, lay it on the ground	拉直、均勻斜度、貼地
+It is straight already	它已經是直的
+Height and grade	高度和斜度
+Heights, gradients, cant and headings at its two ends	兩端的高度、斜度、超高和朝向
+Rows of lamps, posts or trees along the road	沿道路排列的路燈、杆或樹木
+The models are not loaded yet	模型尚未載入
+Right-click on the road where the bay is to be	在要放置巴士灣的道路上按右鍵
+Needs two or more roads in one chain	需要同一鏈上的兩條或更多道路
+What can be done to the selected roads	可對選取的道路執行的操作
+Only objects can be hidden	只能隱藏物件
+Level the ground here	在此整平地面
+The ground round the click made level, this far out	將點擊處周圍的地面整平到這個範圍
+The tile the click was on	點擊所在的圖塊
+Right-click on the ground to paste there	在地面上按右鍵以貼上到那裏
+Select two or more things to group them	選取兩個以上項目才能群組
+It stands upright already	它已經直立
+It is not turned	它沒有旋轉
+It is not scaled	它沒有縮放
+Needs three or more objects	需要三個或更多物件
+Needs two or more things	需要兩個或更多項目
+Needs two or more objects	需要兩個或更多物件
+Place here	放置在此
+The object chosen in the catalogue or one used lately, put where the click was	將在目錄中選取的物件或最近使用的物件放到點擊處
+Look at this point from above, or turn round it	從上方觀察此點，或繞其旋轉
+Copy coordinates	複製座標
+Where the click was, to the clipboard	將點擊處的位置複製到剪貼簿
+Hidden:	已隱藏：
+Locked:	已鎖定：
+Shown again:	已重新顯示：
+Unlocked:	已解鎖：
+No roads meet or cross here	此處沒有道路相遇或交叉
+Profile copied: Road type offers it for other roads	已複製斷面：「道路類型」會將其提供給其他道路
+Coordinates copied	座標已複製
+Tile added:	已新增圖塊：
+Its ends are too close together	兩端太近
+There is a tile here already	此處已有圖塊
+Only a free object can go onto a road	只有自由物件才能放到道路上
+files missing on this install:	本機安裝缺少的檔案：
+click to put it down; R or Ctrl+wheel turns it, Shift puts it freely, Esc ends	點擊放下；R 或 Ctrl+滾輪旋轉，Shift 自由放置，Esc 結束
+Place preset	放置預設集
+put down:	已放下：
+the rest is off the map	其餘超出地圖範圍
+joined to roads:	已連接道路：
+Toolbox…	工具箱…
+Crossings	行人穿越道
+Nature	自然
+Street furniture	街道設施
+Select what to keep as a preset in the view first	請先在視圖中選取要保存為預設集的內容
+Toolbox	工具箱
+Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	將視圖中選取的內容保存為預設集：物件、道路及其連結、路口、交通燈和路徑
+Select what to keep in the view first	請先在視圖中選取要保存的內容
+Take in presets shared as .ompreset files	匯入以 .ompreset 檔案分享的預設集
+openMapper preset	openMapper 預設集
+Presets taken in:	已匯入預設集：
+Read the presets folder again	重新讀取預設集資料夾
+Search by name, category or tag	按名稱、類別或標籤搜尋
+No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	尚無預設集：在視圖中選取內容（含候車亭的站牌、含紅綠燈的路口），再將其儲存為預設集。
+Shapes	形狀
+Made by openMapper as objects of the map, to change after	由 openMapper 建立為地圖物件，之後可再修改
+Putting down	正在放下
+Stop putting it down (Esc)	停止放下（Esc）
+Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	在視圖中點擊放下。R／Shift+R 或 Ctrl+滾輪旋轉；靠近道路的自由端時會被吸附（Shift：自由放置）
+Missing on this install:	本機安裝缺少：
+Leave out what uses them	不放置使用這些檔案的內容
+Otherwise they go into the map all the same, shown as markers, and appear once the files are installed	否則它們仍會放入地圖，以標記顯示，待檔案安裝後便會出現
+Tags:	標籤：
+objects:	物件：
+splines:	Spline：
+Files missing on this install:	本機安裝缺少的檔案：
+Click: put it down where you click. Drag onto the map: put it there. Right-click: more	點擊：在點擊處放下。拖動到地圖上：放在該處。右鍵：更多
+Put down	放下
+Click in the view to put it down, as often as wanted	在視圖中點擊放下，次數不限
+Not a favourite	從我的最愛移除
+Favourite	加入我的最愛
+Favourites are listed first	我的最愛會排在最前
+Rename, category, tags…	重新命名、類別、標籤…
+Change its name, category, tags and description	修改其名稱、類別、標籤和說明
+Update from the selection…	以選取內容更新…
+What is selected in the view becomes this preset's content (its name and category stay)	視圖中選取的內容會成為此預設集的內容（名稱和類別保持不變）
+Select what it should hold in the view first	請先在視圖中選取它應包含的內容
+Save it as one .ompreset file to share	儲存為單一 .ompreset 檔案以供分享
+Preset saved:	預設集已儲存：
+Move it to openMapper's bin	移至 openMapper 資源回收桶
+Update preset	更新預設集
+Save as preset	儲存為預設集
+drawing…	繪製中…
+Picture from the view	從視圖取圖
+Take the middle of the 3D view as the picture (frame the selection first: F looks at it)	以 3D 視圖的中央作為圖片（請先讓選取內容進入畫面：按 F 可對準它）
+Plan picture	平面圖
+Draw the picture from above again, as a plan	從上方重新繪製圖片，作為平面圖
+Bus stop with shelter	有候車亭的巴士站
+Category	類別
+Choose a category the toolbox has	選擇工具箱中已有的類別
+Tags	標籤
+tram, shelter, city	電車, 候車亭, 市區
+Words to find it by, separated by commas	用來搜尋的詞語，以逗號分隔
+Keep it in the toolbox, for every map	保存到工具箱，供所有地圖使用
+Give it a name first	請先命名
+Preset updated	預設集已更新
+Preset saved	預設集已儲存
+The preset could not be saved	無法儲存預設集
+Preset	預設集
+Presets of one category are listed together	同一類別的預設集會列在一起
+Keep the changes	保留變更
+Delete preset	刪除預設集
+goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	會移至 openMapper 資源回收桶（content/openMapper/bin/presets），之後可從那裡取回。
+Move the preset to the bin	將預設集移至資源回收桶
+Keep the preset	保留預設集
+N	北
+Painted paving	繪製鋪面
+Verges and lawns	路肩與草地
+Squares and car parks	廣場與停車場
+Pavements and footpaths	行人路與小徑
+Carriageways	行車道
+Rail and tram tracks	鐵路與電車軌道
+Tram and trolleybus wires	電車與無軌電車架空線
+Bus lines' ways	巴士路線走向
+Stop names	站牌名稱
+Street names	街道名稱
+Legend	圖例
+Scale bar	比例尺
+North arrow	指北針
+Title	標題
+Ground painted with asphalt, cobbles or gravel: the streets and yards some maps paint on the terrain instead of laying roads	以瀝青、石塊或碎石繪製的地面：有些地圖不鋪設道路，而是在地形上繪製出街道和庭院
+Lakes and rivers: where the ground lies under a tile's water, and splines laid with a water texture	湖泊與河流：地面低於圖塊水面之處，以及使用水面材質的Spline
+The grass strips of roads and objects (verges, central reservations, lawns)	道路與物件的草帶（路肩、中央分隔帶、草地）
+Paved ground with no traffic lanes: squares, car parks, yards	沒有行車線的鋪砌地面：廣場、停車場、庭院
+Pavements, kerbs and footpaths, as the roads' and objects' profiles lay them	按道路與物件剖面鋪設的行人路、路緣和小徑
+The carriageways at their real width, from the roads' profiles and the junction and street objects	按實際闊度繪製的行車道，取自道路剖面以及路口和街道物件
+Each track's centre line, where its rail path runs	每條軌道的中線，即其路軌路徑經過之處
+Footprints of the houses: the roofs of the map's objects seen from above	房屋輪廓：從上方看到的地圖物件屋頂
+Each tree as a crown of its size	每棵樹畫成與其大小相符的樹冠
+Overhead wires: wire splines and openOMSI's trolleybus spans	架空線：電線Spline和 openOMSI 的無軌電車架空線線段
+Each line's way along the roads, in its own colour	每條路線沿道路的走向，以各自的顏色表示
+The edges of the map's tiles	地圖圖塊的邊界
+A dot at every bus stop	每個站牌上的一個點
+Each stop's name, once for the stops on both sides of a road	每個站牌的名稱，道路兩側的站牌只寫一次
+The names street signs carry, written along their streets	路牌上的名稱，沿各自的街道書寫
+The key of the lines' colours and the layers shown	路線顏色與所顯示圖層的說明
+A bar of a round length and the scale (1:N)	一段整數長度的標尺及比例（1:N）
+An arrow pointing north	指向北方的箭頭
+The map's name above the plan	平面圖上方的地圖名稱
+None (transparent)	無（透明）
+Solid colour	單色
+Tile fill	圖塊填色
+Fit to the area	配合區域
+Portrait	直向
+Landscape	橫向
+Sans serif	無襯線
+Serif	襯線
+Condensed	窄體
+Monospace	等寬
+Detailed plan	詳細平面圖
+Clean schematic	簡潔示意圖
+Transit map	公共交通路線圖
+Blueprint	藍圖
+Print-friendly	適合列印
+Plan of the map	地圖平面圖
+The map seen from above, as it is built: each road at its width with its pavements, the junctions and streets made of objects, houses, water, tracks, the lines and the stops. Saved as an SVG with a layer for each kind of thing, or as a PNG.	從上方看的地圖，按實際構造呈現：每條道路按其闊度連同行人路、由物件組成的路口和街道、房屋、水、軌道、路線和站牌。儲存為每類內容各佔一個圖層的 SVG，或儲存為 PNG。
+Area and page	區域與頁面
+Background	背景
+Line colours	路線顏色
+Style	樣式
+A style that comes with openMapper	openMapper 內建的樣式
+A style you saved	你儲存的樣式
+Start from a ready style: every setting below changes to it (the area stays)	從現成樣式開始：下方所有設定都會改為該樣式的設定（區域保持不變）
+Name of your style	你的樣式名稱
+The name the style is saved under	儲存樣式所用的名稱
+Save style	儲存樣式
+Keep these settings as a style of your own, offered in the list from now on (one of the same name is replaced)	將這些設定儲存為你自己的樣式，之後會在清單中出現（同名樣式會被取代）
+Delete this style of yours from the list	從清單中刪除你的這個樣式
+Save SVG…	儲存 SVG…
+Save the plan as an SVG drawing: each layer a group of its own to edit in Inkscape or Illustrator, at its size on paper	將平面圖儲存為 SVG 圖則：每個圖層各為一組，可在 Inkscape 或 Illustrator 中編輯，尺寸與紙上一致
+Save PNG…	儲存 PNG…
+Save the plan as a picture at the resolution beside	按旁邊的解像度將平面圖儲存為圖片
+Dots per inch of the PNG: 96 for a screen, 300 for print	PNG 的每英吋點數：螢幕用 96，列印用 300
+Page	頁面
+The page's size on paper and its scale; the PNG's longer side in pixels (at most 14000: a bigger page is made at a lower resolution)	頁面在紙上的尺寸及比例；PNG 長邊的像素數（最多 14000：更大的頁面會以較低解像度產生）
+Whole map	整張地圖
+Every tile of the map	地圖的所有圖塊
+Pick no tile (the whole map is shown until you pick one)	不選取圖塊（選取之前顯示整張地圖）
+Forget the rectangle (the whole map is shown until you draw one)	清除矩形（畫出之前顯示整張地圖）
+Paper	紙張
+The page's size: as big as the area at the scale, or a paper size the plan is fitted onto	頁面尺寸：按比例與區域一樣大，或是平面圖要配合的紙張尺寸
+Orientation	方向
+Which way the paper lies; Automatic turns it to suit the area	紙張的擺放方向；「自動」會按區域轉動紙張
+Automatic (1:5000)	自動（1:5000）
+Fit to the paper	配合紙張
+On: the area fills the paper (with Fit to the area: 1:5000). Off: the scale you give, the page centred on the area	開：區域填滿紙張（選「配合區域」時為 1:5000）。關：使用你指定的比例，頁面以區域為中心
+Common scales	常用比例
+Margin	頁邊
+The empty border round the plan	平面圖四周的空白邊
+The map's name	地圖名稱
+The words above the plan (the map's name when left empty)	平面圖上方的文字（留空則為地圖名稱）
+No background: the plan on a transparent page, to lay over something else	無背景：平面圖放在透明頁面上，方便疊加到其他內容上
+The paper's colour all over, the tiles not marked	全頁為紙張顏色，不標示圖塊
+The paper's colour, and the map's tiles filled with a colour of their own	紙張顏色，地圖圖塊另以自己的顏色填色
+The paper's colour (also the halo round the words)	紙張顏色（亦是文字周圍光暈的顏色）
+The colour the tiles are filled with	圖塊的填色
+The colour of the tiles' edges	圖塊邊線的顏色
+Only the map's tiles	只限地圖的圖塊
+Fill the tiles the map has; where it has none stays paper	填滿地圖已有的圖塊；沒有圖塊之處保留紙張顏色
+The whole rectangle	整個矩形
+Fill every tile of the rectangle round the map, the gaps too	填滿地圖外接矩形中的所有圖塊，包括空缺之處
+Fill colour	填色
+Edge colour	邊線顏色
+Edge width on paper (0: none)	紙上的邊線闊度（0：無）
+Line colour	線條顏色
+Line width on paper	紙上的線條闊度
+Text colour	文字顏色
+The legend's panel	圖例底板
+Its words and edge	其文字與邊框
+Edge width on paper	紙上的邊線闊度
+The smallest a tree is drawn (bigger crowns at their size)	樹木繪畫的最小尺寸（較大的樹冠按實際大小）
+The dot's size on paper	點在紙上的大小
+Text size in points	文字大小（點）
+One edge round all the carriageways	所有行車道共用一條輪廓
+On: the carriageways' edge is drawn under all of them, so pieces and junctions join without seams. Off: each piece has its own edge	開：行車道的輪廓畫在所有路段之下，路段與路口無縫銜接。關：每段各有自己的輪廓
+A line's colour (taken in turn)	路線的顏色（依次使用）
+Colour of line	此顏色的路線
+Default colours	預設顏色
+Give the lines the twenty colours they start with	還原路線最初的二十種顏色
+Font	字型
+The typeface the SVG asks for (the preview and the PNG use the editor's own)	SVG 指定的字體（預覽與 PNG 使用編輯器本身的字型）
+Stop names in bold	站牌名稱用粗體
+Write the stops' names in bold letters	以粗體書寫站牌名稱
+Leave out labels that overlap	略去重疊的標籤
+On: a name that would cover one already written (or a stop) is moved or left out. Off: every name is written	開：會遮住已寫名稱（或站牌）的名稱會被移開或略去。關：寫出所有名稱
+The plan as it will be saved	即將儲存的平面圖
+The whole map: pick tiles or drag a rectangle to say what goes on the page	整張地圖：選取圖塊或拖動畫出矩形，決定頁面上包含哪些內容
+Look closer at the page (scroll to move about)	放大查看頁面（捲動以移動）
+Read the map again	重新讀取地圖
+Read the map again for its plan (after editing it with the window open)	為平面圖重新讀取地圖（在視窗開啟時編輯過地圖之後）
+Reading the map's roads, objects and houses…	正在讀取地圖的道路、物件和房屋…
+Opening…	正在開啟…
+The whole map goes on the page. Choose Tiles or Rectangle to pick a part of it.	整張地圖都放在頁面上。選擇「圖塊」或「矩形」來選取其中一部分。
+Click tiles to add them to the plan or take them away.	點擊圖塊，將其加入平面圖或移除。
+Drag a rectangle round what goes on the page.	圍繞要放到頁面上的內容拖動畫出矩形。
+Click a tile to pick it or let it go	點擊圖塊以選取或取消選取
+Drag to draw the rectangle	拖動以畫出矩形
+The whole map	整張地圖
+Only the tiles you pick: click them on the Map area tab of the preview	只限你選取的圖塊：在預覽的「地圖區域」分頁上點擊它們
+A rectangle you draw: drag it out on the Map area tab of the preview	你畫出的矩形：在預覽的「地圖區域」分頁上拖動畫出
+Tiles picked:	已選取圖塊：
+Drag a rectangle on the Map area tab	在「地圖區域」分頁上拖動畫出矩形
+Plan scale	平面圖比例
+How many times smaller the plan is than the map (1:1000: a metre is a millimetre on paper; 1:5000: a fifth of one)	平面圖比地圖縮小多少倍（1:1000：1 米在紙上即 1 毫米；1:5000：即五分之一毫米）
+Map area	地圖區域
+Export UV layout	匯出 UV 佈局
+UV layout written; part of the shape lies outside the picture (Fit once lays it on it once)	UV 佈局已寫入；形狀有一部分在圖片之外（「鋪滿一次」可將其恰好鋪到圖片上一次）
+UV layout written	UV 佈局已寫入
+Export UV grid	匯出 UV 格線
+UV grid written	UV 格線已寫入
+UV grid	UV 格線
+No texture: the UV grid, whose named cells show how a texture would lie	無貼圖：UV 格線，以具名的格子顯示貼圖的鋪放方式
+The UV grid's picture, pixels a side: cells A1 to H8, A1 to P16 from 2048	UV 格線圖片的邊長像素：格子 A1 至 H8，2048 起為 A1 至 P16
+UV layout	UV 佈局
+The size of the pictures exported, pixels a side	匯出圖片的邊長像素
+Over the grid	疊在格線上
+The layout drawn over the UV grid, else on a clear ground	在 UV 格線上繪製佈局，否則繪製在透明背景上
+Export UV layout…	匯出 UV 佈局…
+Export UV grid…	匯出 UV 格線…
+The UV grid itself as a PNG picture	UV 格線本身，PNG 圖片
+Choose the main texture first: a season's picture stands in for it	請先選擇主貼圖：季節圖片會代替它
+Choose the season's picture	選擇季節圖片
+Season's picture set	已設定季節圖片
+Pick a road, two lines (kerbs, road edges) or the splines round an outline first	請先選取一條道路、兩條線（路緣、路邊）或圍成輪廓的 Spline
+That spline has no width to make a shape of	該 Spline 沒有可構成形狀的闊度
+The picked splines do not make one outline: they have to join end to end (or pick two lines)	選取的 Spline 無法構成一個輪廓：它們必須首尾相連（或選取兩條線）
+Export to o3d	匯出為 o3d
+Exported to o3d	已匯出為 o3d
+Create shape from edges	由邊緣建立形狀
+A shape between the picked roads and splines: one road, its whole width along it; two lines (kerbs, road edges), the space between them; splines joining round an outline, what they close	選取的道路和 Spline 之間的形狀：一條道路時為沿道路的整個闊度；兩條線（路緣、路邊）時為它們之間的空間；首尾相連圍成輪廓的 Spline 時為其圍住的區域
+Draw shape	繪製形狀
+Mesh resolution (m)	網格解析度 (m)
+The shape's mesh as an .o3d, OMSI's own model format, its textures beside it	形狀的網格匯出為 .o3d（OMSI 自己的模型格式），貼圖放在旁邊
+Shape selection	形狀選取
+A click picks a vertex	按一下選取一個頂點
+A click picks an edge (both its ends)	按一下選取一條邊（兩個端點）
+A click picks a face: its own texture and mapping are given to it with Assign or a texture of the strip	按一下選取一個面：用「套用」或條帶中的貼圖給它專屬的貼圖和對應
+Whole mesh	整個網格
+A click picks every vertex: the whole mesh moves together	按一下選取所有頂點：整個網格一起移動
+The whole shape (pick faces for their own)	整個形狀（選取面可個別設定）
+faces picked	個面已選取
+Give the picked faces this mapping and the texture picked in the strip below (or the main one)	為選取的面套用此對應和下方條帶中選取的貼圖（或主貼圖）
+The picked faces back to the shape's own texture and mapping	讓選取的面恢復為形狀本身的貼圖和對應
+Move the texture left by an eighth	將貼圖向左移動八分之一
+Move the texture right by an eighth	將貼圖向右移動八分之一
+Move the texture up by an eighth	將貼圖向上移動八分之一
+Move the texture down by an eighth	將貼圖向下移動八分之一
+No presets	沒有預設集
+Load preset	載入預設集
+Use this texture mapping	使用此貼圖對應
+Texture mapping presets kept under a name, for every map	以名稱儲存的貼圖對應預設集，所有地圖通用
+Preset name	預設集名稱
+The name to keep the mapping under	儲存對應所用的名稱
+Save preset	儲存預設集
+Keep this texture mapping under that name (one of the same name is replaced)	以該名稱儲存此貼圖對應（同名的會被取代）
+It gets wet and shines in the rain ([moisture] in the texture's .cfg)	下雨時變濕並反光（貼圖 .cfg 中的 [moisture]）
+Puddles stand on it in the rain ([puddles])	下雨時上面會積水（[puddles]）
+The game lays the texture by the world's place, as the ground's, not by the shape's own mapping ([terrainmapping])	遊戲依世界中的位置鋪設貼圖，像地面那樣，而不是依形狀本身的對應（[terrainmapping]）
+How the picture's transparency is drawn ([matl_alpha]): not at all, cut out where it is clear, or blended	圖片透明部分的繪製方式（[matl_alpha]）：不處理、在透明處鏤空，或混合
+Surface mode	路面模式
+What it is made of for the wheels: their grip and sound ([surface] in the texture's .cfg)	對車輪而言它是什麼材質：抓地力和聲音（貼圖 .cfg 中的 [surface]）
+No texture: the shape shows its look (below). Change main texture, or add one to the strip	沒有貼圖：形狀顯示其外觀（見下方）。請更換主貼圖，或在條帶中新增一個
+Change main texture	更換主貼圖
+Choose a picture or a texture for the whole shape (it is copied beside the object and added to the strip)	為整個形狀選擇圖片或貼圖（會複製到物件旁並新增到條帶）
+Change winter texture	更換冬季貼圖
+The picture the texture shows in winter without snow (in the Winter folder beside it, as OMSI 2 looks for it)	貼圖在無雪冬季顯示的圖片（在旁邊的 Winter 資料夾中，OMSI 2 會在那裡尋找）
+Change snow texture	更換雪天貼圖
+The picture the texture shows in winter under snow (the WinterSnow folder)	貼圖在冬季積雪時顯示的圖片（WinterSnow 資料夾）
+Change winter snowfall texture	更換降雪貼圖
+The picture the texture shows while snow falls (the WinterSnowfall folder)	貼圖在下雪時顯示的圖片（WinterSnowfall 資料夾）
+PBR settings	PBR 設定
+openOMSI's PBR maps of the object's textures (normal, roughness and metal), made from the pictures	由圖片產生的物件貼圖的 openOMSI PBR 貼圖（法線、粗糙度和金屬度）
+Without a texture	無貼圖時
+rainbow	彩虹
+Rainbow bands along U: where the shape narrows or stretches they squeeze or fan out, so the mapping shows at a glance	沿 U 方向的彩虹條紋：形狀變窄或拉伸處條紋會收緊或散開，對應一目了然
+The shape's triangles drawn where they lie on the texture, as PNG or SVG: paint a texture over it in any image editor and add it back (Fit once first makes the shape cover the picture once)	形狀的三角形依其在貼圖上的位置繪製，匯出為 PNG 或 SVG：在任意影像編輯器中在上面繪製貼圖，然後再新增回來（先用「鋪滿一次」讓形狀恰好覆蓋圖片一次）
+Fit shape	貼合形狀
+Click: give it to the picked faces	按一下：套用到選取的面
+Click: the whole shape wears it (the main texture)	按一下：整個形狀使用它（主貼圖）
+Add a picture or a texture to the shape's textures (it is copied beside the object); the picked faces get it	將圖片或貼圖新增到形狀的貼圖中（會複製到物件旁）；選取的面會使用它
+Take the picked texture away: what wore it wears the main texture	移除選取的貼圖：原本使用它的部分改用主貼圖
+Give the junction a name first	請先為路口命名
+T junction on a main road	主要道路上的T形路口
+The road running through goes first; the side road gives way	直行的道路優先通行，支路讓行
+Crossroads with traffic lights	設有紅綠燈的十字路口
+Turn lanes on every arm and lights in two stages, opposite arms together	每個進出口都有轉彎行車線，紅綠燈分兩個燈號階段，相對進出口同時放行
+not saved	未儲存
+No junction saved yet	尚未有已儲存的路口
+Open a junction saved before, to change it (every copy on the maps changes with it), or take one from the roads on the map	開啟之前儲存的路口進行修改（地圖上的所有副本會隨之改變），或從地圖上的道路中取得
+Save the junction as one object of its own in the content folder (Ctrl+S): its surfaces, every lane's and footway's path, its lights and the points roads join it at. It shows in the objects' catalogue and is placed like any object, as many times as you like; saved again, every copy changes	將路口作為單一物件儲存到內容資料夾 (Ctrl+S)：包括表面、每條行車線和行人路的路徑、紅綠燈，以及道路接入的點。它會出現在物件目錄中，可像其他物件一樣放置任意多次；再次儲存時所有副本都會改變
+Save it under another name: a junction of its own	另存為其他名稱：獨立的路口
+Place on the map	放置到地圖上
+Save it, then place copies with the Objects tool: each clicks onto the road ends near it, turned to meet them	儲存後用「物件」工具放置副本：每個副本會吸附到附近的道路端點並轉向對齊
+Click on the map to place the junction: it clicks onto the road ends near it	點擊地圖放置路口：它會吸附到附近的道路端點
+Build into the roads	嵌入道路
+One junction made for one place: the roads there are cut back or carried on to it	僅用於一處的路口：該處的道路會被截短或延伸到路口
+Instead of a saved object: build this junction into the roads at one place on the map	取代已儲存的物件：將路口嵌入地圖上某一處的道路
+Junction saved	路口已儲存
+Save the junction	儲存路口
+Its name (the object's file is named after it):	名稱（物件檔案以此命名）：
+Letters, digits, spaces; it shows in the objects' catalogue	字母、數字、空格；它會以此名稱顯示在物件目錄中
+A junction of this name is saved already: saving replaces it, and every copy of it on the maps	已有同名路口：儲存將取代它及其在地圖上的所有副本
+Save it under this name	以此名稱儲存
+Do not save	不儲存
+Could not read the junction	無法讀取路口
+Change this junction (every copy)…	修改此路口（所有副本）…
+Opens the saved junction in the junction editor: saved again, every copy of it on the maps changes	在路口編輯器中開啟已儲存的路口：再次儲存後，它在地圖上的所有副本都會改變
+name it to save it	命名後才能儲存
+The name it is saved under and shows by in the objects' catalogue	儲存時使用的名稱，亦是它在物件目錄中顯示的名稱
+Surfaces and kerbs	表面與路緣
+Roadway	行車道
+The roadway's picture: any texture file (copied beside the junction when it is saved); none: the editor's junction asphalt	行車道貼圖：任意貼圖檔案（儲存時會複製到路口旁）；無：編輯器的路口瀝青
+Kerbs lowered at crossings	斑馬線處降低路緣
+Where a zebra crossing meets the footway the kerb comes down nearly to the road, with a ramp either side, for prams and wheelchairs	斑馬線與行人路相接處，路緣降到幾乎與路面齊平，兩側設有斜台，方便嬰兒車和輪椅
+Trams turn too	電車也轉彎
+Tram tracks run from every arm with track into every other; off: only straight on	電車軌道從每個設有軌道的進出口通往其他所有進出口；關：只直行
+as given	預設
+Back to the picture given	還原預設貼圖
+Who goes first	誰先行
+Nobody	無
+No signs or lights: ways that cross block each other, who comes first goes first	無標誌和紅綠燈：交叉的路徑互相阻擋，先到者先行
+The arms ticked below are the main road: their traffic goes first, the others give way; turning across gives way to traffic straight on	下方剔選的進出口為主要道路：其車流優先，其他讓行；穿越對向車流轉彎的車輛讓行直行車輛
+A light for each arm's lanes in, green in the stages below; turning across gives way to traffic straight on. Signal heads placed near the junction take their light from it	每個進出口的進入行車線各有一個紅綠燈，在下方燈號階段為綠燈；穿越對向車流轉彎的車輛讓行直行車輛。附近放置的燈頭從它取得訊號
+Main road:	主要道路：
+This arm is part of the main road	此進出口屬於主要道路
+Tick the arms of the main road	請剔選主要道路的進出口
+Stage	燈號階段
+This arm's lanes in have green in this stage	此進出口的進入行車線在此燈號階段為綠燈
+How long its green lasts	綠燈持續時間
+Remove this stage	移除此燈號階段
+Another stage at the end of the cycle	在週期末尾再加一個燈號階段
+Opposite arms together	相對同行
+Back to the program given: arms facing each other green together, every other arm alone	還原預設方案：相對的進出口同時綠燈，其餘進出口單獨放行
+How long the yellow shows after green	綠燈後黃燈亮多久
+Red all round	全紅
+Between stages, red for everyone so the junction clears (its last second red and yellow for the next)	燈號階段之間所有方向亮紅燈，讓路口清空（最後一秒：下一階段亮紅燈加黃燈）
+An arm has green in no stage: its traffic never goes	有進出口在任何燈號階段都沒有綠燈：其車流永遠無法通行
+Climbs	斜度
+How the arm climbs going out from the centre (− falls): arms at different heights. Its end, where the road joins, is that much higher	進出口從中心向外爬升的幅度（−為下降）：進出口高度不同。道路接入的端點會相應抬高
+A lane for all traffic	供所有車輛使用的行車線
+Buses	巴士
+A bus lane: its surface red by the stop line	巴士專用線：停止線附近路面塗成紅色
+Bicycles	單車
+A cycle lane: its surface green; no car's way runs along it (OMSI has no cyclists)	單車徑：路面塗成綠色；沒有汽車路徑經過（OMSI中沒有單車騎士）
+How high the kerb round this corner stands over the road; 0: level	此轉角周圍的路緣高出路面的高度；0：齊平
+A patch of another surface laid on the road: cobbles, a coloured box, a tram's track bed	鋪在道路上的另一種表面：鵝卵石、彩色區域、電車的軌道床
+Its top's picture: any texture file (copied beside the junction when it is saved); none: the footways'	其頂面的貼圖：任意貼圖檔案（儲存時會複製到路口旁）；無：與行人路相同
+main road	主要道路
+give way	讓行
+never green	無綠燈
+green in stage	燈號階段綠燈
+Editing	編輯
+Rotation fields, dragged	旋轉欄位，拖動時
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	滑鼠在 X、Y 或 Z 欄位上每移動一個像素，物件的旋轉會改變多少度。輸入的數字永遠準確。
+The default	預設
+Edit in spline editor…	在 Spline 編輯器中編輯…
+Open this spline's .sli in the spline editor	在 Spline 編輯器中開啟此 spline 的 .sli
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	以新 spline 開啟 Spline 編輯器：繪畫其橫切面，加上紋理和行車線，儲存後用它興建
+Edit…	編輯…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	在 Spline 編輯器中開啟此道路類型：面、紋理、行車線和高度（OMSI 2 安裝中的 spline 會儲存到內容資料夾）
+Draw roads of this type with the Roads tool	用道路工具繪畫此類型的道路
+Pick a road type on the left, or start a new spline.	在左邊選擇道路類型，或開始新的 spline。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	此道路類型首先建議的路口部件：安裝中的其中一個，或由 openMapper 度身製作的
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	關閉：此類型的道路在其他道路上方經過，不形成路口（橋樑、快速公路）
+How large the kerb's curve is at this road type's junction corners	此道路類型路口轉角處路邊石弧線的大小
+Its junctions get traffic lights and their program when they are made	其路口在建立時獲得紅綠燈及其程式
+Its junctions get a zebra crossing with its paths on each road coming in	其路口在每條駛入道路上獲得連路徑的斑馬線
+Preview of the road type	道路類型預覽
+Pick a road type in the list below to see it here.	在下方清單中選擇道路類型以在此查看。
+tracks	路軌
+no lanes	沒有行車線
+Could not read the spline's file	無法讀取 spline 的檔案
+Drag to turn the road round	拖動以旋轉道路
+Nothing drawn: a spline only the AI uses	看不到任何東西：只供 AI 使用的 spline
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	從附圖片的清單中選擇內容裏的 spline（或任何位置的 .sli 檔案）
+Search by name or folder	按名稱或資料夾搜尋
+Letters of the spline's name or of its folder	spline 名稱或其資料夾中的字母
+Clear the search	清除搜尋
+Every spline	所有 spline
+Which splines to list: roads, tracks, footpaths, fences or every one	列出哪些 spline：道路、路軌、行人路、圍欄或全部
+Mine	我的
+Only the content folder's own splines: mods, imports and those made in the spline editor	只限內容資料夾本身的 spline：模組、匯入的以及在 Spline 編輯器中製作的
+Nothing found: try fewer letters, or every spline	找不到：試試較少字母，或所有 spline
+Open a spline	開啟 spline
+Pick a spline on the left to see it here.	在左邊選擇 spline 以在此查看。
+Open the picked spline in the spline editor (a double click on it does the same)	在 Spline 編輯器中開啟所選的 spline（按兩下它效果相同）
+From a file…	從檔案…
+Choose a .sli file anywhere on the disk	選擇磁碟上任何位置的 .sli 檔案
+Close without opening anything	關閉而不開啟任何東西
+Click: show it · double-click: open it · right-click: more	按一下：顯示 · 按兩下：開啟 · 右鍵：更多
+Starred splines are listed first	我的最愛 spline 排在最前
+along	順向
+against	逆向
+both ways	雙向
+More of the bar's buttons: the window is too narrow for them	工具列的更多按鈕：視窗太窄，放不下
+Customize the bar: add, remove and order its buttons (or right-click the bar)	自訂工具列：加入、移除及排列按鈕（或在工具列上按右鍵）
+(empty: add commands to it in Customize)	（空：在「自訂」中加入指令）
+Remove from the bar	從工具列移除
+Customize the bar…	自訂工具列…
+Names by the icons	圖示旁顯示名稱
+Reset the bar to default	將工具列還原為預設
+Standard	標準
+Customize the top bar	自訂頂部工具列
+Commands	指令
+Adding to the group	正加入群組
+Adding to the bar, before its right end	正加入工具列右端之前
+Switches on and off: shown pressed while on	開關切換：開啟時顯示為按下
+Already in the bar	已在工具列中
+Click + or double-click to add it	按 + 或連按兩下以加入
+The bar	工具列
+Names by the icons (icon and text)	圖示旁顯示名稱（圖示及文字）
+Drag the handles to change the order; right-click a command to put it in a group	拖動把手改變次序；在指令上按右鍵可放入群組
+Separator	分隔線
+A line between buttons	按鈕之間的線
+A button that opens a menu of commands: choose it, then add commands to it	開啟指令選單的按鈕：選取它，然後加入指令
+Right end	右端
+What comes after it stands at the bar's right end	其後的項目位於工具列右端
+Reset to default	還原預設
+The bar's buttons as openMapper first had them	openMapper 最初的工具列按鈕
+Layout	版面
+A new layout, starting from this one: switch between them by right-clicking the bar	以此為基礎的新版面：在工具列上按右鍵切換
+Delete this layout	刪除此版面
+Right end: what follows stands at the bar's right end	右端：後面的項目位於工具列右端
+The bar is empty: add commands from the list on the left	工具列是空的：從左邊清單加入指令
+Drag to move it	拖動以移動
+no such command	沒有此指令
+Its name is shown by its icon: click for the icon only	名稱顯示在圖示旁：按一下只顯示圖示
+Show its name by its icon	在圖示旁顯示名稱
+No groups yet: add one below	還沒有群組：在下方加入一個
+Into the group	放入群組
+The group's name, in its button's help	群組名稱，顯示在其按鈕的提示中
+Remove the group and its commands from the bar	從工具列移除此群組及其指令
+Commands chosen on the left go into this group: click to add to the bar instead	左邊選取的指令會放入此群組：按一下改為加入工具列
+Add the commands chosen on the left to this group	將左邊選取的指令加入此群組
+Add here	加到這裡
+Remove from the group	從群組移除
+Take it out of the group, onto the bar	移出群組，放到工具列
+Empty: choose Add here, then commands on the left	空：選「加到這裡」，再選左邊的指令
+In the panels	面板中
+Keyboard commands	鍵盤指令
+Hide objects	隱藏物件
+Hide roads and splines	隱藏道路與Spline
+Plant along a line	沿線種植
+Avenue	林蔭大道
+Scrub on slopes	山坡灌木
+Wood	樹林
+Put the palette's items down	放下調色板中的物件
+Take items away; what goes is chosen below	移除物件；移除哪些在下方選擇
+Paint with the mouse held down; Shift+wheel: size	按住滑鼠繪製；Shift+滾輪：大小
+Along a line	沿線
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	點出一條線（林蔭大道、樹籬、一排柱）；按 Enter 或點擊最後一點，物件便會沿線排放
+How far the items stand from one another: the less, the denser	物件之間相隔多遠：越小越密
+Falloff	衰減
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	圓形的外圈（虛線環顯示其起點）種得較疏、清除得較慢
+Flow	流量
+How fast the brush fills or clears while held: at 100 % it clears at once	按住時筆刷填充或清除的速度：100 % 時立即清除
+None kept yet	尚未保存任何預設集
+keeps the palette	保留調色板
+in the palette	項在調色板中
+Brushes kept under a name: the palette and every setting	以名稱保存的筆刷：調色板及所有設定
+Keep the brush as a preset…	將筆刷保存為預設集…
+Throw a preset away	丟棄一個預設集
+Name of the preset	預設集名稱
+Keep (a preset of this name is replaced)	保存（同名的預設集會被取代）
+Preset kept	預設集已保存
+Only the palette	只限調色板
+Trees and the palette	樹木及調色板
+Every object	所有物件
+Takes:	清除範圍：
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	「所有物件」會保留起點、其他物件依附的物件，以及有交通路徑的物件（站牌、停車場）
+How often it is picked against the others; 0: never	相對其他項目被選中的頻率；0：永不
+Along the line	沿線
+From the line	離線距離
+Rows this far from the line; 0: on the line itself	各排與線的距離；0：就在線上
+Sideways	側向偏移
+Each item shifted sideways at random up to this far	每件物件隨機向側移，最多這麼遠
+Rows on both sides	兩側成排
+A row either side of the line (else only on its right)	線的兩側各一排（否則只在右側）
+Turned along the line	沿線轉向
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	每件物件沿線朝向，左側一排朝相反方向（R 加一次旋轉）；否則依下方的旋轉
+How items stand	物件擺放方式
+Turn ±	旋轉 ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	每件物件在朝向兩側隨機旋轉，最多這麼多（R 旋轉它）；180°：任何方向
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	每件物件在兩者之間隨機取大小，以 0.1 為一級：每個大小都是物件檔案的縮放副本
+Lean	傾斜
+Each item leant at random up to this far	每件物件隨機傾斜，最多這麼多
+Tilted with the slope	隨斜坡傾斜
+Items lean as the ground under them does (else they stand upright: trees grow upright)	物件順著其下的地面傾斜（否則直立：樹木都是直立生長）
+Where items go	物件放在哪裡
+Not on roads, nor within	不放在道路上，亦不在其範圍內
+Keeps off roads, rails and paths, and this far round them	避開道路、軌道及小徑，以及其周圍這麼遠的範圍
+Not in water	不放在水中
+Keeps off where a tile's water covers the ground	避開圖塊的水面覆蓋地面的地方
+Not on objects, nor within	不放在物件上，亦不在其範圍內
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	避開其他物件的佔地範圍（房屋、站牌、圍欄），以及其周圍這麼遠的範圍
+Not where the ground is steeper than this; 90°: anywhere	不放在比此更陡的地面；90°：任何地方
+Only between heights	只限在高度之間
+Only where the ground is between these heights (above the sea, as the map gives them)	只限地面高度介乎這兩者之間的地方（海拔，以地圖的數值為準）
+Only on these ground textures:	只限這些地面貼圖：
+None ticked: on any ground. A texture shows where it is painted over half	未勾選：任何地面皆可。貼圖在繪製超過一半的地方才計算
+The map has no ground textures	地圖沒有地面貼圖
+not on this map (left out)	不在此地圖中（已略去）
+Forget them	移除它們
+Objects turned into ground:	已轉為地面的物件：
+Turn into ground…	轉為地面…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	對選取的內容使用「地形」工具的「物件轉地面」：地面取其頂部形狀，並在其下方上色
+Slope limit	斜度限制
+Stamp	圖章
+Objects to ground	物件轉地面
+Choose a picture for the stamp first	請先為圖章選取圖片
+Flatten to	整平至
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	請先選取物件：在此模式下點擊它們（Shift 為加選），或用「選取」工具選取
+Nothing to do: turn on shaping the ground or painting it	無事可做：請開啟塑造地面或地面上色
+The picked objects have no top to take: no model, or no face that looks up	所選物件沒有可取的頂部：沒有模型，或沒有朝上的面
+The objects are too large to turn into ground at once	物件太大，無法一次轉為地面
+The objects' top covers no ground	物件頂部沒有蓋住任何地面
+Hill	山丘
+Plateau	台地
+Crater	環形坑
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	與筆刷同闊的圓形山丘，中間最高；高度低於零則形成窪地
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	覆蓋筆刷一半範圍的平頂，邊緣平緩降至地面：可作斜坡上的平台或平整的院子。頂部高度為中心處地面高度加圖章高度
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	按高度挖出的碗形坑，四周有隆起的坑邊（池塘的坑、石礦場）
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	以筆刷闊度壓入地面的灰階圖片：白色為最大高度，黑色不變。可用角度旋轉
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	拖動筆刷：比設定斜度更陡的地面會坍落至該斜度，像鬆土一樣上部下降、坡腳填高。按住越久效果越強
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	點擊即可將與筆刷同闊的形狀壓入地面：山丘、台地、環形坑或灰階圖片。每次點擊為一次復原
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	將物件轉為地面：點擊它們（Shift 為加選）或用「選取」工具選取。地面取其頂部形狀，並在其下方塗上地面圖層；物件可以移除
+Steepest slope	最大斜度
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	筆刷下地面容許的最陡斜度；更陡的地面會坍落至此斜度。30° 為鬆土，45° 為堅實地面，15° 為平緩土坡
+Embankment sides	路堤邊坡
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	開啟：路基橫向水平，邊坡按設定斜度向下（填土）或向上（挖土）延伸，直至與地面相交，無論多遠。關閉：地面在筆刷邊緣平緩回復原狀
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	邊坡斜度：33.7° 為道路填土常用的 1 : 1.5，26.6° 為 1 : 2
+Pick a height	取得高度
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	點擊此按鈕，再點擊視圖中的地面：「整平」會整平至該處的高度（Esc 取消）
+Click the ground whose height to take	點擊要取得其高度的地面
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	圖章在最高處抬高地面的幅度（低於零則下挖）。台地頂部比中心處地面高出此值；環形坑挖至此深度
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	灰階圖片（PNG, TIFF, BMP, JPEG）：白色為最大高度，黑色不變；16-bit 圖片得出最平滑的地面
+The picture turned anticlockwise; the square it fills is drawn on the ground	圖片逆時針旋轉的角度；其覆蓋的正方形會畫在地面上
+The line over the ground shows the shape the next click leaves.	地面上方的線顯示下一次點擊留下的形狀。
+A picture for the stamp	圖章圖片
+Objects picked:	已選取物件：
+Shape the ground	塑造地面
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	物件下方的地面取其頂部（朝上的面）的高度，四周平緩回復原有高度
+Height offset	高度偏移
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	加到頂部高度上：略低於零可讓保留的物件表面露出地面
+Blend width	過渡闊度
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	地面由物件邊緣平緩回復原有高度的範圍（0：邊緣為台階）
+Paint the ground	地面上色
+The ground under the objects is painted with the ground layer chosen	以所選地面圖層為物件下方的地面上色
+Material	材質
+One of the map's ground layers (the Paint tool adds more)	地圖的地面圖層之一（「繪製地表」工具可新增更多）
+Paint edge	上色邊緣
+How far out the paint fades round the objects' edge (0: a sharp edge)	上色在物件邊緣外漸淡的範圍（0：銳利邊緣）
+Remove the objects afterwards	完成後移除物件
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	開啟：地面取得物件形狀後移除物件。關閉：物件留在原處（立在地面上的物件保持其高度）
+Turn into ground	轉為地面
+The picked objects become the ground, as set above. One undo step	所選物件按以上設定變為地面。一次復原
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	彎位對內側的排來說太急：請畫得闊一些，或讓各排靠近一些
+Add the spline types of the set first (pick one in the catalogue, then Add)	請先加入組合的Spline類型（在目錄中選取一個類型，然後按「新增」）
+Splines laid side by side:	並排鋪設的Spline：
+The set leaves the map: add tiles there first	組合超出地圖範圍：請先在該處新增圖塊
+Build splines side by side	並排建造Spline
+Select the reference spline first, then the others	請先選取參考Spline，再選取其他
+Make parallel	設為平行
+No room between the reference and the farthest spline for those between	參考與最遠的Spline之間沒有空間容納中間的Spline
+The reference spline is not selected	未選取參考Spline
+Select the reference and at least one other road that is not linked to it	請選取參考道路，以及至少一條未與其連結的其他道路
+A selected spline lies on the reference: move it to one side first	一條選取的Spline與參考重疊：請先將它移到一旁
+A selected spline runs across the reference, not along it	一條選取的Spline橫越參考，而非沿着它
+A bend of the reference is too tight for a spline that far on its inner side	參考的彎位太急，內側那麼遠處放不下Spline
+The spline would leave the map: add tiles there first	Spline會超出地圖範圍：請先在該處新增圖塊
+A set needs two rows or more	組合至少需要兩排
+The rows alone are wider than that	單是各排本身已比這更闊
+Multi-Spline Tool	多條Spline工具
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	一次並排繪製多條Spline（行人路、道路、電車軌道、行人路）：由左至右列出Spline類型及其間距，然後點擊組合的起點和去向。每一排都精確平行於所畫的線鋪設，連彎位亦然，高度相同；落在道路自由端上的端點會與之連接。一次復原即可移除整個組合
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	點擊組合的起點和去向；由道路的自由端開始可延續該道路。Shift：直行。右鍵或 Esc 結束
+Sets kept by name	按名稱儲存的組合
+No sets kept yet	尚未儲存任何組合
+Kept sets…	已儲存的組合…
+Put a set kept before in place of the one shown	以之前儲存的組合取代目前顯示的組合
+The name the set is kept under	儲存組合所用的名稱
+Keep this set under the name (one of that name is replaced)	以此名稱儲存此組合（同名組合會被取代）
+Forget the set of this name	刪除以此名稱儲存的組合
+No content folder	沒有內容資料夾
+Set kept:	組合已儲存：
+Set forgotten:	組合已刪除：
+The sets could not be written:	無法寫入組合：
+Splines from left to right across the way you draw:	橫跨繪製方向由左至右的Spline：
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	此排邊緣與上一排邊緣之間的空隙。負數：兩排重疊
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	由上一排中心線至此排中心線的距離。負數：此排中心在左方
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	鏡像：左右互換（讓行人路的路緣朝向道路）
+Runs against the way you draw (the other carriageway, the other track)	與繪製方向相反（另一側行車線、另一條軌道）
+One place to the left	左移一位
+One place to the right	右移一位
+Make it the type chosen in the catalogue	改為目錄中選取的類型
+Take this row out of the set	將此排移出組合
+Add the chosen type	新增選取的類型
+Add the spline type chosen in the catalogue as a new row on the right of the set	將目錄中選取的Spline類型作為新的一排加到組合右側
+Pick a spline type in the catalogue first	請先在目錄中選取Spline類型
+Each gap is the free space from one row's edge to the next one's	每個間距是一排邊緣至下一排邊緣的空隙
+Each gap is the distance from one row's centre line to the next one's	每個間距是一排中心線至下一排中心線的距離
+Line drawn	所畫的線
+middle of the set	組合中間
+row	排
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	用滑鼠畫的線：整個組合的中間，或某一排的中心線
+Same gap for all	統一間距
+The gap to give every row	給每一排的間距
+Give every row this gap	將此間距套用至每一排
+Total width	總闊度
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	整個組合的闊度：由外緣至外緣（按邊緣計算間距時），或由第一條中心線至最後一條
+Make the gaps equal so the set is this wide	使間距相等，讓組合達到此闊度
+Width of the set:	組合闊度：
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	將其他選取的道路和Spline，在與第一個選取者（參考）並行的路段上，重新鋪設為與其精確平行：手繪的行人路、軌道和行車線由此對齊。各自保留類型、方向和連結
+none (select a spline first)	無（請先選取Spline）
+Reference:	參考：
+The spline selected first stays as it is; the others line up with it	第一個選取的Spline保持不變；其餘的與它對齊
+Keep distances	保持距離
+Each stays about as far from the reference as it is now, made exactly parallel	每條與參考的距離大致維持現狀，並變為精確平行
+At steps	按間隔
+On each side, one after another at the gap given from the reference and from each other	在每一側逐條排列，與參考及彼此之間都保持指定的間距
+Equal gaps	等間距
+The farthest on each side stays where it is; those between are spread at equal gaps	每側最遠的一條保持不動；中間的按相等間距分佈
+The gap from the reference to the first on each side, and between the next ones	由參考至每側第一條的間距，以及之後各條之間的間距
+Gaps are the free space between the splines' edges	間距為Spline邊緣之間的空隙
+Gaps are the distances between the splines' centre lines	間距為Spline中心線之間的距離
+Take the reference's heights	採用參考的高度
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	每條位於旁邊參考的高度，並延續其橫向傾斜；關閉時，每條保持其高於或低於參考的高度差
+Show where they go	顯示放置位置
+Draw the splines as they would be, in blue, before you make them so	在套用前以藍色畫出Spline將會的樣子
+To line up:	待對齊：
+How far each will lie right of the reference (negative: left), the way the reference runs	每條將位於參考右側多遠（負值：左側），按參考的走向
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	按所示將其他選取的Spline重新鋪設到參考旁邊；一次復原即可還原
+Made parallel:	已設為平行：
+Gaps measured	間距基準
+edge to edge	邊緣到邊緣
+centre to centre	中心線到中心線
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG 的大小：1× 與頁面在螢幕上顯示的一樣，2× 在大螢幕或高解析度螢幕上清晰，3× 以上用於列印。下方寫有其像素尺寸
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	自動對齊在離道路多遠時仍把物件吸到道路上（超出物件本身深度的距離；站牌、停車場和路口部件在其一半以內）
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	近看頁面（也可在頁面上按 Ctrl + 滾輪；捲動以移動）
+Own:	自訂：
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	角度間隔：方向吸附到的角度以及 R 旋轉的角度（選一個，或在清單下方輸入自己的值）
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	格線間隔：物件和點吸附位置之間的距離（選一個，或在清單下方輸入自己的值）
+Type any value (or drag)	輸入任意值（或拖動）
+Priority road	幹道
+Give way	讓路
+No sign	無標誌
+Overtaking ban	禁止超車
+This road has no lanes for cars	這條道路沒有汽車行車線
+The road has that already	道路已經有了
+Road pieces changed:	已變更的道路段:
+The arm has that sign already	這個入口已經有這個標誌
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	在道路進入 openMapper 所建路口的地方點一下，或把標誌拖到上面
+Traffic rules	交通規則
+No overtaking	禁止超車
+Right of way	路權
+Overtaking	超車
+Its traffic straight on and round the kerb goes first	其直行和往路緣一側轉彎的車輛先行
+Its traffic waits for the others	其車輛等候其他車輛
+No rule: who comes first goes first	無規則：先到先行
+As the junction's main road gives it: the road through goes first, the others give way	依路口的主要道路而定：貫通的道路先行，其他道路讓路
+Junctions made before have no right of way written until they are made again	之前建的路口在重建之前沒有寫入路權
+A click bans overtaking on the road's lanes for cars	點一下即在道路的汽車行車線上禁止超車
+Eraser: a click takes the rule away	橡皮擦：點一下即移除規則
+The whole road (or Shift + click, double-click)	整條道路（或 Shift + 點擊、雙擊）
+Lanes coloured by	行車線顏色依據
+Traffic density	交通密度
+whole road	整條道路
+No trucks	禁止卡車
+Traffic rules of a road type	道路類型的交通規則
+Traffic rules for it	它的交通規則
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	交通規則可設給內容資料夾中的道路類型（在此製作，或由 Spline 編輯器存到那裡）。安裝中類型的道路保留每條道路上設定的規則。
+Every lane	每條行車線
+Not set	未設定
+As every lane	同每條行車線
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	放到從現在起建造的此類型道路上（繪製、複製、切開、匯入），按每條行車線的路徑編號：鏡射的道路在相同行車線上。道路已有的規則，無論是手動設定還是從切出它的道路保留下來的，都會保留。
+Apply to all roads of this type	套用到此類型的所有道路
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	一步將這些規則放到地圖上此類型的每條道路:取代它們相同種類的規則
+Traffic rules set on road pieces:	已設定交通規則的道路段:
+Lanes through the junction	通過路口的行車線
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	點選一條駛入行車線(圓點),再點選一條駛出行車線(圓圈),即可連接兩者,或移除兩者之間的路徑。駛入行車線會畫上相應的箭頭。
+Automatic: each lane leads on as the junction matches them	自動:每條行車線按路口的配對繼續行駛
+Lanes coming in that lead nowhere:	無處可去的駛入行車線:
+Reset to automatic	重設為自動
+Junction lanes leading nowhere	無處可去的路口行車線
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	通過某個 openMapper 路口的行車線是手動選擇的,而有一條駛入行車線不通往任何駛出行車線:其上的車流會停在路口。請選取該路口,在「通過路口的行車線」中把這條行車線連到一條駛出行車線,或重設為自動。
+lane from the right	從右數的行車線
+no lane beside it: the car stays put	旁邊沒有行車線：車輛停著不動
+in the lane	在行車線上
+on the wrong side of the lane	在行車線的錯誤一側
+from the lane	距行車線
+facing against the traffic	逆著車流方向
+to the lane	相對行車線
+at a lane's end	在行車線盡頭
+beside a lane closed to cars	在禁止車輛駛入的行車線旁
+car park	泊車位
+row of car parks	一排泊車位
+car parks stay empty	個泊車位保持空置
+not installed, in	未安裝，位於
+Car parks openOMSI's cars cannot use	openOMSI 車輛無法使用的泊車位
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	只有當泊車位位於最近行車線右側 1.2 至 4.2 米（靠左行駛時為左側）、朝向行車線行進方向（12° 以內）、距行車線起點至少 8 米且距終點至少 4 米、而且行車線讓車輛駛入時，openOMSI 的車輛才會泊進並再駛出。每段道路都是獨立的行車線，所以兩段道路接縫旁的泊車位就在行車線盡頭：把它移動幾米。停在行車線上的車會擋住交通。旁邊沒有行車線的泊車位會一直留著車，這對遠離街道的停車場來說沒有問題。「修正」會把泊車位轉向車流方向，或移到路緣邊。
+Parking lists	泊車列表
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	泊車位從地圖的泊車列表中取車（parklist_p.txt；第一個字串為 n 的泊車位用 parklist_p_n.txt）。沒有列表或列表為空時，泊車位保持空置；列表中未安裝的車輛會被略過。在 地圖 > 交通與 AI 中編輯列表，或用「修正」複製 OMSI 2 自帶地圖的列表（已安裝的車輛）。
+Parking list from OMSI 2's maps	來自 OMSI 2 地圖的泊車列表
+Contour lines	等高線
+Show contour lines	顯示等高線
+Spacing by the zoom	按縮放調整間距
+Colour by height	按高度著色
+ground	地面
+Contour lines over the terrain (right-click: spacing)	地形上的等高線（右鍵：間距）
+thick every	粗線每
+turning off	側向
+straight on	直向
+switch	轉轍器
+New signal route	新增號誌進路
+Pick it in the view	在檢視中選取
+Ends at	終點
+the next signal	下一個號誌
+the signal	該號誌
+the track piece	軌道段
+Overlap	保護區段
+Track pieces past the target signal the route keeps clear too	進路在目標號誌之後同樣保持空閒的軌道段
+Ways over the rails (the one chosen in orange):	沿路軌的路徑（選中的為橙色）：
+There may be more ways: pick a track piece to end at for another one.	可能還有更多路徑：選取一個作為終點的軌道段以得到另一條。
+No rail runs beside the signal (within 6 m) in the way it faces.	號誌旁（6 米內）沒有沿其朝向延伸的路軌。
+The target has no rail beside it.	目標旁沒有路軌。
+No way within 5 km.	5 公里內沒有路徑。
+No rail leads there from the signal in the way it faces.	從號誌沿其朝向沒有路軌通往那裡。
+Pick the signal in the view.	在檢視中選取號誌。
+Create route	建立進路
+No track there: click on a rail	那裡沒有軌道：請點按路軌
+Not a signal: click on one	不是號誌：請點按一個號誌
+signal	號誌
+New route from a signal…	從號誌新增進路…
+Pick the signal, and the rails are searched from it for the ways to the next signal	選取號誌後，會從它開始沿路軌搜尋到下一個號誌的路徑
+Make the junctions of a road type again	重建道路類型的路口
+Rows of objects of a road type	道路類型的物件行
+its rows of objects changed: lay them on all roads of this type in the Road types window	其物件行已變更：請在「道路類型」視窗中將其鋪到此類型的所有道路上
+no car park object in the catalogue for its parking lanes	目錄中沒有可用於其泊車行車線的停車場物件
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	地圖上按其舊形狀製作的路口（道路類型：重建此類型的路口）：
+Bike lane	單車徑
+Parking lane	泊車行車線
+Tram track	電車路軌
+Asphalt grey	瀝青灰
+No line	無標線
+Solid line	實線
+Lanes of a kind	特殊行車線
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	自有顏色，每 25 米畫一輛單車，近行車路一側有一條闊線。無路徑：汽車不會駛入（OMSI 沒有單車）。
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	行車路的瀝青和一條細線，無路徑。停泊的汽車是一行停車場，道路類型在建造其道路時沿它鋪設：把 Spline 儲存到內容資料夾，「道路類型」視窗會保留這一行。
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	嵌入瀝青的槽型路軌和一條路軌路徑。在汽車行車線上兩者共用，各有自己的路徑；在獨立行車線上，汽車亦可行駛。
+Car lane	汽車行車線
+A lane of its own	獨立行車線
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	把路軌鋪在汽車行車線上（汽車與電車共用），或插入一條獨立行車線
+Goes in at	插入位置
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	橫向插入的位置，Spline 線右方的米數：其外側的部分按其闊度向外移
+The lane lies right of that place	行車線位於該位置右方
+The lane lies left of that place	行車線位於該位置左方
+Roadway's edge	行車路邊緣
+The edge of the roadway on that side, where its kerb starts	該側行車路的邊緣，即路緣開始處
+Selected corner	所選頂點
+Where the selected corner stands across	所選頂點在橫向上的位置
+Way	方向
+A bike painted on it	畫一輛單車
+Cars drive on it too	汽車亦在上面行駛
+A car path along the track as well, the way the trams run	沿路軌再加一條汽車路徑，方向與電車相同
+Put it in	插入
+Put the lane into the cross-section (Ctrl+Z takes it back)	將行車線插入橫切面（Ctrl+Z 復原）
+The spline's line	Spline 線
+Left edge	左邊緣
+Right edge	右邊緣
+Lane	行車線
+From there, to the right of the road type's way; negative: left	從那裡起，沿道路類型方向向右；負數：向左
+Free at each end	兩端留空
+Kept free at the start and the end of each road	每條道路的起點和終點留空
+Objects along its roads	沿其道路的物件
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	物件行可賦予內容資料夾中的道路類型（在此製作，或由 Spline 編輯器儲存到那裡）。
+car parks of a parking lane	泊車行車線的停車場
+Use the object chosen in the catalogue for this row	此行改用目錄中選取的物件
+Take the row away (laying the rows on all roads again takes it off them)	移除此行（再次在所有道路上鋪設各行時會將其移除）
+Across the road type:	道路類型橫向：
+Add a row of	加入一行：
+A row of the object chosen in the catalogue, beside the right edge of the road type	目錄中選取物件的一行，位於道路類型右邊緣旁
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	在「物件」工具的目錄中選取一個物件（樹、街燈、護柱）以加入它的一行。
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	沿此後建造的此類型道路鋪設，按類型的設定放在各側：鏡像的道路放在另一側。鋪到此類型的所有道路上時，類型之前鋪的行會被取代，手動放置的行保留。
+Lay on all roads of this type	鋪到此類型的所有道路上
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	一步內沿地圖上此類型的每條道路鋪設這些行：取代那裡此類型的行
+Rebuild junctions of this type	重建此類型的路口
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	修改道路類型後（闊度、行車線或路緣）：一步內按目前類型重建其道路進入的 openMapper 路口
+No junction of openMapper's has a road of this type	沒有任何 openMapper 路口有此類型的道路
+Traffic light conflicts	紅綠燈衝突
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	路口的紅綠燈程式讓互相交叉的車流同時通行，在一股車流的綠燈和與之交叉的車流的綠燈之間留的時間太短，或者從不讓某股車流通行。選取路口查看其燈號配時方案，或在路口編輯器中打開它：時間軸會標出位置。
+The crossing's plate needs a content folder to be written into	斑馬線的路面需要一個用來寫入的內容資料夾
+A crossing goes into a road, not a track or a path	斑馬線只可放在道路上，不能放在路軌或小徑上
+Insert crossing	加入斑馬線
+Crossing put in: cars give way to people on it	已加入斑馬線：汽車會讓斑馬線上的行人先行
+There is no room for a crossing here: too near the road's end or a junction	這裡沒有空間放斑馬線：太接近道路盡頭或路口
+{a} and {b} go at the same time, {s} s a cycle	{a} 和 {b} 同時通行，每週期 {s} 秒
+{a} and {b} cross on one light	{a} 和 {b} 在同一盞紅綠燈下交叉
+Only {s} s from {a} to {b} (at least {n} s)	由 {a} 到 {b} 只有 {s} 秒（最少要 {n} 秒）
+{a} is never green	{a} 從不亮綠燈
+Two phases	兩個燈號階段
+Two phases and a turning phase	兩個燈號階段加轉彎燈號階段
+Three phases (T junction)	三個燈號階段（丁字路口）
+Crossing on request	按鈕式行人過路處
+Walk across road {}	橫過道路 {} 的行人
+Main road, turning	主幹道，轉彎
+Side roads	支路
+Pedestrians	行人
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	剔選後在道路上按下：會在那裡加入同一道路的一小段，附斑馬線、降低的路邊石和橫過的小徑，並與兩邊的行人路相連。汽車會讓上面的行人先行。復原一次即可移除；在它的屬性中可以加紅綠燈或再移除斑馬線
+With lights on request	附按鈕式紅綠燈
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	在斑馬線旁等候的人按下之前一直對車輛亮綠燈的紅綠燈，附車輛燈頭和兩邊路邊石的行人燈頭
+Signal plan	燈號配時方案
+proposed	建議
+Green, stage	綠燈，燈號階段
+All red	全紅
+Remove the plan	移除方案
+Take the crossing out	移除斑馬線
+The piece goes and the road is joined across the gap again	這一段會被移除，道路重新跨過缺口連接起來
+They cross	交叉
+They merge	匯合
+The turn gives way	轉彎讓先
+No conflicts: no two crossing streams are green at once	沒有衝突：沒有兩股交叉的車流同時亮綠燈
+Conflicts	衝突
+A road with tracks gets no turning lane or island here	有路軌的道路在這裡不設轉彎行車線或交通島
+Only a road with traffic both ways gets a turning lane	只有雙向行車的道路才可加設轉彎行車線
+The road's lanes each way do not lie side by side	道路兩個方向的行車線並非並排
+This road has no raised median to end as an island	這條道路沒有可收結成交通島的凸起中央分隔帶
+The road is too short before the junction for the turning lane	路口前的道路太短，容不下轉彎行車線
+Right-turn lanes	右轉行車線
+Left-turn lanes	左轉行車線
+How long the road takes to widen for the lane	道路為這條行車線逐漸擴闊的長度
+Storage	輪候段
+How long the lane runs at its full width, for the cars waiting to turn	行車線以全闊度伸延的長度，供輪候轉彎的車輛停留
+Usual lengths	一般長度
+Median ends as an island	中央分隔帶收結成交通島
+The median stops short of the junction with a rounded, kerbed nose	中央分隔帶在路口前以設有路緣的圓頭收結
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	道路縮短擴闊段和輪候段的長度，由路口取代：路面較闊，行車線劃上標記，箭嘴按通過路口的行車線繪畫
+Tool: Traffic rules	工具：交通規則
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	在左側選擇一個標誌，然後點擊道路或路口的進出口，或把標誌拖到上面；Shift+點擊可設定整條道路
+km/h	km/h
+Density	密度
+End of the speed limit	速度限制終點
+End of the overtaking ban	禁止超車終點
+Density as the map's own	密度同地圖
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI 在該道路的汽車行車線上不會駛得更快；玩家的巴士會顯示速度限制
+The AI does not overtake on the road's lanes for cars	AI 不會在該道路的汽車行車線上超車
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	行車線獲得多少 AI 交通，為地圖本身的倍數：0 為無，2 為兩倍
+A click takes the rule off the road	點擊即從道路上移除規則
+Speed	速度
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	點擊道路以將速度限制設定到其汽車行車線上，或把標誌拖到上面
+Click a road to set how much AI traffic its lanes get	點擊道路以設定其行車線獲得多少 AI 交通
+Main	幹道
+Auto	自動
+Ban	禁止
+Own speed	自訂速度
+ km/h	 km/h
+Own factor	自訂係數
+Put on	套用於
+This piece	此段
+Only the road piece clicked (between two of its points)	僅點擊的路段（其兩個點之間）
+Every piece of the road of that type, up to its junctions	該類型道路的每一段，直至其路口
+Shift+click or a double-click: the whole road	Shift+點擊或按兩下：整條道路
+In the view	視圖中
+speed	速度
+density	密度
+Signs on the lanes: speed limits and bans	行車線上的標誌：速度限制和禁令
+Beside the cursor: the rules of the road under it	游標旁：其下方道路的規則
+Rules by lane	按行車線的規則
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	用「選取」工具選取道路（Shift+點擊可追加），以在其中一條行車線上設定規則、把一條行車線的規則複製到其他行車線，或將其儲存為預設集
+More for traffic	更多交通功能
+Rules of road types…	道路類型的規則…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	儲存在道路類型中的速度限制、密度和巴士線，適用於該類型的每條道路
+Traffic lights and their phases…	紅綠燈及其燈號階段…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	路口編輯器：哪個方向何時通行、方案的衝突、行人過路燈
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	跨路口連接的行車線、轉彎線、度身訂造的路口標誌和紅綠燈
+The map's vehicles and how many of them drive, by the hour	地圖的車輛以及每小時有多少在行駛
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	其他還有：通往無處的行車線、互相衝突的紅綠燈、遊戲無法使用的停車場
+no speed limit	無速度限制
+no overtaking	禁止超車
+priority	優先權
+trucks	貨車
+buses only	只限巴士
+no cars	禁止私家車
+now	目前
+set by hand	手動設定
+from the main road	來自幹道
+No lanes for cars	沒有汽車行車線
+Click	點擊
+Quick actions	快速動作
+Ticked: on the top bar	已勾選：在頂端工具列上
+Close this crossing	關閉此路口
+Save and close it	儲存並關閉
+Close it without saving	不儲存直接關閉
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	結束編輯此物件，回到地圖的路口清單（有變更時會先詢問）
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	地圖的車廠檔案不在地圖資料夾裡，而在遊戲同樣找得到的地方：巴士的資料夾或內容的 HOFs 中：
+Copy into the map to edit	複製到地圖中以編輯
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	儲存地圖時會將其副本放入地圖資料夾（及內容的 HOFs）；巴士本身的檔案不會被更動
+Signs of the roads' rules, a row on each piece	道路規則標誌，每段一排
+Crossing editor: traffic lights…	路口編輯器：紅綠燈…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	路口紅綠燈的燈號階段在路口編輯器的「紅綠燈」頁面編輯：哪個方向何時通行、方案的衝突、行人號誌。請先選取路口，或從那裡的清單中選取
+no arm of a junction made by openMapper here	此處沒有 openMapper 建造的路口進口
+The arm under the cursor:	游標下的進口：
+automatic, from the main road	自動，依主要道路
+Point at a junction's arm: the tile of what it has now gets a tick	指向路口的進口：其目前設定的圖塊會打勾
+Reload automatically	自動重新載入
+Keys of other programs	其他程式的按鍵
+On the map	地圖上
+Or choose what to do next:	或選擇接下來要做的事：
+Draw roads, tracks and paths	繪製道路、軌道與小徑
+Place buildings, trees, signs and other objects	放置建築、樹木、標誌等物件
+Bus stops, start points, car parks and AI paths	巴士站、起點、停車場與 AI 路徑
+Right of way, speed limits and other rules of the roads	路權、速限等道路規則
+Raise, lower and smooth the ground	抬高、降低與平滑地面
+Paint the ground with textures	用紋理繪製地面
+Grow the map; water and imagery of a tile	擴大地圖；圖塊的水與影像
+Automation	自動化
+What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	建造時 openMapper 會自動做的事。只作用於之後建造的內容；已有的不會改變
+Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	自動化：建造時 openMapper 會自動做的事（路口、闊度過渡、道岔、貼合地面、對齊物件）
+A global.cfg from anywhere on the disk	磁碟上任何位置的 global.cfg
+First steps	入門步驟
+Make a new map or open one	新建地圖或開啟一張
+Draw the streets with Roads	用「道路」畫出街道
+Place buildings and trees with Objects	用「物件」放置建築與樹木
+Add a start point and bus stops with Game logic	用「遊戲邏輯」加入起點與巴士站
+Drive it in openOMSI with Test drive	用「試駕」在 openOMSI 中駕駛
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	建造的內容會跟隨地面：道路、路徑和軌道採用地面高度（關閉：從起點起保持水平）
+Parallel splines move with this one:	平行 Spline 會一齊移動：
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	已選取、兩端並排（約 0.3 至 45 米）、高度相差約 3 米以內、同向或反向的 Spline。同一條路的下一段不算。改長度、半徑、兩端，或拖動圓點，會一齊改變
+Add spline types and the set is shown here in 3D	加入 Spline 類型後，組合會在這裡以 3D 顯示
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	組合鋪設後的樣子。拖動旋轉，滾輪縮放，按兩下再置中。黃線是你畫的線；數字是每一排
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	頂點吸附：點擊所選 Spline 上的來源頂點（Esc 取消）
+Edge snap: click a source edge on the selected spline (Esc to cancel)	邊吸附：點擊所選 Spline 上的來源邊（Esc 取消）
+Snap a vertex of this spline to another vertex	將這條 Spline 的頂點吸附到另一個頂點
+Snap an edge of this spline to another edge or road	將這條 Spline 的邊吸附到另一條邊或道路
+UV layout of the building	建築的 UV 佈局
+Export the building	匯出建築
+Files written:	已寫入檔案：
+the selected building is now a copy of its own to paint (Textures and looks puts the painted picture on)	選取的建築現在是供上色的獨立副本（「貼圖與外觀」會套上已繪的圖片）
+The building could not be exported	無法匯出建築
+Select an object to change its textures	選取物件以變更其貼圖
+Look put on:	已套用外觀：
+Look deleted; back to the original:	已刪除外觀；回到原本：
+The look could not be deleted	無法刪除外觀
+Export tiles	匯出圖塊
+This object has no openMapper source	此物件沒有 openMapper 來源
+painted	已上色
+Hide the selection	隱藏選取內容
+Hide everything else (isolate the selection)	隱藏其餘一切（只留選取內容）
+Show everything hidden	顯示所有已隱藏的
+Paste special: copies with an offset, turn and size step…	特殊貼上：帶偏移、旋轉與大小步進的副本…
+Hide everything else	隱藏其餘一切
+Paste special…	特殊貼上…
+Randomize…	隨機分散…
+Cordon to the selection	視界框對齊選取
+Cordon off: the whole map	關閉視界框：整張地圖
+Paths through this junction…	經過此路口的路徑…
+Textures and looks…	貼圖與外觀…
+Export the building (OBJ)…	匯出建築 (OBJ)…
+UV layout to paint…	供上色的 UV 佈局…
+Export as OBJ or .x…	匯出為 OBJ 或 .x…
+Back as last saved	回到上次儲存的狀態
+Only the selection stays in sight, as Hammer's isolate; the map files are not changed	只有選取內容保持可見，如同 Hammer 的隔離；地圖檔案不會改變
+Everything hidden is drawn again (and selected, when it is a handful)	已隱藏的會再畫出來（若只有少數，還會被選取）
+Copies of the selection with an offset, a turn and a size step, or along a road; one undo step	選取內容的副本，帶偏移、旋轉與大小步進，或沿道路排列；復原算一步
+Each selected object turned, tilted, grown and moved by its own random amount	每個選取的物件都按各自的隨機量旋轉、傾斜、放大並移動
+Outside a box round the selection nothing is drawn or picked; only the view, the map is saved whole	選取範圍外的框以外不會繪製或點選；只影響畫面，地圖仍完整儲存
+The cordon box goes: everything is drawn again	視界框消失：一切再畫出來
+Its looks (texture variants) side by side; one click puts one on, or change a picture of it	它的外觀（貼圖變體）並排；點一下就套上一個，或更換其中一張圖片
+The made building as a Wavefront OBJ with its textures (PNG)	已生成的建築，連同貼圖 (PNG) 輸出為 Wavefront OBJ
+This building becomes a copy of its own with one texture; its UV layout (2048 px PNG) and that texture are written to paint on	此建築變成只有一張貼圖的獨立副本；其 UV 佈局（2048 px PNG）與該貼圖會寫出供上色
+The tile's ground, roads and objects written as an OBJ or DirectX .x model	圖塊的地面、道路與物件會寫成 OBJ 或 DirectX .x 模型
+This tile alone read again from the saved map: its changes since go, the other tiles keep theirs (Undo brings them back)	只把這個圖塊從已儲存的地圖重新讀入：之後的變更會消失，其他圖塊保留自己的（復原可帶回）
+No changes since it was saved	自儲存後沒有變更
+Visibility	可見性
+Hide it, hide everything else, lock it, cut the view down to it	隱藏它、隱藏其餘一切、鎖定它、把畫面裁到它
+The view is cut down to the cordon; the status bar turns it off	畫面已裁到視界框；狀態列可把它關掉
+No road within 60 m to put the copies along	60 m 內沒有可沿其放置副本的道路
+No copies to make	沒有要做的副本
+Paste special	特殊貼上
+Randomize	隨機分散
+Cordon: click one corner on the map, then the other (or drag); Esc calls it off	視界框：在地圖上點一個角，再點另一個（或拖動）；Esc 取消
+The cordon box is too small	視界框太小
+Set	集合
+Stops placed:	已放置車站：
+already there:	原本已有：
+no road near:	附近沒有道路：
+off the map:	在地圖外：
+trips:	班次：
+found their way:	已找到路線：
+tours:	更次：
+departures:	次發車：
+Stops from GTFS	來自 GTFS 的車站
+Import GTFS	匯入 GTFS
+Lines from GTFS	來自 GTFS 的路線
+not given	未提供
+latitude / longitude	緯度 / 經度
+not supported: placed at the view	不支援：放在畫面中心
+never classified	從未分類
+unclassified	未分類
+low vegetation	低矮植被
+medium vegetation	中等植被
+high vegetation	高大植被
+building	建築
+noise	雜訊
+rail	路軌
+road surface	路面
+bridge deck	橋面
+high noise	高雜訊
+class	類別
+the cloud cannot be placed on the map	點雲無法放到地圖上
+the cloud is empty	點雲是空的
+the cloud lies outside the map's tiles	點雲位於地圖的圖塊之外
+Import LiDAR	匯入 LiDAR
+Road type from LiDAR	由 LiDAR 得出的道路類型
+street lamps	街燈
+benches	長椅
+bins	垃圾桶
+hydrants	消防栓
+bollards	護柱
+post boxes	郵筒
+bicycle stands	單車架
+fields	田地
+grass	草地
+forest floor	林床
+sand	沙
+gravel	碎石
+Ground from LiDAR	由 LiDAR 得出的地面
+No asphalt texture was found in the installation's Texture folder: roads were left out	安裝目錄的 Texture 資料夾找不到柏油貼圖：道路已略過
+No track spline in the catalogue: rails and tram tracks were left out	目錄中沒有軌道 Spline：路軌與電車軌道已略過
+Map generator: objects	地圖產生器：物件
+Map generator	地圖產生器
+Ground layer for the map generator	地圖產生器用的地面圖層
+Ground by land use	按土地用途的地面
+roads	道路
+divided	有分隔帶
+made	生成
+water areas	水域
+crossings	過路處
+fences and walls	圍欄與牆
+ground areas painted	已上色的地面區域
+Vegetation	植被
+Street lamps, furniture and street trees	街燈、街道家具與行道樹
+Plan ready	計劃已就緒
+Roads:	道路：
+lamps and furniture:	街燈與家具：
+fences and walls:	圍欄與牆：
+tracks:	軌道：
+buildings made:	已生成建築：
+ground painted by land use	已按土地用途上色地面
+streets	街道
+divided (two carriageways made one)	分隔（兩條行車道合成一條）
+lanes from tags	由標籤得出的行車線
+measured on LiDAR	在 LiDAR 上量度
+Slip roads merging:	匯合的匝道：
+[switch] but no path sets the points ([switchdir])	有 [switch]，但沒有路徑設定轉轍器（[switchdir]）
+[switchdir] on path	路徑上的 [switchdir]
+that is no track	那不是軌道
+only one path sets the points: the train cannot be sent the other way	只有一條路徑設定轉轍器：火車不能被送到另一方向
+every [switchdir] is	每個 [switchdir] 都是
+the points never change	轉轍器從不改變
+the paths that set the points do not part at one point	設定轉轍器的路徑並非在同一點分開
+tracks go on, no switch sets which	軌道繼續延伸，沒有轉轍器決定走哪一條
+Tracks ending in the open	懸空終止的軌道
+Switch branches leading nowhere	沒有去向的轉轍器分支
+Switches whose data cannot work	資料無法運作的轉轍器
+Tracks parting without a switch	沒有轉轍器就分開的軌道
+A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	一條軌道在此終止，沒有接到任何其他軌道（兩端須在 1.5 米內相接，續行角度在 40° 以內），而且遠離地圖邊緣和任何車擋：電車或火車會衝出末端。請把它接到應繼續駛入的軌道，或在該處放置車擋。
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	一個轉轍器物件的分支沒有接到任何軌道：火車若被送到該方向會衝出末端。請從該分支鋪設軌道，或從另一條軌道畫出分支，讓 openMapper 鋪設轉轍器。
+A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	一個轉轍器物件的檔案不正確：它的路徑這樣設定轉轍器（[path] 之後的 [switchdir]），以致遊戲無法把火車送到兩個方向。它至少需要兩條軌道在轍尖處分開，每條在 [switch] 的位置範圍內各有自己的 [switchdir]。請改用另一個轉轍器，或修正該檔案。
+Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	一條軌道的末端有兩條或更多軌道繼續延伸，該處卻沒有轉轍器物件決定走哪一條：電車和火車無法被送到其中一個方向。請用軌道工具從軌道畫出分支（它會鋪設轉轍器），或在該處放置轉轍器物件並把軌道接到它。
+Tile back as saved	將圖塊復原至已儲存
+The tile has no saved file to go back to	此圖塊沒有可復原的已儲存檔案
+Tile back as saved:	將圖塊復原至已儲存：
+Tools (the left bar)	工具（左側列）
+Toolbox of presets…	預設工具箱…
+Save the selection as a preset…	將選取儲存為預設…
+Editors	編輯器
+Paths through a junction object…	穿過路口物件的路徑…
+The top bar	頂列
+From the real world	來自現實世界
+Real place: satellite, terrain, OSM…	真實地點：衛星、地形、OSM…
+Import LiDAR…	匯入 LiDAR…
+This map	此地圖
+Check and fix	檢查並修正
+Road types from LiDAR…	由 LiDAR 得出的道路類型…
+Drive it	駕駛
+Transit	公共交通
+Import GTFS (stops, lines, timetable)…	匯入 GTFS（車站、路線、時間表）…
+On the road	在道路上
+Draw custom shape	繪製自訂形狀
+Primitives and lamps	基本形體與燈具
+Export tiles as OBJ or DirectX .x…	將圖塊匯出為 OBJ 或 DirectX .x…
+Click a tile, Shift+click to add more. Writes the ground and every object, road and row of objects on those tiles into one OBJ for Blender, or one DirectX .x (choose the type in the file dialog).	點選一個圖塊，按住 Shift 再點以加入更多。會把這些圖塊上的地面，以及每一個物件、道路和一排物件，寫入一個給 Blender 的 OBJ，或一個 DirectX .x（在檔案對話框中選擇類型）。
+Spray brush: paint trees or any objects	噴刷：繪上樹木或任何物件
+Change the object's pictures or put on another look of it: one model, as many looks as you like, for one object or every one of its kind	更改物件的圖片，或為它套上另一種外觀：一個模型可以有任意多種外觀，用於單一物件或該類別的每一個
+Export OBJ…	匯出 OBJ…
+The building as a Wavefront OBJ with its textures (PNG)	將建築物匯出為帶貼圖的 Wavefront OBJ（PNG）
+UV layout…	UV 佈局…
+The selected building becomes a copy of its own with one texture (its look baked in; the others of its kind stay as they are), and its UV layout is written as a 2048 px PNG with that texture beside it: paint it, then put it on in Textures and looks	選取的建築物會變成自身的一個複本，只帶一種貼圖（外觀已烘焙進去；同類的其他建築物保持原樣），其 UV 佈局會寫成一張 2048 px 的 PNG，該貼圖放在旁邊：先繪製它，再在「貼圖與外觀」中套上
+Texture offset	貼圖偏移
+Where along its textures the spline starts: the markings, sleepers or kerb stones slide along it (OMSI counts it on along a linked road)	Spline 沿其貼圖從何處開始：標線、枕木或路緣石會沿它滑動（OMSI 會沿相連的道路繼續計算）
+Spray it with the brush	用筆刷噴上
+Paint it over the map with the mouse held down, scattered and turned at random (the Objects tool's spray brush)	按住滑鼠在地圖上繪製，隨機散佈並旋轉（物件工具的噴刷）
+Add to the spray mix	加入噴灑組合
+Shift+click more assets in the grid to spray a mix	在格線中按住 Shift 再點更多資源，以噴灑組合
+Play the program: the drawing and the signal heads on the map show each second of it	播放程式：地圖上的示意圖與交通燈燈頭會顯示其中每一秒
+Stop: the map shows the lights as the game runs them again	停止：地圖再次顯示遊戲實際點亮燈光的方式
+Drag a ball of one of them: the matching balls of the others beside it come along, and splines lying side by side stay parallel	拖動其中一個的圓點：旁邊其他 Spline 上對應的圓點會跟著來，並排的 Spline 保持平行
+Custom shape between them	它們之間的自訂形狀
+A custom shape filling the space between the selected splines (two kerbs, road edges), or what they close when they join round an outline. Its vertices, texture and Flip UV are then on the right	一個自訂形狀，填滿所選取 Spline 之間的空間（兩條路緣、道路邊緣），或它們圍成輪廓時所封閉的範圍。其頂點、貼圖和翻轉 UV 隨後顯示在右側
+Place the map on the Earth first (Real place: satellite, terrain, OSM…)	請先把地圖放在地球上（真實地點：衛星、地形、OSM…）
+Real place: satellite, terrain, OSM	真實地點：衛星、地形、OSM
+Take out single-pixel spikes and pits	去除單像素的尖峰與凹坑
+A point of the data far above or below all the points round it (a building, a bridge or a hole the satellite saw) takes their height	資料中遠高於或遠低於周圍所有點的一點（衛星看到的建築物、橋樑或洞）會採用它們的高度
+Lay lakes and rivers flat at their banks (OpenStreetMap)	把湖泊和河流按其岸邊鋪平（OpenStreetMap）
+The water areas of OpenStreetMap are fetched with the heights; the ground under each is laid flat at the height of its banks	OpenStreetMap 的水域會與高度一併取得；每片水域下的地面會按其岸邊高度鋪平
+Generate the map from OpenStreetMap (+ LiDAR)	由 OpenStreetMap 產生地圖（+ LiDAR）
+Precise placement	精確放置
+Map point	地圖點
+The middle of what is selected in the view	視圖中所選取內容的中心
+lies at	位於
+latitude, longitude (paste from a web map)	緯度、經度（從網上地圖貼上）
+Put it there	放到該處
+The map moves so that this point lies at these coordinates; its turn and scale stay	地圖會移動，使此點落在這些座標上；其旋轉和比例保持不變
+Keep as point 1	保留為點 1
+Keep as point 2	保留為點 2
+Fit turn and scale to the two points	按兩點擬合旋轉與比例
+scale	比例
+The two points lie on one another	兩點互相重疊
+Move the map by	移動地圖，距離為
+South	南
+West	西
+Metres on the ground to a metre of the map (1: true size)	地面上的米數對地圖上的一米（1：真實大小）
+True size	真實大小
+tiles show imagery made for an earlier placement.	圖塊顯示的是為較早放置位置製作的影像。
+Make it again	重新製作
+Bus	巴士
+Trolleybus	無軌電車
+Tram	電車
+Monday	星期一
+Tuesday	星期二
+Wednesday	星期三
+Thursday	星期四
+Friday	星期五
+Saturday	星期六
+Sunday	星期日
+Reading the feed…	正在讀取資料源…
+stops near the map	地圖附近的車站
+routes through it	穿過此地圖的路線
+Could not read the feed	無法讀取資料源
+A transit agency's GTFS timetable (a .zip): its stops put down at the roads of the map, its routes made lines with their trips, and its departures of a day the lines' tours. Build the roads first.	一個公共交通機構的 GTFS 時間表（一個 .zip）：其車站會放到地圖的道路上，其路線會變成帶班次的路線，一天的開出會成為各路線的車班。請先建造道路。
+The map does not lie on the Earth yet: place it in Real place (Map menu, I) first.	地圖尚未放在地球上：請先在「真實地點」（地圖選單，I）中放置。
+Open a GTFS zip…	開啟 GTFS zip…
+A folder…	一個資料夾…
+A GTFS feed unpacked into a folder	已解壓到資料夾的 GTFS 資料源
+Day	日
+The busiest weekday, every day	最繁忙的平日，每一天
+The weekday of the feed with the most trips; its tours run every day	資料源中班次最多的平日；其車班每天運行
+Weekdays, Saturday and Sunday	平日、星期六和星期日
+The busiest of each, each with its own tours (Sunday's on holidays too)	每一類中最繁忙的一天，各有自己的車班（星期日的車班在假期也運行）
+On a date	在某一日期
+No such day in the feed's calendar	資料源的日曆中沒有這一天
+Place stops at the nearest road	把車站放到最近的道路
+Each stop at the kerb of the road beside it, on the side its buses go, as one placed by hand; a stop with no road within 25 m is left out. Off: each where the feed has it.	每個車站放在旁邊道路的路緣，在其巴士行駛的一側，如同人手放置的一樣；25 米內沒有道路的車站會略去。關閉：每個車站留在資料源所給的位置。
+Leave out stops nearer the map's edge than	略過比此更靠近地圖邊緣的站牌
+Make lines, trips and tours	建立路線、班次與車班
+A line for each route, a trip for each way it goes through the map's stops (the way found along the roads), and the day's departures put into tours	每個路徑各建一條路線，每種經過地圖站牌的走法一個班次（路徑沿道路找出），當天的發車編入車班
+Timetable from stop_times (exact)	由 stop_times 取得時刻表（精確）
+Each departure at the feed's own time, the times at the stops too	每次發車用資料源自己的時間，站牌時間也一樣
+By headway (first to last, evenly)	按發車間隔（從第一班到最後一班，均勻）
+As many departures as the feed has, spread evenly from its first to its last	發車次數與資料源相同，從第一班到最後一班均勻分佈
+Stop object	站牌物件
+none in the catalogue	目錄中沒有
+Stops on the map:	地圖上的站牌：
+off it	在地圖外
+None of the chosen routes' stops on that day lie on the map	所選路線在當天的站牌都不在地圖上
+A real place? Map > Real place: find it, load the satellite and the terrain, then Generate the map from OpenStreetMap (+ LiDAR) builds its roads, buildings, trees, water and stops.	真實地點？地圖 > 真實地點：找到它，載入衛星與地形，然後「從 OpenStreetMap 產生地圖 (+ LiDAR)」會建立其道路、建築、樹木、水域與站牌。
+The selection copied again and again, each copy a step on from the one before: the green ghosts show where they go	選取內容一再複製，每個副本都比前一個再進一步：綠色虛影顯示它們會到哪裡
+From one copy to the next: east, north and up	從一個副本到下一個：東、北與向上
+Each copy turned this much more than the one before, round its own middle	每個副本都比前一個再轉這麼多，繞著自己的中心
+Grow each	逐個放大
+Each object copy this much bigger than the one before (scaled copies of its type are made, as the scale handles make them)	每個物件副本都比前一個大這麼多（會做出其類型的縮放副本，做法與縮放控點相同）
+The copies follow a road and turn as it does: the selected road (it is not copied), else the nearest one	副本沿著道路走並跟著轉彎：已選取的道路（不會複製它），否則用最近的一條
+every 	每隔 
+selected	已選取
+copies, one undo step	份副本，一次復原
+Make the copies	建立副本
+Select what is to be copied	請先選取要複製的內容
+Made:	已建立：
+Each selected object turned, tilted, grown and moved by its own random amount, up to these (a wood, rocks, a car park that looks lived in)	每個已選取的物件各自隨機轉動、傾斜、放大與移動，不超過這些上限（一片樹林、岩石、看起來有人用過的停車場）
+Tilt	傾斜
+From the smaller to the larger, 1 being as it is (scaled copies of its type are made)	從較小到較大，1 表示維持原樣（會做出其類型的縮放副本）
+One undo step; again for another throw	一次復原；再按一次換一組隨機
+Select some objects	請選取一些物件
+Randomized:	已隨機：
+Select what is to stay in sight first	請先選取要保持可見的內容
+shows it all again	會再次全部顯示
+Choose an object in the catalogue first	請先在目錄中選取物件
+Copies of the selection with an offset, a turn and a size step, or along a road	以偏移、旋轉與大小步進複製選取內容，或沿著道路
+Random turns, tilts, sizes and places for the selected objects	為已選取的物件隨機設定轉向、傾斜、大小與位置
+Replace with the chosen asset	以選取的素材取代
+The selected objects become the object chosen in the catalogue, where they stand and turned as they were	已選取的物件會變成目錄中選取的物件，位置與朝向保持不變
+Not drawn and not picked until shown again; the map files are not changed	再次顯示之前不繪製也不能點選；地圖檔案不會改動
+Only the selection stays in sight (isolate it)	只有選取內容保持可見（單獨顯示）
+Everything hidden is drawn again	所有隱藏的內容再次繪出
+Hidden things	隱藏的東西
+Cordon	視域框
+A box on the map: outside it nothing is drawn or picked. Only the view; the map is saved whole	地圖上的一個框：框外不繪製也不能點選。只影響檢視；地圖仍完整儲存
+Cordon on	視域框開啟
+Draw a cordon box first	請先畫出視域框
+Draw a cordon box	畫出視域框
+Click two corners on the map, or drag from one to the other	在地圖上點兩個角，或從一角拖動到另一角
+The box round what is selected, 10 m more each way	圍住選取內容的框，每一側再多 10 m
+Clear the cordon	清除視域框
+The whole map in sight again	整張地圖再次可見
+Click to show them all again	點擊以再次全部顯示
+cordon	視域框
+The view is cut down to the cordon box. Click to see the whole map (right-click: more)	檢視已縮到視域框。點擊可看整張地圖（右鍵：更多）
+The cordon is off. Click to cut the view down to its box again (right-click: more)	視域框已關閉。點擊可再把檢視縮到其框（右鍵：更多）
+A point cloud (LAS, LAZ, XYZ) or an elevation GeoTIFF laid on the map as its ground	點雲（LAS、LAZ、XYZ）或高程 GeoTIFF，鋪在地圖上作為地面
+Road types…	道路類型…
+The roads whose type does not fit what the LiDAR measured	類型與 LiDAR 量測不符的道路
+LiDAR point clouds or elevation rasters	LiDAR 點雲或高程柵格
+Reading the files…	正在讀取檔案…
+By its coordinates on the map's place on the Earth	按其在地圖於地球上的位置的座標
+By its coordinates, moved by hand	按其座標，並手動移動
+Its middle on the view's middle	其中心對準檢視中心
+Its coordinate system is not known: its middle goes on the view's middle	其座標系統未知：其中心放到檢視中心
+The map is not placed on the Earth (Real place): its middle goes on the view's middle	地圖尚未放在地球上（真實地點）：其中心放到檢視中心
+The map has no tiles	地圖沒有圖塊
+no ground points fell on the map's tiles	沒有地面點落在地圖的圖塊上
+Gathering the points…	正在收集點…
+The LiDAR import stopped	LiDAR 匯入已停止
+The LiDAR could not be imported	無法匯入 LiDAR
+The LiDAR surface could not be kept with the map	LiDAR 表面無法與地圖一併保存
+The cloud covers none of the map's terrain	點雲沒有覆蓋地圖的任何地形
+LiDAR laid on	已鋪上 LiDAR 的
+cells of ground	個地面單元
+Road types from LiDAR	由 LiDAR 得出的道路類型
+Choose files…	選擇檔案…
+Choose one or more files of one area. Classified clouds (ground = class 2) give the cleanest ground; LAZ is read as it is.	選擇同一地區的一個或多個檔案。已分類的點雲（地面 = 類別 2）能得到最乾淨的地面；LAZ 會照原樣讀取。
+points/m²	點/m²
+Coordinates	座標
+No ground class: the lowest point of each cell is taken as the ground	沒有地面類別：每個單元的最低點當作地面
+Classes	類別
+Placement	放置
+By coordinates	按座標
+Move by	移動
+east 	東 
+north 	北 
+Blend at the edges	在邊緣混合
+Heights	高度
+The map's (base taken off)	地圖的（已扣除基準）
+The height the map's fetched terrain was lowered by (or an earlier LiDAR import's) is taken off, so the ground lies near 0 m	會扣掉地圖已取得地形（或先前一次 LiDAR 匯入）被降低的高度，使地面接近 0 m
+Above the sea	海拔
+Raise by	抬高
+Detail	細節
+Ground points only (class 2)	僅地面點（類別 2）
+Roads and objects keep their heights: best done before building. The fine surface is kept with the map for the road types' fit.	道路與物件保持原有高度：最好在建造前做。精細表面會跟地圖一起保存，供道路類型比對。
+Measured:	量測：
+Few kerbs found: the edges are read from the asphalt	找到的路緣很少：邊緣改從瀝青讀取
+Recommended:	建議：
+The road's type fits	道路類型相符
+▾ other fits	▾ 其他相符
+ · now	 · 目前
+The map has no LiDAR yet: Terrain tool > Import LiDAR…	此地圖還沒有 LiDAR：地形工具 > 匯入 LiDAR…
+Look at every road	檢視每條道路
+Apply all	全部套用
+Roads given another type:	已改類型的道路：
+Each road read across every 3 m: kerbs, the asphalt's width and the footways, compared with the road types of the catalogue	每條道路每隔 3 m 橫向讀取：路緣、瀝青闊度與行人路，並與目錄中的道路類型比較
+Every road the LiDAR covers has a type that fits	LiDAR 覆蓋的每條道路都有相符的類型
+Measured	量測
+Recommended	建議
+Download OSM for the map's area	下載地圖範圍的 OSM
+Find the map's place above first	請先在上方找到地圖的位置
+Open a file (.osm, .json)…	開啟檔案（.osm、.json）…
+areas	個區域
+the map's surface is used (heights of ground, buildings and trees)	使用地圖的表面（地面、建築與樹木的高度）
+LiDAR: none for this map (Map → LiDAR… imports it); OSM alone is used	LiDAR：此地圖沒有（地圖 → LiDAR… 可匯入）；僅使用 OSM
+Reading the installation's models	正在讀取安裝內容的模型
+building models	建築物模型
+tree models	樹木模型
+street furniture models	街道設施模型
+ground textures	地面貼圖
+asphalt found	已找到柏油
+no asphalt texture	沒有柏油貼圖
+A street lamp model was found	已找到路燈模型
+No street lamp model: openMapper's own lamp is made	沒有路燈模型：會製作 openMapper 自己的路燈
+What to make	要製作什麼
+Roads and junctions	道路與路口
+Footpaths and cycleways	行人路與單車徑
+Zebra crossings at junctions	路口的斑馬線
+Street lamps	路燈
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	沿每條道路的路緣，較闊與有分隔的道路兩側都放；道路在 OSM 有自己的路燈時依其放置。安裝內容沒有路燈模型時，使用夜間會亮的 openMapper 自己的路燈
+Benches, bins, hydrants, bollards, post boxes	長椅、垃圾桶、消防栓、護柱、郵筒
+Where OSM has them, turned to the street; each with a fitting model of the installation	在 OSM 有它們的地方，朝向道路；各自使用安裝內容中合適的模型
+Fences and walls	圍欄與牆
+Where OSM draws them, with the installation's fence and wall splines; cut where they would cross a road	在 OSM 畫出它們的地方，使用安裝內容的圍欄與牆 Spline；會橫越道路的地方會被切斷
+Bus and tram stops	巴士與電車站
+Buildings from OSM footprints (with their parts)	依 OSM 占地輪廓的建築物（含其部分）
+Make 3D buildings (heights, roof shapes)	製作 3D 建築物（高度、屋頂形狀）
+library models where they fit	尺寸相符時使用模型庫模型
+0: every building made from its footprint. Higher: a model of the installation is put where its size fits the footprint this well	0：每棟建築物都依占地輪廓製作。越高：安裝內容的模型會放在其尺寸與此相符程度的輪廓上
+Woods, parks, tree rows, hedges	樹林、公園、樹列、樹籬
+trees a hectare in woods	樹林中每公頃的樹木數
+Where LiDAR does not show the crowns themselves	在 LiDAR 沒有顯示樹冠本身的地方
+Trees along residential streets	住宅道路沿線的樹木
+In the verge behind the sidewalk, where there is room before the houses	在行人路後方、房屋前仍有空間的綠帶
+Paint the ground by land use	依土地用途為地面上色
+Grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways: with the installation's ground textures, each on its own layer	公園與草地的草、樹林的林床、田地、沙、鐵路旁的碎石：使用安裝內容的地面貼圖，各自一層
+The map has no LiDAR surface (Map → LiDAR…)	地圖沒有 LiDAR 表面（地圖 → LiDAR…）
+Left-hand traffic	靠左行駛
+Variation 	變體 
+The same variation gives the same map every time; another one picks other models and turns	同一個變體每次都產生相同的地圖；另一個會改選其他模型與轉向
+Plan, then generate	先規劃，再產生
+Work out the plan	算出計畫
+How it was read	讀取方式
+Generate (one undo step)	產生（一次復原）
+Import roads by hand instead (types per road class, bus lines)…	改為手動匯入道路（依道路等級的類型、巴士路線）…
+Download failed:	下載失敗：
+The plan could not be made (see the log)	無法建立計畫（見記錄）
+LiDAR	LiDAR
+Load the terrain heights first (Real place): the roads follow the ground as it is when they are built.	請先載入地形高度（真實地點）：道路會依建造時的地面鋪設。
+Objects only	僅物件
+Splines	Spline
+Roads and splines only	僅道路與 Spline
+hidden	已隱藏
+Show all	全部顯示
+Selection sets	選取集
+Save the selection as a set	將選取儲存為集合
+Kept until the map is closed: a click selects it again (Shift: adds it). Unlike a group, its things are picked one by one as before	保留到地圖關閉：點擊會再次選取（Shift：加選）。與群組不同，其中的東西仍像先前一樣逐一被選取
+Select something first	請先選取一些內容
+Select it again (Shift: add it to the selection)	再次選取（Shift：加入選取）
+Forget this set	忘掉此集合
+Saved as	已儲存為
+Hidden: click to show it	已隱藏：點擊以顯示
+Partly hidden: click to hide all of it	部分隱藏：點擊以全部隱藏
+Click to hide it in the view (the map files are not changed)	點擊以在檢視中隱藏（地圖檔案不會變更）
+Hide or show it	隱藏或顯示
+Hide or show all of them	全部隱藏或顯示
+Replace the selection with the chosen asset	以所選素材取代選取內容
+Custom shape: draw on the map	自訂形狀：在地圖上繪製
+Custom shape from the selected splines	由所選 Spline 建立自訂形狀
+Generate the map from OpenStreetMap…	從 OpenStreetMap 產生地圖…
+Import GTFS…	匯入 GTFS…
+Cordon on / off	範圍框 開 / 關
+Suggest types for all roads from LiDAR	依 LiDAR 為所有道路建議類型
+Original	原始
+look:	外觀:
+Looks — click one to put it on	外觀 — 點擊一個以套用
+Put on:	套用到：
+all of this kind on the map	地圖上所有此類
+Every object on the map of the same file as the selected ones	地圖上與所選物件同一檔案的每個物件
+Select the objects to put the look on first	請先選取要套用外觀的物件
+This object has no textures to change.	此物件沒有可變更的貼圖。
+Before	之前
+After	之後
+Another picture…	另一張圖片…
+Put a picture of your own in its place (or drop one onto this window): it is made the original's size	放入自己的圖片取代它（或拖動一張到此視窗）：會做成與原始相同的大小
+Own picture off	關閉自有圖片
+Hue	色相
+Saturation	飽和度
+Brightness	亮度
+Contrast	對比
+Laid over the picture, its light and dark kept: a white sign takes the colour, its black letters stay black	疊在圖片上，明暗保留：白色標誌會染上顏色，黑色文字仍是黑色
+left–right	左–右
+up–down	上–下
+As the original	如同原始
+New look:	新外觀：
+The pictures as changed here saved as a look of their own (the original is not touched) and put on the objects chosen above	在此變更的圖片會另存為自己的外觀（原始不會被改動），並套用到上方所選的物件
+Save as new look	另存為新外觀
+A look of that name is there already	已有同名外觀
+Look saved:	已儲存外觀：
+Every object wearing this look changes with it	套用此外觀的每個物件都會跟著改變
+Save into	儲存到
+Delete look	刪除外觀
+The objects wearing it go back to the original	套用它的物件會回到原始
+Delete its files?	刪除其檔案？
+The original stays as it is: changes are saved as a look of its own.	原始保持不變：變更會另存為獨立外觀。
+Custom shapes	自訂形狀
+A surface of your own (a square, a platform, a pavement, an island): click its outline on the map, or pick roads or kerbs first and make it between them. Its vertices, texture, Flip UV and Fit To Mesh are on the right once it is made	自己的表面（廣場、月台、行人路、安全島）：在地圖上點擊其輪廓，或先選取道路或路緣再在其間製作。完成後，頂點、貼圖、Flip UV 與 Fit To Mesh 在右側
+Click the hole's vertices inside the shape, one after another round it	在形狀內依序點擊孔洞的頂點，繞一圈
+Click the shape's vertices on the ground or a road, one after another round it	在地面或道路上依序點擊形狀的頂點，繞一圈
+The first vertex clicked again, or Enter, closes the outline. A right click, Esc or Backspace takes the last vertex back	再點一次第一個頂點，或按 Enter，會閉合輪廓。右鍵、Esc 或 Backspace 會退回最後一個頂點
+Vertices:	頂點：
+Close the outline (Enter)	閉合輪廓 (Enter)
+Last vertex back (Esc)	退回上一個頂點 (Esc)
+Stop drawing: no shape is made	停止繪製：不會建立形狀
+Then: drag its vertices, Ctrl+click on an edge adds one, Tab when done. Its texture, Flip UV and Fit To Mesh are in the properties on the right	然後：拖動其頂點，在邊上 Ctrl+點擊會新增一個，完成時按 Tab。貼圖、Flip UV 與 Fit To Mesh 在右側的屬性中
+Flip U	Flip U
+Flip the texture left to right (mirror along U); again to put it back	將貼圖左右翻轉（沿 U 鏡射）；再一次會還原
+Flip V	Flip V
+Flip the texture top to bottom (mirror along V); again to put it back	將貼圖上下翻轉（沿 V 鏡射）；再一次會還原
+Place the map on the Earth first (Map > Real place)	請先將地圖放在地球上（地圖 > 真實地點）
+all	全部
+Only the roads of the bus lines:	只有巴士路線的道路：
+No bus lines in the data (an older download, or none mapped here): download OSM again	資料中沒有巴士路線（較舊的下載，或此處沒有繪製）：請重新下載 OSM
+The ring is wider than the roundabout: no room for its middle island	環道比圓環還寬：沒有空間放中央島
+The arms are too close together round the ring: make it bigger or the corners smaller	環道周圍的岔路太靠近：請放大圓環或縮小轉角
+Roundabouts built as rings:	以環道建成的圓環：
+By kind	依種類
+Only where buses run	只有巴士行駛的道路
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	資料中沒有巴士路線：請重新下載 OSM（較舊的下載和沒有關係的檔案沒有路線）
+every line	所有路線
+lines	條路線
+None ticked: every line	未勾選：所有路線
+Motorways, trunk, primary and secondary roads	高速公路、快速道路、主要與次要道路
+Tertiary	三級道路
+Tertiary and unclassified roads	三級與未分類道路
+Residential	住宅區
+Residential and living streets	住宅區道路與生活街道
+Service	服務道路
+Yards, car parks' ways in, depots	院落、停車場入口、車廠
+Railways and tram tracks	鐵路與電車軌道
+Laid as single splines, without switches or junctions: a start to finish by hand	以單獨的雲形線鋪設，沒有道岔或交會：供手動完成的起點
+Connect these two paths	接上這兩條路徑
+Select one path, then the other with Shift+click	請先選取一條路徑，再按 Shift+點擊另一條
+A new spline is laid between a free path of each, so those paths meet. The splines themselves are not linked. This is not J	兩個空着的末端之間會加一段新 Spline，讓兩邊的路徑接上。兩邊的 Spline 不會連在一起。這不是 J
+These two have no path	這兩條沒有路徑
+Move the node closer to the road to keep it connected	將節點移近道路以保持連接
+Could not reconnect the junction	無法重新連接路口
+Move junction node	移動路口節點
+Groups of short ramps simplified:	已簡化的短匝道組數：
+Six arms	六岔路口
+Three roads crossing at 60°	三條道路以 60° 角相交
+Eight arms	八岔路口
+Four roads crossing at 45°	四條道路以 45° 角相交
+Staggered junction	錯位路口
+Two side streets offset by eight metres	兩條支路相互錯開八米
+Drag a blue square to move a road node. Drag the circle to change direction.	拖動藍色方塊移動道路節點。拖動圓圈變更方向。
+Cannot read the junction or its connected roads	無法讀取路口或相連道路
+Edit junction nodes…	編輯路口節點…
+Select tool · drag a blue node on the map or click to edit.	選取工具 · 在地圖上拖動藍色節點，或按一下進行編輯。
+Cannot find all attached roads	找不到所有相連的道路
+Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	拖動道路末端的方塊可在保持方向的同時移動連接點。拖動圓圈可旋轉。

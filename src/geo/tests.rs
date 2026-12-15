@@ -8,7 +8,7 @@ use super::sources::{self, GeoPrefs};
 use super::*;
 
 fn spandau() -> Anchor {
-    Anchor { tile: [0, 0], lat: 52.535_41, lon: 13.199_64, rotation: 0.0 }
+    Anchor::new([0, 0], 52.535_41, 13.199_64)
 }
 
 #[test]
@@ -208,7 +208,7 @@ fn heights_meet_on_shared_edges() {
     let g = Georef::local(&Anchor { rotation: 20.0, ..spandau() }, 300.0);
     let no = AtomicBool::new(false);
     for smooth in [0.0, 15.0] {
-        let t = |k: (i32, i32)| elevation::sample_tile(&g, k, 300.0, 60, 15, smooth, &hill, &no).unwrap();
+        let t = |k: (i32, i32)| elevation::sample_tile(&g, k, 300.0, 60, 15, smooth, false, &hill, &no).unwrap();
         let (a, east, north) = (t((0, 0)), t((1, 0)), t((0, 1)));
         let n = 61;
         for i in 0..n {

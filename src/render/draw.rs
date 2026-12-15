@@ -33,6 +33,7 @@ impl Renderer {
             shadow: [if self.quality.shadow_size() > 0 && day.shadows { 1.0 } else { 0.0 }, light.1, day.night, 0.0],
             light_b: [day.light_b[0], day.light_b[1], day.light_b[2], 0.0],
             light_c: [day.light_c[0], day.light_c[1], day.light_c[2], 0.0],
+            contour: extras.contours,
         }
     }
 

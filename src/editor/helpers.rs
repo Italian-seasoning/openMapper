@@ -58,8 +58,6 @@ pub(super) fn style_options(doc: &Document, styles: &crate::road_maker::Styles, 
     o
 }
 
-/// A bus pocket's taper: metres cut back each side per metre the width changes (1:6 over both).
-pub(super) const POCKET_TAPER: f64 = 3.0;
 
 /// How much wider (half width, m) the road of one arm is than the other's, if the roads
 /// differ enough to need a taper between them.
@@ -904,9 +902,18 @@ pub(crate) fn conform_disc(doc: &mut Document, centre: DVec3, r: f64, ends: &[DV
             syz += y * z;
         }
         let det = sxx * syy - sxy * sxy;
-        let (b, c) = if ends.len() >= 3 && det.abs() > 1e-6 { ((sxz * syy - syz * sxy) / det, (syz * sxx - sxz * sxy) / det) } else { (0.0, 0.0) };
+        // (ends nearly in a line say nothing of the slope across it: a plane fitted to them
+        // tilted wildly, and the ground at the plate's far side went metres up or down)
+        let spread = (sxx + syy).max(1e-9);
+        let (b, c) = if ends.len() >= 3 && det > 0.05 * spread * spread { ((sxz * syy - syz * sxy) / det, (syz * sxx - sxz * sxy) / det) } else { (0.0, 0.0) };
+        // (no steeper than the steepest road climbs, 15 %)
+        let g = (b * b + c * c).sqrt();
+        let (b, c) = if g > 0.15 { (b * 0.15 / g, c * 0.15 / g) } else { (b, c) };
         let mz = if ends.is_empty() { centre.z } else { mz };
-        move |q: DVec2| mz + b * (q.x - centre.x - mx) + c * (q.y - centre.y - my)
+        // (and never above or below the ends themselves, out past them)
+        let lo = ends.iter().map(|p| p.z).fold(f64::MAX, f64::min).min(mz);
+        let hi = ends.iter().map(|p| p.z).fold(f64::MIN, f64::max).max(mz);
+        move |q: DVec2| (mz + b * (q.x - centre.x - mx) + c * (q.y - centre.y - my)).clamp(lo, hi)
     };
     let cell = tile_size() / (TERRAIN_SAMPLES - 1) as f64;
     let n = (TERRAIN_SAMPLES - 1) as i64;

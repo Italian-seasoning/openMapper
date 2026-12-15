@@ -290,6 +290,44 @@ fn two_path_ends_join_and_a_gap_gets_a_piece() {
     assert!((b.pos[1] - 40.0).abs() < 0.5, "it now starts where the first ends, at y {:.1}", b.pos[1]);
 }
 
+/// A new spline is laid so one path runs from a free path of the first to a free path of the
+/// second. The two splines stay unlinked (J is what links them).
+#[test]
+fn two_paths_are_joined_by_a_new_spline_and_the_splines_stay_unlinked() {
+    let dir = std::env::temp_dir().join(format!("openmapper-path-join-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("Splines")).unwrap();
+    std::fs::write(
+        dir.join("Splines").join("road.sli"),
+        "[texture]\r\na.bmp\r\n[profile]\r\n0\r\n[profilepnt]\r\n-4\r\n0\r\n0\r\n0.2\r\n[profilepnt]\r\n4\r\n0\r\n1\r\n0.2\r\n[path]\r\n0\r\n2\r\n0\r\n3\r\n0\r\n",
+    )
+    .unwrap();
+    omsi_cfg::add_content_root(dir.clone());
+    let mut doc = flat_map(1);
+    add_spline(&mut doc, (0, 0), 1, 100.0, 100.0, 0.0, 30.0, 0, 0);
+    add_spline(&mut doc, (0, 0), 2, 100.0, 180.0, 0.0, 20.0, 0, 0);
+    let mut ed = Editor::default();
+    ed.open(doc);
+    ed.selected = Some(Sel::Spline((0, 0), 1));
+    ed.also = vec![Sel::Spline((0, 0), 2)];
+    ed.connect_selected_splines();
+    let doc = ed.doc.as_ref().unwrap();
+    let a = doc.find_spline(1).unwrap().1;
+    let b = doc.find_spline(2).unwrap().1;
+    assert_eq!((a.prev_id, a.next_id, b.prev_id, b.next_id), (0, 0, 0, 0), "the splines are not linked");
+    assert!((a.pos[1] - 100.0).abs() < 0.01 && (a.length - 30.0).abs() < 0.01, "the first spline is unchanged");
+    let made: Vec<_> = doc.tiles[&(0, 0)].tile.splines.iter().filter(|s| !s.deleted && s.id != 1 && s.id != 2).collect();
+    assert_eq!(made.len(), 1, "one new spline, {:?}", made.iter().map(|s| s.id).collect::<Vec<_>>());
+    assert_eq!((made[0].prev_id, made[0].next_id), (0, 0));
+    let c = omsi_geometry::SplineCurve::from_map(made[0], crate::doc::tile_origin((0, 0)));
+    let p0 = c.offset_point(0.0, 2.0, 0.0);
+    let p1 = c.offset_point(made[0].length, 2.0, 0.0);
+    assert!((p0.x - 102.0).abs() < 0.05 && (p0.y - 130.0).abs() < 0.05, "leaves the first path at {p0:?}");
+    assert!((p1.x - 102.0).abs() < 0.05 && (p1.y - 180.0).abs() < 0.05, "arrives on the second path at {p1:?}");
+    omsi_cfg::remove_content_root(&dir);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A click gives what the camera is looking at.
 ///
 /// Splines used to be ranked by their place on the ground alone: a bridge's deck and the
@@ -3782,6 +3820,37 @@ fn a_new_roads_pieces_link_only_each_other() {
     assert_eq!(doc.spline((0, 0), 3).unwrap().prev_id, 0);
 }
 
+/// A road drawn with the Roads tool gets its road type's traffic rules on every piece, on the
+/// lanes they are set for; a road of a type without rules gets none.
+#[test]
+fn a_road_drawn_gets_its_types_traffic_rules() {
+    use crate::road_rules::{LaneRules, TypeRules, Vehicles};
+    let mut ed = editor();
+    ed.follow_ground = false;
+    let paths = vec![(1, 2), (0, 1), (0, 0), (1, 2)];
+    let mut r = TypeRules { all: LaneRules { speed: Some(40.0), ..Default::default() }, ..Default::default() };
+    r.lanes.insert(2, LaneRules { vehicles: Some(Vehicles::BusesOnly), ..Default::default() });
+    ed.road_styles.set_rules("Splines\\openMapper\\Street.sli", r);
+    ed.rules_to_built(&mut |_| Some(paths.clone()));
+    let mut assets = Assets::new(std::env::temp_dir().join("openmapper-no-omsi"), std::env::temp_dir().join("openmapper-no-content"));
+    let seg = roads::straight(DVec2::new(10.0, 10.0), DVec2::new(10.0, 120.0)).unwrap();
+    let start = Anchor { pos: DVec3::new(10.0, 10.0, 0.0), heading: 0.0, ..Default::default() };
+    let made = ed.build_road(&mut assets, "Splines\\openMapper\\Street.sli", &[seg], 0.0, 0.0, start, None, 4.0).unwrap();
+    ed.history.commit();
+    let seg = roads::straight(DVec2::new(150.0, 10.0), DVec2::new(150.0, 60.0)).unwrap();
+    let start = Anchor { pos: DVec3::new(150.0, 10.0, 0.0), heading: 0.0, ..Default::default() };
+    let other = ed.build_road(&mut assets, "Splines\\road.sli", &[seg], 0.0, 0.0, start, None, 4.0).unwrap();
+    ed.history.commit();
+    assert_eq!(ed.rules_to_built(&mut |_| Some(paths.clone())), made.len());
+    let doc = ed.doc.as_ref().unwrap();
+    for (k, id) in &made {
+        let mut got: Vec<(i32, String)> = doc.spline(*k, *id).unwrap().rules.iter().map(|q| (q.path_index, q.kind.clone())).collect();
+        got.sort();
+        assert_eq!(got, vec![(1, "speedlimit".to_string()), (2, "bus".into()), (2, "no_cars".into()), (2, "speedlimit".into())]);
+    }
+    assert!(other.iter().all(|(k, id)| doc.spline(*k, *id).unwrap().rules.is_empty()));
+}
+
 /// The junction options shown in the properties are those of the map open: another
 /// map's junction of the same IDCode does not show (and get made again with) them.
 #[test]
@@ -4400,204 +4469,130 @@ fn pocket_fixture(tag: &str) -> (Assets, std::path::PathBuf, String, String) {
     (assets, dir, a, b)
 }
 
-#[test]
-fn a_bus_pocket_retypes_a_stretch_and_tapers_its_ends() {
-    let (mut assets, dir, plain, _) = pocket_fixture("lay");
+/// A bay laid with the cursor `x` m east of a road running north at x 150 (mirrored or not):
+/// the editor after it, and the road type's file.
+fn lay_bay(tag: &str, x: f64, mirror: bool) -> (Editor, Assets, std::path::PathBuf, String) {
+    let (mut assets, dir, plain, _) = pocket_fixture(tag);
     let mut doc = flat_map(1);
-    doc.dir = dir.join("content").join("maps").join("Pocket");
-    doc.tiles.get_mut(&(0, 0)).unwrap().tile.splines.push(MapSpline { file: plain.clone(), id: 1, pos: [150.0, 80.0, 0.0], heading: 0.0, length: 100.0, ..Default::default() });
+    doc.dir = dir.join("content").join("maps").join("Bay");
+    doc.tiles.get_mut(&(0, 0)).unwrap().tile.splines.push(MapSpline { file: plain.clone(), id: 1, pos: [150.0, 80.0, 0.0], heading: 0.0, length: 100.0, mirror, tex_offset: 7.0, ..Default::default() });
     let mut ed = Editor::default();
     ed.content_dir = Some(dir.join("content"));
     ed.open(doc);
     ed.set_tool(Tool::Roads);
     ed.bus_pocket = true;
-    ed.pocket_len = 12.0;
-    ed.cursor = Some(DVec3::new(150.0, 125.0, 0.0));
-    ed.pocket_click(&mut assets);
-    for _ in 0..30 { assets.poll(); ed.tick(&mut assets, 0.0, false); std::thread::sleep(std::time::Duration::from_millis(10)); }
-    let doc = ed.doc.as_ref().unwrap();
-    let t = &doc.tiles[&(0, 0)].tile;
-    // (the road was made in the road maker: the bay is that road with a pocket lane, not the type picked)
-    let pocket: Vec<_> = t.splines.iter().filter(|s| !s.deleted && !s.file.eq_ignore_ascii_case(&plain)).collect();
-    assert!(!pocket.is_empty(), "a stretch of the pocket's type");
-    assert!(pocket.iter().all(|s| s.file.to_lowercase().contains("bay")), "{:?}", pocket.iter().map(|s| &s.file).collect::<Vec<_>>());
-    // the full-width bay (the tapers' plates take the rest of the stretch)
-    let len: f64 = pocket.iter().map(|s| s.length).sum();
-    assert!((len - 12.0).abs() < 0.5, "{len}");
-    assert!(t.splines.iter().any(|s| !s.deleted && s.file.eq_ignore_ascii_case(&plain)), "the road stays beside it");
-    let plates = t.objects.iter().filter(|o| o.file.contains("junction_")).count();
-    assert_eq!(plates, 2, "a tapering plate at each end");
-    // undo gives the road back whole
-    ed.undo();
-    let t = &ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile;
-    assert_eq!(t.splines.iter().filter(|s| !s.deleted).count(), 1);
-    assert_eq!(t.objects.iter().filter(|o| o.file.contains("junction_")).count(), 0);
-    let _ = std::fs::remove_dir_all(&dir);
+    ed.pocket_len = 20.0;
+    ed.pocket_width = 3.0;
+    ed.pocket_in_m = 15.0;
+    ed.pocket_alike = true;
+    ed.cursor = Some(DVec3::new(150.0 + x, 130.0, 0.0));
+    ed.plan_road(&mut assets);
+    assert!(ed.bay_problem().is_none(), "{:?}", ed.bay_problem());
+    ed.bay_click(&mut assets, &Library::default());
+    (ed, assets, dir, plain)
 }
 
-/// A bay is the road type's own text widened along the kerb its traffic keeps to (a road
-/// of the installation, with no spec beside it, as well): the lanes stay on the road's
-/// line, and the other side of the road stays where it was.
+/// The road beside the bay keeps its type; only the bay's stretch is the road's own type with
+/// the bay, the footway is laid round it from where the road's ends to where it starts again,
+/// the bus lane forks off the outer lane and joins it again, and one undo takes it all away.
 #[test]
-fn a_bus_pocket_widens_the_roads_own_type_on_its_kerb_side() {
-    let (mut assets, dir, plain, _) = pocket_fixture("lanes");
-    let content = dir.join("content");
-    // (the road is as a road of the installation: no spec beside it)
-    let _ = std::fs::remove_file(content.join("Splines").join("openMapper").join("Plain.road.json"));
+fn a_bus_bay_keeps_the_road_and_lays_the_footway_round_it() {
+    for (x, key) in [(5.0, "_bay_r_"), (-5.0, "_bay_l_")] {
+        let (mut ed, _assets, dir, plain) = lay_bay(&format!("lay{key}"), x, false);
+        let side = x.signum();
+        let t = &ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile;
+        let live: Vec<&MapSpline> = t.splines.iter().filter(|s| !s.deleted).collect();
+        let files: Vec<&String> = live.iter().map(|s| &s.file).collect();
+        // the road: its own type before and after (the stop centred on the cursor, 50 m in all)
+        let mut road: Vec<&&MapSpline> = live.iter().filter(|s| s.file.eq_ignore_ascii_case(&plain)).collect();
+        road.sort_by(|a, b| a.pos[1].total_cmp(&b.pos[1]));
+        assert_eq!(road.len(), 2, "{files:?}");
+        assert!((road[0].length - 25.0).abs() < 1e-6 && (road[1].pos[1] - 155.0).abs() < 1e-6, "{:?}", road.iter().map(|s| (s.pos, s.length)).collect::<Vec<_>>());
+        let stretch: Vec<&&MapSpline> = live.iter().filter(|s| s.file.contains(key)).collect();
+        assert_eq!(stretch.len(), 1, "{files:?}");
+        assert!((stretch[0].length - 50.0).abs() < 1e-6 && (stretch[0].pos[0] - 150.0).abs() < 1e-9, "on the road's own line");
+        assert_eq!((road[0].next_id, stretch[0].prev_id, stretch[0].next_id, road[1].prev_id), (stretch[0].id, road[0].id, road[1].id, stretch[0].id), "one chain");
+        assert!((stretch[0].tex_offset - 32.0).abs() < 1e-6, "its texture runs on");
+        // the footway: one chain from the road's kerb at the bay's start out and back to it
+        let walk: Vec<&&MapSpline> = live.iter().filter(|s| s.file.contains("_walk_")).collect();
+        assert!(walk.len() >= 5, "{files:?}");
+        let first = walk.iter().find(|s| s.prev_id == 0).unwrap();
+        assert!((first.pos[0] - (150.0 + 3.5 * side)).abs() < 1e-6 && (first.pos[1] - 105.0).abs() < 1e-6, "{:?}", first.pos);
+        assert!((first.tex_offset - 32.0).abs() < 1e-6, "the paving runs on from the road's");
+        let (mut cur, mut n, mut far) = (**first, 1, 0.0f64);
+        while cur.next_id != 0 {
+            cur = **walk.iter().find(|s| s.id == cur.next_id).unwrap();
+            far = far.max((cur.pos[0] - 150.0) * side);
+            n += 1;
+        }
+        assert_eq!(n, walk.len(), "all of it linked");
+        assert!((far - 6.5).abs() < 1e-6, "out by the depth: {far}");
+        let end = omsi_geometry::SplineCurve::from_map(cur, DVec2::ZERO).end_point();
+        assert!((end.x - (150.0 + 3.5 * side)).abs() < 1e-6 && (end.y - 155.0).abs() < 1e-6, "back on the kerb: {end}");
+        // the bus lane: off the outer lane (1.75 m out) and back on it
+        let lanes: Vec<&&MapSpline> = live.iter().filter(|s| s.file.contains("bay_lane")).collect();
+        assert!(!lanes.is_empty(), "{files:?}");
+        let l0 = lanes.iter().find(|s| s.prev_id == 0).unwrap();
+        let along = side > 0.0;
+        let (sx, sy) = if along { (150.0 + 1.75, 105.0) } else { (150.0 - 1.75, 155.0) };
+        assert!((l0.pos[0] - sx).abs() < 1e-6 && (l0.pos[1] - sy).abs() < 1e-6, "the lane starts where the traffic leaves the road's: {:?}", l0.pos);
+        // one step back: the road whole again, nothing else
+        ed.undo();
+        let t = &ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile;
+        let live: Vec<&MapSpline> = t.splines.iter().filter(|s| !s.deleted).collect();
+        assert_eq!(live.len(), 1);
+        assert!((live[0].length - 100.0).abs() < 1e-9 && live[0].file == plain);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+/// Markings only when asked for: a dashed line laid as a marking spline along the bay; a stop
+/// asked for where the catalogue has none is left out, and said so.
+#[test]
+fn a_bus_bay_paints_markings_only_when_asked() {
+    let (ed, _a, dir, _) = lay_bay("nomarks", 5.0, false);
+    let t = &ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile;
+    assert!(!t.splines.iter().any(|s| s.file.to_lowercase().contains("marks")), "no markings unless ticked");
+    let _ = std::fs::remove_dir_all(&dir);
+    let (mut assets, dir, plain, _) = pocket_fixture("marks");
     let mut doc = flat_map(1);
-    doc.dir = content.join("maps").join("Pocket");
-    doc.tiles.get_mut(&(0, 0)).unwrap().tile.splines.push(MapSpline { file: plain.clone(), id: 1, pos: [150.0, 80.0, 0.0], heading: 0.0, length: 100.0, ..Default::default() });
+    doc.dir = dir.join("content").join("maps").join("Bay");
+    doc.tiles.get_mut(&(0, 0)).unwrap().tile.splines.push(MapSpline { file: plain, id: 1, pos: [150.0, 80.0, 0.0], heading: 0.0, length: 100.0, ..Default::default() });
     let mut ed = Editor::default();
-    ed.content_dir = Some(content.clone());
+    ed.content_dir = Some(dir.join("content"));
     ed.open(doc);
     ed.set_tool(Tool::Roads);
     ed.bus_pocket = true;
-    ed.pocket_len = 12.0;
-    ed.cursor = Some(DVec3::new(150.0, 125.0, 0.0));
-    ed.pocket_click(&mut assets);
-    for _ in 0..30 { assets.poll(); ed.tick(&mut assets, 0.0, false); std::thread::sleep(std::time::Duration::from_millis(10)); }
+    ed.pocket_marks = true;
+    ed.pocket_stop = true;
+    ed.cursor = Some(DVec3::new(155.0, 130.0, 0.0));
+    ed.bay_click(&mut assets, &Library::default());
     let t = &ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile;
-    let bay: Vec<_> = t.splines.iter().filter(|s| !s.deleted && s.file.to_lowercase().contains("_bay_right")).collect();
-    assert_eq!(bay.len(), 1, "{:?}", t.splines.iter().map(|s| &s.file).collect::<Vec<_>>());
-    assert!((bay[0].pos[0] - 150.0).abs() < 0.01, "lanes stay on the road's line: {:?}", bay[0].pos);
-    assert_eq!(t.objects.iter().filter(|o| o.file.contains("junction_")).count(), 2);
-    // the road's own text, widened on its right only
-    let own = omsi_cfg::vfs::read_text(&omsi_cfg::resolve_path(&content, &plain)).unwrap();
-    let made = omsi_cfg::vfs::read_text(&omsi_cfg::resolve_path(&content, &bay[0].file)).unwrap();
-    let m = assets.spline_wait(&bay[0].file, 5000).unwrap();
-    let o = assets.spline_wait(&plain, 5000).unwrap();
-    let (me, oe) = (crate::pocket::extent(&m).unwrap(), crate::pocket::extent(&o).unwrap());
-    assert!((me.0 - oe.0).abs() < 1e-3, "the left side stays: {me:?} {oe:?}");
-    assert!((me.1 - oe.1 - 3.0).abs() < 1e-3, "the right side is 3 m wider: {me:?} {oe:?}");
-    assert!(made.len() > own.len());
+    let marks: Vec<&MapSpline> = t.splines.iter().filter(|s| s.file.to_lowercase().contains("marks")).collect();
+    assert!(!marks.is_empty(), "a dashed line");
+    // (along the roadway's edge, just inside the bay, the whole bay long)
+    assert!(marks.iter().all(|s| (s.pos[0] - 153.7).abs() < 1e-6), "{:?}", marks.iter().map(|s| s.pos).collect::<Vec<_>>());
+    assert!((marks.iter().map(|s| s.length).sum::<f64>() - 50.0).abs() < 1e-6);
+    assert!(t.objects.is_empty() && ed.toasts.last().map(|m| m.error).unwrap_or(false), "no stop in the catalogue: said, none placed");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// A custom junction drawn as a T of the road type, baked to an object, is used where
-/// roads of that type meet like it, the roads bent onto its helpers.
+/// A road drawn mirrored has its sides the other way round in its type: the bay is still cut
+/// in on the side the cursor is on, outwards.
 #[test]
-fn a_custom_junction_stands_in_for_the_plate_where_roads_meet_as_it_was_drawn() {
-    use crate::cjunction::{Arm, LSeg, Layout, Piece};
-    let (mut assets, dir, plain, _) = pocket_fixture("custom");
-    let content = dir.join("content");
-    let roots = crate::install::Roots { omsi: dir.join("omsi"), content: content.clone() };
-    let line = |x: f64, y: f64, h: f64, len: f64| LSeg { x, y, heading: h, radius: 0.0, length: len };
-    let mut layout = Layout {
-        name: "My T".into(),
-        pieces: vec![Piece { file: plain.clone(), segs: vec![line(-14.0, 0.0, 90.0, 28.0)], lift: 0.0, hidden: false, auto: false }, Piece { file: plain.clone(), segs: vec![line(0.0, 0.0, 0.0, 14.0)], lift: 0.0, hidden: false, auto: false }],
-        arms: vec![Arm { x: -14.0, y: 0.0, out: 270.0, road: plain.clone(), ..Default::default() }, Arm { x: 14.0, y: 0.0, out: 90.0, road: plain.clone(), ..Default::default() }, Arm { x: 0.0, y: 14.0, out: 0.0, road: plain.clone(), ..Default::default() }],
-        auto: true,
-        baked: None,
-        ..Default::default()
-    };
-    layout.build.plate = false;
-    let rel = crate::cjunction::bake(&roots, &layout, &mut assets, true).unwrap();
-    layout.baked = Some(rel.clone());
-    layout.save(&content).unwrap();
-    // the object as the game reads it: three helpers, and the lanes of its pieces
-    let sco = omsi_scenery::SceneryObject::load(&omsi_cfg::resolve_path(&content, &rel)).unwrap();
-    assert_eq!(sco.spline_helpers.len(), 3);
-    assert_eq!(sco.paths.len(), 2 * 4, "four lanes (two car, two footway) along each piece");
-    let mut doc = flat_map(1);
-    doc.dir = content.join("maps").join("Custom");
-    let mut ed = Editor::default();
-    ed.content_dir = Some(content.clone());
-    ed.open(doc);
-    ed.set_tool(Tool::Roads);
-    ed.road_type = Some(plain.clone());
-    let lib = Library::default();
-    let click = |ed: &mut Editor, a: &mut Assets, x: f64, y: f64| {
-        ed.cursor = Some(DVec3::new(x, y, 0.0));
-        ed.plan_road(a);
-        ed.road_click(a, &lib);
-        ed.tick(a, 0.0, false);
-    };
-    click(&mut ed, &mut assets, 60.0, 150.0);
-    click(&mut ed, &mut assets, 240.0, 150.0);
-    ed.right_click();
-    click(&mut ed, &mut assets, 150.0, 260.0);
-    click(&mut ed, &mut assets, 150.0, 151.0);
-    ed.right_click();
-    for _ in 0..50 { assets.poll(); ed.tick(&mut assets, 0.0, false); std::thread::sleep(std::time::Duration::from_millis(10)); }
-    let doc = ed.doc.as_ref().unwrap();
-    let t = &doc.tiles[&(0, 0)].tile;
-    assert_eq!(t.objects.iter().filter(|o| o.file.contains("junction_")).count(), 0, "no plate of openMapper's own");
-    let mine: Vec<_> = t.objects.iter().filter(|o| o.file == rel).collect();
-    assert_eq!(mine.len(), 1, "the custom junction");
-    // every helper has a road end on it: the roads were bent onto the arms
-    let pts = crate::selection::helper_points(doc, (0, 0), mine[0].id, true, &sco.spline_helpers.iter().map(|h| [h.x, h.z, h.y, h.heading + 180.0]).collect::<Vec<_>>());
-    assert_eq!(pts.len(), 3);
-    for (p, _) in &pts {
-        assert!(crate::selection::free_end_at(doc, p.truncate()).is_some(), "a road ends at {p:?}");
-    }
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// Roads drawn across one another, one ending on another, or several ending at one place
-/// are cut back and given a plate, as the Roads tool does; the arms stay at the roads' outer ends.
-#[test]
-fn auto_junction_cuts_roads_back_and_makes_a_plate_as_the_roads_tool_does() {
-    use crate::cjunction::{LSeg, Layout, Piece};
-    let (mut assets, dir, plain, _) = pocket_fixture("plate-layout");
-    let content = dir.join("content");
-    let roots = crate::install::Roots { omsi: dir.join("omsi"), content: content.clone() };
-    let line = |x: f64, y: f64, h: f64, len: f64| Piece { file: plain.clone(), segs: vec![LSeg { x, y, heading: h, radius: 0.0, length: len }], lift: 0.0, hidden: false, auto: false };
-    // a crossing: two roads of 80 m through the middle
-    let mut layout = Layout { name: "Plate".into(), pieces: vec![line(0.0, -40.0, 0.0, 80.0), line(-40.0, 0.0, 90.0, 80.0)], auto: true, ..Default::default() };
-    let kinds = crate::cjunction::road_kinds(&layout, &mut assets);
-    let (is_road, half) = (|f: &str| kinds.get(&f.to_lowercase()).map(|k| k.0).unwrap_or(false), |f: &str| kinds.get(&f.to_lowercase()).map(|k| k.1).unwrap_or(1.5));
-    let r = crate::cjunction::Layout::resolve(&layout, &is_road, &half);
-    assert_eq!(r.plates.len(), 1);
-    assert_eq!(r.plates[0].len(), 4, "a road each way");
-    assert_eq!(r.pieces.len(), 4, "each road cut in two");
-    let room = crate::junction::radius_at(&[half(&plain)], 90.0);
-    for a in &r.plates[0] {
-        assert!((a.pos.length() - room).abs() < 0.5, "cut back by the room the Roads tool leaves: {} vs {room}", a.pos.length());
-    }
-    // a T: one road ends on the other's middle
-    layout.pieces = vec![line(-40.0, 0.0, 90.0, 80.0), line(0.0, 0.0, 0.0, 40.0)];
-    let r = layout.resolve(&is_road, &half);
-    assert_eq!((r.plates.len(), r.plates[0].len(), r.pieces.len()), (1, 3, 3));
-    // a star: three roads end at the origin
-    layout.pieces = vec![line(0.0, 0.0, 0.0, 40.0), line(0.0, 0.0, 120.0, 40.0), line(0.0, 0.0, 240.0, 40.0)];
-    let r = layout.resolve(&is_road, &half);
-    assert_eq!((r.plates.len(), r.plates[0].len()), (1, 3));
-    // the arms are where the drawn roads end outside, none inside
-    layout.sync_arms(&is_road, &half);
-    assert_eq!(layout.arms.len(), 3);
-    // saved: the object has the plate's lanes besides the roads'
-    layout.pieces = vec![line(0.0, -40.0, 0.0, 80.0), line(-40.0, 0.0, 90.0, 80.0)];
-    layout.sync_arms(&is_road, &half);
-    let with = crate::cjunction::bake(&roots, &layout, &mut assets, true).unwrap();
-    let sco = omsi_scenery::SceneryObject::load(&omsi_cfg::resolve_path(&content, &with)).unwrap();
-    layout.build.plate = false;
-    layout.baked = None;
-    layout.name = "No plate".into();
-    let without = crate::cjunction::bake(&roots, &layout, &mut assets, true).unwrap();
-    let bare = omsi_scenery::SceneryObject::load(&omsi_cfg::resolve_path(&content, &without)).unwrap();
-    assert_eq!(sco.spline_helpers.len(), 4);
-    assert!(sco.paths.len() > bare.paths.len(), "the plate's lanes join the roads' ({} against {})", sco.paths.len(), bare.paths.len());
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// A custom junction drawn as a T of the road type, baked to an object, is used where
-/// roads of that type meet like it, the roads bent onto its helpers.
-#[test]
-fn a_complex_junction_is_put_on_the_map_as_splines_in_one_undo_step() {
-    use crate::cjunction::{LSeg, Layout, Piece};
-    let mut doc = flat_map(1);
-    doc.dir = std::env::temp_dir().join("om-complex");
-    let mut ed = Editor::default();
-    ed.open(doc);
-    let layout = Layout { name: "C".into(), pieces: vec![Piece { file: "Splines\\a.sli".into(), segs: vec![LSeg { x: -8.0, y: 0.0, heading: 90.0, radius: 0.0, length: 16.0 }], lift: 0.0, hidden: false, auto: false }, Piece { file: "Splines\\b.sli".into(), segs: vec![LSeg { x: 0.0, y: -8.0, heading: 0.0, radius: 0.0, length: 16.0 }], lift: 0.02, hidden: false, auto: false }], ..Default::default() };
-    let mut assets = Assets::new(std::env::temp_dir().join("om-complex-omsi"), std::env::temp_dir().join("om-complex-content"));
-    ed.place_layout(&mut assets, &layout, DVec2::new(150.0, 150.0), 0.0);
+fn a_bus_bay_on_a_mirrored_road_goes_out_on_the_cursors_side() {
+    let (ed, mut assets, dir, _) = lay_bay("mirror", 5.0, true);
     let t = &ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile;
-    assert_eq!(t.splines.len(), 2);
-    assert!(t.splines.iter().all(|s| s.prev_id == 0 && s.next_id == 0), "separate pieces: nothing joined");
-    assert_eq!(ed.selection().len(), 2, "all of it selected, to move together");
-    ed.undo();
-    assert!(ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile.splines.is_empty());
+    let live: Vec<&MapSpline> = t.splines.iter().filter(|s| !s.deleted).collect();
+    // (east of a road running north is its right, its type's left when mirrored)
+    assert!(live.iter().any(|s| s.file.contains("_bay_l_")), "{:?}", live.iter().map(|s| &s.file).collect::<Vec<_>>());
+    let walk: Vec<&&MapSpline> = live.iter().filter(|s| s.file.contains("_walk_")).collect();
+    assert!(walk.iter().all(|s| s.mirror && s.pos[0] >= 153.5 - 1e-6), "east of the kerb");
+    // the footway's type reaches out from its line to its left, drawn mirrored: east
+    let m = assets.spline_wait(&walk[0].file, 5000).unwrap();
+    let (lo, hi) = crate::pocket::extent(&m).unwrap();
+    assert!(lo < -2.0 && hi.abs() < 1e-3, "{lo} {hi}");
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 /// The roadway of a junction lies as high as the roads' surface (a road type drawn above
@@ -5552,4 +5547,124 @@ fn test_edge_to_edge_snap() {
     // Z should remain 0 because shift keeps horizontal only
     assert!((o.pos[2] - 0.0).abs() < 1e-4);
     assert!((o.rot[0] - 270.0).abs() < 1e-4);
+}
+
+/// A selected spline snaps by its profile, and an object snap still carries no splines.
+#[test]
+fn a_spline_snaps_to_a_vertex_and_an_edge() {
+    let mut doc = flat_map(1);
+    add_spline(&mut doc, (0, 0), 7, 100.0, 100.0, 0.0, 40.0, 0, 0);
+    add_object(&mut doc, (0, 0), 1, 40.0, 40.0);
+    let mut ed = Editor::default();
+    ed.open(doc);
+    let mut assets = Assets::new(std::env::temp_dir().join("openmapper-no-omsi"), std::env::temp_dir().join("openmapper-no-content"));
+    let model = crate::assets::SplineModel {
+        def: omsi_scenery::Spline {
+            profiles: vec![omsi_scenery::SplineProfile {
+                points: vec![
+                    omsi_scenery::SplineProfilePoint { x: -2.0, z: 0.0, ..Default::default() },
+                    omsi_scenery::SplineProfilePoint { x: 2.0, z: 1.0, ..Default::default() },
+                ],
+                ..Default::default()
+            }],
+            ..Default::default()
+        },
+        materials: Vec::new(),
+        half_width: 2.0,
+    };
+    assets.splines.insert("splines/road.sli".into(), crate::assets::Slot::Ready(std::sync::Arc::new(model)));
+
+    ed.select(Some(Sel::Object((0, 0), 1)));
+    ed.start_vertex_snap();
+    let snap = ed.vertex_snap.as_ref().unwrap();
+    assert!(snap.splines.is_empty(), "an object snap does not take splines");
+    assert_eq!(snap.objects, vec![((0, 0), 1)]);
+    ed.cancel_vertex_snap();
+
+    ed.select(Some(Sel::Spline((0, 0), 7)));
+    ed.start_vertex_snap();
+    assert!(ed.vertex_snap.as_ref().unwrap().objects.is_empty());
+    assert_eq!(ed.vertex_snap.as_ref().unwrap().splines, vec![((0, 0), 7)]);
+    let vertex = DVec3::new(102.0, 100.0, 1.0);
+    let eye = vertex + DVec3::new(0.1, 0.0, 20.0);
+    let dir = (vertex - eye).normalize();
+    let hit = ed.vertex_at_ray(&mut assets, eye, dir, None, None).expect("the spline's own vertex");
+    assert!((hit - vertex).length() < 0.4, "{hit}");
+    ed.apply_vertex_snap(&mut assets, DVec3::new(20.0, 30.0, 4.0));
+    let s = ed.doc.as_ref().unwrap().spline((0, 0), 7).unwrap();
+    assert!((s.pos[0] - 120.0).abs() < 1e-3 && (s.pos[1] - 130.0).abs() < 1e-3, "{:?}", s.pos);
+    assert!((s.pos[2] - 4.0).abs() < 1e-3, "height follows the vertex, got {}", s.pos[2]);
+
+    ed.undo();
+    ed.select(Some(Sel::Spline((0, 0), 7)));
+    ed.start_edge_snap();
+    assert!(ed.edge_snap.as_ref().unwrap().objects.is_empty());
+    let source = [DVec3::new(100.0, 100.0, 0.0), DVec3::new(100.0, 110.0, 0.0)];
+    let target = [DVec3::new(200.0, 200.0, 3.0), DVec3::new(210.0, 200.0, 3.0)];
+    ed.apply_edge_snap(&mut assets, source, target, target[0], false);
+    let s = ed.doc.as_ref().unwrap().spline((0, 0), 7).unwrap();
+    assert!((s.pos[0] - 200.0).abs() < 1e-3 && (s.pos[1] - 200.0).abs() < 1e-3, "{:?}", s.pos);
+    assert!((s.pos[2] - 3.0).abs() < 1e-3, "{}", s.pos[2]);
+    assert!((s.heading - 90.0).abs() < 1e-3, "the edge turns to the target, got {}", s.heading);
+}
+
+/// A stroke of the plant brush is one undo step, the sizes it gave made in it (the step waits
+/// for the app to make them); a line clicked out sets its rows out at once, one step too.
+#[test]
+fn a_plant_stroke_is_one_step_and_a_line_sets_its_rows_out() {
+    let mut ed = Editor::default();
+    ed.open(flat_map(2));
+    let mut assets = Assets::new(std::path::PathBuf::new(), std::path::PathBuf::new());
+    let lib = Library::default();
+    ed.set_tool(Tool::Objects);
+    ed.plant_brush = true;
+    ed.plant_mix = vec!["Sceneryobjects\\Trees\\a.sco".into()];
+    ed.scatter = crate::scatter::Options { scale_min: 0.8, scale_max: 1.2, flow: 1.0, ..Default::default() };
+    ed.brush_radius = 30.0;
+    let count = |ed: &Editor| ed.doc.as_ref().unwrap().tiles.values().map(|t| t.tile.objects.len()).sum::<usize>();
+    ed.cursor = Some(DVec3::new(150.0, 150.0, 0.0));
+    ed.left_press(&mut assets, &lib, false);
+    for i in 0..10 {
+        ed.cursor = Some(DVec3::new(150.0 + i as f64 * 10.0, 150.0, 0.0));
+        ed.tick(&mut assets, 0.05, true);
+    }
+    ed.tick(&mut assets, 0.0, false);
+    let n = count(&ed);
+    assert!(n > 20, "{n}");
+    assert!(!ed.scale_requests.is_empty() && ed.history.is_open(), "the sizes are made in the stroke's step");
+    ed.scale_requests.clear();
+    ed.history.commit();
+    ed.undo();
+    assert_eq!(count(&ed), 0, "one step");
+    // a line of two rows 5 m either side, every 10 m along 100 m
+    ed.scatter = crate::scatter::Options { line_offset: 5.0, line_both: true, ..Default::default() };
+    ed.plant_line = true;
+    ed.plant_spacing = 10.0;
+    ed.plant_outline = vec![DVec2::new(20.0, 150.0), DVec2::new(120.0, 150.0)];
+    assert_eq!(ed.plant_outline_estimate(), Some(22));
+    assert_eq!(ed.finish_plant_outline(&mut assets), 22);
+    assert!(!ed.history.is_open());
+    let d = ed.doc.as_ref().unwrap();
+    let objs: Vec<&omsi_map::MapObject> = d.tiles.values().flat_map(|t| &t.tile.objects).collect();
+    assert!(objs.iter().all(|o| (o.pos[1] - 145.0).abs() < 1e-6 || (o.pos[1] - 155.0).abs() < 1e-6));
+    // (turned along the line: east, the left row west)
+    assert!(objs.iter().all(|o| (o.rot[0] - 90.0).abs() < 1e-6 || (o.rot[0] - 270.0).abs() < 1e-6));
+    // the same line again puts nothing on top of them
+    ed.plant_outline = vec![DVec2::new(20.0, 150.0), DVec2::new(120.0, 150.0)];
+    assert_eq!(ed.finish_plant_outline(&mut assets), 0);
+}
+
+/// The ground under a plate whose arms end nearly in a line, at heights a little apart, stays
+/// between those heights: a plane fitted to such ends tilted wildly across the line, and the
+/// ground at the plate's far side went metres up through the asphalt (Ernst-Reuter-Platz).
+#[test]
+fn ground_under_a_plate_with_its_ends_in_a_line_is_not_tilted_across_it() {
+    let mut doc = crate::selection::tests::flat_map(1);
+    let centre = DVec3::new(150.0, 150.0, 0.0);
+    let ends = [DVec3::new(130.0, 150.0, 0.0), DVec3::new(150.0, 150.3, -0.15), DVec3::new(170.0, 150.0, 0.0)];
+    super::conform_disc(&mut doc, centre, 30.0, &ends);
+    for p in [DVec2::new(150.0, 175.0), DVec2::new(150.0, 125.0), DVec2::new(135.0, 170.0), DVec2::new(165.0, 130.0)] {
+        let z = doc.ground(p) as f64;
+        assert!((-0.3..=0.05).contains(&z), "{p}: {z}");
+    }
 }

@@ -19,8 +19,8 @@ pub fn zoom_for(lat: f64, spacing: f64, max: u8) -> u8 {
 
 /// The raw heights (m above the sea) of map tile `k`'s terrain samples, `cells + 1` a
 /// side, row 0 the south edge (as `omsi_map::Terrain` keeps them). `smooth`: the kernel's
-/// reach (m; 0: none).
-pub fn sample_tile(geo: &Georef, k: TileKey, ts: f64, cells: usize, z: u8, smooth: f64, fetch: Fetch, cancel: &AtomicBool) -> Result<Vec<f32>, Error> {
+/// reach (m; 0: none); `despike`: the source's single-pixel spikes taken out first.
+pub fn sample_tile(geo: &Georef, k: TileKey, ts: f64, cells: usize, z: u8, smooth: f64, despike: bool, fetch: Fetch, cancel: &AtomicBool) -> Result<Vec<f32>, Error> {
     let o = crate::doc::tile_origin(k);
     let reach = smooth.max(0.0) + ts / cells as f64;
     let mut lo = DVec2::splat(f64::MAX);
@@ -33,7 +33,11 @@ pub fn sample_tile(geo: &Georef, k: TileKey, ts: f64, cells: usize, z: u8, smoot
         }
     }
     let mosaic = Mosaic::fetch(z, lo, hi, true, fetch, cancel)?;
-    let hs = mosaic.heights();
+    let mut hs = mosaic.heights();
+    if despike {
+        let (w, h) = mosaic.pixels();
+        super::clean::despike(&mut hs, w, h);
+    }
     let n = cells + 1;
     let at = |p: DVec2| mosaic.height(&hs, geo.merc(p));
     let mut out = Vec::with_capacity(n * n);

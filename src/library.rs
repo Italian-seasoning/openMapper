@@ -3,7 +3,8 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::mpsc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{mpsc, Arc};
 
 use crate::i18n::tr;
 use crate::install::Roots;
@@ -130,6 +131,21 @@ pub struct Library {
     /// Where each asset is in `assets`, by its lower-case path (`find` is asked many times
     /// a frame).
     index: HashMap<String, usize, std::hash::BuildHasherDefault<Fx>>,
+    /// A scan begun again over a catalogue already read: what it finds is kept aside until it
+    /// is done, and the catalogue stays whole meanwhile (it was emptied and filled again from
+    /// nothing, which on a big installation took many minutes, #168).
+    incoming: Option<Vec<Asset>>,
+    /// Files taken in with `add_file` while such a scan runs: they may be behind where it has
+    /// walked already, and are laid over what it found.
+    added_while_scanning: Vec<(Asset, bool)>,
+    /// Tells the running scan to stop (another one begun, or the library dropped).
+    stop: Arc<AtomicBool>,
+}
+
+impl Drop for Library {
+    fn drop(&mut self) {
+        self.stop.store(true, Ordering::Relaxed);
+    }
 }
 
 /// The hash of the index: Fx's multiply and rotate, a good deal quicker than SipHash on a
@@ -156,23 +172,86 @@ impl std::hash::Hasher for Fx {
 
 impl Library {
     /// Scan both roots in the background.
+    /// The catalogue already read stays as it is until the new scan is done. A scan still
+    /// running is stopped: they did not, and each change on disk began one more walk of the
+    /// whole installation beside the others (#168).
     pub fn start_scan(&mut self, roots: &Roots) {
+        self.stop.store(true, Ordering::Relaxed);
+        self.stop = Arc::new(AtomicBool::new(false));
         let (tx, rx) = mpsc::channel();
         let dirs: Vec<(PathBuf, bool)> = vec![(roots.content.clone(), true), (roots.omsi.clone(), false)];
-        std::thread::spawn(move || scan(dirs, tx));
-        self.assets.clear();
-        self.index.clear();
+        let stop = self.stop.clone();
+        std::thread::spawn(move || scan(dirs, tx, &stop));
+        self.incoming = (!self.assets.is_empty()).then(Vec::new);
+        self.added_while_scanning.clear();
         self.rx = Some(rx);
         self.scanning = true;
+    }
+
+    /// The objects and splines among files that changed on disk read again (one changed or
+    /// came), or taken out (one went), in place of a scan of everything. Whether the
+    /// catalogue changed.
+    pub fn apply_changes(&mut self, roots: &Roots, changed: &[(PathBuf, bool)]) -> bool {
+        let mut any = false;
+        for (path, _) in changed {
+            let Some((root, from_content, kind)) = place_of(roots, path) else { continue };
+            let Some(rel) = path.strip_prefix(root).ok().map(|r| r.to_string_lossy().replace('/', "\\")) else { continue };
+            let key = rel.to_lowercase();
+            let held = self.index.get(&key).map(|&i| self.assets[i].from_content);
+            if path.is_file() {
+                // (the content folder's copy hides the installation's)
+                if held == Some(true) && !from_content {
+                    continue;
+                }
+                // (one that cannot be read, half written perhaps, stays as it was)
+                let Some(a) = describe(root, path, kind, from_content) else { continue };
+                if self.incoming.is_some() {
+                    self.added_while_scanning.push((a.clone(), from_content));
+                }
+                any |= self.put(Some(a), &key);
+            } else if held == Some(from_content) {
+                // gone: where the content folder's copy went, the installation's shows again
+                let under = from_content.then(|| path.strip_prefix(root).ok().map(|r| roots.omsi.join(r))).flatten().filter(|p| p.is_file());
+                any |= self.put(under.and_then(|p| describe(&roots.omsi, &p, kind, false)), &key);
+            }
+        }
+        if any {
+            self.assets.sort_by_cached_key(|a| a.name.to_lowercase());
+            self.index = self.assets.iter().enumerate().map(|(i, a)| (a.rel.to_lowercase(), i)).collect();
+        }
+        any
+    }
+
+    /// `a` in place of what the catalogue holds under `key` (None: taken out). Whether
+    /// anything changed.
+    fn put(&mut self, a: Option<Asset>, key: &str) -> bool {
+        match (self.index.get(key).copied(), a) {
+            (Some(i), Some(a)) => self.assets[i] = a,
+            (None, Some(a)) => {
+                self.index.insert(key.to_string(), self.assets.len());
+                self.assets.push(a);
+            }
+            (Some(i), None) => {
+                self.assets.remove(i);
+                self.index = self.assets.iter().enumerate().map(|(i, a)| (a.rel.to_lowercase(), i)).collect();
+            }
+            (None, None) => return false,
+        }
+        true
     }
 
     /// Take what the scan found so far.
     pub fn poll(&mut self) -> bool {
         let mut changed = false;
-        if let Some(rx) = &self.rx {
+        // (taken out while it is read: what came is laid into the catalogue meanwhile)
+        if let Some(rx) = self.rx.take() {
             while let Ok(m) = rx.try_recv() {
                 match m {
                     ScanMsg::Found(v) => {
+                        if let Some(inc) = &mut self.incoming {
+                            inc.extend(v);
+                            continue;
+                        }
                         for a in v {
                             // the content folder's copy hides the installation's
                             let key = a.rel.to_lowercase();
@@ -185,12 +264,25 @@ impl Library {
                     }
                     ScanMsg::Done => {
                         self.scanning = false;
+                        if let Some(inc) = self.incoming.take() {
+                            // (the content folder was walked first: its copy hides the installation's)
+                            let mut seen = std::collections::HashSet::new();
+                            self.assets = inc.into_iter().filter(|a| seen.insert(a.rel.to_lowercase())).collect();
+                            self.index = self.assets.iter().enumerate().map(|(i, a)| (a.rel.to_lowercase(), i)).collect();
+                            for (a, from_content) in std::mem::take(&mut self.added_while_scanning) {
+                                let key = a.rel.to_lowercase();
+                                if from_content || self.index.get(&key).is_none_or(|&i| !self.assets[i].from_content) {
+                                    self.put(Some(a), &key);
+                                }
+                            }
+                        }
                         self.assets.sort_by_cached_key(|a| a.name.to_lowercase());
                         self.index = self.assets.iter().enumerate().map(|(i, a)| (a.rel.to_lowercase(), i)).collect();
                         changed = true;
                     }
                 }
             }
+            self.rx = Some(rx);
         }
         changed
     }
@@ -205,6 +297,9 @@ impl Library {
     /// the catalogue at once, replacing what it said of that file before.
     pub fn add_file(&mut self, root: &Path, path: &Path, kind: Kind) -> bool {
         let Some(a) = describe(root, path, kind, true) else { return false };
+        if self.incoming.is_some() {
+            self.added_while_scanning.push((a.clone(), true));
+        }
         let key = a.rel.to_lowercase();
         match self.index.get(&key) {
             Some(&i) => self.assets[i] = a,
@@ -253,22 +348,42 @@ impl Library {
     }
 }
 
-fn scan(dirs: Vec<(PathBuf, bool)>, tx: mpsc::Sender<ScanMsg>) {
+/// Where a file of the catalogue's kinds lies: its root, whether that is the content folder,
+/// and what it is (None: not an object or spline below Sceneryobjects or Splines).
+fn place_of<'a>(roots: &'a Roots, path: &Path) -> Option<(&'a Path, bool, Kind)> {
+    let (root, from_content) = if path.starts_with(&roots.content) { (roots.content.as_path(), true) } else if path.starts_with(&roots.omsi) { (roots.omsi.as_path(), false) } else { return None };
+    let top = path.strip_prefix(root).ok()?.components().next()?.as_os_str().to_string_lossy().to_string();
+    let ext = path.extension()?.to_string_lossy().to_ascii_lowercase();
+    let kind = match ext.as_str() {
+        "sco" if top.eq_ignore_ascii_case("Sceneryobjects") => Kind::Object,
+        "sli" if top.eq_ignore_ascii_case("Splines") => Kind::Spline,
+        _ => return None,
+    };
+    Some((root, from_content, kind))
+}
+
+fn scan(dirs: Vec<(PathBuf, bool)>, tx: mpsc::Sender<ScanMsg>, stop: &AtomicBool) {
     for (root, from_content) in dirs {
         for (sub, ext, kind) in [("Splines", "sli", Kind::Spline), ("Sceneryobjects", "sco", Kind::Object)] {
             let Some(base) = find_child(&root, sub) else { continue };
             let mut files = Vec::new();
-            walk(&base, ext, &mut files);
+            walk(&base, ext, &mut files, stop);
             let mut batch = Vec::new();
             for f in files {
+                if stop.load(Ordering::Relaxed) {
+                    return;
+                }
                 if let Some(a) = describe(&root, &f, kind, from_content) {
                     batch.push(a);
                 }
-                if batch.len() >= 64 {
-                    let _ = tx.send(ScanMsg::Found(std::mem::take(&mut batch)));
+                // (nobody listens any more: another scan took this one's place)
+                if batch.len() >= 64 && tx.send(ScanMsg::Found(std::mem::take(&mut batch))).is_err() {
+                    return;
                 }
             }
-            let _ = tx.send(ScanMsg::Found(batch));
+            if tx.send(ScanMsg::Found(batch)).is_err() {
+                return;
+            }
         }
     }
     let _ = tx.send(ScanMsg::Done);
@@ -279,12 +394,15 @@ fn find_child(dir: &Path, name: &str) -> Option<PathBuf> {
     std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).find(|p| p.is_dir() && p.file_name().map(|f| f.to_string_lossy().eq_ignore_ascii_case(name)).unwrap_or(false))
 }
 
-fn walk(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
+fn walk(dir: &Path, ext: &str, out: &mut Vec<PathBuf>, stop: &AtomicBool) {
+    if stop.load(Ordering::Relaxed) {
+        return;
+    }
     let Ok(rd) = std::fs::read_dir(dir) else { return };
     for e in rd.flatten() {
         let p = e.path();
         if p.is_dir() {
-            walk(&p, ext, out);
+            walk(&p, ext, out, stop);
         } else if p.extension().map(|x| x.to_string_lossy().eq_ignore_ascii_case(ext)).unwrap_or(false) {
             out.push(p);
         }
@@ -380,7 +498,9 @@ fn describe(root: &Path, path: &Path, kind: Kind, from_content: bool) -> Option<
             a.is_car_park = sco.is_car_park;
             a.abs_height = sco.absolute_height();
             a.lamp = !sco.map_lights.is_empty();
-            a.light_head = sco.is_traffic_light && sco.traffic_lights.is_empty();
+            // (a head whose script gives its first label a meaning of its own runs its own lamps:
+            // it is linked as any object, its labels left alone, #164)
+            a.light_head = sco.is_traffic_light && sco.traffic_lights.is_empty() && !crate::texts::first_label_is_own(&crate::texts::label_names(&sco.scripts.stringvarlists, &[]));
             a.light_program = !sco.traffic_lights.is_empty();
             a.helpers = sco.spline_helpers.clone();
             a.paths = sco.paths.len();
@@ -441,4 +561,98 @@ fn describe(root: &Path, path: &Path, kind: Kind, from_content: bool) -> Option<
     }
     a.haystack = format!("{} {} {} {}", a.name, rel, groups, folder).to_lowercase();
     Some(a)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn roots(tag: &str) -> Roots {
+        let dir = std::env::temp_dir().join(format!("openmapper-lib-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let r = Roots { omsi: dir.join("omsi"), content: dir.join("content") };
+        std::fs::create_dir_all(r.omsi.join("Sceneryobjects").join("Old")).unwrap();
+        std::fs::create_dir_all(r.content.join("Sceneryobjects").join("Old")).unwrap();
+        r
+    }
+
+    fn sco(path: &Path, name: &str) {
+        std::fs::write(path, format!("[friendlyname]\n{name}\n")).unwrap();
+    }
+
+    fn read(lib: &mut Library) {
+        let start = std::time::Instant::now();
+        while lib.scanning {
+            lib.poll();
+            assert!(start.elapsed().as_secs() < 30, "the scan does not end");
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+    }
+
+    /// A catalogue read again stays whole until the new one is done, and is then the new one:
+    /// it was emptied, and on a big installation stood half filled for many minutes (#168).
+    #[test]
+    fn a_second_scan_keeps_the_catalogue_until_it_is_done() {
+        let r = roots("rescan");
+        sco(&r.omsi.join("Sceneryobjects").join("Old").join("a.sco"), "A");
+        sco(&r.omsi.join("Sceneryobjects").join("Old").join("b.sco"), "B");
+        let mut lib = Library::default();
+        lib.start_scan(&r);
+        read(&mut lib);
+        assert_eq!(lib.assets.len(), 2);
+        std::fs::remove_file(r.omsi.join("Sceneryobjects").join("Old").join("b.sco")).unwrap();
+        sco(&r.omsi.join("Sceneryobjects").join("Old").join("c.sco"), "C");
+        lib.start_scan(&r);
+        // (another scan begun at once: the first one stops, the catalogue is still there)
+        lib.start_scan(&r);
+        assert_eq!(lib.assets.len(), 2);
+        assert!(lib.find("Sceneryobjects\\Old\\b.sco").is_some());
+        read(&mut lib);
+        let names: Vec<&str> = lib.assets.iter().map(|a| a.name.as_str()).collect();
+        assert_eq!(names, ["A", "C"]);
+        assert!(lib.find("Sceneryobjects\\Old\\c.sco").is_some() && lib.find("Sceneryobjects\\Old\\b.sco").is_none());
+        let _ = std::fs::remove_dir_all(r.omsi.parent().unwrap());
+    }
+
+    /// Files that changed on disk are read again one by one: one that came is in the catalogue,
+    /// one written to is read again, one that went is out, the content folder's copy hides the
+    /// installation's and shows it again when it goes, and a texture is no business of it.
+    #[test]
+    fn changed_files_are_taken_in_one_by_one() {
+        let r = roots("apply");
+        let inst = r.omsi.join("Sceneryobjects").join("Old").join("house.sco");
+        let own = r.content.join("Sceneryobjects").join("Old").join("house.sco");
+        sco(&inst, "House");
+        let mut lib = Library::default();
+        lib.start_scan(&r);
+        read(&mut lib);
+        assert_eq!(lib.assets.len(), 1);
+        // came
+        let shed = r.omsi.join("Sceneryobjects").join("Old").join("shed.sco");
+        sco(&shed, "Shed");
+        assert!(lib.apply_changes(&r, &[(shed.clone(), true)]));
+        assert_eq!(lib.find("Sceneryobjects\\Old\\shed.sco").map(|a| a.name.as_str()), Some("Shed"));
+        // written to
+        sco(&shed, "Garden shed");
+        assert!(lib.apply_changes(&r, &[(shed.clone(), false)]));
+        assert_eq!(lib.find("Sceneryobjects\\Old\\shed.sco").map(|a| a.name.as_str()), Some("Garden shed"));
+        // the content folder's copy over the installation's, and gone again
+        sco(&own, "My house");
+        assert!(lib.apply_changes(&r, &[(own.clone(), true)]));
+        assert_eq!(lib.find("Sceneryobjects\\Old\\house.sco").map(|a| (a.name.as_str(), a.from_content)), Some(("My house", true)));
+        sco(&inst, "House, changed");
+        assert!(!lib.apply_changes(&r, &[(inst.clone(), false)]), "hidden by the content folder's copy");
+        std::fs::remove_file(&own).unwrap();
+        assert!(lib.apply_changes(&r, &[(own.clone(), true)]));
+        assert_eq!(lib.find("Sceneryobjects\\Old\\house.sco").map(|a| (a.name.as_str(), a.from_content)), Some(("House, changed", false)));
+        // went
+        std::fs::remove_file(&shed).unwrap();
+        assert!(lib.apply_changes(&r, &[(shed.clone(), true)]));
+        assert!(lib.find("Sceneryobjects\\Old\\shed.sco").is_none());
+        assert_eq!(lib.assets.len(), 1);
+        // a texture
+        let tex = r.omsi.join("Sceneryobjects").join("Old").join("texture").join("wall.dds");
+        assert!(!lib.apply_changes(&r, &[(tex, true)]));
+        let _ = std::fs::remove_dir_all(r.omsi.parent().unwrap());
+    }
 }

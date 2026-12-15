@@ -51,15 +51,12 @@ jobs:
             os: windows-latest
             target: aarch64-pc-windows-msvc
             run: pwsh -File tools/package-windows.ps1 -Target aarch64-pc-windows-msvc
-          - name: macos-arm64
+          # Apple silicon and Intel Macs, both on one Apple silicon runner: those runners are
+          # scarce, and a second one asked for can stay unassigned until the job fails
+          - name: macos
             os: macos-latest
-            target: aarch64-apple-darwin
-            run: sh tools/package-macos.sh aarch64-apple-darwin
-          # Intel Macs: built on the Apple silicon runner
-          - name: macos-x64
-            os: macos-latest
-            target: x86_64-apple-darwin
-            run: sh tools/package-macos.sh x86_64-apple-darwin
+            target: aarch64-apple-darwin,x86_64-apple-darwin
+            run: sh tools/package-macos.sh aarch64-apple-darwin && sh tools/package-macos.sh x86_64-apple-darwin
           - name: linux-x64
             os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
@@ -120,7 +117,9 @@ jobs:
 
   release:
     needs: package
-    if: startsWith(github.ref, 'refs/tags/v')
+    # published with the packages that were made even if one platform's runner never came (its
+    # job re-run later adds its files to the release)
+    if: ${{ !cancelled() && needs.package.result != 'skipped' && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

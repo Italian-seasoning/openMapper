@@ -1,6 +1,7 @@
-//! Road types made in the editor and how junctions treat each road type.
+//! Road types written from a few numbers, and how junctions treat each road type.
 //!
-//! A road type is written as an ordinary OMSI 2 spline (`.sli`) into
+//! A street of the street model (`street_model::road_spec`) and a road type asked for over
+//! MCP (`road_type`) are written as an ordinary OMSI 2 spline (`.sli`) into
 //! `Splines\openMapper\<name>.sli` of the content folder, laid out as the stock roads are:
 //! a roadway of lanes (one texture across it), a kerb and a footway each side, height
 //! profiles for the ground and the wheels, and a `[path]` for every lane and footway. The
@@ -9,7 +10,9 @@
 //!
 //! Junction styles (`openMapper\road_styles.json` of the content folder) say, per road
 //! type, how large its junctions' corners are and whether they get lights and zebra
-//! crossings by themselves.
+//! crossings by themselves; the same file keeps each road type's traffic rules (see
+//! [`crate::road_rules`]) and the rows of objects its roads are built with (see
+//! [`crate::road_type_rows`]).
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
@@ -65,124 +68,6 @@ impl Marking {
     }
 }
 
-/// What is drawn on the roadway by hand: a transparent picture laid over the roadway texture
-/// (`HAND_W` across, `HAND_H` along `mark_period` metres), drawn in metres and wrapping where
-/// the texture repeats so a stroke leaving at one end comes in at the other.
-#[derive(Debug, Clone, PartialEq)]
-pub struct Hand {
-    pub img: image::RgbaImage,
-}
-
-pub const HAND_W: u32 = 1024;
-pub const HAND_H: u32 = 512;
-
-impl Default for Hand {
-    fn default() -> Self {
-        Hand { img: image::RgbaImage::new(HAND_W, HAND_H) }
-    }
-}
-
-impl Hand {
-    pub fn is_empty(&self) -> bool {
-        self.img.pixels().all(|p| p.0[3] == 0)
-    }
-
-    /// Lay `color` over the pixels `cover(x_m, y_m)` says (0..1) within a box, wrapped along.
-    fn paint(&mut self, cw: f32, len: f32, lo: (f32, f32), hi: (f32, f32), color: [u8; 3], erase: bool, cover: &dyn Fn(f32, f32) -> f32) {
-        let (kx, ky) = (HAND_W as f32 / cw, HAND_H as f32 / len);
-        let x0 = ((lo.0 * kx).floor() as i64).max(0);
-        let x1 = ((hi.0 * kx).ceil() as i64).min(HAND_W as i64 - 1);
-        let y0 = (lo.1 * ky).floor() as i64;
-        let y1 = (hi.1 * ky).ceil() as i64;
-        for py in y0..=y1 {
-            let row = py.rem_euclid(HAND_H as i64) as u32;
-            for px in x0..=x1 {
-                let (mx, my) = ((px as f32 + 0.5) / kx, (py as f32 + 0.5) / ky);
-                let c = cover(mx, my).clamp(0.0, 1.0);
-                if c <= 0.0 {
-                    continue;
-                }
-                let p = self.img.get_pixel_mut(px as u32, row);
-                let a = p.0[3] as f32 / 255.0;
-                if erase {
-                    p.0[3] = (a * (1.0 - c) * 255.0).round() as u8;
-                } else {
-                    let out = c + a * (1.0 - c);
-                    for k in 0..3 {
-                        p.0[k] = ((color[k] as f32 * c + p.0[k] as f32 * a * (1.0 - c)) / out.max(1e-6)).round() as u8;
-                    }
-                    p.0[3] = (out * 255.0).round() as u8;
-                }
-            }
-        }
-    }
-
-    /// A line from `a` to `b` (m across from the left edge, m along), `r` m each side of it,
-    /// with round ends and soft edges.
-    pub fn stroke(&mut self, cw: f32, len: f32, a: (f32, f32), b: (f32, f32), r: f32, color: [u8; 3], erase: bool) {
-        let soft = (cw / HAND_W as f32).max(len / HAND_H as f32);
-        let (ab, l2) = ((b.0 - a.0, b.1 - a.1), ((b.0 - a.0).powi(2) + (b.1 - a.1).powi(2)).max(1e-9));
-        let dist = move |x: f32, y: f32| {
-            let t = (((x - a.0) * ab.0 + (y - a.1) * ab.1) / l2).clamp(0.0, 1.0);
-            ((x - (a.0 + ab.0 * t)).powi(2) + (y - (a.1 + ab.1 * t)).powi(2)).sqrt()
-        };
-        let cover = move |x: f32, y: f32| (r - dist(x, y)) / soft + 0.5;
-        let (lo, hi) = ((a.0.min(b.0) - r - soft, a.1.min(b.1) - r - soft), (a.0.max(b.0) + r + soft, a.1.max(b.1) + r + soft));
-        // (the stroke and its copies a texture length either way: what runs off one end comes in at the other)
-        self.paint(cw, len, lo, hi, color, erase, &|x, y| cover(x, y).max(cover(x, y + len)).max(cover(x, y - len)));
-    }
-
-    /// The polygon `pts` filled.
-    pub fn fill(&mut self, cw: f32, len: f32, pts: &[(f32, f32)], color: [u8; 3], erase: bool) {
-        if pts.len() < 3 {
-            return;
-        }
-        let inside = |x: f32, y: f32| {
-            let mut on = false;
-            for i in 0..pts.len() {
-                let (a, b) = (pts[i], pts[(i + 1) % pts.len()]);
-                if (a.1 > y) != (b.1 > y) && x < (b.0 - a.0) * (y - a.1) / (b.1 - a.1) + a.0 {
-                    on = !on;
-                }
-            }
-            on
-        };
-        let (kx, ky) = (HAND_W as f32 / cw, HAND_H as f32 / len);
-        let (hx, hy) = (0.25 / kx, 0.25 / ky);
-        let cover = |x: f32, y: f32| {
-            let mut n = 0;
-            for (dx, dy) in [(-hx, -hy), (hx, -hy), (-hx, hy), (hx, hy)] {
-                if inside(x + dx, y + dy) || inside(x + dx, y + dy + len) || inside(x + dx, y + dy - len) {
-                    n += 1;
-                }
-            }
-            n as f32 / 4.0
-        };
-        let lo = pts.iter().fold((f32::MAX, f32::MAX), |m, p| (m.0.min(p.0), m.1.min(p.1)));
-        let hi = pts.iter().fold((f32::MIN, f32::MIN), |m, p| (m.0.max(p.0), m.1.max(p.1)));
-        self.paint(cw, len, (lo.0 - 0.05, lo.1 - 0.05), (hi.0 + 0.05, hi.1 + 0.05), color, erase, &cover);
-    }
-
-    /// The drawing laid over `base` (same size).
-    pub fn over(&self, base: &mut image::RgbaImage) {
-        for (b, h) in base.pixels_mut().zip(self.img.pixels()) {
-            let a = h.0[3] as f32 / 255.0 * 0.97;
-            if a > 0.0 {
-                for k in 0..3 {
-                    b.0[k] = (b.0[k] as f32 + (h.0[k] as f32 - b.0[k] as f32) * a) as u8;
-                }
-            }
-        }
-    }
-}
-
-/// An arrow of the road marking's kind, pointing along (+y) from `at`: a shaft and a head, 3 m
-/// long; `back` turns it round.
-pub fn arrow_polygon(at: (f32, f32), back: bool) -> Vec<(f32, f32)> {
-    let s = if back { -1.0 } else { 1.0 };
-    [(-0.15, -1.5), (0.15, -1.5), (0.15, 0.3), (0.55, 0.3), (0.0, 1.5), (-0.55, 0.3), (-0.15, 0.3)].iter().map(|&(x, y)| (at.0 + x, at.1 + s * y)).collect()
-}
-
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct RoadSpec {
@@ -220,35 +105,16 @@ pub struct RoadSpec {
     /// be plain asphalt, instead of being the ones the texture has.
     pub marked: bool,
     pub markings: Vec<Marking>,
-    /// What is drawn over them by hand (kept beside the road as `<name>.marks.png`).
-    #[serde(skip)]
-    pub hand: Option<std::sync::Arc<Hand>>,
 }
 
 impl Default for RoadSpec {
     fn default() -> Self {
-        RoadSpec { name: String::new(), lanes_fwd: 1, lanes_back: 1, lane_width: 3.5, median: 0.0, median_raised: false, footway: 3.0, footway_right: None, kerb: 0.15, pocket: 0.0, roadway_tex: PathBuf::new(), footway_tex: PathBuf::new(), footway_right_tex: PathBuf::new(), median_tex: PathBuf::new(), marked: false, markings: Vec::new(), left_hand: false, hand: None }
+        RoadSpec { name: String::new(), lanes_fwd: 1, lanes_back: 1, lane_width: 3.5, median: 0.0, median_raised: false, footway: 3.0, footway_right: None, kerb: 0.15, pocket: 0.0, roadway_tex: PathBuf::new(), footway_tex: PathBuf::new(), footway_right_tex: PathBuf::new(), median_tex: PathBuf::new(), marked: false, markings: Vec::new(), left_hand: false }
     }
 }
 
 fn num(v: f32) -> String {
     format!("{v:.3}")
-}
-
-/// A ready-made start for the road maker: (name, what it is made of).
-pub fn presets() -> Vec<(&'static str, RoadSpec)> {
-    use crate::i18n::tr;
-    let base = RoadSpec::default();
-    vec![
-        (tr("Quiet street", "Тихая улица"), RoadSpec { lane_width: 3.0, footway: 2.0, ..base.clone() }),
-        (tr("Street with a footway on one side", "Улица с тротуаром с одной стороны"), RoadSpec { lane_width: 3.0, footway: 0.0, footway_right: Some(2.0), ..base.clone() }),
-        (tr("Main road", "Главная дорога"), RoadSpec { lanes_fwd: 2, lanes_back: 2, lane_width: 3.25, footway: 3.0, ..base.clone() }),
-        (tr("Avenue with a green strip", "Проспект с газоном"), RoadSpec { lanes_fwd: 2, lanes_back: 2, lane_width: 3.25, median: 4.0, median_raised: true, footway: 3.5, ..base.clone() }),
-        (tr("One-way street", "Улица с односторонним движением"), RoadSpec { lanes_fwd: 2, lanes_back: 0, lane_width: 3.0, footway: 2.5, ..base.clone() }),
-        (tr("Street with a bus pocket", "Улица с автобусным карманом"), RoadSpec { lane_width: 3.0, footway: 2.5, pocket: 3.0, ..base.clone() }),
-        (tr("Country road", "Просёлочная дорога"), RoadSpec { lane_width: 3.0, footway: 0.0, kerb: 0.0, ..base.clone() }),
-        (tr("Service road", "Служебный проезд"), RoadSpec { lanes_fwd: 1, lanes_back: 0, lane_width: 3.5, footway: 0.0, kerb: 0.0, ..base }),
-    ]
 }
 
 impl RoadSpec {
@@ -308,13 +174,6 @@ impl RoadSpec {
         } else {
             (x - xl) / rw.max(0.1)
         }
-    }
-
-    /// How wide the roadway texture lies across the road (m): the roadway, less a middle strip
-    /// of its own, which has its own texture.
-    pub fn canvas_width(&self) -> f32 {
-        let own = self.median_width() > 0.0 && !self.median_tex.as_os_str().is_empty();
-        (self.roadway_width() - if own { self.median_width() } else { 0.0 }).max(0.5)
     }
 
     /// How far along the road the painted roadway texture runs before it repeats (m): about
@@ -407,9 +266,6 @@ impl RoadSpec {
                     }
                 }
             }
-        }
-        if let Some(h) = &self.hand {
-            h.over(&mut buf);
         }
         Some(buf)
     }
@@ -584,29 +440,7 @@ impl RoadSpec {
         }
         let path = dir.join(format!("{stem}.sli"));
         crate::doc::safe::write_atomic(&path, &omsi_cfg::encode_text(&self.sli().replace('\n', "\r\n")))?;
-        // (the spec beside it, so the road can be opened in the maker again)
-        crate::doc::safe::write_atomic(&dir.join(format!("{stem}.road.json")), serde_json::to_string_pretty(self)?.as_bytes())?;
-        let marks = dir.join(format!("{stem}.marks.png"));
-        match self.hand.as_ref().filter(|h| self.marked && !h.is_empty()) {
-            Some(h) => h.img.save(&marks)?,
-            None => {
-                let _ = std::fs::remove_file(&marks);
-            }
-        }
         Ok(format!("Splines\\openMapper\\{stem}.sli"))
-    }
-
-    /// The spec a road type was made with here, if it was.
-    pub fn of(sli: &Path) -> Option<RoadSpec> {
-        let json = sli.with_extension("road.json");
-        let mut spec: RoadSpec = serde_json::from_str(&std::fs::read_to_string(json).ok()?).ok()?;
-        if let Ok(img) = image::open(sli.with_extension("marks.png")) {
-            let img = img.to_rgba8();
-            if (img.width(), img.height()) == (HAND_W, HAND_H) {
-                spec.hand = Some(std::sync::Arc::new(Hand { img }));
-            }
-        }
-        Some(spec)
     }
 }
 
@@ -637,6 +471,13 @@ pub struct Styles {
     pub styles: HashMap<String, JunctionStyle>,
     #[serde(default)]
     pub pieces: HashMap<String, String>,
+    /// The traffic rules its roads are built with, for the road types that have them.
+    #[serde(default)]
+    pub rules: HashMap<String, crate::road_rules::TypeRules>,
+    /// The rows of objects its roads are built with (trees, lamps, the car parks of its
+    /// parking lanes), for the road types that have them.
+    #[serde(default, skip_serializing_if = "HashMap::is_empty")]
+    pub rows: HashMap<String, crate::road_type_rows::TypeRows>,
 }
 
 impl Styles {
@@ -649,11 +490,11 @@ impl Styles {
         if let Ok(s) = serde_json::from_str::<Styles>(&text) {
             // (the first versions kept just the styles, as a plain map: a style of a road type
             // is an object with "corner" in it, which the named fields do not hold)
-            if !s.styles.is_empty() || !s.pieces.is_empty() || text.contains("\"styles\"") {
+            if !s.styles.is_empty() || !s.pieces.is_empty() || !s.rules.is_empty() || !s.rows.is_empty() || text.contains("\"styles\"") {
                 return s;
             }
         }
-        serde_json::from_str::<HashMap<String, JunctionStyle>>(&text).map(|styles| Styles { styles, pieces: HashMap::new() }).unwrap_or_default()
+        serde_json::from_str::<HashMap<String, JunctionStyle>>(&text).map(|styles| Styles { styles, ..Default::default() }).unwrap_or_default()
     }
 
     pub fn save(&self, content: &Path) -> std::io::Result<()> {
@@ -687,6 +528,39 @@ impl Styles {
             None => self.pieces.remove(&rel.to_lowercase()),
         };
     }
+
+    /// The traffic rules a road type's roads are built with (None: it has none).
+    pub fn rules(&self, rel: &str) -> Option<&crate::road_rules::TypeRules> {
+        self.rules.get(&rel.to_lowercase())
+    }
+
+    pub fn set_rules(&mut self, rel: &str, r: crate::road_rules::TypeRules) {
+        if r.is_empty() {
+            self.rules.remove(&rel.to_lowercase());
+        } else {
+            self.rules.insert(rel.to_lowercase(), r);
+        }
+    }
+
+    /// The rows of objects a road type's roads are built with (None: it has none, and never
+    /// had).
+    pub fn rows(&self, rel: &str) -> Option<&crate::road_type_rows::TypeRows> {
+        self.rows.get(&rel.to_lowercase())
+    }
+
+    pub fn set_rows(&mut self, rel: &str, r: crate::road_type_rows::TypeRows) {
+        if r.is_empty() {
+            self.rows.remove(&rel.to_lowercase());
+        } else {
+            self.rows.insert(rel.to_lowercase(), r);
+        }
+    }
+
+    /// Whether some road type gives the roads built of it something (rules, rows): the
+    /// history then keeps what each edit built.
+    pub fn wants_built(&self) -> bool {
+        !self.rules.is_empty() || self.rows.values().any(|r| !r.rows.is_empty())
+    }
 }
 
 #[cfg(test)]
@@ -717,7 +591,6 @@ mod tests {
         assert!((half - 7.0).abs() < 1e-6);
         assert!(s.profiles.iter().any(|p| p.points.iter().any(|q| (q.x - half).abs() < 1e-3)));
         assert!(content.join("Splines/openMapper/texture/asph.png").is_file());
-        assert_eq!(RoadSpec::of(&path).unwrap(), spec);
         let _ = std::fs::remove_dir_all(dir);
     }
 
@@ -757,9 +630,7 @@ mod tests {
             image::RgbaImage::from_pixel(4, 4, image::Rgba([c, c, c, 255])).save(&p).unwrap();
             p
         };
-        let presets = presets();
-        let (_, mut spec) = presets.into_iter().find(|(_, s)| s.median_raised).unwrap();
-        spec.name = "Avenue".into();
+        let mut spec = RoadSpec { name: "Avenue".into(), lanes_fwd: 2, lanes_back: 2, lane_width: 3.25, median: 4.0, median_raised: true, ..Default::default() };
         spec.footway = 0.0;
         spec.footway_right = Some(2.0);
         spec.roadway_tex = mk("a.png", 80);
@@ -774,7 +645,6 @@ mod tests {
         assert_eq!(walks.len(), 1);
         assert!(walks[0].start[0] > 0.0);
         assert!(content.join("Splines/openMapper/texture/g.png").is_file());
-        assert_eq!(RoadSpec::of(&content.join("Splines/openMapper/Avenue.sli")).unwrap(), spec);
         // an old spec file (before these fields) still reads
         let old: RoadSpec = serde_json::from_str("{\"name\":\"x\",\"lanes_fwd\":1,\"lanes_back\":1}").unwrap();
         assert_eq!(old.footway_right(), old.footway);
@@ -836,7 +706,6 @@ mod tests {
         let right = s.profiles.iter().flat_map(|p| p.points.iter()).map(|q| q.x).fold(f32::MIN, f32::max);
         assert!((right - 8.5).abs() < 1e-3, "{right}");
         // the spec reads back, and an old file without a pocket has none
-        assert_eq!(RoadSpec::of(&content.join("Splines/openMapper/Bay.sli")).unwrap(), spec);
         let old: RoadSpec = serde_json::from_str("{\"name\":\"x\"}").unwrap();
         assert_eq!(old.pocket, 0.0);
         let _ = std::fs::remove_dir_all(dir);
@@ -865,44 +734,10 @@ mod tests {
         assert!(content.join("Splines/openMapper/texture/Lined_lines.bmp").is_file());
         let s = omsi_scenery::Spline::load(&content.join("Splines/openMapper/Lined.sli")).unwrap();
         assert!(s.textures[0].file.eq_ignore_ascii_case("Lined_lines.bmp"), "{}", s.textures[0].file);
-        assert_eq!(RoadSpec::of(&content.join("Splines/openMapper/Lined.sli")).unwrap(), spec);
         // a dashed line's dashes come a whole number to the texture
         let d = Marking { style: MarkStyle::Dashed, dash: 3.0, gap: 6.0, ..Default::default() };
         let spec2 = RoadSpec { markings: vec![d.clone()], ..spec.clone() };
         assert!((spec2.mark_period() / spec2.dash_period(&d) - (spec2.mark_period() / spec2.dash_period(&d)).round()).abs() < 1e-4);
-        let _ = std::fs::remove_dir_all(dir);
-    }
-
-    #[test]
-    fn a_drawing_by_hand_wraps_along_the_road_and_is_kept_with_the_road() {
-        let dir = std::env::temp_dir().join(format!("om-roadmaker5-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let tex = dir.join("a.png");
-        image::RgbaImage::from_pixel(16, 16, image::Rgba([80, 80, 80, 255])).save(&tex).unwrap();
-        let mut spec = RoadSpec { name: "Drawn".into(), roadway_tex: tex, marked: true, ..Default::default() };
-        let (cw, len) = (spec.canvas_width(), spec.mark_period());
-        let mut h = Hand::default();
-        assert!(h.is_empty());
-        // a stroke across the end of the texture comes in again at its start
-        h.stroke(cw, len, (3.0, len - 0.1), (3.0, len + 1.0), 0.1, YELLOW, false);
-        let px = (3.0 / cw * HAND_W as f32) as u32;
-        assert!(h.img.get_pixel(px, HAND_H - 3).0[3] > 200);
-        assert!(h.img.get_pixel(px, 20).0[3] > 200, "wrapped");
-        assert_eq!(h.img.get_pixel(px, HAND_H / 2).0[3], 0);
-        // an eraser takes it away
-        h.stroke(cw, len, (3.0, 0.0), (3.0, 0.3), 0.3, WHITE, true);
-        assert_eq!(h.img.get_pixel(px, 20).0[3], 0);
-        // a filled arrow is there
-        h.fill(cw, len, &arrow_polygon((5.0, 5.0), false), WHITE, false);
-        assert!(h.img.get_pixel((5.0 / cw * HAND_W as f32) as u32, (5.0 / len * HAND_H as f32) as u32).0[3] > 200);
-        spec.hand = Some(std::sync::Arc::new(h));
-        // it lies over the texture, and is read back with the road
-        let img = spec.painted_roadway().unwrap();
-        assert!(img.get_pixel(px, 41).0[0] > 150);
-        let content = dir.join("content");
-        spec.write(&content).unwrap();
-        let back = RoadSpec::of(&content.join("Splines/openMapper/Drawn.sli")).unwrap();
-        assert_eq!(back.hand, spec.hand);
         let _ = std::fs::remove_dir_all(dir);
     }
 

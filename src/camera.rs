@@ -210,6 +210,62 @@ impl Camera {
         }
     }
 
+    /// How far the wanted view's eye looks along its way before it meets the ground (`ground`:
+    /// its height under a point), out to `reach` m; None when it meets none.
+    pub fn view_hit(&self, ground: impl Fn(DVec2) -> f64, reach: f64) -> Option<f64> {
+        let eye = self.wanted_eye();
+        let f = -Self::back(self.yaw, self.pitch);
+        let above = |d: f64| {
+            let p = eye + f * d;
+            p.z - ground(p.truncate())
+        };
+        if above(0.0) <= 0.0 {
+            return Some(0.0);
+        }
+        // (out in growing steps, then halving back onto the crossing)
+        let (mut lo, mut d) = (0.0, 1.0);
+        while d <= reach {
+            if above(d) <= 0.0 {
+                let mut hi = d;
+                for _ in 0..24 {
+                    let mid = (lo + hi) * 0.5;
+                    if above(mid) > 0.0 {
+                        lo = mid;
+                    } else {
+                        hi = mid;
+                    }
+                }
+                return Some(hi);
+            }
+            lo = d;
+            d += (d * 0.05).max(1.0);
+        }
+        None
+    }
+
+    /// The pivot put on what the eye sees, `ground` the ground's height under a point: where
+    /// the view meets the ground, no further than a few times the eye's height above it (so
+    /// what lies near the eye is not taken for far away when the view runs along the ground or
+    /// up at the sky). The eye stays where it is. Everything drawn to a size on the screen is
+    /// sized from the pivot's distance: a pivot left far behind the ground (flying, looking
+    /// round, driving over hills) or deep under it (a map whose ground lies high above where
+    /// the view was put) drew the handles and the ruler for a view far away, huge.
+    pub fn keep_pivot_on_view(&mut self, ground: impl Fn(DVec2) -> f64) {
+        if self.plan {
+            return;
+        }
+        let eye = self.wanted_eye();
+        let height = (eye.z - ground(eye.truncate())).max(1.0);
+        let cap = (height * 4.0).max(30.0);
+        let want = self.view_hit(&ground, cap).unwrap_or(cap).clamp(1.0, 8000.0);
+        if (want - self.distance).abs() > 0.5 {
+            let f = -Self::back(self.yaw, self.pitch);
+            self.target = eye + f * want;
+            self.distance = want;
+            self.snap();
+        }
+    }
+
     /// Render origin: everything is drawn relative to it, so f32 keeps its precision far
     /// from the map's origin.
     pub fn origin(&self) -> DVec3 {
@@ -370,6 +426,33 @@ mod tests {
         c.set_pivot(DVec3::new(10.0, 300.0, 4.0));
         assert!((c.wanted_eye() - eye).length() < 1e-6, "{:?} vs {eye:?}", c.wanted_eye());
         assert!((c.target - DVec3::new(10.0, 300.0, 4.0)).length() < 1e-9);
+    }
+
+    #[test]
+    fn the_pivot_follows_the_view_onto_the_ground_and_keeps_the_eye() {
+        // (a view put far back, its pivot deep under ground that lies 300 m up: #172)
+        let mut c = Camera::default();
+        c.target = DVec3::new(0.0, 0.0, 14.0);
+        c.pitch = 30.0;
+        c.distance = 600.0;
+        c.snap();
+        c.keep_above(300.0);
+        let eye = c.wanted_eye();
+        assert!(eye.z > 300.0 && c.target.z < 300.0);
+        c.keep_pivot_on_view(|_| 300.0);
+        assert!((c.wanted_eye() - eye).length() < 1e-6);
+        assert!((c.target.z - 300.0).abs() < 0.01, "{:?}", c.target);
+        // (the eye 14 m up, looking 30° down: the ground 28 m ahead)
+        assert!((c.distance - 28.0).abs() < 0.01, "{}", c.distance);
+        // looking at the sky: the pivot a few eye heights out, not where it was
+        c.pitch = -20.0;
+        c.distance = 2000.0;
+        let eye = DVec3::new(0.0, 0.0, 310.0);
+        c.target = eye - Camera::back(c.yaw, c.pitch) * 2000.0;
+        c.snap();
+        c.keep_pivot_on_view(|_| 300.0);
+        assert!((c.wanted_eye() - eye).length() < 1e-6);
+        assert!((c.distance - 40.0).abs() < 1e-6, "{}", c.distance);
     }
 
     #[test]

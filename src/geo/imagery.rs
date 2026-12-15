@@ -154,6 +154,11 @@ impl Mosaic {
     }
 
     /// Terrarium heights of every pixel (m).
+    /// Its pixels across and down.
+    pub fn pixels(&self) -> (usize, usize) {
+        ((self.nx * self.px) as usize, (self.ny * self.px) as usize)
+    }
+
     pub fn heights(&self) -> Vec<f32> {
         self.rgb.chunks_exact(3).map(|p| terrarium(p[0], p[1], p[2])).collect()
     }

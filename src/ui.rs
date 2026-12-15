@@ -59,6 +59,7 @@ pub enum Action {
     JunctionAtEnd(crate::doc::TileKey, i64, bool, String),
     /// Something done to openMapper's own objects (edit mode, join, booleans, export...).
     Mesh(crate::ui_mesh::MeshAction),
+    Shape(crate::ui_shape::ShapeAction),
     Play,
     /// A test drive from the start point nearest the view (false), or the view itself seen
     /// in openOMSI with a free camera (true).
@@ -69,9 +70,11 @@ pub enum Action {
     DriveStart(crate::drive::Request),
     /// A keyboard command, chosen in the command search instead of pressed.
     RunCmd(crate::controls::Cmd),
+    /// A window of the Hammer tools opened (the view's right-click menu).
+    Hammer(crate::ui_hammer::Window),
     /// Paste at this ground point (the view's menu).
     PasteAt(Option<glam::DVec3>),
-    /// The groups kept for other maps.
+    /// The toolbox opens; with something selected, "Save as preset…" for it too.
     SavedGroups,
     Undo,
     Redo,
@@ -94,6 +97,8 @@ pub enum Action {
     RoadTypes,
     /// The native `.sli` Spline Editor window (optionally opening a specific spline rel path).
     SplineEditor(Option<String>),
+    /// The spline editor open on a new spline.
+    SplineNew,
     /// A `.sli` spline was saved on disk by the Spline Editor: reload it in the map view.
     SplineSaved(PathBuf),
     /// Reload the spline library and pick this saved `.sli` immediately in the Roads tool.
@@ -102,20 +107,29 @@ pub enum Action {
     ComplexJunctions,
     /// The crossing path editor window on the picked object (or a crossing picked there).
     CrossingPaths,
+    /// The same window on its traffic lights page (their phases and their conflicts).
+    CrossingLights,
     /// Put the crossing being edited in the middle of the map's view, close enough that its
     /// paths fill it.
     CrossingFrame,
     /// The crossing editor saved an object: its rel path is now what the map names. Only that
     /// object's model is read again - the catalogue and the other models stay as they are.
     CrossingSaved(String),
-    /// A complex junction drawing put on the map as splines, turned by so many degrees.
-    PlaceComplex(Box<crate::cjunction::Layout>, f64),
-    /// A drawing written as a custom junction (an object, and a layout for automatic junctions).
-    SaveCustomJunction(Box<crate::cjunction::Layout>),
-    /// A drawing written as a plain scenery object (an object of the catalogue).
-    SaveComplexObject(Box<crate::cjunction::Layout>),
+    /// The complex junction creator on the junction object at this place, to change it.
+    EditComplexJunction(crate::doc::TileKey, i64),
     /// The PBR window on an object's textures.
     PbrForObject(String),
+    /// The Textures window on an object's look (None: the selected object's).
+    Retexture(Option<String>),
+    /// A made building written as OBJ, or (`uv`) its packed UV layout to paint on.
+    ExportBuilding { rel: String, uv: bool },
+    /// A look (the original or a texture variant) put on the selected objects, or on every
+    /// object of their kind.
+    PutLook { rel: String, all: bool },
+    /// A look's files were written: read again, said.
+    LookWritten { rel: String, files: Vec<std::path::PathBuf>, toast: String },
+    /// A look deleted, its objects put back on the original.
+    DeleteLook { rel: String, base_rel: String },
     /// The PBR window on a road type's textures.
     PbrForSpline(String),
     /// The selected roads' lanes made into AI paths of their own.
@@ -144,6 +158,8 @@ pub enum Action {
     SetTileStreaming(bool),
     /// How many tiles the streaming window holds (it is switched on too).
     SetStreamTiles(u32),
+    /// Degrees a rotation field turns by for each pixel it is dragged (#166).
+    SetRotDrag(f64),
     /// The interface's zoom (1 = as the system has it).
     SetScale(f32),
     /// The interface's colours.
@@ -186,6 +202,8 @@ pub enum Action {
     BuildRoad,
     /// Tilt selected objects to match the nearest object or spline surface underneath.
     LeanToSurface,
+    /// The selected objects turned into ground (the Terrain tool's Objects to ground).
+    ObjectsToGround,
     /// Move the camera over this point (the overview map).
     LookAt(glam::DVec2),
     AddGroundTexture(String),
@@ -204,10 +222,12 @@ pub enum Action {
     SetContentWatch(bool),
     /// Open or close the Traffic and AI window.
     Traffic,
-    /// Open or close the Satellite and terrain window.
+    /// Open or close the Real place window (satellite, terrain, OSM).
     Geo,
-    /// Open or close Roads from OpenStreetMap.
-    Osm,
+    /// The map generator (OSM, LiDAR): its section of the Real place window.
+    MapGen,
+    /// The Import GTFS window.
+    Gtfs,
     /// View > Season: the textures of a season (`None`: summer's).
     SetSeason(Option<&'static str>),
     /// View > Graphics quality.
@@ -260,6 +280,8 @@ pub struct UiState {
     pub palette: crate::ui_palette::Palette,
     /// Map > Tiles from another map.
     pub merge: crate::ui_merge::MergeWindow,
+    /// File > Export a plan of the map.
+    pub plan: crate::ui_plan::PlanWindow,
     pub object_cat: Option<Category>,
     pub spline_cat: Option<Category>,
     pub new_map: Option<crate::ui_newmap::NewMapForm>,
@@ -285,7 +307,8 @@ pub struct UiState {
     pub assets: crate::ui_assets::AssetBrowser,
     pub check: crate::check::Checker,
     pub find: crate::ui_find::Find,
-    pub groups: crate::ui_groups::Groups,
+    /// The toolbox: presets and shapes to put down (it took over the groups kept for other maps).
+    pub groups: crate::ui_toolbox::Toolbox,
     /// The window of the map's earlier versions (backups of its saves).
     pub versions_open: bool,
     /// File > History and branches.
@@ -295,8 +318,16 @@ pub struct UiState {
     /// The preferences' starred and recently used assets, for the catalogue.
     pub favourites: Vec<String>,
     pub recent_assets: Vec<String>,
+    /// The Roads tool's preview of the road type built with.
+    pub road_look: crate::ui_spline::look::Look,
+    /// The Multi-Spline tool's 3D preview of the set being laid.
+    pub multi_look: crate::ui_spline::setlook::SetLook,
     /// The preferences' sets of path rules kept under a name.
     pub rule_presets: Vec<crate::path_rules::Preset>,
+    /// The top bar's Quick Actions as the settings keep them (written back when changed).
+    pub quick: crate::quick::QuickBar,
+    /// The window that changes them.
+    pub quick_edit: quick_dialog::Customize,
     /// The selected object's file and whether its textures' PBR maps were made here.
     pub pbr_made: Option<(String, bool)>,
     /// The selected object's model, for its properties.
@@ -313,10 +344,14 @@ pub struct UiState {
     pub geo: crate::ui_geo::Bridge,
     /// The Objects tab of the Select panel: everything on the map by folder.
     pub outliner: crate::ui_outliner::Outliner,
+    /// Hammer's tools: the Paste special and Randomize windows.
+    pub hammer: crate::ui_hammer::HammerUi,
     /// The view's right-click menu, while it is open.
     pub view_menu: Option<crate::ui_menu::ViewMenu>,
     /// The Terrain tool's height map export and import.
     pub heightmap: crate::heightmap::HeightMapUi,
+    /// The LiDAR import, the roads' fit and its list.
+    pub lidar: crate::ui_lidar::LidarUi,
     /// The Paint tool's rule by slope and height.
     pub autopaint: crate::autopaint::Rule,
     /// The hour the view is lit at (View menu; None: plain day as openOMSI's).
@@ -348,6 +383,7 @@ impl Default for UiState {
             views: Default::default(),
             palette: Default::default(),
             merge: Default::default(),
+            plan: Default::default(),
             object_cat: None,
             spline_cat: None,
             new_map: None,
@@ -372,7 +408,11 @@ impl Default for UiState {
             history_open: false,
             favourites: Vec::new(),
             rule_presets: Vec::new(),
+            quick: Default::default(),
+            quick_edit: Default::default(),
             recent_assets: Vec::new(),
+            road_look: Default::default(),
+            multi_look: Default::default(),
             pbr_made: None,
             obj_info: None,
             parent_lights: None,
@@ -380,8 +420,10 @@ impl Default for UiState {
             map_picture_looked: None,
             geo: Default::default(),
             outliner: Default::default(),
+            hammer: Default::default(),
             view_menu: None,
             heightmap: Default::default(),
+            lidar: Default::default(),
             autopaint: Default::default(),
             daytime: None,
             time_flows: false,
@@ -438,7 +480,7 @@ pub fn style(ctx: &egui::Context) {
         ctx.set_visuals_of(t, visuals(p));
         ctx.style_mut_of(t, |s| {
             s.spacing.item_spacing = Vec2::new(6.0, 4.0);
-            s.spacing.button_padding = Vec2::new(7.0, 3.0);
+            s.spacing.button_padding = Vec2::new(8.0, 3.0);
             s.spacing.interact_size = Vec2::new(36.0, 22.0);
             s.spacing.slider_width = 150.0;
             s.spacing.menu_margin = Margin::same(4);
@@ -463,8 +505,8 @@ fn visuals(p: &theme::Palette) -> egui::Visuals {
     v.text_edit_bg_color = Some(p.field);
     v.code_bg_color = p.bar;
     v.window_stroke = Stroke::new(1.0, p.border);
-    v.window_corner_radius = CornerRadius::same(4);
-    v.menu_corner_radius = CornerRadius::same(3);
+    v.window_corner_radius = CornerRadius::same(6);
+    v.menu_corner_radius = CornerRadius::same(5);
     // (a light window needs a wider, fainter shadow to lift off the panels)
     v.window_shadow = egui::Shadow { offset: [0, 4], blur: if p.light { 16 } else { 12 }, spread: 0, color: p.shadow };
     v.popup_shadow = egui::Shadow { offset: [0, 2], blur: if p.light { 8 } else { 6 }, spread: 0, color: p.shadow };
@@ -493,7 +535,7 @@ fn visuals(p: &theme::Palette) -> egui::Visuals {
         v.widgets.active.bg_stroke = Stroke::new(1.0, p.widget_stroke_hover);
     }
     for w in [&mut v.widgets.noninteractive, &mut v.widgets.inactive, &mut v.widgets.hovered, &mut v.widgets.active, &mut v.widgets.open] {
-        w.corner_radius = CornerRadius::same(3);
+        w.corner_radius = CornerRadius::same(4);
     }
     v
 }
@@ -534,6 +576,20 @@ fn tool_button(ui: &mut egui::Ui, icon: Icon, on: bool, enabled: bool) -> egui::
 /// An icon button without a frame, its hint on hover (the small ones in lists' rows).
 pub(crate) fn small_button(ui: &mut egui::Ui, icon: Icon, hint: &str) -> bool {
     ui.add(egui::Button::new(icon.text(16.0)).frame(false).min_size(Vec2::new(20.0, 20.0))).on_hover_text(hint).clicked()
+}
+
+/// The width of a key cap (`key_cap`).
+pub(crate) fn key_cap_width(ui: &egui::Ui, key: &str) -> f32 {
+    ui.painter().layout_no_wrap(key.to_string(), egui::FontId::proportional(10.5), Color32::WHITE).size().x + 10.0
+}
+
+/// A key drawn as a small key cap, its right end at `right` (a key shown beside a name, so it
+/// reads as a key and not as a number of something).
+pub(crate) fn key_cap(painter: &egui::Painter, right: egui::Pos2, key: &str) {
+    let galley = painter.layout_no_wrap(key.to_string(), egui::FontId::proportional(10.5), pal().text_dim);
+    let r = egui::Rect::from_min_max(egui::pos2(right.x - galley.size().x - 10.0, right.y - 9.0), egui::pos2(right.x, right.y + 9.0));
+    painter.rect(r, CornerRadius::same(4), pal().field, Stroke::new(1.0, pal().widget_stroke), egui::StrokeKind::Inside);
+    painter.galley(r.center() - galley.size() * 0.5, galley, pal().text_dim);
 }
 
 /// A check box kept to one line (in tables and rows); whether it was clicked.
@@ -596,13 +652,15 @@ fn combo_icon(ui: &egui::Ui, rect: egui::Rect, vis: &egui::style::WidgetVisuals,
     icons::paint(ui.painter(), Icon::ExpandMore, rect.center(), 18.0, vis.fg_stroke.color);
 }
 
+/// A panel's section: a band with its icon and its name, written as it is (capitals in a
+/// small size read as shouting and are slower to read).
 pub(crate) fn section(ui: &mut egui::Ui, icon: Icon, title: &str) {
-    Frame::new().fill(pal().header).inner_margin(Margin::symmetric(8, 4)).show(ui, |ui| {
+    Frame::new().fill(pal().header).inner_margin(Margin::symmetric(8, 5)).show(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal(|ui| {
-            ui.spacing_mut().item_spacing.x = 5.0;
-            ui.label(icon.text(14.0).color(pal().text_dim));
-            ui.label(RichText::new(title.to_uppercase()).small().strong().color(pal().text));
+            ui.spacing_mut().item_spacing.x = 6.0;
+            ui.label(icon.text(15.0).color(pal().text_dim));
+            ui.label(RichText::new(title).strong().color(pal().text_strong));
         });
     });
 }
@@ -650,7 +708,11 @@ fn theme_choice(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
 mod dialogs;
 mod editor_view;
 mod left_panel;
+mod quick_bar;
+mod quick_dialog;
 mod right_panel;
+mod scatter_panel;
+mod terrain_more;
 mod welcome;
 pub use dialogs::*;
 pub use editor_view::*;
@@ -658,5 +720,7 @@ use left_panel::*;
 pub(crate) use right_panel::*;
 pub use welcome::*;
 
+#[cfg(test)]
+mod quick_tests;
 #[cfg(test)]
 mod tests;

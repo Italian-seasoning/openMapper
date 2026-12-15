@@ -1,4 +1,4 @@
-//! Objects along roads, drawing by numbers, roundabouts, bus pockets, the ruler, snapping and the selection's marks.
+//! Objects along roads, drawing by numbers, roundabouts, the ruler, snapping and the selection's marks.
 
 use super::*;
 
@@ -96,6 +96,10 @@ impl Editor {
 
     /// Build the road drawn so far (Enter).
     pub fn confirm_road(&mut self, assets: &mut Assets, lib: &Library) {
+        if self.shape_drawing() {
+            self.finish_shape_draw();
+            return;
+        }
         if self.tool == Tool::Objects && self.poly_draw {
             self.finish_polygon();
             return;
@@ -106,6 +110,11 @@ impl Editor {
         }
         if self.tool == Tool::Terrain && !self.water_pts.is_empty() {
             self.make_water();
+            return;
+        }
+        if self.acts_as() == Tool::Roads && self.multi.on && self.multi.drawing() {
+            self.plan_road(assets);
+            self.multi_click(assets);
             return;
         }
         if self.acts_as() == Tool::Roads && self.road_start.is_some() {
@@ -162,7 +171,6 @@ impl Editor {
         let clockwise = self.ring_clockwise(assets, &rel);
         let segs = crate::roundabout::ring(centre.truncate(), r, clockwise);
         let Some(doc) = self.doc.as_ref() else { return };
-        let z = doc.ground(segs[0].start);
         // (the roads one sees that come into the circle: they are cut back to it)
         let mut inside: Vec<(TileKey, i64)> = Vec::new();
         for (k, t) in &doc.tiles {
@@ -178,6 +186,8 @@ impl Editor {
                 }
             }
         }
+        // (level, at the height the roads meet it)
+        let z = crate::roundabout::ring_height(&crate::roundabout::heights_at(doc, &inside, centre.truncate(), r), doc.ground(centre.truncate()));
         let Some(made) = self.build_road(assets, &rel, &segs, z, z, Anchor::default(), None, half) else { return };
         let Some(doc) = self.doc.as_mut() else { return };
         // the ring closes on itself
@@ -189,130 +199,19 @@ impl Editor {
             s.next_id = first.1;
         }
         // (cut a metre inside the ring's centre line, so each road still crosses it there)
-        crate::roundabout::clear_inside(doc, &inside, centre.truncate(), r - 1.0);
+        let (_, cut) = crate::roundabout::clear_inside(doc, &inside, centre.truncate(), r - 1.0);
         // openMapper's junctions inside go with the roads they joined
         crate::roundabout::remove_junctions_inside(doc, centre.truncate(), r - 1.0);
         for k in made.iter().map(|m| m.0).collect::<Vec<_>>() {
             doc.tiles.get_mut(&k).map(|t| t.touch_content());
         }
+        // the roads brought in square to the ring, at its height
+        self.ring_entries(assets, centre.truncate(), r, z, half, &made, &cut, false);
         let n = if self.auto_junctions { self.make_junctions(assets, &made, half, None, None) } else { 0 };
         self.history.commit();
         self.toast(format!("{} {n}", tr("Roundabout built; roads joined to it:", "Кольцо построено; дорог присоединено:")));
         if two_way {
             self.error(tr("This road type carries traffic both ways: pick a one-way road for a proper roundabout", "У этого типа дороги движение в обе стороны: для настоящего кольца выберите одностороннюю дорогу"));
-        }
-    }
-
-    // ------------------------------------------------------------ bus pockets
-
-    /// A bus pocket where the cursor is on a road: the stretch of the road, `pocket_len` m of
-    /// full width and a taper each end, takes the pocket's road type; the width adapter lays
-    /// the plates that taper between the types.
-    pub fn pocket_click(&mut self, assets: &mut Assets) {
-        let Some(c) = self.cursor else { return };
-        let Some(doc) = self.doc.as_ref() else { return };
-        let mut seen: std::collections::HashMap<String, bool> = std::collections::HashMap::new();
-        let mut wanted = |f: &str| *seen.entry(f.to_lowercase()).or_insert_with(|| assets.spline_wait(f, 1000).map(|m| m.joinable() && !m.is_track()).unwrap_or(false));
-        let Some((k, id, at)) = crate::pocket::road_near(doc, c.truncate(), 8.0, &mut wanted) else {
-            self.toast(tr("Press on a road", "Нажмите на дорогу"));
-            return;
-        };
-        let Some((main_file, mirrored)) = doc.spline(k, id).map(|s| (s.file.clone(), s.mirror)) else { return };
-        let left_hand = doc.global.left_hand_traffic;
-        let Some(content) = self.content_dir.clone() else { return };
-        if main_file.to_lowercase().contains("_bay_") {
-            self.toast(tr("This stretch is already of the pocket's road type", "Этот участок уже того типа, что карман"));
-            return;
-        }
-        // (the bay's road type: the road's own, widened along the kerb its traffic keeps to; the
-        // other side is left as it is)
-        let width = if self.pocket_width > 0.0 { self.pocket_width } else { 3.0 };
-        let (cfg, _) = match crate::pocket::bay_type(assets, &content, &main_file, mirrored, left_hand, width) {
-            Ok(v) => v,
-            Err(e) => {
-                self.error(format!("{}: {e}", tr("The bus pocket could not be made", "Не удалось сделать автобусный карман")));
-                return;
-            }
-        };
-        crate::hot::own_change();
-        if assets.spline_wait(&cfg, 3000).is_none() {
-            self.error(tr("The pocket's road type could not be read", "Не удалось прочитать тип дороги кармана"));
-            return;
-        }
-        let Some(doc) = self.doc.as_ref() else { return };
-        let step = width as f64;
-        let ratio_in = self.pocket_taper_in.clamp(1.0, 12.0);
-        let ratio_out = if self.pocket_alike { ratio_in } else { self.pocket_taper_out.clamp(1.0, 12.0) };
-        // (a taper in metres is a plate that long: half of it is cut from each road)
-        let (m_in, m_out) = (self.pocket_in_m.clamp(12.0, 60.0), if self.pocket_alike { self.pocket_in_m.clamp(12.0, 60.0) } else { self.pocket_out_m.clamp(12.0, 60.0) });
-        let (back_in, back_out) = if self.pocket_metres { (m_in / 2.0, m_out / 2.0) } else { (taper_back_by(step.max(0.25), ratio_in), taper_back_by(step.max(0.25), ratio_out)) };
-        // (the ratio the plates are laid with: the length asked for over the width changed)
-        let (ratio_in, ratio_out) = if self.pocket_metres { (back_in / step.max(0.25), back_out / step.max(0.25)) } else { (ratio_in, ratio_out) };
-        let len = self.pocket_len.clamp(4.0, 80.0);
-        let stretch = len + back_in + back_out;
-        let Some((start, total)) = crate::pocket::chain_position(doc, k, id) else { return };
-        // (the road must go on for the taper on each side: a bay is never ended by a step)
-        let (lo, hi) = (back_in + 1.0, total - back_out - 1.0 - stretch);
-        let mut from = start + at - len / 2.0 - back_in;
-        if hi < lo - 1e-6 {
-            self.error(tr("The road is too short here for a bay with a taper at both ends", "Дорога здесь слишком короткая для кармана с переходом с обеих сторон"));
-            return;
-        }
-        if from < lo || from > hi {
-            if !self.pocket_fit {
-                self.error(tr("Too near the end of the road for the taper at both ends of the bay", "Слишком близко к концу дороги для перехода с обеих сторон кармана"));
-                return;
-            }
-            from = from.clamp(lo, hi);
-        }
-        let Some(doc) = self.doc.as_mut() else { return };
-        self.history.begin(tr("Bus pocket", "Автобусный карман"));
-        let keys: Vec<TileKey> = doc.tiles.keys().copied().collect();
-        for key in keys {
-            self.history.touch_tile(doc, key);
-        }
-        self.history.touch_global(doc);
-        let result = crate::pocket::cut_out(doc, k, id, from, from + stretch).and_then(|cut| {
-            let mut inner = crate::pocket::retype(doc, &cut, &cfg, 0.0)?;
-            // (one piece where the stretch's pieces make one curve: the taper needs length)
-            let mut i = 0;
-            while i + 1 < inner.len() {
-                if doc.join_splines(inner[i].0, inner[i].1).is_ok() {
-                    inner.remove(i + 1);
-                } else {
-                    i += 1;
-                }
-            }
-            Ok((cut.before, cut.after, inner))
-        });
-        match result {
-            Ok((before, after, inner)) => {
-                let (mut laid, mut wanted_plates) = (0, 0);
-                if let (Some((bk, bid)), true) = (before, !inner.is_empty()) {
-                    wanted_plates += 1;
-                    laid += self.adapt_joints_by(assets, vec![(bk, bid, true)], ratio_in);
-                }
-                if let (Some((ak, aid)), true) = (after, !inner.is_empty()) {
-                    wanted_plates += 1;
-                    laid += self.adapt_joints_by(assets, vec![(ak, aid, false)], ratio_out);
-                }
-                if wanted_plates < 2 || laid < wanted_plates {
-                    if let Some(d) = self.doc.as_mut() {
-                        self.history.rollback(d);
-                    }
-                    self.error(tr("The bay needs a taper at both ends and one could not be laid there", "Карману нужен переход с обеих сторон, а один здесь уложить не удалось"));
-                    return;
-                }
-                self.history.commit();
-                self.set_selection(inner.into_iter().filter(|(k, id)| self.doc.as_ref().map(|d| d.spline(*k, *id).is_some()).unwrap_or(false)).map(|(k, id)| Sel::Spline(k, id)).collect());
-                self.toast(tr("Bus pocket laid", "Автобусный карман создан"));
-            }
-            Err(e) => {
-                if let Some(d) = self.doc.as_mut() {
-                    self.history.rollback(d);
-                }
-                self.error(e);
-            }
         }
     }
 
@@ -322,6 +221,7 @@ impl Editor {
     pub fn snap_settings(&self) -> crate::install::SnapBar {
         crate::install::SnapBar {
             auto_align: self.align_to_road,
+            align_reach: self.align_reach,
             auto_adapt: self.auto_adapt,
             auto_junction: self.auto_junctions,
             auto_switch: self.auto_switches,
@@ -333,6 +233,7 @@ impl Editor {
             grid_step: self.grid_step,
             angle: self.snap_angle,
             angle_step: self.angle_step,
+            rot_drag: self.rot_drag,
         }
     }
 
@@ -350,6 +251,15 @@ impl Editor {
         self.grid_step = s.grid_step;
         self.snap_angle = s.angle;
         self.angle_step = s.angle_step;
+        self.rot_drag = if s.rot_drag > 0.0 { s.rot_drag } else { crate::install::default_rot_drag() };
+        self.align_reach = if s.align_reach > 0.0 { s.align_reach } else { crate::install::default_align_reach() };
+        // (a step typed in: anything above nothing)
+        if !(self.grid_step > 0.0) {
+            self.grid_step = 1.0;
+        }
+        if !(self.angle_step > 0.0) {
+            self.angle_step = 15.0;
+        }
     }
 
     /// Toggle `rel` in the plant brush mix (Shift+click multi-select). If the mix was empty and
@@ -370,6 +280,28 @@ impl Editor {
         }
     }
 
+    /// The spray brush (the Objects tool's plant brush, which sows any objects) armed with
+    /// `rel`: in place of what it held, or added to its mix. Painting with the mouse held
+    /// down sows them at once, as Hammer's object spray does.
+    pub fn spray_with(&mut self, rel: &str, add: bool) {
+        if self.tool != Tool::Objects {
+            self.set_tool(Tool::Objects);
+        }
+        self.plant_brush = true;
+        self.plant_erase = false;
+        self.plant_area = false;
+        self.plant_line = false;
+        if add {
+            if !self.plant_mix.iter().any(|m| m.eq_ignore_ascii_case(rel)) {
+                self.toggle_plant_mix(rel);
+            }
+        } else {
+            self.plant_mix.clear();
+            self.plant_mix.push(rel.to_string());
+            self.object_type = Some(rel.to_string());
+        }
+    }
+
     /// The plant brush's settings and chosen mix, to save in prefs.
     pub fn plant_settings(&self, prev: &crate::install::PlantSettings) -> crate::install::PlantSettings {
         crate::install::PlantSettings {
@@ -378,6 +310,9 @@ impl Editor {
             radius: if self.plant_brush { self.brush_radius } else { prev.radius },
             area: self.plant_area,
             erase: self.plant_erase,
+            opts: self.scatter.clone(),
+            line: self.plant_line,
+            presets: Some(self.plant_presets.clone()),
         }
     }
 
@@ -387,16 +322,41 @@ impl Editor {
         self.plant_spacing = s.spacing.clamp(1.0, 40.0);
         self.plant_area = s.area;
         self.plant_erase = s.erase;
+        self.plant_line = s.line && !s.area;
+        self.scatter = s.opts.clone();
+        self.plant_presets = s.presets.clone().unwrap_or_else(crate::scatter::starter_presets);
         self.brush_radius = s.radius.clamp(3.0, 150.0);
         if self.object_type.is_none() {
             self.object_type = s.mix.first().cloned();
         }
     }
 
+    /// The brush as it is now, kept under `name` (in place of one of that name).
+    pub fn keep_plant_preset(&mut self, name: &str) {
+        let p = crate::scatter::Preset { name: name.trim().to_string(), mix: self.plant_mix.clone(), spacing: self.plant_spacing, radius: self.brush_radius, opts: self.scatter.clone() };
+        crate::scatter::keep_preset(&mut self.plant_presets, p);
+    }
+
+    /// The brush set as a preset keeps it (one without a palette keeps the palette chosen).
+    pub fn use_plant_preset(&mut self, i: usize) {
+        let Some(p) = self.plant_presets.get(i).cloned() else { return };
+        if !p.mix.is_empty() {
+            self.plant_mix = p.mix.clone();
+            self.object_type = p.mix.first().cloned();
+        }
+        self.plant_spacing = p.spacing.clamp(0.5, 60.0);
+        self.brush_radius = p.radius.clamp(3.0, 150.0);
+        self.scatter = p.opts;
+        self.plant_brush = true;
+    }
+
     /// The ruler on or off.
     pub fn toggle_ruler(&mut self) {
         self.ruler = if self.ruler.is_some() { None } else { Some((None, None)) };
         self.ruler_area.clear();
+        if self.tool == Tool::Traffic {
+            self.set_tool(Tool::Select);
+        }
     }
 
     /// What the ruler measures: from its first point to its second (or the cursor).
@@ -459,8 +419,14 @@ impl Editor {
         }
         if self.acts_as() == Tool::Select {
             let eye = cam.eye();
+            // (the balls of the other selected splines that go with the one held or pointed at)
+            let held = match self.drag {
+                Drag::Reshape(k, i, d) => Some(((k, i), d)),
+                _ => self.hover_handle_of.zip(self.hover_handle),
+            };
+            let along = held.map(|((k, i), d)| self.grip_followers(k, i, d)).unwrap_or_default();
             for (sp, h, p) in self.handles() {
-                let on = (self.hover_handle == Some(h) && self.hover_handle_of == Some(sp)) || matches!(self.drag, Drag::Reshape(k, i, d) if d == h && (k, i) == sp);
+                let on = (self.hover_handle == Some(h) && self.hover_handle_of == Some(sp)) || matches!(self.drag, Drag::Reshape(k, i, d) if d == h && (k, i) == sp) || along.contains(&(sp, h));
                 let picked = self.path_point == Some((sp, h));
                 let (c, r) = self.grip(assets, sp, h, p, (p - eye).length());
                 ball(&mut x.overlay_depth, c, r, if picked { ORANGE } else if on { GREEN } else { WHITE });

@@ -104,8 +104,9 @@ impl App {
             }
         }
         log::info!("camera at ({:.1}, {:.1}, {:.1}), tile size {:.2} m, {} tiles", self.cam.target.x, self.cam.target.y, self.cam.target.z, tile_size(), keys.len());
+        let same = self.ed.doc.as_ref().is_some_and(|d| d.dir == doc.dir);
         if let Some(g) = &mut self.gfx {
-            g.renderer.reset_map();
+            g.renderer.reset_map(same);
         }
         if let Some(assets) = &mut self.assets {
             assets.set_map_scope(doc.source.as_deref().unwrap_or(&doc.dir), doc._publisher_mounts.clone());
@@ -320,27 +321,27 @@ impl App {
                 self.cam.snap();
             }
         }
-        // OPENMAPPER_CJ=<layout.json>: the complex junction editor open on that drawing
+        // OPENMAPPER_CJ=x,y[,build]: the complex junction creator started at that place
+        // (OPENMAPPER_CJ_ARMS=h1,h2,...: a new junction of arms with these headings)
         if let Ok(p) = std::env::var("OPENMAPPER_CJ") {
-            if let Some(l) = std::fs::read_to_string(&p).ok().and_then(|t| serde_json::from_str::<crate::cjunction::Layout>(&t).ok()) {
-                self.cj.layout = l;
+            let v: Vec<&str> = p.split(',').collect();
+            if let (Some(x), Some(y)) = (v.first().and_then(|x| x.parse().ok()), v.get(1).and_then(|y| y.parse().ok())) {
+                let arms = std::env::var("OPENMAPPER_CJ_ARMS").ok().map(|a| a.split(',').filter_map(|h| h.trim().parse().ok()).collect());
+                self.cj.start_at(DVec2::new(x, y), arms, v.get(2) == Some(&"build"));
+                self.cam.target = DVec3::new(x, y, self.cam.target.z);
             }
-            self.cj.open = true;
-            // OPENMAPPER_CJ_LANES=1: with the lanes drawn
-            self.cj.show_lanes(std::env::var_os("OPENMAPPER_CJ_LANES").is_some());
-            // OPENMAPPER_CJ_PREVIEW=1: on the Preview tab
-            self.cj.show_preview(std::env::var_os("OPENMAPPER_CJ_PREVIEW").is_some());
         }
-        // OPENMAPPER_MAKER=1: the Road types window open on a new road type in the road maker
-        // (`pocket`: with a bus pocket)
-        if let Ok(m) = std::env::var("OPENMAPPER_MAKER") {
-            self.road_types.open_maker(m == "pocket");
-            if m == "marked" {
-                self.road_types.mark_maker();
-            }
-            if m == "canvas" {
-                self.road_types.mark_maker();
-                self.road_types.mark_canvas_sample();
+        // OPENMAPPER_ROAD_TYPES=<Splines\...\road.sli>: the Road types window open with that
+        // road type picked
+        if let Ok(rel) = std::env::var("OPENMAPPER_ROAD_TYPES") {
+            self.road_types.show_type(&rel);
+        }
+        // OPENMAPPER_PLAN=1: the plan's window open (screenshots)
+        // (OPENMAPPER_PLAN=<zoom>: looked at that closely, the page's middle in view)
+        if let Some(v) = std::env::var_os("OPENMAPPER_PLAN") {
+            self.ui.plan.show();
+            if let Ok(z) = v.to_string_lossy().parse::<f32>() {
+                self.ui.plan.set_zoom(z);
             }
         }
         // OPENMAPPER_PALETTE=<text>: the command search open with that typed
@@ -396,7 +397,7 @@ impl App {
         // as if clicked on the ground at world gx, gy
         if let Some(v) = std::env::var("OPENMAPPER_MENU").ok().map(|c| c.split(',').filter_map(|x| x.trim().parse::<f64>().ok()).collect::<Vec<_>>()).filter(|v| v.len() == 2 || v.len() == 4) {
             let ground = (v.len() == 4).then(|| glam::DVec3::new(v[2], v[3], 0.0));
-            self.ui.view_menu = Some(crate::ui_menu::ViewMenu { at: egui::pos2(v[0] as f32, v[1] as f32), ground });
+            self.ui.view_menu = Some(crate::ui_menu::ViewMenu { at: egui::pos2(v[0] as f32, v[1] as f32), ground, hit: self.ed.selected });
         }
         // OPENMAPPER_RULER=x0,y0,x1,y1: the ruler laid between those points; OPENMAPPER_GRID=<step>:
         // grid snapping on, the cursor at the camera's target
@@ -522,23 +523,40 @@ impl App {
             self.ed.select_all();
             self.ed.lay_selected_on_ground();
         }
-        // OPENMAPPER_PLANT=<plant>;x,y;x,y;…[;open]: the plant brush's outline clicked round
-        // there and filled (left open with `open`)
+        // OPENMAPPER_PLANT=<plant>[,<plant>…];x,y;x,y;…[;line|stroke][;open]: the plant
+        // brush's outline clicked round there and filled (set out along the line with `line`,
+        // painted along it with `stroke`; left open with `open`), the brush's options from
+        // OPENMAPPER_PLANT_OPTS (JSON, as the prefs keep them) if given
         if let Ok(a) = std::env::var("OPENMAPPER_PLANT") {
             let mut parts = a.split(';');
             self.ed.set_tool(Tool::Objects);
             self.ed.plant_brush = true;
             self.ed.plant_area = true;
-            self.ed.object_type = parts.next().map(str::to_string);
-            let mut open = false;
+            self.ed.plant_mix = parts.next().unwrap_or("").split(',').filter(|f| !f.is_empty()).map(str::to_string).collect();
+            self.ed.object_type = self.ed.plant_mix.first().cloned();
+            if let Some(o) = std::env::var("OPENMAPPER_PLANT_OPTS").ok().and_then(|j| serde_json::from_str(&j).map_err(|e| log::warn!("OPENMAPPER_PLANT_OPTS: {e}")).ok()) {
+                self.ed.scatter = o;
+            }
+            let (mut open, mut stroke) = (false, false);
             for p in parts {
                 let v: Vec<f64> = p.split(',').filter_map(|x| x.trim().parse().ok()).collect();
                 match v[..] {
                     [x, y] => self.ed.plant_outline.push(DVec2::new(x, y)),
+                    _ if p == "line" => {
+                        // (`line`: along the corners, not round them)
+                        self.ed.plant_area = false;
+                        self.ed.plant_line = true;
+                    }
+                    _ if p == "stroke" => stroke = true,
                     _ => open |= p == "open",
                 }
             }
-            if let (false, Some(assets)) = (open, self.assets.as_mut()) {
+            if let (true, Some(assets)) = (stroke, self.assets.as_mut()) {
+                self.ed.plant_area = false;
+                let path = std::mem::take(&mut self.ed.plant_outline);
+                self.ed.paint_plants(assets, &path);
+                log::info!("plant stroke: {} to make at other sizes", self.ed.scale_requests.len());
+            } else if let (false, Some(assets)) = (open, self.assets.as_mut()) {
                 let n = self.ed.finish_plant_outline(assets);
                 log::info!("plant outline: {n} planted");
             }
@@ -734,7 +752,8 @@ impl App {
         }
     }
 
-    /// `OPENMAPPER_POCKET`: a bus pocket laid on the sample's ring (a check of the bay tool).
+    /// `OPENMAPPER_POCKET`: a bus bay laid on the sample's ring (a check of the bay tool), on
+    /// the side of the road the point is on.
     pub(super) fn demo_pocket(&mut self, at: &str) {
         let v: Vec<f64> = at.split(',').filter_map(|x| x.trim().parse().ok()).collect();
         let Some(doc) = self.ed.doc.as_ref() else { return };
@@ -747,7 +766,7 @@ impl App {
         let p = centre + DVec2::new(v.first().copied().unwrap_or(0.0), v.get(1).copied().unwrap_or(-70.0));
         let z = self.ed.doc.as_ref().map(|d| d.ground(p)).unwrap_or(0.0);
         self.ed.hover_point(assets, &self.lib, DVec3::new(p.x, p.y, z));
-        self.ed.pocket_click(assets);
+        self.ed.bay_click(assets, &self.lib);
         for t in &self.ed.toasts {
             log::info!("pocket check: toast ({}) {}", t.error, t.text);
         }
@@ -762,9 +781,17 @@ impl App {
                 }
             }
         }
-        self.cam.jump_to(DVec3::new(p.x + 14.0, p.y - 6.0, 0.0), 95.0);
-        self.cam.yaw = 0.0;
-        self.cam.pitch = 80.0;
+        // (OPENMAPPER_POCKET_BARE: nothing left selected, the bay seen as it is)
+        if std::env::var_os("OPENMAPPER_POCKET_BARE").is_some() {
+            self.ed.set_selection(Vec::new());
+        }
+        // (from `OPENMAPPER_POCKET_VIEW=<distance>,<pitch>,<yaw>[,<dx>,<dy>]` if given: the
+        // view's middle that far from the point)
+        let view: Vec<f64> = std::env::var("OPENMAPPER_POCKET_VIEW").unwrap_or_default().split(',').filter_map(|x| x.trim().parse().ok()).collect();
+        let look = p + DVec2::new(view.get(3).copied().unwrap_or(0.0), view.get(4).copied().unwrap_or(0.0));
+        self.cam.jump_to(DVec3::new(look.x, look.y, z), view.first().copied().unwrap_or(95.0));
+        self.cam.pitch = view.get(1).copied().unwrap_or(80.0);
+        self.cam.yaw = view.get(2).copied().unwrap_or(0.0);
         self.save();
     }
 
@@ -945,11 +972,13 @@ impl App {
     pub(super) fn recover_autosave(&mut self, yes: bool, meta: &crate::doc::autosave::Meta) {
         let Some(roots) = &self.roots else { return };
         if !yes {
-            crate::doc::autosave::clear(&roots.content);
+            crate::doc::autosave::drop_found(meta);
             return;
         }
         match crate::doc::autosave::restore(roots, meta) {
             Ok(doc) => {
+                // (this openMapper's own from now on: cleared when the map is saved)
+                crate::doc::autosave::adopt(&roots.content, meta);
                 self.after_open(doc);
                 self.ed.toast(tr("The unsaved changes are back. Save to keep them.", "Несохранённые изменения возвращены. Сохраните, чтобы оставить их."));
             }
@@ -1084,11 +1113,12 @@ impl App {
     pub(super) fn set_season(&mut self, f: Option<&'static str>) {
         self.ui.season = f;
         omsi_texture::set_season_folder(f.map(str::to_string));
+        // (read again in place: the view keeps the summer's models until the season's are read)
         if let Some(a) = &mut self.assets {
-            a.clear();
+            a.refresh(crate::assets::Scope::All);
         }
         if let Some(g) = &mut self.gfx {
-            g.renderer.reset_models();
+            g.renderer.refresh_models(None);
         }
     }
 
@@ -1134,27 +1164,83 @@ impl App {
         }
     }
 
+    /// The content read again: the catalogue, and the models and pictures in place - the view
+    /// draws the ones it has until their new reads are here, and replaces each then.
+    /// The Textures window opened on the look `rel` of an object: its pictures and its
+    /// original's (the model read, waited for a moment if it is not yet).
+    pub(super) fn open_retexture(&mut self, rel: &str) {
+        let (Some(a), Some(roots)) = (self.assets.as_mut(), &self.roots) else { return };
+        let base_rel = crate::retexture::base_rel(rel).unwrap_or_else(|| rel.to_string());
+        let (dir, stem) = crate::editable::folder_of(roots, &base_rel);
+        let base_sco = dir.join(format!("{stem}.sco"));
+        let base_sco = if base_sco.is_file() { base_sco } else { omsi_cfg::resolve_path(&roots.content, &base_rel) };
+        let textures_of = |a: &mut crate::assets::Assets, r: &str| -> Vec<PathBuf> {
+            let Some(m) = a.object_wait(r, 3000) else { return Vec::new() };
+            let mut out: Vec<PathBuf> = Vec::new();
+            for t in m.parts.iter().flat_map(|p| p.materials.iter()).filter_map(|mat| mat.texture.clone()) {
+                if !out.contains(&t) {
+                    out.push(t);
+                }
+            }
+            out
+        };
+        let textures = textures_of(a, rel);
+        let base_textures = if base_rel.eq_ignore_ascii_case(rel) { textures.clone() } else { textures_of(a, &base_rel) };
+        self.retex.open_with(crate::ui_retexture::Opening { rel: rel.to_string(), base_rel, base_sco, textures, base_textures });
+    }
+
     pub(super) fn reload_content(&mut self) {
+        self.reload_changed(None);
+    }
+
+    /// The content files that changed on disk read again (None: all of it): only the models and
+    /// pictures they bear on, in place (see `reload_content`); the catalogue and the ground
+    /// textures' list only when files of theirs changed.
+    pub(super) fn reload_changed(&mut self, changed: Option<&[(PathBuf, bool)]>) {
         let Some(roots) = &self.roots else { return };
         omsi_cfg::content_changed();
-        self.lib.start_scan(roots);
-        if let Some(a) = &mut self.assets {
-            a.clear();
+        // (the files that changed are known: only their entries in the catalogue are read again.
+        // A change anywhere began a scan of the whole installation, which on a big one took
+        // many minutes and the frame rate with it, #168)
+        match changed {
+            Some(c) => {
+                self.lib.apply_changes(roots, c);
+            }
+            None => self.lib.start_scan(roots),
         }
+        let scope = changed.map_or(crate::assets::Scope::All, crate::assets::Scope::Files);
+        let read = self.assets.as_mut().map(|a| a.refresh(scope)).unwrap_or_default();
+        log::info!("content read again: {} objects{}", read.len(), changed.map(|c| format!(" for {} files changed", c.len())).unwrap_or_default());
         if let Some(g) = &mut self.gfx {
-            g.renderer.reset_models();
-            g.renderer.thumbs.clear();
+            g.renderer.refresh_models(changed.map(|_| read.as_slice()));
         }
-        let roots = roots.clone();
-        self.scan_textures(&roots);
+        // (the ground textures' list: a picture came or went)
+        if changed.is_none_or(|c| c.iter().any(|(p, came)| *came && p.extension().is_some_and(|e| ["bmp", "png", "jpg", "jpeg", "dds", "tga"].iter().any(|x| e.eq_ignore_ascii_case(x))))) {
+            let roots = roots.clone();
+            self.scan_textures(&roots);
+        }
         self.ui.pbr_made = None;
     }
 
     pub(super) fn import(&mut self, paths: Vec<PathBuf>) {
         let Some(roots) = &self.roots else { return };
+        // (a model, picture or drawing: the import dialog asks how)
+        let (asked, rest): (Vec<PathBuf>, Vec<PathBuf>) = paths.into_iter().partition(|p| crate::import3d::takes(p));
+        if !asked.is_empty() {
+            self.importer.open(asked);
+        }
+        if rest.is_empty() {
+            return;
+        }
+        let done = rest.iter().map(|p| crate::import::import(p, &roots.content)).collect();
+        self.imported(done);
+    }
+
+    /// What came in: said, the catalogue looked through again, the last object to place.
+    pub(super) fn imported(&mut self, done: Vec<anyhow::Result<crate::import::Report>>) {
         let mut placed = None;
-        for p in paths {
-            match crate::import::import(&p, &roots.content) {
+        for r in done {
+            match r {
                 Ok(r) => {
                     self.ed.toast(r.message);
                     if let Some(o) = r.objects.first() {
@@ -1244,17 +1330,8 @@ impl App {
                 }
             }
             Action::ExportPlan => {
-                if let Some(doc) = &self.ed.doc {
-                    let name = doc.dir.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "map".into());
-                    if let Some(out) = rfd::FileDialog::new().add_filter("SVG", &["svg"]).set_file_name(format!("{name} plan.svg")).set_title(tr("Export a plan of the map", "Экспорт плана карты")).save_file() {
-                        match std::fs::write(&out, crate::plan::svg(doc, &self.lib, &omsi_cfg::content_roots())) {
-                            Ok(()) => {
-                                self.ed.toast(format!("{} {}", tr("Plan saved:", "План сохранён:"), out.display()));
-                                reveal(&out);
-                            }
-                            Err(e) => self.ed.error(format!("{}: {e}", out.display())),
-                        }
-                    }
+                if self.ed.doc.is_some() {
+                    self.ui.plan.show();
                 }
             }
             Action::MergeTiles => {
@@ -1290,6 +1367,7 @@ impl App {
             }
             // (the bottom bar's button and F5: close the session that runs, else ask what to drive)
             Action::Play => self.drive.button(),
+            Action::Hammer(w) => self.ui.hammer.open(w),
             Action::RunCmd(c) => {
                 let mut more = Vec::new();
                 self.run_cmd(c, false, &mut more);
@@ -1336,13 +1414,14 @@ impl App {
                 }
             }
             Action::Mesh(a) => self.mesh_action(a),
+            Action::Shape(a) => self.shape_action(a),
             Action::ExportTiles => {
                 if let Err(e) = self.export_tiles() {
                     self.ed.error(e.to_string());
                 }
             },
             Action::Import => {
-                let files = rfd::FileDialog::new().add_filter(tr("Mods, models and pictures", "Моды, модели и картинки"), &["zip", "obj", "gltf", "glb", "fbx", "x", "o3d", "sco", "sli", "png", "jpg", "jpeg", "webp", "bmp", "tga", "tif"]).set_title(tr("Import assets", "Импорт ассетов")).pick_files();
+                let files = rfd::FileDialog::new().add_filter(tr("Mods, models and pictures", "Моды, модели и картинки"), &["zip", "obj", "gltf", "glb", "fbx", "stl", "ply", "x", "o3d", "sco", "sli", "svg", "png", "jpg", "jpeg", "webp", "bmp", "tga", "dds", "tif", "tiff"]).set_title(tr("Import assets", "Импорт ассетов")).pick_files();
                 if let Some(f) = files {
                     self.import(f);
                 } else if let Some(d) = rfd::FileDialog::new().set_title(tr("…or choose a mod folder", "…или выберите папку мода")).pick_folder() {
@@ -1418,7 +1497,95 @@ impl App {
                     }
                 }
             }
+            Action::ExportBuilding { rel, uv } => {
+                let stem = rel.rsplit('\\').next().unwrap_or("Building").trim_end_matches(".sco").to_string();
+                let (ext, name, title) = if uv { ("png", format!("{stem}_uv.png"), tr("UV layout of the building", "UV-развёртка здания")) } else { ("obj", format!("{stem}.obj"), tr("Export the building", "Экспорт здания")) };
+                let path = self.roots.is_some().then(|| rfd::FileDialog::new().add_filter(ext, &[ext]).set_file_name(name).set_title(title).save_file()).flatten();
+                // (the UV layout: the selected building becomes a copy of its own to paint, the
+                // others of its kind stay as they are)
+                let done = path.zip(self.roots.clone()).map(|(path, roots)| {
+                    if uv {
+                        let own = crate::building_gen::export::painted_copy(&roots, &rel)?;
+                        let files = crate::building_gen::export::export_uv(&roots, &own, &path)?;
+                        Ok((files, Some(own)))
+                    } else {
+                        crate::building_gen::export::export_obj(&roots, &rel, &path).map(|f| (f, None))
+                    }
+                });
+                match done {
+                    Some(Ok((files, own))) => {
+                        if let Some(own) = own.filter(|o| *o != rel) {
+                            self.ed.replace_selected_objects(&own);
+                            self.ed.toast(format!("{} {} · {}", tr("Files written:", "Записано файлов:"), files.len(), tr("the selected building is now a copy of its own to paint (Textures and looks puts the painted picture on)", "выделенное здание теперь своя копия для раскраски (нарисованное надевается в «Текстуры и облики»)")));
+                        } else {
+                            self.forget_object(&rel);
+                            self.ed.toast(format!("{} {}", tr("Files written:", "Записано файлов:"), files.len()));
+                        }
+                    }
+                    Some(Err(e)) => self.ed.error(format!("{}: {e}", tr("The building could not be exported", "Здание не удалось экспортировать"))),
+                    None => {}
+                }
+            }
+            Action::Retexture(rel) => {
+                let rel = rel.or_else(|| {
+                    let doc = self.ed.doc.as_ref()?;
+                    self.ed.selection().into_iter().find_map(|s| match s {
+                        Sel::Object(k, id) => crate::selection::any_object(doc, k, id).map(|o| o.file.clone()),
+                        _ => None,
+                    })
+                });
+                match rel {
+                    Some(rel) => self.open_retexture(&rel),
+                    None => self.ed.toast(tr("Select an object to change its textures", "Выделите объект, чтобы поменять его текстуры")),
+                }
+            }
+            Action::PutLook { rel, all } => {
+                if all {
+                    let mut kinds: Vec<String> = Vec::new();
+                    if let Some(doc) = self.ed.doc.as_ref() {
+                        for s in self.ed.selection() {
+                            if let Sel::Object(k, id) = s {
+                                if let Some(o) = crate::selection::any_object(doc, k, id) {
+                                    if !kinds.iter().any(|f| f.eq_ignore_ascii_case(&o.file)) && !o.file.eq_ignore_ascii_case(&rel) {
+                                        kinds.push(o.file.clone());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    let n: usize = kinds.iter().map(|from| self.ed.replace_everywhere(from, &rel, false)).sum();
+                    self.ed.toast(format!("{} {n}", tr("Look put on:", "Образ надет на:")));
+                } else {
+                    let n = self.ed.selection().iter().filter(|s| !matches!(s, Sel::Spline(..))).count();
+                    self.ed.replace_selected_objects(&rel);
+                    self.ed.toast(format!("{} {n}", tr("Look put on:", "Образ надет на:")));
+                }
+            }
+            Action::LookWritten { rel, files, toast } => {
+                let changed: Vec<(PathBuf, bool)> = files.into_iter().map(|f| {
+                    let came = f.exists();
+                    (f, came)
+                }).collect();
+                self.reload_changed(Some(&changed));
+                self.forget_object(&rel);
+                self.ed.toast(toast);
+            }
+            Action::DeleteLook { rel, base_rel } => {
+                if let Some(roots) = &self.roots {
+                    let (dir, stem) = crate::editable::folder_of(roots, &rel);
+                    let sco = dir.join(format!("{stem}.sco"));
+                    let n = self.ed.replace_everywhere(&rel, &base_rel, false);
+                    match crate::retexture::delete_variant(&sco) {
+                        Ok(()) => {
+                            self.reload_changed(Some(&[(sco, false)]));
+                            self.ed.toast(format!("{} {n}", tr("Look deleted; back to the original:", "Образ удалён; возвращено к оригиналу:")));
+                        }
+                        Err(e) => self.ed.toast(format!("{}: {e}", tr("The look could not be deleted", "Не удалось удалить образ"))),
+                    }
+                }
+            }
             Action::RoadTypes => self.road_types.open = !self.road_types.open,
+            Action::SplineNew => self.spline_ed.new_spline(),
             Action::SplineEditor(rel) => {
                 if let Some(rel) = rel {
                     self.spline_ed.open_rel(&rel, self.roots.as_ref());
@@ -1429,7 +1596,10 @@ impl App {
             Action::SplineSaved(path) => {
                 self.reload_content();
                 let name = path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
-                self.ed.toast(format!("{}: {name}", tr("Spline saved and reloaded", "Сплайн сохранён и перезагружен")));
+                // (a road type of the content folder: its rows of objects follow it, and what
+                // was made from its old shape is said)
+                let more = self.roots.clone().and_then(|roots| crate::road_type_rows::after_save(&mut self.ed, &self.lib, &roots, &path)).map(|m| format!(". {m}")).unwrap_or_default();
+                self.ed.toast(format!("{}: {name}{more}", tr("Spline saved and reloaded", "Сплайн сохранён и перезагружен")));
             }
             Action::SplineUseOnMap(path) => {
                 self.reload_content();
@@ -1449,13 +1619,27 @@ impl App {
                     self.ed.toast(tr("Save the .sli inside your OMSI Splines folder to place it on the map", "Сохраните .sli в папку Splines OMSI, чтобы уложить его на карте"));
                 }
             }
-            Action::ComplexJunctions => self.cj.open = !self.cj.open,
-            Action::CrossingPaths => {
+            Action::ComplexJunctions => {
+                if !self.cj.open && let Some(Sel::Object(k, id)) = self.ed.selected
+                    && let Some(o) = self.ed.doc.as_ref().and_then(|d| d.object(k, id))
+                    && (crate::editor::is_own_junction(&o.file) || crate::cjunction::is_creator_object(&o.file))
+                {
+                    self.cj.edit(k, id);
+                    self.ed.select(None);
+                } else {
+                    self.cj.toggle();
+                }
+            }
+            Action::CrossingPaths | Action::CrossingLights => {
+                let lights = matches!(a, Action::CrossingLights);
                 // (its copy of the object would be on this disk only, and the map's others would get a path they lack)
                 if self.collab.is_guest() {
                     self.ed.error(tr("In multiplayer the host saves the map. Leave the session to save this as a copy of your own.", "В совместной правке карту сохраняет хост. Выйдите из сессии, чтобы сохранить копию для себя."));
                 } else if let Some(roots) = self.roots.clone() {
                     self.crossing.request(&mut self.ed, &roots, &self.lib);
+                    if lights {
+                        self.crossing.show_lights();
+                    }
                     // (the crossing editor holds the map while it is open: the object is let
                     // go of, so no gizmo of the map's own can move or turn it)
                     if self.crossing.open {
@@ -1465,41 +1649,9 @@ impl App {
                     self.ed.toast(tr("Choose the OMSI installation first", "Сначала укажите установку OMSI"));
                 }
             }
-            Action::PlaceComplex(layout, turn) => {
-                let at = self.cam.target.truncate();
-                if let Some(assets) = self.assets.as_mut() {
-                    self.ed.place_layout(assets, &layout, at, turn);
-                }
-            }
-            Action::SaveComplexObject(layout) => {
-                let mut layout = *layout;
-                layout.baked = None;
-                let (Some(roots), Some(assets)) = (self.roots.clone(), self.assets.as_mut()) else { return };
-                match crate::cjunction::bake(&roots, &layout, assets, false) {
-                    Ok(_) => {
-                        self.reload_content();
-                        self.cj.succeeded(tr("Saved as an object", "Сохранён как объект").into());
-                        self.ed.toast(tr("Saved as an object: it is in the catalogue under Objects, to place like any other", "Сохранён как объект: он в каталоге «Объекты», ставится как любой другой"));
-                    }
-                    Err(e) => self.cj.failed(e.to_string()),
-                }
-            }
-            Action::SaveCustomJunction(layout) => {
-                let mut layout = *layout;
-                let (Some(roots), Some(assets)) = (self.roots.clone(), self.assets.as_mut()) else { return };
-                match crate::cjunction::bake(&roots, &layout, assets, true).and_then(|rel| {
-                    layout.baked = Some(rel.clone());
-                    layout.save(&roots.content)?;
-                    Ok(rel)
-                }) {
-                    Ok(rel) => {
-                        self.ed.custom_layouts = None;
-                        self.cj.saved_as(rel);
-                        self.reload_content();
-                        self.ed.toast(tr("Custom junction saved: the Roads tool's automatic junctions use it where roads meet as it was drawn", "Свой перекрёсток сохранён: автоматические перекрёстки «Дорог» ставят его там, где дороги сходятся как нарисовано"));
-                    }
-                    Err(e) => self.cj.failed(e.to_string()),
-                }
+            Action::EditComplexJunction(k, id) => {
+                self.cj.edit(k, id);
+                self.ed.select(None);
             }
             Action::Scripts => self.scripts.toggle(),
             Action::ScriptObject { lua } => {
@@ -1565,6 +1717,15 @@ impl App {
                     }
                 }
             }
+            Action::ObjectsToGround => {
+                if let Some(assets) = self.assets.as_mut() {
+                    match self.ed.objects_to_ground(assets) {
+                        Ok((n, _)) => self.ed.toast(format!("{} {n}", tr("Objects turned into ground:", "Объектов превращено в землю:"))),
+                        Err(e) if !e.is_empty() => self.ed.toast(e),
+                        Err(_) => {}
+                    }
+                }
+            }
             Action::FlattenTerrain => {
                 let n = self.ed.flatten_terrain();
                 self.ed.toast(format!("{} {n}", tr("Terrain flattened; splines laid on it:", "Рельеф убран; сплайнов уложено:")));
@@ -1615,6 +1776,10 @@ impl App {
             Action::ReloadContent(msg) => {
                 self.reload_content();
                 self.ed.toast(msg);
+            }
+            Action::SetRotDrag(d) => {
+                // (kept with the status bar's switches, saved when they differ at the frame's end)
+                self.ed.rot_drag = d;
             }
             Action::SetStreamTiles(n) => {
                 self.prefs.stream_tiles = n;
@@ -1705,7 +1870,13 @@ impl App {
                 }
                 self.ed.paste(&self.lib);
             }
-            Action::SavedGroups => self.ui.groups.open = true,
+            Action::SavedGroups => {
+                // (with something selected: kept as a preset)
+                self.ui.groups.open = true;
+                if !self.ed.selection().is_empty() {
+                    crate::presets::save_selection_dialog(&mut self.ui, &mut self.ed, &self.lib);
+                }
+            }
             Action::Duplicate => self.ed.duplicate(&self.lib),
             Action::SelectAll => {
                 if self.crossing_holds() {
@@ -1741,19 +1912,17 @@ impl App {
                 }
             }
             Action::CrossingSaved(rel) => {
-                // (only this object's files were written: read its model again, but not the
-                // catalogue, the other models or the whole map)
-                if let Some(roots) = &self.roots {
-                    let (dir, _) = crate::editable::folder_of(roots, &rel);
-                    if let Some(g) = &mut self.gfx {
-                        g.renderer.forget_model(&rel, &dir);
-                    }
+                // (only this object's files were written: its model is read again, in place,
+                // but not the catalogue, the other models or the whole map)
+                if let Some(g) = &mut self.gfx {
+                    g.renderer.model_written(&rel);
                 }
             }
             Action::Timetable => self.tt.open = !self.tt.open,
             Action::Traffic => self.traffic.open = !self.traffic.open,
             Action::Geo => self.geo.open = !self.geo.open,
-            Action::Osm => self.osm.open = !self.osm.open,
+            Action::MapGen => self.geo.open = true,
+            Action::Gtfs => self.gtfs.open = !self.gtfs.open,
             Action::Trace => self.trace.open = !self.trace.open,
             Action::GameCheck => self.game_check(),
             Action::Guide => self.guide.open = !self.guide.open,

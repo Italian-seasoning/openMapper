@@ -74,7 +74,6 @@ pub struct Palette {
     /// as the 3D view does, so lanes and the colours of roads read the same on them: their
     /// ground and the text written on it.
     pub view: Color32,
-    pub view_text: Color32,
     pub view_text_dim: Color32,
     /// Behind controls that float over the 3D view (the overview map, the 2D / 3D switch).
     pub overlay: Color32,
@@ -91,7 +90,7 @@ pub const DARK: Palette = Palette {
     row_alt: Color32::from_rgb(28, 29, 32),
     backdrop: Color32::from_rgb(30, 31, 34),
     border: Color32::from_rgb(18, 18, 20),
-    separator: Color32::from_rgb(24, 24, 27),
+    separator: Color32::from_rgb(54, 56, 61),
     widget: Color32::from_rgb(56, 58, 63),
     widget_hover: Color32::from_rgb(70, 72, 78),
     widget_active: Color32::from_rgb(78, 80, 88),
@@ -122,7 +121,6 @@ pub const DARK: Palette = Palette {
     earth_line: Color32::from_rgb(130, 110, 80),
     thumb: Color32::from_gray(40),
     view: Color32::from_rgb(32, 36, 33),
-    view_text: Color32::from_gray(200),
     view_text_dim: Color32::from_gray(140),
     overlay: Color32::from_rgba_premultiplied(17, 18, 21, 220),
     shadow: Color32::from_black_alpha(110),
@@ -140,7 +138,7 @@ pub const LIGHT: Palette = Palette {
     row_alt: Color32::from_rgb(245, 246, 249),
     backdrop: Color32::from_rgb(214, 217, 223),
     border: Color32::from_rgb(190, 193, 200),
-    separator: Color32::from_rgb(212, 214, 220),
+    separator: Color32::from_rgb(204, 207, 213),
     widget: Color32::from_rgb(251, 251, 252),
     widget_hover: Color32::from_rgb(236, 238, 243),
     widget_active: Color32::from_rgb(220, 224, 232),
@@ -171,7 +169,6 @@ pub const LIGHT: Palette = Palette {
     earth_line: Color32::from_rgb(168, 140, 100),
     thumb: Color32::from_rgb(225, 227, 232),
     view: Color32::from_rgb(44, 49, 45),
-    view_text: Color32::from_gray(215),
     view_text_dim: Color32::from_gray(160),
     overlay: Color32::from_rgba_premultiplied(214, 215, 218, 235),
     shadow: Color32::from_black_alpha(40),
@@ -334,7 +331,6 @@ mod tests {
                 assert!(contrast(c, p.panel) >= 3.0, "{c:?} (light: {})", p.light);
             }
             assert!(contrast(p.ink, p.canvas) >= 7.0);
-            assert!(contrast(p.view_text, p.view) >= 7.0);
             assert!(contrast(p.view_text_dim, p.view) >= 4.5);
         }
     }

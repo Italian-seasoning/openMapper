@@ -228,6 +228,11 @@ impl CrossingPaths {
                 painter.circle_filled(s, if on { 2.8 } else { 2.0 }, if on { HANDLE } else { base });
                 painter.circle_stroke(s, 4.0, Stroke::new(0.8, Color32::from_white_alpha(if on { 110 } else { 34 })));
             }
+            // (while the program plays: what its light shows, where a vehicle waits for it)
+            if let Some(c) = self.path_light(&sheet.crossing, p.light) {
+                painter.circle_filled(to_screen(p.start().truncate()), 5.5, c);
+                painter.circle_stroke(to_screen(p.start().truncate()), 5.5, Stroke::new(1.0, Color32::from_black_alpha(160)));
+            }
         }
         // the spline helpers: where roads snap on
         for h in &sheet.crossing.helpers {

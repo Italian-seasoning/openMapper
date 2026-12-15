@@ -111,6 +111,9 @@ pub fn variant(roots: &Roots, rel: &str, factor: DVec3) -> anyhow::Result<String
             "maplight" => &[Scale::X, Scale::Y, Scale::Z, Scale::Keep, Scale::Keep, Scale::Keep, Scale::Avg],
             "spotlight" => &[Scale::X, Scale::Y, Scale::Z],
             "path" | "path_2" => &[Scale::X, Scale::Y, Scale::Z, Scale::Keep, Scale::AvgXy, Scale::AvgXy],
+            // (a tree card: its picture, its least and greatest height, then its width to
+            // height, which an even scale keeps)
+            "tree" => &[Scale::Keep, Scale::Z, Scale::Z],
             _ => &[],
         };
         for s in plan {

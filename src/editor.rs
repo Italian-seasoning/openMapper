@@ -26,11 +26,14 @@ pub enum Tool {
     /// What the game uses but does not show: start points, stops, car parks, AI paths,
     /// sound sources and other helpers.
     Logic,
+    /// Who goes first, speed limits, overtaking bans and the traffic density, put on roads and
+    /// junction arms with a click and shown on the lanes.
+    Traffic,
     Tiles,
 }
 
 impl Tool {
-    pub const ALL: [Tool; 7] = [Tool::Select, Tool::Roads, Tool::Objects, Tool::Logic, Tool::Terrain, Tool::Paint, Tool::Tiles];
+    pub const ALL: [Tool; 8] = [Tool::Select, Tool::Roads, Tool::Objects, Tool::Logic, Tool::Traffic, Tool::Terrain, Tool::Paint, Tool::Tiles];
 
     pub fn label(self) -> &'static str {
         match self {
@@ -40,6 +43,7 @@ impl Tool {
             Tool::Roads => tr("Roads", "Дороги"),
             Tool::Objects => tr("Objects", "Объекты"),
             Tool::Logic => tr("Game logic", "Служебное"),
+            Tool::Traffic => tr("Traffic rules", "Правила движения"),
             Tool::Tiles => tr("Tiles", "Тайлы"),
         }
     }
@@ -54,6 +58,7 @@ impl Tool {
             Tool::Terrain => tr("Drag on the ground to shape it; the brush and its size are in the panel on the left", "Ведите по земле, чтобы менять рельеф; кисть и её размер на панели слева"),
             Tool::Paint => tr("Pick a ground texture on the left and drag on the ground to paint it", "Выберите текстуру земли слева и ведите по земле, чтобы красить"),
             Tool::Tiles => tr("Click beside the map to add a tile; click a tile for its water and imagery", "Кликните рядом с картой, чтобы добавить тайл; клик по тайлу: его вода и снимки"),
+            Tool::Traffic => tr("Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road", "Выберите знак слева и кликните дорогу или въезд перекрёстка, или перетащите знак на неё; Shift+клик ставит на всю дорогу"),
         }
     }
 
@@ -66,6 +71,7 @@ impl Tool {
             Tool::Roads => Icon::Road,
             Tool::Objects => Icon::Objects,
             Tool::Logic => Icon::Sensors,
+            Tool::Traffic => Icon::Traffic,
             Tool::Tiles => Icon::Tiles,
         }
     }
@@ -90,6 +96,13 @@ pub enum TerrainMode {
     /// The ground under the brush, brought to just under the lowest object or spline that covers
     /// each spot. A spot nothing covers is left as it is, and the ground is never left above them.
     ToSurface,
+    /// Ground steeper than `terrain_x.slope_max` under the brush settles to that slope.
+    SlopeLimit,
+    /// A click presses a stamp into the ground (a hill, a plateau, a crater, a picture).
+    Stamp,
+    /// Objects picked (or selected) become the ground: it takes their top's shape and is
+    /// painted under them (see `obj_ground`).
+    FromObjects,
 }
 
 /// How a lake or a river is drawn (the Lake / river mode).
@@ -104,7 +117,20 @@ pub enum WaterShape {
 }
 
 impl TerrainMode {
-    pub const ALL: [TerrainMode; 9] = [TerrainMode::Raise, TerrainMode::Lower, TerrainMode::Smooth, TerrainMode::Flatten, TerrainMode::Roughen, TerrainMode::Ramp, TerrainMode::Water, TerrainMode::AlongSpline, TerrainMode::ToSurface];
+    pub const ALL: [TerrainMode; 12] = [
+        TerrainMode::Raise,
+        TerrainMode::Lower,
+        TerrainMode::Smooth,
+        TerrainMode::Flatten,
+        TerrainMode::Roughen,
+        TerrainMode::SlopeLimit,
+        TerrainMode::Stamp,
+        TerrainMode::Ramp,
+        TerrainMode::Water,
+        TerrainMode::AlongSpline,
+        TerrainMode::ToSurface,
+        TerrainMode::FromObjects,
+    ];
     pub fn label(self) -> &'static str {
         match self {
             TerrainMode::Raise => tr("Raise", "Поднять"),
@@ -116,6 +142,9 @@ impl TerrainMode {
             TerrainMode::Water => tr("Lake / river", "Озеро / река"),
             TerrainMode::AlongSpline => tr("Along a spline", "По сплайну"),
             TerrainMode::ToSurface => tr("To the surface", "К поверхности"),
+            TerrainMode::SlopeLimit => tr("Slope limit", "Предел уклона"),
+            TerrainMode::Stamp => tr("Stamp", "Штамп"),
+            TerrainMode::FromObjects => tr("Objects to ground", "Объекты в землю"),
         }
     }
     pub fn icon(self) -> crate::icons::Icon {
@@ -130,6 +159,9 @@ impl TerrainMode {
             TerrainMode::Water => Icon::Water,
             TerrainMode::AlongSpline => Icon::Road,
             TerrainMode::ToSurface => Icon::Cube,
+            TerrainMode::SlopeLimit => Icon::Profile,
+            TerrainMode::Stamp => Icon::Shapes,
+            TerrainMode::FromObjects => Icon::Ground,
         }
     }
 }
@@ -215,24 +247,12 @@ pub enum Xform {
 }
 
 impl Xform {
-    pub const ALL: [Xform; 4] = [Xform::Select, Xform::Move, Xform::Rotate, Xform::Scale];
-
-    pub fn icon(self) -> crate::icons::Icon {
-        use crate::icons::Icon;
-        match self {
-            Xform::Select => Icon::Select,
-            Xform::Move => Icon::Move,
-            Xform::Rotate => Icon::Rotate,
-            Xform::Scale => Icon::Scale,
-        }
-    }
-
     pub fn label(self) -> &'static str {
         match self {
             Xform::Select => tr("Select", "Выбор"),
-            Xform::Move => tr("Move: drag an arrow along X, Y or Z, a square in its plane, the circle over the ground", "Перемещение: тяните стрелку вдоль X, Y или Z, квадрат — в его плоскости, круг — по земле"),
+            Xform::Move => tr("Move: drag an arrow along X, Y or Z, a square in its plane, the circle over the ground", "Перемещение: тяните стрелку вдоль X, Y или Z, квадрат: в его плоскости, круг: по земле"),
             Xform::Rotate => tr("Rotate: drag a ring to turn about X, Y or Z", "Поворот: тяните кольцо, чтобы вращать вокруг X, Y или Z"),
-            Xform::Scale => tr("Scale: drag an arrow to scale along that axis, a square for two, the circle for all three", "Масштаб: тяните стрелку для масштаба по оси, квадрат — по двум, круг — по всем трём"),
+            Xform::Scale => tr("Scale: drag an arrow to scale along that axis, a square for two, the circle for all three", "Масштаб: тяните стрелку для масштаба по оси, квадрат: по двум, круг: по всем трём"),
         }
     }
 
@@ -406,6 +426,8 @@ pub enum VertexSnapStage {
 #[derive(Clone, PartialEq, Debug)]
 pub struct VertexSnap {
     pub objects: Vec<(TileKey, i64)>,
+    /// Set when a spline is snapped, and empty while objects are. Object snapping does not read it.
+    pub splines: Vec<(TileKey, i64)>,
     pub stage: VertexSnapStage,
     pub hover: Option<DVec3>,
 }
@@ -423,6 +445,8 @@ pub enum EdgeSnapStage {
 #[derive(Clone, PartialEq, Debug)]
 pub struct EdgeSnap {
     pub objects: Vec<(TileKey, i64)>,
+    /// Set when a spline is snapped, and empty while objects are. Object snapping does not read it.
+    pub splines: Vec<(TileKey, i64)>,
     pub stage: EdgeSnapStage,
     pub hover: Option<([DVec3; 2], DVec3)>,
 }
@@ -451,6 +475,8 @@ pub struct Editor {
     pub select_box: Option<[(f32, f32); 2]>,
     /// What was copied.
     pub clip: Option<crate::clipboard::Clip>,
+    /// A preset from the toolbox being put down (`preset_tool`).
+    pub placing: Option<preset_tool::Placing>,
     /// The crossing whose paths are being edited: its object and the paths as the editor has
     /// them, so the map shows the change before it is saved (and the object's own lanes are
     /// not drawn a second time under them).
@@ -508,6 +534,12 @@ pub struct Editor {
     links_cache: Option<(u64, i64, (Option<(TileKey, i64)>, Vec<(TileKey, i64)>))>,
     /// The selected openMapper object's source, and its mesh being edited (Tab).
     pub mesh: Option<crate::meshedit::Session>,
+    /// The selected custom shape, and its vertices being edited (Tab).
+    pub shape: Option<crate::shape_edit::Session>,
+    /// A custom shape's outline (or a hole in one) being clicked out on the map, and a new
+    /// shape's outline for the app to make.
+    pub shape_draw: Option<crate::shape_edit::Draw>,
+    pub shape_new: Option<Vec<DVec3>>,
     /// What a drag has come to, for the status bar: metres, degrees or a factor.
     pub xform_value: f64,
     /// How those ends would follow, shown while dragging.
@@ -537,6 +569,9 @@ pub struct Editor {
     /// openMapper's junctions whose arms changed: their plates are made again before the
     /// open history step is closed (the next tick, which has the models).
     pending_rebuild: Vec<i64>,
+    /// Junctions made while laying a ring: one beside a junction made before is never folded
+    /// into it (the plate moved over the ring would cut it apart).
+    no_fold: bool,
     /// New options for a junction being made again, and roads to add to it as arms.
     pending_options: std::collections::HashMap<i64, crate::junction::Options>,
     pending_arms: std::collections::HashMap<i64, Vec<crate::junction::Arm>>,
@@ -551,6 +586,8 @@ pub struct Editor {
     reshape_plate: Option<(i64, DVec3, f64)>,
     /// The options of junctions shown in the properties (read from their files).
     pub junction_options: std::collections::HashMap<i64, crate::junction::Options>,
+    /// The lanes of the junction whose lane connector the properties show.
+    pub lane_links: crate::ui_lane_conn::Lanes,
     /// The first IDCode of this session: junction files numbered from it on were made now,
     /// and undo may still need them.
     session_first_id: i64,
@@ -575,35 +612,38 @@ pub struct Editor {
     /// The Roads tool builds roundabouts: a click on the centre, then on the ring (or a
     /// drag out to it).
     pub roundabout: bool,
-    /// The Roads tool's bus pocket tool: a click on a road lays a pocket there, until it is
-    /// switched off. The road type of the pocket (one made with a pocket lane) and the length
-    /// of the bay where it is full width (m).
+    /// The Roads tool's bus bay tool: over a road it shows the bay on the cursor's side, a
+    /// click lays it there, until it is switched off (`editor/bay_tool.rs`).
     pub bus_pocket: bool,
     /// The Roads tool's fork tool: a click on a road's free end splits it in two there
     /// (`crate::fork`), until it is switched off; and how.
     pub fork_tool: bool,
     pub fork: crate::fork::Params,
-    /// The custom junctions saved (read when first needed) and whether automatic junctions
-    /// use those that fit.
-    pub custom_layouts: Option<Vec<crate::cjunction::Layout>>,
-    pub use_custom: bool,
-    pub pocket_type: Option<String>,
+    /// The Roads tool's crossing tool: a click on a road cuts a pedestrian crossing into it
+    /// (`crate::crossing_insert`), until it is switched off; and how.
+    pub insert_crossing: crate::crossing_insert::Params,
+    /// The Roads tool's Multi-Spline tool: a set of spline types drawn side by side at once,
+    /// and the selected splines made parallel to one of them.
+    pub multi: multi_tool::Multi,
+    /// The bay's stop: how long the stretch a bus stands in is (m).
     pub pocket_len: f64,
-    /// The taper into and out of a bay: metres of road per metre the width changes, and
-    /// whether the two ends are kept alike. Both ends are always tapered (never a step).
-    pub pocket_taper_in: f64,
-    pub pocket_taper_out: f64,
+    /// The tapers into and out of a bay along the road (m), and whether the two are alike.
     pub pocket_alike: bool,
-    /// The tapers given as their length in metres (else as a ratio), and those lengths.
-    pub pocket_metres: bool,
     pub pocket_in_m: f64,
     pub pocket_out_m: f64,
-    /// The width of the bay (m, 0: as the road type has it): a road type made in the road
-    /// maker is written again with this pocket lane.
+    /// How far the kerb moves out (m).
     pub pocket_width: f32,
     /// Shift the bay along the road to where it fits, if the click is too near a road's end
     /// for the tapers.
     pub pocket_fit: bool,
+    /// A dashed line between the lane and the bay, and a bus stop in it.
+    pub pocket_marks: bool,
+    pub pocket_stop: bool,
+    /// The bay under the cursor; the road types of bays made (by road type, side and depth);
+    /// the marking's type.
+    bay_plan: Option<Result<bay_tool::BayPlan, String>>,
+    bay_types: std::collections::HashMap<String, Result<bay_tool::BayTypes, String>>,
+    bay_mark: Option<String>,
     ring_centre: Option<DVec3>,
     /// Roads keep their height (bridges, embankments): an even gradient from end to end,
     /// the ground left as it is.
@@ -614,12 +654,16 @@ pub struct Editor {
     pub ruler_area: Vec<DVec3>,
     /// The knife (K): a click on a road cuts it there, until right-click or Esc.
     pub cutting: bool,
+    /// The Traffic rules tool (see `traffic_rules`): its clicks set right of way and speeds.
+    pub traffic_rules: crate::traffic_rules::TrafficTool,
     // snapping
     pub snap_grid: bool,
     pub grid_step: f64,
     pub snap_angle: bool,
     /// The angle snapping's step, and what R turns by (degrees).
     pub angle_step: f64,
+    /// Degrees a rotation field turns by for each pixel it is dragged (Settings > General).
+    pub rot_drag: f64,
     /// A spline's end dragged (or a road drawn) onto an object's face takes that face's place
     /// and height: over a bridge's deck, a platform, a ramp or a shed.
     pub snap_surface: bool,
@@ -661,6 +705,9 @@ pub struct Editor {
     /// Extra vertical offset (m) added to the `ToSurface` baseline (0.12 m below the surface);
     /// default is 0.0.
     pub surface_offset: f32,
+    /// The settings of the slope limit, the stamps, the embankments, picking a height and
+    /// objects to ground.
+    pub terrain_x: crate::terrain_shape::Settings,
     // paint
     pub paint_layer: usize,
     pub paint_erase: bool,
@@ -705,6 +752,8 @@ pub struct Editor {
     pub object_type: Option<String>,
     pub place_heading: f64,
     pub align_to_road: bool,
+    /// How far (m) from a road Auto-Align still pulls an object to it (status bar).
+    pub align_reach: f64,
     /// Aligned to a road, the object's front is put at the roadside, this far (m) from the
     /// road's edge (else it is only turned).
     pub align_front: bool,
@@ -725,6 +774,17 @@ pub struct Editor {
     pub plant_spacing: f64,
     /// What the brush sows, picked at random (empty: the catalogue's choice).
     pub plant_mix: Vec<String>,
+    /// How the brush sows and clears: the palette's weights, the falloff, turns, sizes,
+    /// tilts, where it may not go (`crate::scatter`).
+    pub scatter: crate::scatter::Options,
+    /// Brushes kept under a name.
+    pub plant_presets: Vec<crate::scatter::Preset>,
+    /// The brush sets items out along a line clicked out (`plant_outline` holds its corners).
+    pub plant_line: bool,
+    /// The ground round the stroke being painted (its roads read once), and the sizes its
+    /// items are to be made when it ends (in its undo step).
+    plant_ground: Option<crate::scatter::ground::Ground>,
+    plant_scales: Vec<(Sel, DVec3)>,
     /// How the ground is painted along the selected roads (their properties).
     pub paint_along: crate::roadpaint::Along,
     /// Roads from OpenStreetMap built even where they run along roads the map has (an
@@ -785,10 +845,16 @@ pub struct Editor {
     pub show_technical: bool,
     /// Layers hidden in the view, and so not picked either: trees, other objects, splines.
     pub hide: [bool; 3],
+    /// Things the right-click menu hid or locked for the session (`ctx_menu`).
+    pub view_marks: menu_ops::ViewMarks,
+    /// Hammer's tools: the cordon, Paste special's ghosts, selection sets (`hammer`).
+    pub hammer: hammer::HammerState,
     /// The AI's lanes are drawn as arrows (always with the Logic tool).
     pub show_lanes: bool,
     /// The names of bus stops and start points float over them in the view.
     pub show_names: bool,
+    /// Contour lines over the terrain (View > Contour lines).
+    pub contours: crate::contours::Contours,
     /// A window picks things on the map (the Lines window its stops): a click only notes
     /// what is under the cursor and where, nothing is selected or moved.
     pub pick_mode: bool,
@@ -826,6 +892,7 @@ impl Default for Editor {
             hover_ground_only: false,
             select_box: None,
             clip: None,
+            placing: None,
             crossing_draft: None,
             crossing_selected: Vec::new(),
             crossing_sink: Vec::new(),
@@ -849,6 +916,9 @@ impl Default for Editor {
             links_cache: None,
             scale_requests: Vec::new(),
             mesh: None,
+            shape: None,
+            shape_draw: None,
+            shape_new: None,
             xform_value: 0.0,
             carry_preview: Vec::new(),
             shape_request: None,
@@ -862,6 +932,7 @@ impl Default for Editor {
             last_click: None,
             last_mesh_click: None,
             pending_rebuild: Vec::new(),
+            no_fold: false,
             pending_options: Default::default(),
             pending_arms: Default::default(),
             road_plate_start: None,
@@ -870,11 +941,13 @@ impl Default for Editor {
             switch_catalogue: Vec::new(),
             reshape_plate: None,
             junction_options: Default::default(),
+            lane_links: Default::default(),
             session_first_id: i64::MAX,
             row_params: Default::default(),
             ruler: None,
             ruler_area: Vec::new(),
             cutting: false,
+            traffic_rules: Default::default(),
             typed_text: Default::default(),
             straight_lock: false,
             path_edit: false,
@@ -886,24 +959,26 @@ impl Default for Editor {
             bus_pocket: false,
             fork_tool: false,
             fork: Default::default(),
-            custom_layouts: None,
-            use_custom: true,
-            pocket_type: None,
+            insert_crossing: Default::default(),
+            multi: Default::default(),
             pocket_len: 20.0,
-            pocket_taper_in: POCKET_TAPER,
-            pocket_taper_out: POCKET_TAPER,
             pocket_alike: true,
-            pocket_metres: false,
-            pocket_in_m: 18.0,
-            pocket_out_m: 18.0,
-            pocket_width: 0.0,
+            pocket_in_m: 15.0,
+            pocket_out_m: 15.0,
+            pocket_width: 3.0,
             pocket_fit: true,
+            pocket_marks: false,
+            pocket_stop: false,
+            bay_plan: None,
+            bay_types: std::collections::HashMap::new(),
+            bay_mark: None,
             ring_centre: None,
             keep_height: false,
             snap_grid: false,
             grid_step: 1.0,
             snap_angle: false,
             angle_step: 15.0,
+            rot_drag: crate::install::default_rot_drag(),
             snap_surface: false,
             surface: None,
             panel_step: false,
@@ -914,6 +989,7 @@ impl Default for Editor {
             gizmo_cap: std::cell::Cell::new(f64::INFINITY),
             brush_strength: 0.5,
             flatten_to: None,
+            terrain_x: crate::terrain_shape::Settings::default(),
             water_level: None,
             hover_handle_of: None,
             lane_detach_request: None,
@@ -949,6 +1025,7 @@ impl Default for Editor {
             object_type: None,
             place_heading: 0.0,
             align_to_road: true,
+            align_reach: crate::install::default_align_reach(),
             align_front: true,
             road_setback: 2.0,
             align_guide: None,
@@ -957,6 +1034,11 @@ impl Default for Editor {
             plant_erase: false,
             plant_spacing: 6.0,
             plant_mix: Vec::new(),
+            scatter: Default::default(),
+            plant_presets: crate::scatter::starter_presets(),
+            plant_line: false,
+            plant_ground: None,
+            plant_scales: Vec::new(),
             paint_along: Default::default(),
             osm_keep_overlaps: false,
             ramp_start: None,
@@ -990,8 +1072,11 @@ impl Default for Editor {
             parking_start: None,
             show_technical: true,
             hide: [false; 3],
+            view_marks: Default::default(),
+            hammer: Default::default(),
             show_lanes: false,
             show_names: true,
+            contours: Default::default(),
             pick_mode: false,
             picked: None,
             link_pick: None,
@@ -1460,6 +1545,12 @@ impl Editor {
     pub fn set_tool(&mut self, t: Tool) {
         if self.tool != t {
             self.cancel();
+            self.traffic_rules.dragging = None;
+            self.traffic_rules.arm_seen = None;
+            if t == Tool::Traffic {
+                self.ruler = None;
+                self.cutting = false;
+            }
             self.tool = t;
             self.sync_path_type();
             self.leave_selection_for_paths();
@@ -1616,6 +1707,7 @@ impl Editor {
         }
         self.road_start = None;
         self.road_plan = None;
+        self.multi.stop();
         self.parking_start = None;
         self.drag = Drag::None;
         self.reshape = None;
@@ -1625,6 +1717,7 @@ impl Editor {
         self.poly_draw = false;
         self.poly_pts.clear();
         self.ramp_start = None;
+        self.terrain_x.picking_height = false;
         self.water_pts.clear();
         self.link_pick = None;
         self.link_pick_many = None;
@@ -1635,6 +1728,7 @@ impl Editor {
         self.cutting = false;
         self.vertex_snap = None;
         self.edge_snap = None;
+        self.placing = None;
         if let Some(doc) = &mut self.doc {
             self.history.commit();
             let _ = doc;
@@ -1644,6 +1738,10 @@ impl Editor {
     /// Undo the last step. What the tool was in the middle of stops first: it may stand on
     /// what the undo takes away (a road drawn on from the end of the one undone).
     pub fn undo(&mut self) {
+        if let Some(s) = self.shape.as_mut().filter(|s| s.editing) {
+            s.undo();
+            return;
+        }
         if let Some(m) = self.mesh.as_mut().filter(|m| m.editing) {
             m.undo();
             return;
@@ -1660,6 +1758,10 @@ impl Editor {
     }
 
     pub fn redo(&mut self) {
+        if let Some(s) = self.shape.as_mut().filter(|s| s.editing) {
+            s.redo();
+            return;
+        }
         if let Some(m) = self.mesh.as_mut().filter(|m| m.editing) {
             m.redo();
             return;
@@ -1685,6 +1787,8 @@ impl Editor {
         self.pending_rebuild.clear();
         self.pending_options.clear();
         self.pending_arms.clear();
+        self.view_marks.clear();
+        self.hammer = Default::default();
         self.paint_layer = if doc.global.ground_textures.len() > 1 { 1 } else { 0 };
         self.session_first_id = doc.global.next_id_code;
         let mut doc = doc;
@@ -1816,7 +1920,7 @@ fn ends_facing(doc: &Document, centre: DVec2, reach: f64) -> Vec<crate::junction
 /// A junction plate's helper points (x, forward, height, heading out) and whether it stands
 /// at a height of its own: from its model, or, for a plate made in this very build and not
 /// loaded yet, read from its file.
-fn plate_helpers(content: &std::path::Path, assets: &mut Assets, file: &str) -> Option<(bool, Vec<[f32; 4]>)> {
+pub(crate) fn plate_helpers(content: &std::path::Path, assets: &mut Assets, file: &str) -> Option<(bool, Vec<[f32; 4]>)> {
     if let Some(m) = assets.object(file) {
         return Some((m.abs_height, m.helpers.iter().map(|h| h.0).collect()));
     }
@@ -1847,6 +1951,9 @@ pub struct PlateAsk {
     pub back: Option<f64>,
     /// How far each road is cut back, one by one in the order of the ends (over `back`).
     pub backs: Option<Vec<f64>>,
+    /// The right of way, in the order of the ends: those true go first (no stop line), the
+    /// others give way. None: the main road through the junction, if any, goes first.
+    pub priority: Option<Vec<bool>>,
 }
 
 mod editing;
@@ -1859,21 +1966,36 @@ pub use shapes::*;
 mod tests;
 
 // (Editor's methods, by what they do)
+mod bay_tool;
 mod clicks;
+mod custom_shape;
+mod multi_grips;
+pub use multi_grips::MULTI_GRIPS;
 mod clipboard;
 mod drawing;
 mod frame;
 mod grab;
 mod junctions;
+mod lane_links;
+mod road_type_junctions;
 mod objects;
 mod picking;
+pub mod preset_tool;
+pub mod multi_tool;
+mod ring;
 mod road_edits;
 mod terrain;
+mod terrain_tools;
 mod tiles;
 mod tools;
+pub mod menu_ops;
+pub mod hammer;
 
 mod streets;
+mod street_rings;
 pub use streets::*;
 
 #[cfg(test)]
 mod slip_tests;
+#[cfg(test)]
+mod junction_views;

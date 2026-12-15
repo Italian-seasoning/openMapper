@@ -26,6 +26,8 @@ use crate::install::Prefs;
 use crate::render::imagery::{Imagery, Mips};
 use crate::theme::pal;
 
+mod place;
+
 /// What the main interface (the View menu, the Tiles tool) shows of the overlay and asks of
 /// it; filled by [`GeoUi::fill_bridge`] before the frame, read by [`GeoUi::take_bridge`].
 #[derive(Default)]
@@ -82,7 +84,7 @@ pub fn tiles_panel(ui: &mut egui::Ui, b: &mut Bridge) {
     let Some(t) = &b.tile else {
         ui.label(RichText::new(tr("Click a tile to see its overlay here.", "Кликните тайл, чтобы увидеть здесь его подложку.")).color(pal().text_dim));
         osm_map_row(ui, b, None);
-        if ui.button(icons::labelled(Icon::Satellite, tr("Satellite and terrain…", "Спутник и рельеф…"))).clicked() {
+        if ui.button(icons::labelled(Icon::Satellite, tr("Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…"))).clicked() {
             b.requests.push(Request::Open);
         }
         return;
@@ -98,13 +100,13 @@ pub fn tiles_panel(ui: &mut egui::Ui, b: &mut Bridge) {
         b.requests.push(Request::Opacity(k, op));
     }
     ui.horizontal_wrapped(|ui| {
-        if ui.add_enabled(t.placed, egui::Button::new(icons::labelled(Icon::Import, tr("Load satellite imagery", "Загрузить спутник")))).on_disabled_hover_text(tr("Place the map on the Earth first (Satellite and terrain…)", "Сначала разместите карту на Земле (Спутник и рельеф…)")).clicked() {
+        if ui.add_enabled(t.placed, egui::Button::new(icons::labelled(Icon::Import, tr("Load satellite imagery", "Загрузить спутник")))).on_disabled_hover_text(tr("Place the map on the Earth first (Real place: satellite, terrain, OSM…)", "Сначала разместите карту на Земле (Реальное место…)")).clicked() {
             b.requests.push(Request::LoadImagery(k));
         }
         if ui.button(icons::labelled(Icon::Image, tr("Load image file…", "Загрузить картинку…"))).on_hover_text(tr("Your own picture for this tile (a scan, a screenshot): or drop it on the window", "Своя картинка для этого тайла (скан, скриншот): или перетащите её в окно")).clicked() {
             b.requests.push(Request::OwnPicture(k));
         }
-        if ui.button(icons::labelled(Icon::Satellite, tr("Satellite and terrain…", "Спутник и рельеф…"))).clicked() {
+        if ui.button(icons::labelled(Icon::Satellite, tr("Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…"))).clicked() {
             b.requests.push(Request::Open);
         }
     });
@@ -119,7 +121,7 @@ fn osm_map_row(ui: &mut egui::Ui, b: &mut Bridge, tile: Option<TileKey>) {
         let label = if tile.is_some() { tr("Load the OpenStreetMap map", "Загрузить карту OpenStreetMap") } else { tr("OpenStreetMap map for all tiles", "Карта OpenStreetMap для всех тайлов") };
         let r = ui.add_enabled(b.placed, egui::Button::new(icons::labelled(Icon::Map, label)));
         let r = r.on_hover_text(tr("The map as openstreetmap.org draws it (streets with their names, houses, water, green, stop signs), drawn sharp from OpenStreetMap data and laid on the tile in place of a satellite picture: to build roads and houses over by eye. Nothing is generated from it.", "Карта как на openstreetmap.org (улицы с названиями, дома, вода, зелень, значки остановок) рисуется чётко из данных OpenStreetMap и кладётся на тайл вместо спутника: чтобы строить дороги и дома поверх. Ничего не генерируется."));
-        let r = r.on_disabled_hover_text(tr("Place the map on the Earth first (Satellite and terrain…)", "Сначала разместите карту на Земле (Спутник и рельеф…)"));
+        let r = r.on_disabled_hover_text(tr("Place the map on the Earth first (Real place: satellite, terrain, OSM…)", "Сначала разместите карту на Земле (Реальное место…)"));
         if r.clicked() {
             b.requests.push(Request::LoadOsmMap(tile));
         }
@@ -411,6 +413,9 @@ pub struct GeoUi {
     pictures: HashMap<TileKey, (Option<PathBuf>, Option<std::time::SystemTime>)>,
     /// When the disk was last looked at for them.
     pictures_at: Option<Instant>,
+    precise: place::Precise,
+    /// The water of the running load to lay flat (areas, islands; world).
+    water: Option<(Vec<Vec<DVec2>>, Vec<Vec<DVec2>>)>,
 }
 
 impl Default for GeoUi {
@@ -471,6 +476,8 @@ impl Default for GeoUi {
             near: None,
             pictures: HashMap::new(),
             pictures_at: None,
+            precise: Default::default(),
+            water: None,
         }
     }
 }
@@ -830,6 +837,7 @@ impl GeoUi {
         };
         self.errors.clear();
         self.heights.clear();
+        self.water = None;
         self.status = None;
         self.job = Some(job::start(spec));
     }
@@ -873,6 +881,7 @@ impl GeoUi {
                     self.save_at = Some(Instant::now());
                 }
                 Msg::Heights(k, h) => self.heights.push((k, h)),
+                Msg::Water(a, i) => self.water = Some((a, i)),
                 Msg::Base(b) if mine => {
                     self.file.terrain.base = Some(b);
                     self.save_at = Some(Instant::now());
@@ -900,6 +909,9 @@ impl GeoUi {
                     t.terrain.heights = h;
                     t.touch_terrain();
                     self.file.tile_mut(k).terrain = Some(sources::TERRARIUM.into());
+                }
+                if let Some((areas, islands)) = self.water.take() {
+                    g::clean::flatten_water(doc, &batch, &areas, &islands);
                 }
                 ed.history.commit();
                 self.touch();
@@ -1126,7 +1138,7 @@ impl GeoUi {
         self.bake_pieces(&id, true);
         self.touch();
         self.open = true;
-        ed.toast(tr("The picture is on the tiles: line it up in Satellite and terrain, Own pictures.", "Картинка на тайлах: подгоните её в «Спутник и рельеф», «Свои картинки»."));
+        ed.toast(tr("The picture is on the tiles: line it up in Satellite and terrain, Own pictures.", "Картинка на тайлах: подгоните её в «Реальное место», «Свои картинки»."));
     }
 
     fn picture_image(&mut self, id: &str) -> Option<Arc<image::RgbaImage>> {
@@ -1358,7 +1370,7 @@ impl GeoUi {
 
     // -------------------------------------------------------------- the window
 
-    pub fn window(&mut self, ctx: &egui::Context, ed: &mut Editor, prefs: &mut Prefs) {
+    pub fn window(&mut self, ctx: &egui::Context, ed: &mut Editor, prefs: &mut Prefs, mapgen: &mut crate::ui_mapgen::MapgenUi) {
         self.follow(ed);
         self.poll_aerial(ed);
         self.poll(ed, &prefs.geo);
@@ -1414,7 +1426,7 @@ impl GeoUi {
             return;
         }
         let mut open = self.open;
-        egui::Window::new(icons::labelled(Icon::Satellite, tr("Satellite and terrain", "Спутник и рельеф")))
+        egui::Window::new(icons::labelled(Icon::Satellite, tr("Real place: satellite, terrain, OSM", "Реальное место: спутник, рельеф, OSM")))
             .id(egui::Id::new("geo window"))
             .open(&mut open)
             .default_pos([300.0, 70.0])
@@ -1422,12 +1434,12 @@ impl GeoUi {
             .min_width(520.0)
             .resizable(true)
             .show(ctx, |ui| {
-                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.contents(ui, ed, prefs));
+                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.contents(ui, ed, prefs, mapgen));
             });
         self.open = open;
     }
 
-    fn contents(&mut self, ui: &mut egui::Ui, ed: &mut Editor, prefs: &mut Prefs) {
+    fn contents(&mut self, ui: &mut egui::Ui, ed: &mut Editor, prefs: &mut Prefs, mapgen: &mut crate::ui_mapgen::MapgenUi) {
         let world = omsi_map::world_coordinates();
         let geo = self.georef();
         // ---- where the map is
@@ -1473,8 +1485,7 @@ impl GeoUi {
         let shown_geo = match (self.placing, hover) {
             (true, Some(m)) => {
                 let (la, lo) = g::lat_lon_of_merc(m);
-                let rot = self.file.anchor.map(|a| a.rotation).unwrap_or(0.0);
-                Some(Georef::local(&Anchor { tile: [anchor_tile.0, anchor_tile.1], lat: la, lon: lo, rotation: rot }, ts()))
+                Some(Georef::local(&self.anchor_at(anchor_tile, la, lo), ts()))
             }
             _ => geo,
         };
@@ -1502,8 +1513,7 @@ impl GeoUi {
         if resp.clicked() && self.placing {
             if let Some(m) = hover {
                 let (la, lo) = g::lat_lon_of_merc(m);
-                let rot = self.file.anchor.map(|a| a.rotation).unwrap_or(0.0);
-                self.file.anchor = Some(Anchor { tile: [anchor_tile.0, anchor_tile.1], lat: la, lon: lo, rotation: rot });
+                self.file.anchor = Some(self.anchor_at(anchor_tile, la, lo));
                 self.placing = false;
                 self.probe = None;
                 self.touch();
@@ -1520,8 +1530,7 @@ impl GeoUi {
                 }
                 if ui.button(icons::labelled(Icon::Focus, tr("At the view's middle", "В центр вида"))).clicked() {
                     let (la, lo) = g::lat_lon_of_merc(self.map.centre);
-                    let rot = self.file.anchor.map(|a| a.rotation).unwrap_or(0.0);
-                    self.file.anchor = Some(Anchor { tile: [anchor_tile.0, anchor_tile.1], lat: la, lon: lo, rotation: rot });
+                    self.file.anchor = Some(self.anchor_at(anchor_tile, la, lo));
                     self.probe = None;
                     self.touch();
                 }
@@ -1540,6 +1549,7 @@ impl GeoUi {
                     ui.label(RichText::new(tr("1. Find the place.  2. Press \"Place the map here\" and click on the map: the orange tile (the map's middle) goes there.", "1. Найдите место.  2. Нажмите «Разместить карту здесь» и кликните на карте: туда встанет оранжевый тайл (середина карты).")).color(pal().text_dim));
                 }
             }
+            self.precise_ui(ui, ed, prefs);
         }
         ui.separator();
         // ---- sources and their detail here
@@ -1688,6 +1698,8 @@ impl GeoUi {
                 ui.label(tr("Smoothing", "Сглаживание"));
                 c |= ui.add(egui::DragValue::new(&mut t.smooth).speed(0.5).range(0.0..=60.0).suffix(" m")).changed();
             });
+            c |= crate::ui::check(ui, &mut t.despike, tr("Take out single-pixel spikes and pits", "Убирать одиночные пики и ямы")).on_hover_text(tr("A point of the data far above or below all the points round it (a building, a bridge or a hole the satellite saw) takes their height", "Точка данных намного выше или ниже всех точек вокруг (здание, мост или яма, увиденные спутником) получает их высоту")).changed();
+            c |= crate::ui::check(ui, &mut t.flatten_water, tr("Lay lakes and rivers flat at their banks (OpenStreetMap)", "Выравнивать озёра и реки по высоте берегов (OpenStreetMap)")).on_hover_text(tr("The water areas of OpenStreetMap are fetched with the heights; the ground under each is laid flat at the height of its banks", "Водные области OpenStreetMap загружаются вместе с высотами; земля под каждой выравнивается по высоте её берегов")).changed();
             if let Some(b) = t.base {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new(format!("{} {b:.2} m", tr("Taken off:", "Вычтено:"))).color(pal().text_dim));
@@ -1703,6 +1715,10 @@ impl GeoUi {
                 self.save_at = Some(Instant::now());
             }
         });
+        ui.separator();
+        // ---- the map made from OpenStreetMap (and LiDAR)
+        crate::ui::section(ui, Icon::Public, tr("Generate the map from OpenStreetMap (+ LiDAR)", "Сгенерировать карту по OpenStreetMap (+ LiDAR)"));
+        mapgen.contents(ui, ed, geo.clone());
         ui.separator();
         // ---- the overlay
         crate::ui::section(ui, Icon::Layers, tr("Overlay on the ground", "Подложка на земле"));
@@ -1999,7 +2015,7 @@ impl GeoUi {
         let (Some(la), Some(lo)) = (parts.first().and_then(|v| v.parse::<f64>().ok()), parts.get(1).and_then(|v| v.parse::<f64>().ok())) else { return };
         if !omsi_map::world_coordinates() {
             let t = self.anchor_tile(ed);
-            self.file.anchor = Some(Anchor { tile: [t.0, t.1], lat: la, lon: lo, rotation: 0.0 });
+            self.file.anchor = Some(Anchor::new([t.0, t.1], la, lo));
         }
         self.map.look_at(la, lo, 15.5);
         self.open = !parts.contains(&"hide");

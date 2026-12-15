@@ -139,10 +139,14 @@ pub fn of_path(rules: &[omsi_map::MapRule], path: i32) -> Vec<Rule> {
 
 /// The selected roads: (tile, IDCode), their road type's paths and whether they are mirrored.
 pub fn selected_roads(ed: &Editor, lib: &Library) -> Vec<(TileKey, i64, Vec<(i32, i32)>, bool)> {
+    roads_of(ed, lib, &ed.selection())
+}
+
+/// The roads among `sels`, as [`selected_roads`] gives them.
+pub fn roads_of(ed: &Editor, lib: &Library, sels: &[Sel]) -> Vec<(TileKey, i64, Vec<(i32, i32)>, bool)> {
     let Some(doc) = ed.doc.as_ref() else { return Vec::new() };
-    ed.selection()
-        .into_iter()
-        .filter_map(|s| match s {
+    sels.iter()
+        .filter_map(|s| match *s {
             Sel::Spline(k, id) => doc.spline(k, id).map(|sp| (k, id, lib.find(&sp.file).map(|a| a.spline_paths.clone()).unwrap_or_default(), sp.mirror)),
             _ => None,
         })
@@ -153,9 +157,16 @@ impl Editor {
     /// `change` made to the chosen paths of every selected road, in one step of the history.
     /// (roads changed, paths chosen on them)
     pub fn rules_to_selection(&mut self, lib: &Library, pick: &Pick, change: &Change) -> (usize, usize) {
-        let roads = selected_roads(self, lib);
+        let sels = self.selection();
+        self.rules_to_roads(lib, &sels, pick, change, tr("Path rules on the selection", "Правила путей на выделении"))
+    }
+
+    /// `change` made to the chosen paths of the roads among `sels`, in one step of the history
+    /// called `label`. (roads changed, paths chosen on them)
+    pub fn rules_to_roads(&mut self, lib: &Library, sels: &[Sel], pick: &Pick, change: &Change, label: &str) -> (usize, usize) {
+        let roads = roads_of(self, lib, sels);
         let Some(doc) = self.doc.as_mut() else { return (0, 0) };
-        self.history.begin(tr("Path rules on the selection", "Правила путей на выделении"));
+        self.history.begin(label);
         let (mut changed, mut chosen) = (0, 0);
         for (k, id, paths, mirror) in roads {
             let paths = pick.paths(&paths, mirror);

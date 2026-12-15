@@ -1,6 +1,7 @@
 //! Loading what the map shows, off the main thread: scenery objects (their model.cfg and
 //! meshes), spline types and textures (with their PBR maps, found as openOMSI finds them).
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{mpsc, Arc, Mutex};
@@ -64,8 +65,8 @@ pub struct ObjectModel {
     pub abs_height: bool,
     /// A tree: drawn as two crossed cards of this texture folder, (texture, height, ratio).
     pub tree: Option<(Vec<PathBuf>, String, f32, f32)>,
-    /// True for any tree/foliage object — both `[tree]` crossed-card billboards and 3D mesh
-    /// trees/bushes/hedges — so the `Hide trees` view toggle hides all of them.
+    /// True for any tree/foliage object, both `[tree]` crossed-card billboards and 3D mesh
+    /// trees/bushes/hedges, so the `Hide trees` view toggle hides all of them.
     pub is_tree: bool,
     /// Where splines meet the object: (x, y, z, heading) in its frame, both ends of each.
     /// (and the spline type each one is for)
@@ -93,6 +94,9 @@ pub struct ObjectModel {
     /// What its labels mean (`[stringvarnamelist]`; empty names where only a text texture
     /// says a label is read). Empty: it reads no labels.
     pub labels: Vec<String>,
+    /// Its `[script]`s compiled, with the `{init}` block openOMSI and Omsi.exe run before a
+    /// `[matl_freetex]` name is read (a sign that builds its picture's path there).
+    pub program: Option<Arc<omsi_script::Program>>,
     /// The lights of its traffic light program (`[traffic_light]`, each with its phases): a
     /// crossing whose signal heads take their state from it (`[varparent]`).
     pub lights: Vec<omsi_scenery::TrafficLight>,
@@ -114,6 +118,33 @@ impl ObjectModel {
     /// The names of its program's lights, in the order the crossing counts them.
     pub fn light_names(&self) -> Vec<String> {
         self.lights.iter().map(|l| l.name.clone()).collect()
+    }
+
+    /// The labels as the object's own script leaves them after `{init}` - what openOMSI and
+    /// Omsi.exe read a `[matl_freetex]` name from: `{init}` runs once for the placement, on
+    /// the map's labels, before the picture's name is taken (a sign may build the path there,
+    /// e.g. `"..\..\CDLX\KMB\texture\" (L.$.BusStopName) $+ (S.$.BusStopName)`). `{frame}`
+    /// comes too late for a picture: it runs after the name was read.
+    ///
+    /// The map's labels go in in the order the object declares them (positional, as
+    /// `SceneryInstance::new` fills them), and labels beyond the program's string variables
+    /// keep their own value.
+    pub fn labels_after_init<'a>(&self, labels: &'a [String]) -> Cow<'a, [String]> {
+        let Some(program) = self.program.as_ref().filter(|p| !p.init.is_empty()) else {
+            return Cow::Borrowed(labels);
+        };
+        let mut state = omsi_script::State::new(program);
+        let n = state.str_vars.len().min(labels.len());
+        for (v, s) in state.str_vars.iter_mut().zip(labels.iter().take(n)) {
+            v.clone_from(s);
+        }
+        let mut vm = omsi_script::Vm::new();
+        vm.run_init(program, &mut state, &mut omsi_script::NullHost);
+        let mut out = labels.to_vec();
+        for (i, v) in state.str_vars.iter().enumerate().take(n) {
+            out[i].clone_from(v);
+        }
+        Cow::Owned(out)
     }
 }
 
@@ -222,6 +253,7 @@ pub struct TextureImage {
     pub pbr_flags: [f32; 4],
 }
 
+/// A read asked of the loader threads, numbered (see `Assets::reads`).
 enum Req {
     Object(String, PathBuf, u64),
     Spline(String, PathBuf, u64),
@@ -232,6 +264,87 @@ enum Resp {
     Object(String, Option<Arc<ObjectModel>>, u64),
     Spline(String, Option<Arc<SplineModel>>, u64),
     Texture(PathBuf, Option<Arc<TextureImage>>, u64),
+}
+
+/// Which asset a read is of.
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+enum Id {
+    Object(String),
+    Spline(String),
+    Texture(PathBuf),
+}
+
+/// An asset's reads: the newest asked for, the one its slot holds the result of, how many
+/// times a result replaced one read before, and the file it is read from. (The file is read
+/// again from where it was first found: found again from the asset's lower-case key, a
+/// model on a disk that ignores case came back with every picture's path spelt anew - other
+/// pictures, other materials, all read again.)
+#[derive(Clone, Default)]
+struct Read {
+    asked: u64,
+    made: u64,
+    swaps: u64,
+    path: PathBuf,
+}
+
+/// What is to be read again (`Assets::refresh`).
+#[derive(Clone, Copy, Debug)]
+pub enum Scope<'a> {
+    /// Everything read so far (Reload from disk, an import, a season's pictures).
+    All,
+    /// What these files bear on: each changed file, and whether it came or went (rather than
+    /// being written to).
+    Files(&'a [(PathBuf, bool)]),
+}
+
+/// A path as compared with another: forward slashes, lower case (OMSI's names are not case
+/// sensitive, and the watcher's paths are spelt as the disk spells them).
+fn norm_path(p: &Path) -> String {
+    p.to_string_lossy().replace('\\', "/").to_lowercase()
+}
+
+fn is_picture(name: &str) -> bool {
+    [".dds", ".bmp", ".png", ".jpg", ".jpeg", ".tga", ".tif", ".tiff", ".webp"].iter().any(|e| name.ends_with(e))
+}
+
+/// Whether a change of the file `f` (normalised, see `norm_path`; `came_or_went`: it was made
+/// or taken away rather than written to) bears on the object or spline whose own file is
+/// `own`. Its own file does; so does a mesh, a model or a cfg in its folder or below. A picture
+/// there only when it came or went (one written to is read again by itself, see
+/// `bears_on_picture`; one that came may be what a material looked for and did not find).
+/// Another object's or spline's file in the same folder does not.
+fn bears_on_model(f: &str, came_or_went: bool, own: &str) -> bool {
+    if f == own {
+        return true;
+    }
+    if f.ends_with(".sco") || f.ends_with(".sli") {
+        return false;
+    }
+    let Some(dir) = own.rsplit_once('/').map(|(d, _)| d) else { return false };
+    f.len() > dir.len() + 1 && f.starts_with(dir) && f.as_bytes()[dir.len()] == b'/' && (came_or_went || !is_picture(f))
+}
+
+/// Whether a change of the file `f` (normalised) bears on the picture `tex` (normalised): the
+/// picture itself, a file beside it named after it (its PBR maps, its `.cfg`), its copy in a
+/// season's folder below it, or the maps openMapper's PBR maker made of it.
+fn bears_on_picture(f: &str, tex: &str) -> bool {
+    if f == tex {
+        return true;
+    }
+    let split = |p: &str| -> (String, String) {
+        match p.rsplit_once('/') {
+            Some((d, n)) => (d.to_string(), n.to_string()),
+            None => (String::new(), p.to_string()),
+        }
+    };
+    let (tdir, tname) = split(tex);
+    let stem = tname.rsplit_once('.').map(|(s, _)| s.to_string()).unwrap_or(tname.clone());
+    let (fdir, fname) = split(f);
+    if [format!("{stem}_nn.png"), format!("{stem}_orm.png"), format!("{stem}_pbr.json")].contains(&fname) {
+        return true;
+    }
+    let season_copy = fdir.rsplit_once('/').is_some_and(|(up, _)| up == tdir) && fname == tname;
+    (fdir == tdir && fname.starts_with(&stem)) || season_copy
 }
 
 pub enum Slot<T> {
@@ -249,8 +362,19 @@ pub struct Assets {
     pub objects: HashMap<String, Slot<ObjectModel>>,
     pub splines: HashMap<String, Slot<SplineModel>>,
     pub textures: HashMap<PathBuf, Slot<TextureImage>>,
-    /// Textures that arrived since the renderer last looked.
-    pub new_textures: Vec<PathBuf>,
+    /// Pictures shown before and read again since the renderer last looked (or gone): the view
+    /// puts the new one up in place of the old, which it drew until then.
+    pub replaced_textures: Vec<PathBuf>,
+    /// Counts up when a model or picture already read is replaced by its file read again (or
+    /// the file went): what was made of the old one (an instance list, a road's mesh) is made
+    /// again.
+    pub rev: u64,
+    /// Each asset's newest read asked for and the read its slot holds the result of. A read
+    /// asked for again (its files changed) leaves the slot as it was until it arrives, so what
+    /// was shown stays shown; one that arrives after a newer one was asked for is let go (it
+    /// may have read the file before the change).
+    reads: HashMap<Id, Read>,
+    read_count: u64,
     /// The solid part of each tree's picture, by its path (None: the picture says nothing,
     /// a tree drawn solid).
     tree_masks: HashMap<PathBuf, Option<Arc<TreeMask>>>,
@@ -283,11 +407,11 @@ impl Assets {
                 let req = { wrx.lock().unwrap_or_else(|e| e.into_inner()).recv() };
                 let Ok(req) = req else { break };
                 let resp = match req {
-                    Req::Object(k, p, epoch) => Resp::Object(k, load_object(&p, &omsi, &content).map(Arc::new), epoch),
-                    Req::Spline(k, p, epoch) => Resp::Spline(k, load_spline(&p, &omsi, &content).map(Arc::new), epoch),
-                    Req::Texture(p, epoch) => {
+                    Req::Object(k, p, n) => Resp::Object(k, load_object(&p, &omsi, &content).map(Arc::new), n),
+                    Req::Spline(k, p, n) => Resp::Spline(k, load_spline(&p, &omsi, &content).map(Arc::new), n),
+                    Req::Texture(p, n) => {
                         let t = load_texture(&p, &omsi, &content).map(Arc::new);
-                        Resp::Texture(p, t, epoch)
+                        Resp::Texture(p, t, n)
                     }
                 };
                 if wtx.send(resp).is_err() {
@@ -295,7 +419,24 @@ impl Assets {
                 }
             });
         }
-        Assets { tx, rx, objects: HashMap::new(), splines: HashMap::new(), textures: HashMap::new(), new_textures: Vec::new(), tree_masks: HashMap::new(), pending: 0, textures_arrived: 0, omsi, content, map_scope: None, scope_epoch: 0 }
+        Assets {
+            tx,
+            rx,
+            objects: HashMap::new(),
+            splines: HashMap::new(),
+            textures: HashMap::new(),
+            replaced_textures: Vec::new(),
+            rev: 0,
+            reads: HashMap::new(),
+            read_count: 0,
+            tree_masks: HashMap::new(),
+            pending: 0,
+            textures_arrived: 0,
+            omsi,
+            content,
+            map_scope: None,
+            scope_epoch: 0,
+        }
     }
 
     /// Start a map session; reopening the same directory replaces its dependency mount.
@@ -303,12 +444,132 @@ impl Assets {
     pub fn set_map_scope(&mut self, map_dir: &Path, mounts: Arc<omsi_cfg::publisher::DependencyMounts>) {
         let map = std::fs::canonicalize(map_dir).unwrap_or_else(|_| map_dir.to_path_buf());
         self.map_scope = Some((map, mounts));
-        self.scope_epoch = self.scope_epoch.wrapping_add(1);
+        self.scope_epoch = self.read_count;
         self.objects.clear();
         self.splines.clear();
         self.textures.clear();
-        self.new_textures.clear();
+        self.replaced_textures.clear();
+        self.reads.clear();
+        self.rev += 1;
         self.tree_masks.clear();
+    }
+
+    /// Ask the loader threads for a read of `id` (from `path`), numbered after every one before.
+    fn ask(&mut self, id: Id, path: PathBuf) -> u64 {
+        self.read_count += 1;
+        let n = self.read_count;
+        let r = self.reads.entry(id.clone()).or_default();
+        r.asked = n;
+        r.path = path.clone();
+        self.pending += 1;
+        let _ = self.tx.send(match id {
+            Id::Object(k) => Req::Object(k, path, n),
+            Id::Spline(k) => Req::Spline(k, path, n),
+            Id::Texture(p) => Req::Texture(p, n),
+        });
+        n
+    }
+
+    /// Whether the read numbered `n` of `id` is the newest asked for (an older one arriving is
+    /// let go); it is noted as the one the slot now holds.
+    /// `replacing`: the slot held a result already (counted in `swaps`).
+    fn take_read(&mut self, id: Id, n: u64, replacing: bool) -> bool {
+        if n <= self.scope_epoch { return false; }
+        let r = self.reads.entry(id).or_insert(Read { asked: n, ..Default::default() });
+        if r.asked > n {
+            return false;
+        }
+        r.made = n;
+        r.swaps += replacing as u64;
+        true
+    }
+
+    /// How many times a spline type's model was replaced by its file read again: a road built
+    /// of an older one is built again (and one is not built again when it is first read).
+    pub fn spline_swaps(&self, rel: &str) -> u64 {
+        self.reads.get(&Id::Spline(norm_asset_key(rel))).map(|r| r.swaps).unwrap_or(0)
+    }
+
+    /// Read again what changed on disk (`Scope::All`: everything read so far). What is shown
+    /// stays as it is until its new read arrives, and is then replaced in place (see `rev`,
+    /// `replaced_textures`); what could not be read is tried again when next asked for.
+    /// Returns the keys of the objects read again (their thumbnails are made again).
+    pub fn refresh(&mut self, scope: Scope) -> Vec<String> {
+        self.forget_failed();
+        self.tree_masks.clear();
+        let objects: Vec<String> = self.objects.keys().filter(|k| self.model_touched(scope, Id::Object(k.to_string()), k)).cloned().collect();
+        let splines: Vec<String> = self.splines.keys().filter(|k| self.model_touched(scope, Id::Spline(k.to_string()), k)).cloned().collect();
+        let textures: Vec<PathBuf> = self
+            .textures
+            .keys()
+            .filter(|t| match scope {
+                Scope::All => true,
+                Scope::Files(files) => {
+                    let tex = norm_path(t);
+                    files.iter().any(|(f, _)| bears_on_picture(&norm_path(f), &tex))
+                }
+            })
+            .cloned()
+            .collect();
+        for k in &objects {
+            let p = self.read_from(Id::Object(k.clone()), k);
+            self.ask(Id::Object(k.clone()), p);
+        }
+        for k in splines {
+            let p = self.read_from(Id::Spline(k.clone()), &k);
+            self.ask(Id::Spline(k), p);
+        }
+        for t in textures {
+            self.ask(Id::Texture(t.clone()), t);
+        }
+        objects
+    }
+
+    /// The file an object or spline is read from: found anew each time, so that a copy put in
+    /// the content folder over the installation's (a stock spline saved from the spline
+    /// editor) is read, and the installation's again once that copy is gone; the file it was
+    /// read from before is kept when it is the same one (its spelling of the name).
+    fn read_from(&self, id: Id, rel: &str) -> PathBuf {
+        let fresh = self.resolve(rel);
+        self.reads.get(&id).map(|r| r.path.clone()).filter(|p| !p.as_os_str().is_empty() && norm_path(p) == norm_path(&fresh)).unwrap_or(fresh)
+    }
+
+    fn model_touched(&self, scope: Scope, id: Id, key: &str) -> bool {
+        match scope {
+            Scope::All => true,
+            Scope::Files(files) => {
+                let own = norm_path(&self.read_from(id, key));
+                files.iter().any(|(f, came)| bears_on_model(&norm_path(f), *came, &own))
+            }
+        }
+    }
+
+    /// One object's files were written anew: its model and the pictures in its folder `dir`
+    /// (None: the model alone) are read again, the old ones shown until then. Waits (at most
+    /// `ms`) for the model, so that the next frame draws the new one rather than the old.
+    pub fn reread_object(&mut self, rel: &str, dir: Option<&Path>, ms: u64) {
+        let key = norm_asset_key(rel);
+        // (it is kept under one spelling of its name from now on)
+        for other in [rel.to_lowercase(), rel.to_string()] {
+            if other != key {
+                if let Some(s) = self.objects.remove(&other) {
+                    self.objects.entry(key.clone()).or_insert(s);
+                }
+            }
+        }
+        self.objects.entry(key.clone()).or_insert(Slot::Loading);
+        let p = self.read_from(Id::Object(key.clone()), rel);
+        let n = self.ask(Id::Object(key.clone()), p);
+        let pictures: Vec<PathBuf> = self.textures.keys().filter(|t| dir.is_some_and(|d| t.starts_with(d))).cloned().collect();
+        for t in pictures {
+            self.ask(Id::Texture(t.clone()), t);
+        }
+        let start = std::time::Instant::now();
+        let id = Id::Object(key);
+        while self.reads.get(&id).is_some_and(|r| r.made < n) && start.elapsed().as_millis() < ms as u128 {
+            self.poll();
+            std::thread::sleep(std::time::Duration::from_millis(2));
+        }
     }
 
     pub(crate) fn resolve(&self, rel: &str) -> PathBuf {
@@ -339,8 +600,7 @@ impl Assets {
             None => {
                 let p = self.resolve(rel);
                 self.objects.insert(key.clone(), Slot::Loading);
-                self.pending += 1;
-                let _ = self.tx.send(Req::Object(key, p, self.scope_epoch));
+                self.ask(Id::Object(key), p);
                 None
             }
         }
@@ -424,8 +684,7 @@ impl Assets {
             None => {
                 let p = self.resolve(rel);
                 self.splines.insert(key.clone(), Slot::Loading);
-                self.pending += 1;
-                let _ = self.tx.send(Req::Spline(key, p, self.scope_epoch));
+                self.ask(Id::Spline(key), p);
                 None
             }
         }
@@ -475,8 +734,7 @@ impl Assets {
             Some(_) => None,
             None => {
                 self.textures.insert(path.to_path_buf(), Slot::Loading);
-                self.pending += 1;
-                let _ = self.tx.send(Req::Texture(path.to_path_buf(), self.scope_epoch));
+                self.ask(Id::Texture(path.to_path_buf()), path.to_path_buf());
                 None
             }
         }
@@ -488,22 +746,32 @@ impl Assets {
         while let Ok(r) = self.rx.try_recv() {
             any = true;
             self.pending = self.pending.saturating_sub(1);
+            // (an asset read before shows until its new read is here: replacing it is news to
+            // what was made of it)
             match r {
-                Resp::Object(k, m, epoch) => {
-                    if epoch == self.scope_epoch {
+                Resp::Object(k, m, n) => {
+                    let had = matches!(self.objects.get(&k), Some(Slot::Ready(_)));
+                    if self.take_read(Id::Object(k.clone()), n, had) {
                         self.objects.insert(k, m.map(Slot::Ready).unwrap_or(Slot::Failed));
+                        self.rev += had as u64;
                     }
                 }
-                Resp::Spline(k, m, epoch) => {
-                    if epoch == self.scope_epoch {
+                Resp::Spline(k, m, n) => {
+                    let had = matches!(self.splines.get(&k), Some(Slot::Ready(_)));
+                    if self.take_read(Id::Spline(k.clone()), n, had) {
                         self.splines.insert(k, m.map(Slot::Ready).unwrap_or(Slot::Failed));
+                        self.rev += had as u64;
                     }
                 }
-                Resp::Texture(p, t, epoch) => {
-                    if epoch == self.scope_epoch {
-                        self.textures_arrived += 1;
+                Resp::Texture(p, t, n) => {
+                    self.textures_arrived += 1;
+                    let had = matches!(self.textures.get(&p), Some(Slot::Ready(_)));
+                    if self.take_read(Id::Texture(p.clone()), n, had) {
                         self.textures.insert(p.clone(), t.map(Slot::Ready).unwrap_or(Slot::Failed));
-                        self.new_textures.push(p);
+                        if had {
+                            self.rev += 1;
+                            self.replaced_textures.push(p);
+                        }
                     }
                 }
             }
@@ -533,18 +801,11 @@ impl Assets {
 
     /// Forget one object's model, so it is read again (its file was written anew), under
     /// whichever spelling of its name it was asked for.
+    #[cfg(test)]
     pub fn forget_object_model(&mut self, rel: &str) {
         self.objects.remove(&norm_asset_key(rel));
         self.objects.remove(&rel.to_lowercase());
         self.objects.remove(rel);
-    }
-
-    /// Forget one object's model, and the pictures in its folder, so they are read again
-    /// (its files were written anew).
-    pub fn forget_object(&mut self, rel: &str, dir: &Path) {
-        self.forget_object_model(rel);
-        self.textures.retain(|k, s| matches!(s, Slot::Loading) || !k.starts_with(dir));
-        self.tree_masks.retain(|k, _| !k.starts_with(dir));
     }
 
     /// Forget one spline type's model, and the pictures in its folder, so they are read
@@ -562,16 +823,6 @@ impl Assets {
         self.textures.retain(|_, s| !matches!(s, Slot::Failed));
     }
 
-    /// Forget everything (after an import changed files on disk).
-    pub fn clear(&mut self) {
-        self.scope_epoch = self.scope_epoch.wrapping_add(1);
-        self.objects.clear();
-        self.splines.clear();
-        // (pictures too: a texture's PBR maps may have been made or taken away)
-        self.textures.clear();
-        self.new_textures.clear();
-        self.tree_masks.clear();
-    }
 }
 
 /// The folders a content file's textures are looked for in (as openOMSI does).
@@ -597,7 +848,7 @@ fn find_tex(name: &str, dirs: &[PathBuf]) -> Option<PathBuf> {
 ///
 /// The variable the tag names is a label of the object's `[stringvarnamelist]`, and its value
 /// (the map's `[object]` record holds it) is the picture's name. Failing that, OMSI falls back
-/// to the order the freetex slots are declared in, one label each — which is what a model whose
+/// to the order the freetex slots are declared in, one label each, which is what a model whose
 /// labels are unnamed relies on.
 fn freetex_label(names: &[String], var: &str, order: usize) -> Option<usize> {
     let var = var.trim();
@@ -612,6 +863,26 @@ fn freetex_label(names: &[String], var: &str, order: usize) -> Option<usize> {
         }
     }
     (order < names.len()).then_some(order)
+}
+
+/// The builtin variables of a scenery object's scripts (`program/varlist_scenobj.txt`), as
+/// openOMSI reads them - a script that says `(L.Switch)` needs the name declared. (Read once
+/// per process: every object type asks for it.)
+fn scenery_builtin_vars(omsi: &Path) -> Vec<String> {
+    static ONCE: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    ONCE.get_or_init(|| {
+        let mut v: Vec<String> = match omsi_cfg::CfgFile::read(omsi.join("program/varlist_scenobj.txt")) {
+            Ok(f) => f.lines.iter().map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect(),
+            Err(_) => ["NightlightA", "InUse", "TrafficLightPhase", "TrafficLightApproach", "Colorscheme", "Signal", "NextSignal", "Refresh_Strings", "Switch"].iter().map(|s| s.to_string()).collect(),
+        };
+        for n in ["NightlightA", "TrafficLightPhase", "Switch"] {
+            if !v.iter().any(|x| x.eq_ignore_ascii_case(n)) {
+                v.push(n.to_string());
+            }
+        }
+        v
+    })
+    .clone()
 }
 
 pub(crate) fn load_object(path: &Path, omsi: &Path, content: &Path) -> Option<ObjectModel> {
@@ -636,6 +907,19 @@ pub(crate) fn load_object(path: &Path, omsi: &Path, content: &Path) -> Option<Ob
     let mesh_defs: Vec<&omsi_model::MeshDef> = if model.lods.is_empty() { model.meshes.iter().collect() } else { model.lod_meshes(0).iter().collect() };
     // (the names of the object's labels: a `[matl_freetex]` variable is one of them)
     let label_names = crate::texts::label_names(&sco.scripts.stringvarlists, &model.text_textures);
+    // Its scripts, compiled as openOMSI compiles them for a scenery object: the `{init}`
+    // block runs before a `[matl_freetex]` name is read (`labels_after_init`). (an object
+    // with no `[script]` has no `{init}` either: nothing to compile)
+    let program = (!sco.scripts.scripts.is_empty()).then(|| {
+        Arc::new(omsi_script::compile(&omsi_script::CompileInput {
+            builtin_vars: scenery_builtin_vars(omsi),
+            varlists: sco.scripts.varlists.clone(),
+            stringvarlists: sco.scripts.stringvarlists.clone(),
+            constfiles: sco.scripts.constfiles.clone(),
+            scripts: sco.scripts.scripts.clone(),
+            ..Default::default()
+        }))
+    });
     let mut parts = Vec::new();
     let mut lo = Vec3::splat(f32::MAX);
     let mut hi = Vec3::splat(f32::MIN);
@@ -780,7 +1064,55 @@ pub(crate) fn load_object(path: &Path, omsi: &Path, content: &Path) -> Option<Ob
             && sco.spline_helpers.is_empty()
             && !sco.is_traffic_light
             && is_tree_object(path, &sco.friendly_name, &sco.groups));
-    Some(ObjectModel { parts, lo, hi, abs_height: sco.absolute_height(), tree, is_tree, helpers, attachments, surface, holes, technical, editor_parts: sco.only_editor, paths: sco.paths.clone(), deform: deform.map(Arc::new), texts: model.text_textures.clone(), labels: label_names, lights: sco.traffic_lights.clone(), cycle: sco.traffic_lights_group, light_head: sco.is_traffic_light && sco.traffic_lights.is_empty() })
+    Some(ObjectModel { parts, lo, hi, abs_height: sco.absolute_height(), tree, is_tree, helpers, attachments, surface, holes, technical, editor_parts: sco.only_editor, paths: sco.paths.clone(), deform: deform.map(Arc::new), texts: model.text_textures.clone(), labels: label_names.clone(), program, lights: sco.traffic_lights.clone(), cycle: sco.traffic_lights_group, light_head: sco.is_traffic_light && sco.traffic_lights.is_empty() && !crate::texts::first_label_is_own(&label_names) })
+}
+
+impl Assets {
+    /// A model in memory (a custom shape being changed, drawn before its files are written):
+    /// its meshes as `editable::save` writes them, their pictures looked for as `load_object`
+    /// looks for an object's in `sco_dir`, so that its materials (and so its pictures on the
+    /// GPU) are the ones the written object shows.
+    pub fn object_in_memory(&self, sco_dir: &Path, model: &openmapper_mesh::Model, surface: bool) -> ObjectModel {
+        let dirs = texture_dirs(&self.omsi, &self.content, sco_dir);
+        let mut parts = Vec::new();
+        let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
+        for (_, mesh) in model.evaluated(None) {
+            if mesh.is_empty() {
+                continue;
+            }
+            let (bytes, used) = openmapper_mesh::export::to_o3d(&mesh, &model.materials);
+            let Ok(m) = omsi_o3d::parse_o3d(&bytes) else { continue };
+            let data = omsi_geometry::mesh_from_o3d(&m);
+            if data.is_empty() {
+                continue;
+            }
+            for p in &data.positions {
+                lo = lo.min(*p);
+                hi = hi.max(*p);
+            }
+            let materials = m
+                .materials
+                .iter()
+                .enumerate()
+                .map(|(slot, mat)| {
+                    // (the `[matl]` settings are written for a material with a picture only)
+                    let own = used.get(slot).and_then(|&i| model.materials.get(i as usize)).filter(|s| s.texture.is_some());
+                    let alpha = match own.map(|s| s.alpha).unwrap_or(0) {
+                        1 => Alpha::Test,
+                        2 => Alpha::Blend,
+                        _ => Alpha::Opaque,
+                    };
+                    let glow = own.and_then(|s| s.night_map.as_ref().and_then(|n| find_tex(n, &dirs)).map(|p| (p, true)).or_else(|| s.light_map.as_ref().and_then(|l| find_tex(l, &dirs)).map(|p| (p, false))));
+                    Material { texture: find_tex(&mat.texture, &dirs), color: mat.diffuse, alpha, glow }
+                })
+                .collect();
+            parts.push(Part { mesh: data, materials, texts: Vec::new(), freetex: Vec::new(), visible: None, faded: None });
+        }
+        if parts.is_empty() {
+            (lo, hi) = (Vec3::ZERO, Vec3::ZERO);
+        }
+        ObjectModel { parts, lo, hi, surface, ..Default::default() }
+    }
 }
 
 /// Heuristic for 3D mesh trees, bushes, hedges, and foliage `.sco` objects that do not use OMSI's
@@ -1011,6 +1343,86 @@ mod tests {
         assert_eq!(freetex_label(&names, "nothing", 2), None);
     }
 
+    /// A sign's `[matl_freetex]` name may be built by its own script's `{init}` block (the
+    /// Hong Kong content's bus stops: `"..\..\CDLX\KMB\texture\" (L.$.BusStopName) $+ (...)`)
+    /// - openOMSI and Omsi.exe run that block once for the placement, before the name is
+    /// read, so the editor must too (a `{frame}` block comes too late: the picture is chosen
+    /// when the object is placed).
+    #[test]
+    fn init_writes_the_freetex_name_the_labels_then_show() {
+        let dir = std::env::temp_dir().join(format!("openmapper-init-freetex-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let vars = dir.join("strings.txt");
+        let script = dir.join("sign.osc");
+        std::fs::write(&vars, "BusStopName\nRoutes\n").unwrap();
+        // (the content's script: a name that is no path is given the CDLX folder's)
+        std::fs::write(
+            &script,
+            "{init}\n(L.$.BusStopName) $length 1 >\n(L.$.BusStopName) 1 $SetLengthL \".\" $= ! &&\n{if}\n\"..\\..\\CDLX\\KMB\\texture\\\" (L.$.BusStopName) $+ (S.$.BusStopName)\n{endif}\n{end}\n{frame}\n{end}\n",
+        )
+        .unwrap();
+        let program = Arc::new(omsi_script::compile(&omsi_script::CompileInput {
+            stringvarlists: vec![vars],
+            scripts: vec![script],
+            ..Default::default()
+        }));
+        assert!(program.errors.is_empty(), "{:?}", program.errors);
+        let m = ObjectModel { labels: vec!["BusStopName".into(), "Routes".into()], program: Some(program), ..Default::default() };
+
+        let map = ["NT\\KW04.png".to_string(), "57M".to_string()];
+        let after = m.labels_after_init(&map);
+        assert_eq!(
+            after.as_ref(),
+            ["..\\..\\CDLX\\KMB\\texture\\NT\\KW04.png".to_string(), "57M".to_string()],
+            "the name the map gives gains the folder; the other label is left alone"
+        );
+        // (a name that already starts with a dot is left as it is, as the script says)
+        let dotted_in = [".\\own\\x.png".to_string(), String::new()];
+        let dotted = m.labels_after_init(&dotted_in);
+        assert_eq!(dotted[0], ".\\own\\x.png");
+        // (no script: the labels stand as the map wrote them)
+        let plain = ObjectModel { labels: vec!["BusStopName".into()], ..Default::default() };
+        let one = ["x.png".to_string()];
+        assert_eq!(plain.labels_after_init(&one)[0], "x.png");
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// The Hong Kong content's bus stop: its `{init}` builds the `CDLX` folder in front of
+    /// the map's label, so a `NT\...` name the map gives finds the picture there - and the
+    /// editor resolves it just as openOMSI does. (The real content's script, not a copy.)
+    #[test]
+    fn a_bus_stop_reads_the_cdlx_picture_its_label_names() {
+        let Some(omsi) = crate::install::find_omsi_root(&crate::install::Prefs::default()) else {
+            eprintln!("no OMSI 2 installation: skipped");
+            return;
+        };
+        let content = std::env::temp_dir().join("openmapper-freetex-cdlx");
+        let sco = omsi_cfg::resolve_path(&omsi, "Sceneryobjects/HKBTS/KMB/NewLollipop2026_3x3_NoBase.sco");
+        let wanted = omsi_cfg::resolve_path(&omsi, "Sceneryobjects/CDLX/KMB/texture/NT/KW04-N-1150-0_KWAI_HING_ESTATE_KWAI_HING_ROAD.png");
+        if !sco.is_file() || !wanted.is_file() {
+            eprintln!("no HKBTS KMB bus stop or its CDLX picture: skipped");
+            return;
+        }
+        let m = load_object(&sco, &omsi, &content).expect("the bus stop reads");
+        let Some(bus_stop) = m.labels.iter().position(|l| l.eq_ignore_ascii_case("BusStopName")) else {
+            eprintln!("this bus stop has no BusStopName label: skipped");
+            return;
+        };
+        let mut map = vec![String::new(); m.labels.len()];
+        map[bus_stop] = "NT\\KW04-N-1150-0_KWAI_HING_ESTATE_KWAI_HING_ROAD.png".to_string();
+        let after = m.labels_after_init(&map);
+        assert!(
+            after[bus_stop].ends_with("KW04-N-1150-0_KWAI_HING_ESTATE_KWAI_HING_ROAD.png") && after[bus_stop].contains("CDLX"),
+            "the script put the CDLX folder in front: {:?}",
+            after[bus_stop]
+        );
+        // (and the picture is then found where the object's own textures are looked for)
+        let assets = Assets::new(omsi.clone(), content);
+        let found = assets.freetex_texture("Sceneryobjects/HKBTS/KMB/NewLollipop2026_3x3_NoBase.sco", &after[bus_stop]);
+        assert_eq!(found.as_deref(), Some(wanted.as_path()), "the CDLX picture the label names");
+    }
+
     /// The Hong Kong content's gantry: its two slots are painted with a picture the object does
     /// not ship, and the map's label names the one to use instead.
     #[test]
@@ -1106,6 +1518,87 @@ mod tests {
         assets.forget_object_model(rel);
         assert_eq!(load(&mut assets), Some(45.0), "the file as it is now");
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Content read again (a file changed on disk, Reload from disk) keeps what was read
+    /// until the new read is here: the view never finds the model missing in between, which
+    /// was every object of the map gone for a second. A file that bears on nothing read is
+    /// read again by nothing.
+    #[test]
+    fn a_model_read_again_is_kept_until_its_new_read_is_here() {
+        let dir = std::env::temp_dir().join(format!("om-refresh-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(dir.join("Sceneryobjects/X"));
+        let rel = "Sceneryobjects\\X\\Crossing.sco";
+        let file = dir.join("Sceneryobjects/X/Crossing.sco");
+        let write = |cycle: u32| std::fs::write(&file, format!("[traffic_lights_group]\n{cycle}\n\n[traffic_light]\nMain\n")).unwrap();
+        let mut assets = Assets::new(dir.clone(), dir.clone());
+        write(30);
+        assert_eq!(assets.object_wait(rel, 20_000).and_then(|m| m.cycle), Some(30.0));
+        let rev = assets.rev;
+        // (another object's file beside it: nothing read again)
+        assert!(assets.refresh(Scope::Files(&[(dir.join("Sceneryobjects/X/Other.sco"), false)])).is_empty());
+        assert_eq!(assets.pending, 0);
+        write(45);
+        let read = assets.refresh(Scope::Files(&[(file.clone(), false)]));
+        assert_eq!(read, vec!["sceneryobjects/x/crossing.sco".to_string()]);
+        // (asked again, it is still the old one, not missing)
+        assert_eq!(assets.object(rel).and_then(|m| m.cycle), Some(30.0));
+        let t = std::time::Instant::now();
+        while assets.rev == rev {
+            assert_eq!(assets.object(rel).and_then(|m| m.cycle).is_some(), true, "the model went missing while it was read again");
+            assert!(t.elapsed().as_secs() < 20, "the new read does not come");
+            assets.poll();
+            std::thread::sleep(std::time::Duration::from_millis(2));
+        }
+        assert_eq!(assets.object(rel).and_then(|m| m.cycle), Some(45.0), "the file as it is now");
+        // (written again by the editor itself: waited for, in place)
+        write(60);
+        assets.reread_object(rel, None, 20_000);
+        assert_eq!(assets.object(rel).and_then(|m| m.cycle), Some(60.0));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A read asked for before its file changed again, arriving after the newer one, is let go:
+    /// the model is the file as it is last.
+    #[test]
+    fn an_older_read_arriving_late_is_let_go() {
+        let dir = std::env::temp_dir().join(format!("om-late-{}", std::process::id()));
+        let mut assets = Assets::new(dir.clone(), dir.clone());
+        let old = Arc::new(ObjectModel { cycle: Some(1.0), ..Default::default() });
+        let new = Arc::new(ObjectModel { cycle: Some(2.0), ..Default::default() });
+        let k = "sceneryobjects/x.sco".to_string();
+        assets.objects.insert(k.clone(), Slot::Loading);
+        let first = assets.ask(Id::Object(k.clone()), dir.join("missing-1.sco"));
+        let second = assets.ask(Id::Object(k.clone()), dir.join("missing-2.sco"));
+        assert!(assets.take_read(Id::Object(k.clone()), second, false));
+        assets.objects.insert(k.clone(), Slot::Ready(new));
+        assert!(!assets.take_read(Id::Object(k.clone()), first, true), "an older read replaced a newer one");
+        drop(old);
+        assert_eq!(assets.object("Sceneryobjects\\x.sco").and_then(|m| m.cycle), Some(2.0));
+    }
+
+    /// Which changed files bear on a model and on a picture.
+    #[test]
+    fn a_changed_file_bears_on_what_it_is_part_of() {
+        let own = "c:/omsi/sceneryobjects/houses/a.sco";
+        assert!(bears_on_model(own, false, own));
+        // (its mesh, its model cfg, below its folder)
+        assert!(bears_on_model("c:/omsi/sceneryobjects/houses/model/a.o3d", false, own));
+        assert!(bears_on_model("c:/omsi/sceneryobjects/houses/model/model.cfg", false, own));
+        // (another object of the folder, another folder whose name begins the same)
+        assert!(!bears_on_model("c:/omsi/sceneryobjects/houses/b.sco", false, own));
+        assert!(!bears_on_model("c:/omsi/sceneryobjects/houses2/model/a.o3d", false, own));
+        // (a picture written to is read again by itself; one that came may be one it looked for)
+        assert!(!bears_on_model("c:/omsi/sceneryobjects/houses/texture/a.dds", false, own));
+        assert!(bears_on_model("c:/omsi/sceneryobjects/houses/texture/a.dds", true, own));
+        let tex = "c:/omsi/sceneryobjects/houses/texture/wall.dds";
+        assert!(bears_on_picture(tex, tex));
+        assert!(bears_on_picture("c:/omsi/sceneryobjects/houses/texture/wall_normal.png", tex));
+        assert!(bears_on_picture("c:/omsi/sceneryobjects/houses/texture/winter/wall.dds", tex));
+        assert!(bears_on_picture("c:/content/openmapper/pbr/wall_orm.png", tex));
+        assert!(!bears_on_picture("c:/omsi/sceneryobjects/houses/texture/roof.dds", tex));
+        assert!(!bears_on_picture("c:/omsi/sceneryobjects/shops/texture/wall.dds", tex));
+        assert_eq!(norm_path(Path::new("C:\\OMSI\\Texture\\A.dds")), "c:/omsi/texture/a.dds");
     }
 
     /// A crossing's program: not only the lights' names but their phases and the cycle, which
@@ -1440,7 +1933,7 @@ mod tests {
             .save(&path)
             .unwrap();
         omsi_cfg::content_changed();
-        assets.clear();
+        assets.refresh(Scope::All);
 
         let after = assets.tree_mask(&dirs, "tree.png").unwrap();
         assert!(after.solid(0.0, 0.0));

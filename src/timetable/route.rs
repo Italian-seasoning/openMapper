@@ -365,6 +365,23 @@ pub fn find(net: &Network, positions: &[Option<DVec3>], left_hand: bool, ways: O
     }
 }
 
+/// A new trip of `line` through the map's stops `stops` (IDCodes, in order), its way found
+/// along the lanes and kept with it: the trip's name, and the way's length (m) or, when no
+/// way was found, the problems (the trip is kept, to be routed again in the Lines window).
+pub fn add_trip(doc: &mut crate::doc::Document, files: &mut super::network::Files, net: &Network, line: &str, name: &str, stops: &[i64]) -> (String, Result<f64, Vec<Problem>>) {
+    let trip = doc.timetable.add_trip(line, name, stops.to_vec());
+    let pos: Vec<Option<DVec3>> = stops.iter().map(|id| super::stop_world(doc, files, *id)).collect();
+    let r = find(net, &pos, doc.global.left_hand_traffic, None);
+    if !r.ok() {
+        return (trip, Err(r.problems));
+    }
+    let (track, links) = (r.track(net, &doc.order), r.links(net, &doc.order, stops));
+    let tt = &mut doc.timetable;
+    tt.set_route(&trip, track, links);
+    tt.reroute.remove(&trip.to_lowercase());
+    (trip, Ok(r.length()))
+}
+
 /// What the trip `name`'s saved way drives on (its track, or the station links between its
 /// stops), as the network holds those paths: a trip found on the tracks is found there again.
 pub fn ways_of(tt: &super::Timetable, name: &str, net: &Network, order: &[TileKey]) -> Option<Ways> {

@@ -228,7 +228,7 @@ impl Renderer {
                 idx.extend_from_slice(&[a, d, c, a, b, d]);
             }
         }
-        let terrain_index = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("terrain ib"), contents: bytemuck::cast_slice(&idx), usage: wgpu::BufferUsages::INDEX });
+        let terrain_index = crate::gpu::buffer_with(device, &gpu.queue, "terrain ib", bytemuck::cast_slice(&idx), wgpu::BufferUsages::INDEX);
         let linear = device.create_sampler(&wgpu::SamplerDescriptor {
             label: Some("linear"),
             address_mode_u: wgpu::AddressMode::Repeat,
@@ -270,8 +270,8 @@ impl Renderer {
             t.create_view(&wgpu::TextureViewDescriptor { dimension: Some(wgpu::TextureViewDimension::D2Array), ..Default::default() })
         };
         let uncut = solid_texture(device, queue, [255; 4], false);
-        let tree_mesh = upload_mesh(device, &crate::assets::tree_mesh());
-        let marker = upload_mesh(device, &marker_mesh());
+        let tree_mesh = upload_mesh(device, &gpu.queue, &crate::assets::tree_mesh());
+        let marker = upload_mesh(device, &gpu.queue, &marker_mesh());
         let thumb_depth = device
             .create_texture(&wgpu::TextureDescriptor {
                 label: Some("thumb depth"),
@@ -285,6 +285,7 @@ impl Renderer {
             })
             .create_view(&Default::default());
         Renderer {
+            queue: gpu.queue.clone(),
             hide_splines: false,
             globals,
             globals_bind,
@@ -333,6 +334,10 @@ impl Renderer {
             uncut,
             textures: HashMap::new(),
             materials: HashMap::new(),
+            mat_src: HashMap::new(),
+            swap_mats: Vec::new(),
+            swap_wait: None,
+            spline_swaps: Vec::new(),
             picture_alpha: HashMap::new(),
             models: HashMap::new(),
             tree_mesh,
@@ -343,7 +348,7 @@ impl Renderer {
             scene_by_sel: HashMap::new(),
             tile_groups: HashMap::new(),
             asset_epoch: 0,
-            assets_seen: (0, 0),
+            assets_seen: (0, 0, 0),
             assets_seen_at: std::time::Instant::now(),
             tinted: Vec::new(),
             resized: Vec::new(),

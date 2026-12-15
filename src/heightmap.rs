@@ -125,7 +125,7 @@ impl Picture {
     }
 
     /// Bilinear at (u, v) in 0..1 across, 0..1 down.
-    fn at(&self, u: f64, v: f64) -> f32 {
+    pub(crate) fn at(&self, u: f64, v: f64) -> f32 {
         let fx = (u.clamp(0.0, 1.0) * (self.w - 1) as f64) as f32;
         let fy = (v.clamp(0.0, 1.0) * (self.h - 1) as f64) as f32;
         let (x0, y0) = (fx.floor() as usize, fy.floor() as usize);

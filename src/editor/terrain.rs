@@ -72,9 +72,20 @@ impl Editor {
             let n = (c.length / 4.0).ceil().max(1.0) as usize;
             (0..=n).map(move |i| c.point_at(c.length * i as f64 / n as f64).truncate())
         }).collect();
-        self.touch_around(&pts, half + 12.0);
+        // (embankment sides reach out as far as their slope takes them to the ground)
+        let rise = (self.terrain_x.embank_slope as f64).clamp(1.0, 89.0).to_radians().tan();
+        let embank = self.terrain_x.embank;
+        let drop = crate::terrain_shape::embank_drop(doc, curves.iter().flat_map(|c| {
+            let n = (c.length / 4.0).ceil().max(1.0) as usize;
+            (0..=n).map(move |i| c.point_at(c.length * i as f64 / n as f64))
+        }));
+        self.touch_around(&pts, if embank { half + 12.0 + crate::terrain_shape::embank_reach(rise, drop) } else { half + 12.0 });
         let Some(doc) = self.doc.as_mut() else { return 0 };
-        conform_ground(doc, &curves, half);
+        if embank {
+            super::terrain_tools::embank_ground(doc, &curves, half, rise);
+        } else {
+            conform_ground(doc, &curves, half);
+        }
         self.history.commit();
         self.toast(tr("The ground follows the spline", "Земля повторяет сплайн"));
         curves.len()
@@ -129,8 +140,9 @@ impl Editor {
                     // (towards a fixed pattern of rolls, the same wherever the brush goes, so
                     // holding it longer shapes them more and does not make noise of noise)
                     TerrainMode::Roughen => h + rolls(p) * strength * 3.0 * dt * w,
-                    // (clicked from end to end, not brushed)
-                    TerrainMode::Ramp | TerrainMode::AlongSpline => h,
+                    // (clicked from end to end, or clicked, not brushed; the slope limit has a
+                    // brush of its own)
+                    TerrainMode::Ramp | TerrainMode::AlongSpline | TerrainMode::Stamp | TerrainMode::FromObjects | TerrainMode::SlopeLimit => h,
                     TerrainMode::ToSurface => crate::ed_surface::lowest_surface(&cover, p, h, surface_offset).map(|z| z - 0.12 + surface_offset).unwrap_or(h),
                     // (dug towards the bed, never filled; the banks ease out with the brush's rim)
                     TerrainMode::Water => {
@@ -274,9 +286,15 @@ impl Editor {
     /// `b`, as wide as the brush (fully within 60 % of its radius, easing out to its rim);
     /// one undo step. Its gradient (%).
     pub fn ramp(&mut self, a: DVec3, b: DVec3) -> f64 {
-        let Some(doc) = self.doc.as_mut() else { return 0.0 };
         let r = self.brush_radius as f64;
         let core = r * 0.6;
+        // (with embankment sides the ramp's bed is the brush's core, and its sides go out at
+        // their slope until they meet the ground, as far as that is)
+        let rise = (self.terrain_x.embank_slope as f64).clamp(1.0, 89.0).to_radians().tan();
+        let embank = self.terrain_x.embank;
+        let Some(doc) = self.doc.as_mut() else { return 0.0 };
+        let drop = crate::terrain_shape::embank_drop(doc, (0..=32).map(|i| a.lerp(b, i as f64 / 32.0)));
+        let r = if embank { core + crate::terrain_shape::embank_reach(rise, drop) } else { r };
         let (a2, b2) = (a.truncate(), b.truncate());
         let len = (b2 - a2).length();
         let cell = tile_size() / (TERRAIN_SAMPLES - 1) as f64;
@@ -294,6 +312,10 @@ impl Editor {
                 }
                 let Some(h) = world_sample(doc, gx, gy, n) else { continue };
                 let target = a.z + (b.z - a.z) * t;
+                if embank {
+                    changes.push((gx, gy, crate::terrain_shape::embanked(h as f64, d, target, core, rise) as f32));
+                    continue;
+                }
                 let w = if d <= core {
                     1.0
                 } else {
@@ -310,23 +332,60 @@ impl Editor {
         if len > 1e-6 { (b.z - a.z) / len * 100.0 } else { 0.0 }
     }
 
+    /// A stroke of the plant brush starts (the mouse is pressed): one undo step until it ends.
+    pub(super) fn begin_plant_stroke(&mut self) {
+        self.history.begin(if self.plant_erase { tr("Clear plants", "Убрать растения") } else { tr("Plant", "Посадка") });
+        self.drag = Drag::Brush;
+        self.plant_ground = Some(crate::scatter::ground::Ground::new(self.known_half.clone()));
+        self.plant_scales.clear();
+    }
+
+    /// A stroke of the plant brush along `path`, as a mouse held down paints it, a tenth of a
+    /// second every quarter of the brush (checks and scripts). One undo step.
+    pub fn paint_plants(&mut self, assets: &mut Assets, path: &[DVec2]) {
+        let Some(first) = path.first() else { return };
+        let z = |ed: &Editor, p: DVec2| ed.doc.as_ref().map(|d| d.ground(p)).unwrap_or(0.0);
+        self.cursor = Some(first.extend(z(self, *first)));
+        self.begin_plant_stroke();
+        let step = (self.brush_radius as f64 * 0.25).max(0.5);
+        let mut at = *first;
+        for p in path {
+            let n = ((*p - at).length() / step).ceil().max(1.0) as usize;
+            for i in 1..=n {
+                let q = at.lerp(*p, i as f64 / n as f64);
+                self.cursor = Some(q.extend(z(self, q)));
+                self.tick(assets, 0.1, true);
+            }
+            at = *p;
+        }
+        self.tick(assets, 0.0, false);
+    }
+
     /// The plant brush held over `c` for `dt` seconds.
     pub(super) fn brush_plants(&mut self, assets: &mut Assets, c: DVec2, dt: f64) {
         let mix: Vec<String> = if self.plant_mix.is_empty() { self.object_type.iter().cloned().collect() } else { self.plant_mix.clone() };
         let r = self.brush_radius as f64;
+        let flow = (self.scatter.flow as f64).clamp(0.05, 1.0);
         let Some(doc) = self.doc.as_mut() else { return };
         if self.plant_erase {
-            crate::plants::clear(doc, &mut self.history, assets, c, r, &mix);
+            // (full flow clears at once; less takes a share of them each moment)
+            let chance = if flow >= 0.999 { 1.0 } else { (flow * flow * 8.0 * dt).min(1.0) };
+            crate::plants::clear(doc, &mut self.history, assets, c, r, &mix, &self.scatter, chance, &mut self.plant_rng);
             return;
         }
         if mix.is_empty() {
             self.toast(tr("Pick a tree in the catalogue (or add some to the mix) first", "Сначала выберите дерево в каталоге (или добавьте в смесь)"));
             return;
         }
-        // (about as many tries a second as the circle holds plants: it fills in a moment)
+        // (at full flow about as many tries a second as the circle holds plants: it fills in
+        // a moment)
         let room = std::f64::consts::PI * r * r / (self.plant_spacing * self.plant_spacing);
-        let tries = (room * dt * 3.0).ceil().clamp(1.0, 200.0) as usize;
-        crate::plants::sow(doc, &mut self.history, assets, c, r, self.plant_spacing, &mix, &mut self.plant_rng, tries);
+        let tries = (room * dt * 6.0 * flow * flow).ceil().clamp(1.0, 400.0) as usize;
+        let mut ground = self.plant_ground.take().unwrap_or_else(|| crate::scatter::ground::Ground::new(self.known_half.clone()));
+        let s = crate::plants::Sowing { mix: &mix, opts: &self.scatter, spacing: self.plant_spacing, heading: self.place_heading };
+        let put = crate::plants::sow(doc, &mut self.history, assets, &mut ground, &s, c, r, &mut self.plant_rng, tries);
+        self.plant_ground = Some(ground);
+        self.plant_scales.extend(put.into_iter().filter(|p| (p.scale - 1.0).abs() > 1e-6).map(|p| (Sel::Object(p.tile, p.id), DVec3::splat(p.scale))));
     }
 
     pub(super) fn brush_paint(&mut self, c: DVec2, dt: f64) {

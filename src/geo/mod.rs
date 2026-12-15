@@ -4,11 +4,13 @@
 //! game reads none of it (only the terrain heights written into the tiles are the map's).
 
 pub mod aerial;
+pub mod clean;
 pub mod elevation;
 pub mod fetch;
 pub mod imagery;
 pub mod job;
 pub mod own;
+pub mod place;
 pub mod sources;
 #[cfg(test)]
 mod tests;
@@ -65,6 +67,13 @@ pub struct Anchor {
     pub lon: f64,
     #[serde(default)]
     pub rotation: f64,
+    /// Ground metres to a metre of the map (1: true size).
+    #[serde(default = "unit")]
+    pub scale: f64,
+}
+
+fn unit() -> f64 {
+    1.0
 }
 
 /// How the map's world metres turn into latitude and longitude.
@@ -80,20 +89,36 @@ pub enum Georef {
     /// mapping is one smooth function of the world position, so tiles cannot part at their
     /// edges however far from the anchor they are.
     Local { at: DVec2, lat: f64, lon: f64, rot: f64 },
+    /// As `Local`, a metre of the map `scale` metres on the ground (a map drawn a little too
+    /// large or too small).
+    Scaled { at: DVec2, lat: f64, lon: f64, rot: f64, scale: f64 },
 }
 
 impl Georef {
     pub fn local(a: &Anchor, ts: f64) -> Georef {
         let at = DVec2::new((a.tile[0] as f64 + 0.5) * ts, (a.tile[1] as f64 + 0.5) * ts);
-        Georef::Local { at, lat: a.lat, lon: a.lon, rot: a.rotation }
+        if a.scale == 1.0 {
+            Georef::Local { at, lat: a.lat, lon: a.lon, rot: a.rotation }
+        } else {
+            Georef::Scaled { at, lat: a.lat, lon: a.lon, rot: a.rotation, scale: a.scale }
+        }
+    }
+
+    /// A placement by hand: (at, lat, lon, rot, scale).
+    fn by_hand(&self) -> Option<(DVec2, f64, f64, f64, f64)> {
+        match *self {
+            Georef::World { .. } => None,
+            Georef::Local { at, lat, lon, rot } => Some((at, lat, lon, rot, 1.0)),
+            Georef::Scaled { at, lat, lon, rot, scale } => Some((at, lat, lon, rot, scale)),
+        }
     }
 
     /// Latitude and longitude (degrees) of a world point.
     pub fn lat_lon(&self, p: DVec2) -> (f64, f64) {
-        match *self {
-            Georef::World { .. } => lat_lon_of_merc(self.merc(p)),
-            Georef::Local { at, lat, lon, rot } => {
-                let d = p - at;
+        match self.by_hand() {
+            None => lat_lon_of_merc(self.merc(p)),
+            Some((at, lat, lon, rot, scale)) => {
+                let d = (p - at) * scale;
                 let (s, c) = rot.to_radians().sin_cos();
                 let (e, n) = (d.x * c + d.y * s, -d.x * s + d.y * c);
                 let phi0 = lat.to_radians();
@@ -112,7 +137,7 @@ impl Georef {
     pub fn merc(&self, p: DVec2) -> DVec2 {
         match *self {
             Georef::World { ts } => DVec2::new((p.x / ts + 32768.0) / 65536.0, (32768.0 - p.y / ts) / 65536.0),
-            Georef::Local { .. } => {
+            _ => {
                 let (la, lo) = self.lat_lon(p);
                 merc_of(la, lo)
             }
@@ -121,17 +146,18 @@ impl Georef {
 
     /// The world point at a latitude and longitude (the inverse of [`Georef::lat_lon`]).
     pub fn world(&self, la: f64, lo: f64) -> DVec2 {
-        match *self {
-            Georef::World { ts } => {
+        match self.by_hand() {
+            None => {
+                let ts = if let Georef::World { ts } = *self { ts } else { 1.0 };
                 let m = merc_of(la, lo);
                 DVec2::new((m.x * 65536.0 - 32768.0) * ts, (32768.0 - m.y * 65536.0) * ts)
             }
-            Georef::Local { at, lat, lon, rot } => {
+            Some((at, lat, lon, rot, scale)) => {
                 let (phi0, phi) = (lat.to_radians(), la.to_radians());
                 let n = (phi - phi0) * meridian_radius((phi0 + phi) * 0.5);
                 let e = (lo - lon).to_radians() * prime_radius(phi) * phi.cos();
                 let (s, c) = rot.to_radians().sin_cos();
-                at + DVec2::new(e * c - n * s, e * s + n * c)
+                at + DVec2::new(e * c - n * s, e * s + n * c) / scale
             }
         }
     }
@@ -139,9 +165,10 @@ impl Georef {
     /// A number that changes when the placement does (imagery made for another one is
     /// out of date).
     pub fn stamp(&self) -> u64 {
-        let v: [f64; 5] = match *self {
-            Georef::World { ts } => [ts, 0.0, 0.0, 0.0, 1.0],
-            Georef::Local { at, lat, lon, rot } => [at.x, at.y, lat, lon, rot],
+        let v: Vec<f64> = match *self {
+            Georef::World { ts } => vec![ts, 0.0, 0.0, 0.0, 1.0],
+            Georef::Local { at, lat, lon, rot } => vec![at.x, at.y, lat, lon, rot],
+            Georef::Scaled { at, lat, lon, rot, scale } => vec![at.x, at.y, lat, lon, rot, scale],
         };
         v.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, x| (h ^ x.to_bits()).wrapping_mul(0x100_0000_01b3))
     }
@@ -211,11 +238,17 @@ pub struct TerrainOpts {
     /// fit the earlier ones.
     #[serde(default)]
     pub base: Option<f32>,
+    /// Single-pixel spikes and pits of the data are taken out.
+    #[serde(default = "yes")]
+    pub despike: bool,
+    /// OpenStreetMap's lakes and rivers are laid flat at their banks' height.
+    #[serde(default)]
+    pub flatten_water: bool,
 }
 
 impl Default for TerrainOpts {
     fn default() -> Self {
-        TerrainOpts { relative: true, offset: 0.0, smooth: 0.0, base: None }
+        TerrainOpts { relative: true, offset: 0.0, smooth: 0.0, base: None, despike: true, flatten_water: false }
     }
 }
 

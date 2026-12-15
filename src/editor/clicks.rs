@@ -9,6 +9,14 @@ impl Editor {
         if self.doc.is_none() {
             return;
         }
+        // (a cordon box being drawn takes the clicks)
+        if self.cordon_press() {
+            return;
+        }
+        if self.placing.is_some() {
+            self.place_preset(lib);
+            return;
+        }
         if let Some(snap) = &self.vertex_snap {
             let stage = snap.stage;
             let hover = snap.hover.or_else(|| {
@@ -166,6 +174,11 @@ impl Editor {
             self.wire.click = self.cursor;
             return;
         }
+        // the Traffic rules tool takes the clicks while it is on
+        if self.tool == Tool::Traffic {
+            self.traffic_rules_click(assets, lib, shift);
+            return;
+        }
         // the ruler takes the clicks while it is on: from one point to the next
         if let (true, Some(c)) = (self.ruler.is_some(), self.cursor) {
             if self.ruler_area_click(c, shift) {
@@ -192,6 +205,13 @@ impl Editor {
         }
         match self.acts_as() {
             Tool::Select => self.select_press(shift),
+            Tool::Terrain if self.tool == Tool::Terrain && self.terrain_x.picking_height => self.pick_height_click(),
+            Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::Stamp => {
+                if let Some(c) = self.cursor {
+                    self.stamp(assets, c.truncate());
+                }
+            }
+            Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::FromObjects => self.from_objects_click(shift),
             Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::AlongSpline => self.align_spline_click(),
             Tool::Terrain if self.tool == Tool::Terrain && self.terrain_mode == TerrainMode::Ramp => {
                 let Some(c) = self.cursor else { return };
@@ -226,7 +246,9 @@ impl Editor {
                 });
                 self.drag = Drag::Brush;
             }
-            Tool::Roads if self.bus_pocket && !self.drawing_paths() => self.pocket_click(assets),
+            Tool::Roads if self.insert_crossing.on && !self.drawing_paths() => self.insert_crossing_click(assets),
+            Tool::Roads if self.multi.on && !self.drawing_paths() => self.multi_click(assets),
+            Tool::Roads if self.bus_pocket && !self.drawing_paths() => self.bay_click(assets, lib),
             Tool::Roads if self.fork_tool && !self.drawing_paths() => self.fork_click(assets),
             Tool::Roads if self.roundabout && !self.drawing_paths() => self.ring_click(assets),
             Tool::Roads => self.road_click(assets, lib),
@@ -240,10 +262,14 @@ impl Editor {
                     self.poly_pts.push(c);
                 }
             }
-            Tool::Objects if self.tool == Tool::Objects && self.plant_brush && self.plant_area => {
+            Tool::Objects if self.tool == Tool::Objects && self.plant_brush && (self.plant_area || self.plant_line) => {
                 let Some(c) = self.cursor else { return };
-                // (a click on the first corner closes the outline)
-                let close = self.plant_outline.len() >= 3 && (self.plant_outline[0] - c.truncate()).length() < self.close_radius();
+                // (a click on the first corner closes the outline; on the last one, ends the line)
+                let close = if self.plant_line {
+                    self.plant_outline.len() >= 2 && (self.plant_outline[self.plant_outline.len() - 1] - c.truncate()).length() < self.close_radius()
+                } else {
+                    self.plant_outline.len() >= 3 && (self.plant_outline[0] - c.truncate()).length() < self.close_radius()
+                };
                 if close {
                     self.finish_plant_outline(assets);
                 } else {
@@ -251,13 +277,14 @@ impl Editor {
                 }
             }
             Tool::Objects if self.tool == Tool::Objects && self.plant_brush => {
-                self.history.begin(if self.plant_erase { tr("Clear plants", "Убрать растения") } else { tr("Plant", "Посадка") });
-                self.drag = Drag::Brush;
+                self.begin_plant_stroke();
             }
             Tool::Objects => {
                 self.place_object(lib, shift);
             }
             Tool::Tiles => self.tile_click(shift),
+            // (its clicks are taken further up)
+            Tool::Traffic => {}
             Tool::Logic => {}
         }
     }
@@ -348,6 +375,9 @@ impl Editor {
     /// The left button let go; `dragged`: the mouse moved since it went down (a road is
     /// built by dragging from its start to its end, as well as by two clicks).
     pub fn left_release(&mut self, assets: &mut Assets, lib: &Library, dragged: bool) {
+        if self.cordon_release(dragged) {
+            return;
+        }
         if self.acts_as() == Tool::Roads && self.roundabout && dragged && self.ring_centre.is_some() {
             self.ring_click(assets);
             return;
@@ -364,6 +394,15 @@ impl Editor {
     /// A right click without a drag: what the tool was doing is called off; true when the
     /// view's menu is to open instead.
     pub fn right_click(&mut self) -> bool {
+        if self.hammer.cordon.drawing.take().is_some() {
+            return false;
+        }
+        if self.placing.take().is_some() {
+            return false;
+        }
+        if self.shape_draw_back() {
+            return false;
+        }
         if let Some(snap) = &mut self.vertex_snap {
             match snap.stage {
                 VertexSnapStage::PickTarget { .. } => {
@@ -410,6 +449,10 @@ impl Editor {
             self.cutting = false;
             return false;
         }
+        if self.tool == Tool::Traffic {
+            self.set_tool(Tool::Select);
+            return false;
+        }
         if self.ruler.is_some() {
             self.ruler = None;
             return false;
@@ -423,6 +466,7 @@ impl Editor {
             Tool::Roads if self.ring_centre.is_some() => {
                 self.ring_centre = None;
             }
+            Tool::Roads if self.multi.drawing() => self.multi.stop(),
             Tool::Roads if self.road_start.is_some() => {
                 self.road_start = None;
                 self.road_plan = None;
@@ -478,9 +522,14 @@ impl Editor {
 
     /// Turn what is placed or selected (degrees): a selection turns round its middle.
     pub fn rotate(&mut self, deg: f64) {
+        if let Some(p) = self.placing.as_mut() {
+            p.turn = roads::norm_deg(p.turn + deg);
+            return;
+        }
         match self.acts_as() {
             Tool::Objects => self.place_heading = self.snap_heading(roads::norm_deg(self.place_heading + deg)),
             _ => {
+                self.include_parallel();
                 let sels = self.selection();
                 let arms = self.arms_for(&sels);
                 let Some(doc) = self.doc.as_mut() else { return };
@@ -523,6 +572,7 @@ impl Editor {
     /// headings are), numbers type a turn in degrees, Enter or a click keeps it, Esc puts it
     /// back. False when there is nothing selected to turn.
     pub fn rot_begin(&mut self, mouse: (f32, f32)) -> bool {
+        self.include_parallel();
         let sels = self.selection();
         if sels.is_empty() {
             return false;
@@ -553,7 +603,7 @@ impl Editor {
 
     /// Whether the tool at hand places objects: R turns the one about to be placed, by a step.
     pub fn places_objects(&self) -> bool {
-        self.acts_as() == Tool::Objects
+        self.acts_as() == Tool::Objects || self.placing.is_some()
     }
 
     /// Whether a turn is being taken hold of by R.

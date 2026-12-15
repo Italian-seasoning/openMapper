@@ -50,9 +50,14 @@ pub fn turn_cw(v: DVec2, deg: f64) -> DVec2 {
 /// is clockwise of the previous piece's end heading. A fence turning 90° to the left
 /// (delta -90) ends at skew 1 and the next starts at -1: the same side of each profile
 /// meets on the bisector, and 1 is a cut of 45°.
+///
+/// The tangent runs away as the turn nears a reversal, so it is held where the game holds a
+/// slant it draws (`omsi_geometry::skewed_point`: 32, a cut just short of 88°). A cap of 4
+/// stopped a joint at about 152°, so turning a road past that angle no longer mitred its
+/// neighbours and one side of the profile stuck out.
 pub fn joint_skew(delta: f64) -> (f64, f64) {
     let t = (signed_deg(delta).to_radians() * 0.5).tan();
-    let t = if t.is_finite() { t.clamp(-4.0, 4.0) } else { 0.0 };
+    let t = if t.is_finite() { t.clamp(-32.0, 32.0) } else { 0.0 };
     (-t, t)
 }
 
@@ -284,6 +289,22 @@ mod tests {
         assert!((end + 1.0).abs() < 1e-9 && (start - 1.0).abs() < 1e-9, "{end} {start}");
         let (end, start) = joint_skew(0.0);
         assert!(end.abs() < 1e-9 && start.abs() < 1e-9);
+    }
+
+    /// A joint sharper than about 152° used to stop at 4 (a cap of 4); it now goes on to the
+    /// slant the game itself draws, 32, and no further.
+    #[test]
+    fn a_sharp_joint_mitres_past_four() {
+        // 160° and 170°: tan(80°) and tan(85°)
+        let (end, start) = joint_skew(160.0);
+        assert!((end + 5.6712818196).abs() < 1e-9 && (start - 5.6712818196).abs() < 1e-9, "{end} {start}");
+        let (end, start) = joint_skew(-160.0);
+        assert!((end - 5.6712818196).abs() < 1e-9 && (start + 5.6712818196).abs() < 1e-9, "{end} {start}");
+        let (end, start) = joint_skew(170.0);
+        assert!(end < -11.0 && start > 11.0, "{end} {start}");
+        // a near reversal still stops where the game stops drawing it
+        let (end, start) = joint_skew(179.9);
+        assert!((end + 32.0).abs() < 1e-9 && (start - 32.0).abs() < 1e-9, "{end} {start}");
     }
 
     #[test]

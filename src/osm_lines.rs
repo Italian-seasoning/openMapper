@@ -5,7 +5,7 @@
 
 use std::collections::HashMap;
 
-use glam::{DVec2, DVec3};
+use glam::DVec2;
 use omsi_timetable::{Tour, TourTrip};
 
 use crate::doc::{tile_origin, Document, TileKey};
@@ -58,7 +58,7 @@ pub fn parse(body: &str) -> Result<Vec<Route>, String> {
 }
 
 /// A name a file may have, from anything (OSM's names have slashes and arrows).
-fn file_name(s: &str) -> String {
+pub(crate) fn file_name(s: &str) -> String {
     let n: String = s.chars().map(|c| if matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|') || c.is_control() { '-' } else { c }).collect();
     let n = n.trim().trim_end_matches('.').to_string();
     if n.is_empty() { "1".into() } else { n }
@@ -84,7 +84,6 @@ pub fn add(doc: &mut Document, roots: Vec<std::path::PathBuf>, routes: &[(String
     doc.timetable.sync_stops(entries);
     let mut files = Files::new(roots);
     let net = Network::build(doc, &mut files);
-    let left = doc.global.left_hand_traffic;
     // (a line's trips, there and back, for its tour)
     let mut of_line: Vec<(String, Vec<(String, f32)>)> = Vec::new();
     for (number, name, pts) in routes {
@@ -123,21 +122,15 @@ pub fn add(doc: &mut Document, roots: Vec<std::path::PathBuf>, routes: &[(String
         };
         let terminus = doc.timetable.stop_name(*ids.last().unwrap()).unwrap_or("").to_string();
         let trip_name = file_name(&format!("{line}_{}", if terminus.is_empty() { name.as_str() } else { terminus.as_str() }));
-        let trip = doc.timetable.add_trip(&line, &trip_name, ids.clone());
+        let (trip, way) = route::add_trip(doc, &mut files, &net, &line, &trip_name, &ids);
         added.trips += 1;
-        let pos: Vec<Option<DVec3>> = ids.iter().map(|id| crate::timetable::stop_world(doc, &mut files, *id)).collect();
-        let r = route::find(&net, &pos, left, None);
         let mut minutes = (pts.len() as f32 * 1.5).max(5.0);
-        if r.ok() {
+        if let Ok(length) = way {
             // (about 18 km/h with the stops)
-            minutes = ((r.length() / 1000.0 / 18.0 * 60.0) + 1.0).ceil().max(2.0) as f32;
-            let (track, links) = (r.track(&net, &doc.order), r.links(&net, &doc.order, &ids));
-            let tt = &mut doc.timetable;
-            tt.set_route(&trip, track, links);
-            if let Some(p) = tt.trip_mut(&trip).and_then(|x| x.profiles.first_mut()) {
+            minutes = ((length / 1000.0 / 18.0 * 60.0) + 1.0).ceil().max(2.0) as f32;
+            if let Some(p) = doc.timetable.trip_mut(&trip).and_then(|x| x.profiles.first_mut()) {
                 p.factor = minutes;
             }
-            tt.reroute.remove(&trip.to_lowercase());
             added.routed += 1;
         }
         match of_line.iter_mut().find(|l| l.0 == line) {

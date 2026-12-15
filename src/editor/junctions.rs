@@ -330,7 +330,15 @@ impl Editor {
                 arms.push(a);
             }
         }
-        let opts = self.pending_options.remove(&id).unwrap_or_else(|| crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)));
+        let mut opts = self.pending_options.remove(&id).unwrap_or_else(|| crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)));
+        // (a turning lane asked for or given up: its road cut back for the plate's approach, or
+        // carried on again)
+        let had = crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)).turns;
+        let mut problem = None;
+        if had != opts.turns {
+            let history = &mut self.history;
+            problem = crate::junction::fit_roads(doc, assets, &mut arms, &had, &mut opts.turns, &mut |d, k| history.touch_tile(d, k)).first().copied();
+        }
         let centre = doc.object_world(jk, &o, abs);
         self.history.touch_tile(doc, jk);
         for a in &arms {
@@ -376,7 +384,8 @@ impl Editor {
             }
         }
         match arms.len() {
-            n if n >= 3 => match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
+            // (a crossing piece stays a plate of its two arms)
+            n if n >= 3 || (n == 2 && opts.mid_crossing) => match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                 Ok(new) => {
                     if was_selected {
                         let k = doc.tiles.iter().find(|(_, t)| t.tile.objects.iter().any(|o| o.id == new)).map(|(k, _)| *k).unwrap_or(jk);
@@ -404,6 +413,9 @@ impl Editor {
                     self.select(None);
                 }
             }
+        }
+        if let Some(p) = problem {
+            self.error(p);
         }
     }
 
@@ -480,5 +492,37 @@ impl Editor {
         let roads: Vec<(TileKey, i64)> = self.selection().iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((*k, *id)) } else { None }).collect();
         let known = self.known_half.clone();
         self.ground_to(&roads, &|f| known.get(&f.to_lowercase()).copied().unwrap_or(0.0));
+    }
+}
+
+impl Editor {
+    pub(crate) fn junction_nodes(&self) -> Vec<selection::Arm> {
+        let Some(Sel::Object(k, id)) = self.selected else { return vec![] };
+        let Some(doc) = self.doc.as_ref() else { return vec![] };
+        let Some(o) = doc.object(k, id) else { return vec![] };
+        if !is_own_junction(&o.file) && !crate::cjunction::is_creator_object(&o.file) { return vec![] }
+        let Some((abs, h)) = self.known_helpers.get(&o.file.to_lowercase()) else { return vec![] };
+        selection::arms_of(doc, &selection::helper_points(doc, k, id, *abs, h))
+    }
+
+    pub(crate) fn move_plate_node(&mut self, assets: &mut Assets, id: i64, arm: selection::Arm, delta: DVec2) -> Result<(), String> {
+        let fail = tr("Could not reconnect the junction", "Не удалось соединить дороги с перекрёстком");
+        let doc = self.doc.as_ref().ok_or(fail)?;
+        let plan = selection::carry_plans(doc, &[arm], DVec2::ZERO, 0., delta, 0., &|_| false).pop().ok_or(fail)??;
+        let original = self.selected;
+        self.history.begin(tr("Move junction node", "Перемещение узла перекрёстка"));
+        self.apply_plan(&plan);
+        if let Some((key, sid, at_end)) = self.doc.as_ref().and_then(|d| selection::free_end_at(d, arm.pos.truncate()+delta)) {
+            self.pending_arms.entry(id).or_default().push(crate::junction::Arm {key, id:sid, at_end});
+            self.rebuild_junction(assets, id);
+            self.pending_arms.remove(&id);
+            if matches!(self.selected, Some(Sel::Object(_, new)) if new != id) {
+                self.history.commit();
+                return Ok(());
+            }
+        }
+        if let Some(doc) = self.doc.as_mut() { self.history.rollback(doc); }
+        self.select(original);
+        Err(fail.into())
     }
 }

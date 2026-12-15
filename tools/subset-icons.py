@@ -33,6 +33,7 @@ done_all close block warning error check_circle pause step_over step_into step_o
 bug_report terminal data_object description extension add_box electric_bolt arrow_back
 arrow_forward visibility visibility_off check_box check_box_outline_blank
 radio_button_checked radio_button_unchecked chevron_left chevron_right expand_more star
+photo_library grid_4x4
 """.split()
 
 fonts = Path(__file__).resolve().parent.parent / "assets" / "fonts"

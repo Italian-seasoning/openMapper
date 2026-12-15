@@ -11,27 +11,56 @@ impl Editor {
     /// `add` it joins the selection, else it is selected alone. Where the camera should go
     /// then is in `look_request`. Whether there was one.
     pub fn select_linked(&mut self, forward: bool, add: bool) -> bool {
+        self.include_parallel();
         let Some(doc) = self.doc.as_ref() else { return false };
-        // (from the piece in the properties; with several selected, from the last one taken)
-        let from = match self.selected {
+        // (the piece in the properties, and the parallel ones selected with it; pieces
+        // already gathered along the road stay put)
+        let Some((k, id)) = (match self.selected {
             Some(Sel::Spline(k, id)) => Some((k, id)),
             _ => self.selection().into_iter().rev().find_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }),
-        };
-        let Some((k, id)) = from else {
+        }) else {
             self.toast(tr("Select a road piece first", "Сначала выберите кусок дороги"));
             return false;
         };
-        let Some(next) = linked(doc, k, id, forward) else {
+        let mut sources = vec![(k, id)];
+        for m in self.edit_mates(k, id) {
+            if self.is_selected(Sel::Spline(m.0, m.1)) && !sources.contains(&m) {
+                sources.push(m);
+            }
+        }
+        let primary = (k, id);
+        let mut nexts = Vec::new();
+        for (k, id) in &sources {
+            if let Some(n) = linked(doc, *k, *id, forward) {
+                let sel = Sel::Spline(n.0, n.1);
+                if !nexts.contains(&sel) {
+                    nexts.push(sel);
+                }
+            }
+        }
+        if nexts.is_empty() {
             self.toast(if forward { tr("Nothing is joined at its end", "К его концу ничего не присоединено") } else { tr("Nothing is joined at its start", "К его началу ничего не присоединено") });
             return false;
-        };
-        let at = doc.spline(next.0, next.1).map(|s| omsi_geometry::SplineCurve::from_map(s, crate::doc::tile_origin(next.0)).point_at(s.length * 0.5).truncate());
-        let sel = Sel::Spline(next.0, next.1);
+        }
+        if let Some(n) = linked(doc, primary.0, primary.1, forward) {
+            let sel = Sel::Spline(n.0, n.1);
+            nexts.retain(|s| *s != sel);
+            nexts.insert(0, sel);
+        }
+        let Sel::Spline(hk, hid) = nexts[0] else { return false };
+        let at = doc.spline(hk, hid).map(|s| omsi_geometry::SplineCurve::from_map(s, crate::doc::tile_origin(hk)).point_at(s.length * 0.5).truncate());
+        let head = nexts[0];
         let mut v = if add { self.selection() } else { Vec::new() };
-        v.retain(|s| *s != sel);
-        v.push(sel);
+        for s in nexts {
+            if !v.contains(&s) {
+                v.push(s);
+            }
+        }
+        if let Some(i) = v.iter().position(|s| *s == head) {
+            v.remove(i);
+            v.insert(0, head);
+        }
         self.set_selection(v);
-        self.selected = Some(sel);
         self.look_request = at;
         true
     }
@@ -81,5 +110,31 @@ mod tests {
         assert!(ed.select_linked(true, true));
         assert_eq!(ed.selection().len(), 2);
         assert!(!ed.select_linked(true, false));
+    }
+
+    /// The next-piece shortcut steps every parallel spline that is selected with this one.
+    #[test]
+    fn steps_the_parallel_set_together() {
+        let mut ed = Editor::default();
+        let mut doc = crate::selection::tests::flat_map(1);
+        doc.tiles.get_mut(&(0, 0)).unwrap().tile.splines.extend([
+            piece(1, 0, 2, 100.0),
+            piece(2, 1, 0, 100.0),
+            piece(4, 0, 5, 105.0),
+            piece(5, 4, 0, 105.0),
+        ]);
+        // piece() lays them on x with y = 10; put the second half of each chain on from the first
+        for (id, x, y) in [(1, 100.0, 100.0), (2, 100.0, 120.0), (4, 105.0, 100.0), (5, 105.0, 120.0)] {
+            let s = doc.tiles.get_mut(&(0, 0)).unwrap().tile.splines.iter_mut().find(|s| s.id == id).unwrap();
+            s.pos = [x, y, 0.0];
+            s.heading = 0.0;
+        }
+        ed.doc = Some(doc);
+        ed.set_selection(vec![Sel::Spline((0, 0), 1), Sel::Spline((0, 0), 4)]);
+        assert!(ed.select_linked(true, false));
+        let v = ed.selection();
+        assert!(v.contains(&Sel::Spline((0, 0), 2)), "{v:?}");
+        assert!(v.contains(&Sel::Spline((0, 0), 5)), "{v:?}");
+        assert!(!v.contains(&Sel::Spline((0, 0), 1)), "{v:?}");
     }
 }

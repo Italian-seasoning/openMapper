@@ -1167,7 +1167,7 @@ gradient	坡度
 cant	超高
 The direction the road runs at this end, degrees. Dragging it rotates the end; the road joined there turns with it.	道路在此端的行进方向（度）。拖动它会旋转端点；相连的道路会一并转过去。
 Surface	表面
-A road drawn or a spline's end dragged onto a road lands on its edge (the ground just beside it counts, so an edge is easy to hold) and at the road's own height; over an object it lands on the object's own face (a kerb, a pavement, a bridge's deck, a platform - a ring marks the place).	画出的道路或拖到路上的Spline端点会落在路边（路边的地面也算，方便抓到边）并采用该路的高度；在物体上方则落在物体本身的面上（路缘、人行道、桥面、站台——圆圈标出该处）。
+A road drawn or a spline's end dragged onto a road lands on its edge (the ground just beside it counts, so an edge is easy to hold) and at the road's own height; over an object it lands on the object's own face (a kerb, a pavement, a bridge's deck, a platform - a ring marks the place).	画出的道路或拖到路上的Spline端点会落在路边（路边的地面也算，方便抓到边）并采用该路的高度；在物体上方则落在物体本身的面上（路缘、人行道、桥面、站台：圆圈标出该处）。
 Snap to road edges and surfaces	吸附到道路边缘和物体表面
 What is drawn beside a road starts on its edge; over an object it starts on the object's own face, at that height	在路旁画的东西从路边开始；在物体上方则从物体本身的面、以该高度开始
 Banking across the road, %: positive lowers its right side (into a right bend)	道路横向倾斜，%：正值降低右侧（右转弯）
@@ -3509,3 +3509,2513 @@ Save the .sli inside your OMSI Splines folder to place it on the map	请将 .sli
 Hide trees	隐藏树木
 Trees hidden: click to show trees in the view again	已隐藏树木：点击可在视图中重新显示树木
 Hide trees: hide 2D and 3D trees in the view so roads and crossings underneath are easy to see	隐藏树木：在视图中隐藏 2D 和 3D 树木，方便查看下方的道路与路口
+Save the map first: a version is the map as saved	请先保存地图：版本就是保存时的地图
+You are on branch	当前分支：
+What are branches?	什么是分支？
+Unsaved changes: save the map before switching or merging.	有未保存的更改：切换或合并前请先保存地图。
+Switch branch	切换分支
+(you are here)	（当前所在）
+The map's files become the chosen branch's and the map is opened again. Nothing is lost: the branch you leave keeps its versions.	地图的文件会变成所选分支的文件，地图会重新打开。不会丢失任何内容：你离开的分支保留它的版本。
+A new branch starting from the map as it is now	从地图当前状态开始的新分支
+the latest version of	的最新版本：
+Merge into	合并到
+Bring a branch's changes into the one you are on:	把一个分支的更改带入你所在的分支：
+nothing new	没有新内容
+versions	个版本
+There is no other branch to merge yet	还没有可合并的其他分支
+Delete a branch	删除分支
+Only the branch you are on: it cannot be deleted	只有你所在的分支：它不能被删除
+Send a branch as a proposal	将分支作为提案发送
+Its changes, as one file someone else can open in their copy of the map	它的更改，作为一个文件，别人可以在自己的地图副本中打开
+Delete the branch	删除该分支
+Its versions that no other branch has are no longer shown.	其他分支没有的版本将不再显示。
+Branch deleted:	分支已删除：
+Now on branch	现在位于分支
+New branch, starting from	新分支，起点：
+its name, e.g. new-district	分支名，例如 new-district
+Switch to it now (your changes go on it)	立即切换到它（你的更改会进入它）
+Type a name no other branch has	请输入其他分支没有用过的名称
+Rename the branch	重命名分支
+Branch created; now on	分支已创建；现在位于
+Branch created:	分支已创建：
+New branch from here	从这里新建分支
+A new branch that starts from this version	从此版本开始的新分支
+There is no content folder to write the bay's road types into	没有内容文件夹可写入公交港湾的道路类型
+This side of the road has no kerb and footway to move out: a bay is cut in behind a kerb	道路这一侧没有可外移的路缘和人行道：公交港湾要做在路缘后面
+A road type of the bay could not be read	无法读取公交港湾的一个道路类型
+There is a bay here already	这里已经有公交港湾
+The road changes its type where the bay would be: put the bay where the road is all one type	公交港湾所在位置道路类型发生变化：请把公交港湾放在道路类型统一的地方
+The road bends too tightly here for a bay of that size	这里的道路弯得太急，容不下这种大小的公交港湾
+The bay would reach off the map's tiles	公交港湾会超出地图的图块
+Point at a road, on the side the bay is to be	请指向一条道路，位于要放公交港湾的那一侧
+Bus bay	公交港湾
+No bus stop in the catalogue: the bay is laid without one	目录中没有公交站：公交港湾不带站台生成
+Bus bay laid on the right of the road	已在道路右侧生成公交港湾
+Bus bay laid on the left of the road	已在道路左侧生成公交港湾
+The road could not be cut where the bay starts and ends	无法在公交港湾起止处切开道路
+Bus Bay Tool	公交港湾工具
+Tick it, then point at a road: the bay is shown on the side of the road the cursor is on, its stop where the cursor is along the road; press to lay it. The kerb moves out, never into the roadway; the road beside it keeps its type, and one undo takes the whole bay away. It stays on, bay after bay, until you untick it	勾选后指向一条道路：公交港湾显示在光标所在的道路一侧，其站台位于光标沿道路的位置；点击即可生成。路缘向外移动，绝不会移进车行道；旁边的道路保持原有类型，一次撤销即可移除整个公交港湾。它会一直开启，一个接一个地生成，直到你取消勾选
+Stop length	站台长度
+How long the stretch at the bay's full depth is, where a bus stands (an articulated bus needs 20 m)	港湾全深度路段（公交车停靠处）的长度（铰接车需要 20 m）
+How far the kerb and the footway move out from the road's edge; the roadway itself stays as it is	路缘和人行道从道路边缘外移多远；车行道本身保持不变
+How long along the road the kerb takes to move out to the bay's depth, where buses come in	沿道路方向，路缘外移到港湾深度需要多长，即公交车驶入处
+Taper out	出口锥化
+How long along the road the kerb takes to come back, where buses leave	沿道路方向，路缘折回需要多长，即公交车驶出处
+Untick "Both tapers alike" to give it its own length	取消勾选“两端锥化相同”可单独设定其长度
+Both tapers alike	两端锥化相同
+The taper out is as long as the taper in	出口锥化与入口锥化一样长
+Lay markings	铺设标线
+A dashed line along the road's edge between the lane and the bay, laid as a marking spline over the asphalt (none unless this is ticked)	沿道路边缘、在车道与公交港湾之间的一条虚线，作为标线 Spline线铺设在沥青之上（不勾选则没有）
+Put a bus stop at it	放置公交站
+A bus stop on the footway beside the middle of the bay, as long as the stop, facing the bay's traffic (the stop chosen in the catalogue, else the first one there)	港湾中部旁人行道上的一个公交站，长度与站台相同，朝向港湾内的车流（目录中选定的站，否则取其中第一个）
+not saved yet: its files are made when it is saved	尚未保存：其文件在保存时生成
+the crossing piece	交叉件
+Lay the wire again with its wire set	按其套件重新铺设架空线
+Straight	直线
+A two-way street wired both ways, a section insulator in one wire	双向都架线的双向街道，其中一根线上有一个分段绝缘器
+A right-angle bend: the supports stand closer, so the wire keeps over the lane	直角转弯：支柱排得更密，使架空线保持在车道上方
+A branch leaving the line: a frog where the wire splits	从线路分出的支线：架空线分开处设一个分线器
+Two wired streets crossing: a crossing piece where the wires cross	两条有架空线的街道相交：两线交叉处设一个交叉件
+A T junction: right turns in and out, a frog at each	T 形路口：右转进出，各设一个分线器
+Drag: turn · scroll: nearer · double-click: back	拖动：旋转 · 滚轮：拉近 · 双击：还原
+Masts with arms	带悬臂的立柱
+Span wires	横跨线
+Wires only	仅架空线
+A mast at the kerb beside each pair of wires, its arm reaching over them	每对架空线旁的路缘处立一根立柱，其悬臂伸到线的上方
+Two poles across the road with a wire between them; every pair of wires over the road hangs from it	横过道路的两根电杆，中间拉一根钢索；道路上方所有成对的架空线都悬挂在它上面
+The wires alone, nothing holds them (under a bridge, or with masts already on the map)	只有架空线，没有任何支撑（在桥下，或地图上已有立柱时）
+steel tube	钢管
+concrete	混凝土
+City span wires	城市横跨线
+Poles either side of the street, a wire across it every 30 m; the usual city line	街道两侧立电杆，每 30 m 横过街道拉一根线；常见的城市线路
+Side masts with arms	侧立悬臂立柱
+A green steel mast at the kerb, its arm over the wires; wide or quiet streets	路缘处的绿色钢制立柱，悬臂伸到线上方；适用于宽阔或安静的街道
+Concrete masts	混凝土立柱
+Grey square concrete posts with arms, a little higher wire; suburbs and depots	带悬臂的灰色方形混凝土柱，架空线稍高；适用于郊区和车库
+The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	带分线器和绝缘器、没有任何支撑的架空线：用于桥下，或地图上已有立柱的位置
+The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	无轨电车行驶其下的架空线。openMapper 在地图上铺设架空线样条、立柱和分线器（OMSI 2 会显示），并在地图旁写入 trolley.txt（openOMSI 的无轨电车据此运行）。
+Make the map's wire with its first section; then lay it over roads	创建地图的架空线网及其第一个分区；然后将它铺设到道路上方
+A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	为 OMSI 2 制作、已用样条（一对细线）绘出架空线的地图：沿每条样条生成一条线段，与 openOMSI 的读取方式一致
+The wire set and laying the wire	套件与铺设架空线
+Stretches fed by one substation, and the insulators between them	由同一变电站供电的区段，以及它们之间的绝缘器
+The pieces of wire laid: picked in the view or in the list	已铺设的架空线部件：在视图中或列表中选取
+How each frog is set: by current, indicator, radio or fixed	每个分线器如何转换：电流、转向灯、无线电或固定
+Pick	选取
+Wire set	架空线套件
+The chosen set on a straight street, as it will be laid	所选套件在直线街道上的样子，即铺设后的效果
+None: the wire for openOMSI only	无：架空线仅供 openOMSI 使用
+Nothing is laid on the map: trolley.txt alone, for openOMSI	不在地图上铺设任何东西：仅为 openOMSI 生成 trolley.txt
+The wire set new wire is laid with	铺设新架空线所用的套件
+Your own models	自有模型
+Nothing shows the wire on the map. Make a wire set naming your own models of the wire, its masts and frogs.	地图上没有任何东西显示架空线。请用你自己的架空线、立柱和分线器模型制作一个架空线套件。
+New set	新建套件
+Make a wire set of your own models, seen as it will be laid	用自己的模型制作架空线套件，并看到它铺设后的样子
+Change this set: its height, supports, pieces; then lay the map's wire again with it	修改此套件：高度、支撑、部件；然后用它重新铺设地图的架空线
+Choose a set first	请先选择一个套件
+its wire splines	其架空线样条
+Lay the set's wire spline along the new wire (OMSI 2 draws it)	沿新架空线铺设套件的架空线样条（由 OMSI 2 绘制）
+its supports	其支撑
+Put the set's masts or span wires along roads	沿道路放置套件的立柱或横跨线
+The set has no supports	此套件没有支撑
+Along roads	沿道路
+Over the kerb lane of roads, following their bends: click roads in the view, or lay over the roads selected	铺设在道路最外侧车道上方并随道路弯曲：在视图中点击道路，或铺设到当前选中的道路上方
+Over the lanes of a junction you tick: turns that leave or join the line get frogs	铺设在你勾选的路口车道上方：离开或汇入线路的转弯处会设分线器
+By hand	手动
+Draw a span point by point; started or ended on a span's middle it branches off with a frog	逐点绘制线段；从线段中间开始或结束时，会带分线器分出支线
+Frogs, section insulators and crossing pieces are put by themselves where the wire has them.	分线器、分段绝缘器和交叉件会在架空线上有这些部件的位置自动放置。
+The wire set's height: change it in the set	套件的高度：在套件中修改
+Which lanes of a road get the wire: both ways, or one	道路的哪些车道架线：双向，或单向
+Click roads in the view	在视图中点击道路
+While on, the road under the cursor shows the wire it would get (light blue); a click lays it over the whole road, up to its junctions	开启时，光标下的道路会以浅蓝色显示它将得到的架空线；点击即铺设到整条道路，直至路口
+Lay the wire over the roads selected now (shown light blue in the view)	把架空线铺设到当前选中的道路上方（视图中以浅蓝色显示）
+Tick the lanes of the selected junction the wire goes over. Three spans meeting make a frog.	勾选架空线经过的所选路口的车道。三条线段相交处会形成分线器。
+Shown white in the view	视图中以白色显示
+Lay the wire over the lanes ticked	把架空线铺设到已勾选的车道上方
+Tick lanes first	请先勾选车道
+Select one junction in the view to lay the wire over its lanes.	在视图中选择一个路口，以便在其车道上方铺设架空线。
+Draw a span	绘制线段
+Lay the span drawn	铺设已绘制的线段
+A span needs two points	线段需要两个点
+Leave the span undrawn	放弃绘制线段
+The line's nominal voltage (600 V in most cities)	线路的标称电压（多数城市为 600 V）
+The distance between the two wires the game's poles run on	游戏中集电杆所在的两根线之间的距离
+Everything laid goes; trolley.txt goes with the next save, and the game reads the map's wire splines again (undo brings it back)	所有已铺设的内容都会被清除；trolley.txt 将在下次保存时删除，游戏会重新读取地图的架空线样条（撤销可恢复）
+The section's name (its substation, say)	分区的名称（例如其变电站）
+A substation feeds it; off: a dead section	由变电站供电；关闭：无电分区
+Delete the section (no span is in it)	删除该分区（其中没有线段）
+A new section; choose it under Lay for the wire laid next	新建分区；在“铺设”下选择它，用于接下来铺设的架空线
+How long the dead stretch is	无电区段的长度
+pieces laid with	个部件，铺设所用套件：
+Change the wire set it is laid with	更改铺设它所用的套件
+This span's own distance between the wires, not the network's	此线段自己的两线间距，而非线网的间距
+The view goes to the span	视图转到该线段
+The span goes, with the wire splines and supports laid for it	删除该线段，连同为它铺设的架空线样条和支撑
+Pick a span in the view (Pick), select a mast or wire laid for it, or choose it in the list.	在视图中选取线段（“选取”），选中为它铺设的立柱或架空线，或在列表中选择。
+Pick it and go there	选取并转到那里
+The view goes to the switch	视图转到该道岔
+Spans laid again:	已重新铺设的线段：
+Wire set saved:	套件已保存：
+The section (substation) the wire is in	架空线所在的分区（变电站）
+A switch display on the map shows the switch of its name	地图上的道岔显示牌显示同名的道岔
+What sets the switch as a bus comes	无轨电车驶来时由什么来转换道岔
+Where the contact plate that reads the bus is	读取无轨电车的接触板在哪里
+The current that counts as power on: the bus takes the branch	视为有电的电流：无轨电车驶入支线
+Power on (or the indicator) goes straight, coasting takes the branch	有电（或开转向灯）直行，滑行驶入支线
+Only buses sending on this channel set it	只有在此通道上发送的无轨电车才能转换它
+How far from the frog a bus's request is heard	离分线器多远能听到无轨电车的请求
+A route code a bus sends	无轨电车发送的线路代码
+The way that route takes	该线路所走的方向
+Add a route code and the way it takes	添加线路代码及其所走的方向
+What the set is called in the lists	套件在列表中的名称
+The name is the set's file: make a copy to rename it	名称即套件的文件名：要改名请先创建副本
+Kept in the map's folder: only this map lists it	保存在地图文件夹中：仅此地图的列表中可见
+Kept in the content folder: every map can use it	保存在内容文件夹中：所有地图都可以使用
+The set's .cfg file as text, to change it by hand	套件的 .cfg 文件（文本形式），可手动修改
+openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper 根据下面的数值，为 OMSI 2 和 openOMSI 生成架空线样条、立柱、分线器、绝缘器和交叉件
+My own models	我自己的模型
+Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	指定你自己的架空线样条和物体，在 Blender 或其他软件中制作并放入内容文件夹
+The wire	架空线
+The wires over the road, at their middle; trolleybus wire hangs 5.5 to 6 m high	道路上方的架空线（取其中间）；无轨电车架空线悬挂高度为 5.5 至 6 m
+Between the wires	两线之间
+The distance between the positive and the negative wire (0.6 m almost everywhere; openOMSI's buses take their poles' spread from it)	正线与负线之间的距离（几乎各处都是 0.6 m；openOMSI 的车辆据此确定集电杆的张开角度）
+A wire's thickness as drawn (a contact wire of 100 mm² is about 12 mm)	绘制出的架空线粗细（100 mm² 的接触线约 12 mm）
+The wire's colour: copper brown, or grey for old wire	架空线的颜色：铜褐色，旧线用灰色
+What holds it	由什么支撑
+Metres between supports on a straight road	直线道路上相邻支撑之间的距离，单位为米
+On bends	弯道处
+On a bend the supports stand so close that a straight wire between two strays at most this far off the lane (closer on tighter bends)	在弯道处支撑排得很密，使两支撑之间的直线架空线偏离车道不超过此距离（弯越急越密）
+within	不超过
+Poles	电杆
+What the poles are made of	电杆的材质
+The poles' kind	电杆的类型
+Pole height	电杆高度
+From the road to the pole's top; it stands at least a little over the arm or span wire	从路面到电杆顶端；它至少比悬臂或横跨线稍高
+From the wires	距架空线
+From a pole's foot to the middle of the nearest pair of wires, across the road (the pole stands on the footway)	从电杆根部横过道路到最近一对架空线的中间（电杆立在人行道上）
+Pole colour	电杆颜色
+The poles' and arms' colour	电杆和悬臂的颜色
+Insulators on the hangers and arms	吊线和悬臂上的绝缘器
+Dark insulators in every hanger, arm and span wire, as real ones have	每根吊线、悬臂和横跨线上都有深色绝缘器，与真实线路一样
+Pieces where the wire meets	架空线交汇处的部件
+Frogs	分线器
+Hung where three spans meet: the wire branches	挂在三条线段相交处：架空线在此分叉
+Section insulators	分段绝缘器
+Hung where two sections meet: the dead stretch between two substations	挂在两个分区相接处：两个变电站之间的无电区段
+Crossing pieces	交叉件
+Hung where two wires cross without meeting	挂在两条线交叉但不相连处
+They are put by themselves wherever the wire has them, and again after every change.	架空线上有这些部件的地方会自动放置，每次修改后也会重新放置。
+frog	分线器
+frogs	分线器
+section insulator	分段绝缘器
+section insulators	分段绝缘器
+crossing piece	交叉件
+crossing pieces	交叉件
+Your own models are not drawn here: the grey posts show where your masts will stand, the wires where your wire spline has them.	此处不绘制你自己的模型：灰色柱子表示你的立柱将立在何处，线表示你的架空线样条所在的位置。
+Write the set and make its files (the wire spline, the masts and pieces) in the content folder	写入套件，并在内容文件夹中生成其文件（架空线样条、立柱和部件）
+Write the set's file	写入套件文件
+Nothing changed	没有任何更改
+Save and lay the map's wire again	保存并重新铺设地图的架空线
+Save, then lay everything this set laid on the map again as the set now is (its height, supports and pieces), in one undo step	保存，然后按套件现在的样子（高度、支撑和部件）重新铺设此套件在地图上铺设的全部内容，作为一步撤销
+The map's wire is not laid with this set	地图的架空线不是用此套件铺设的
+Back to the set as it was saved	恢复到套件保存时的样子
+A new set from this one (to rename it, or change it apart)	基于此套件创建新套件（用于改名，或单独修改）
+The set's .cfg file in the file manager	在文件管理器中显示套件的 .cfg 文件
+Your own models (made in Blender or anywhere, put into the content folder) that show the wire on the map.	在地图上显示架空线的你自己的模型（在 Blender 或其他软件中制作，放入内容文件夹）。
+A .sco hung where two wires cross: its origin where they cross, y along one of them	挂在两条线交叉处的 .sco：原点在两线交叉处，y 沿其中一条线
+How far apart masts stand along a road, and from the wire they hold	立柱沿道路的间距，以及与其所托架空线的距离
+Metres between masts on a straight road	直线道路上立柱之间的距离，单位为米
+Where your mast model's arm points	你的立柱模型的悬臂指向哪里
+openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper 无法导入此类文件（请使用文件夹、.zip、.obj、.gltf、.glb、.fbx、.stl、.ply、.x、.o3d、.svg 或图片）
+A large mesh slows the game down	大型网格会拖慢游戏
+Importing	正在导入
+Import:	导入：
+The import stopped unexpectedly	导入意外中止
+The file could not be read	无法读取文件
+ m	 m
+Next file	下一个文件
+Go on with the next file	继续下一个文件
+Close the import	关闭导入
+Reading the file	正在读取文件
+Stop and close the import	停止并关闭导入
+Drag to turn it, scroll to come closer, double-click to look again from the front. Faces seen from behind are not drawn, as in the game.	拖动可旋转，滚动可拉近，双击回到正面视角。与游戏中一样，从背面看到的面不会绘制。
+m	m
+Width (east), depth (north) and height of the object as it will come out	导入后物体的宽度（东）、深度（北）和高度
+Triangles:	三角形：
+meshes:	网格：
+materials:	材质：
+Very large: is the file in centimetres or millimetres? Choose its unit.	非常大：文件是否以厘米或毫米为单位？请选择其单位。
+Very small: is the file in metres while the unit says less? Choose its unit.	非常小：文件是否以米为单位，而单位设置得更小？请选择其单位。
+Import	导入
+Write the object into the content folder and pick it to place on the map	将物体写入内容文件夹，并选中它以放置到地图上
+Close without importing	不导入直接关闭
+Skip	跳过
+Leave this file out and go on with the next	跳过此文件并继续下一个
+the same way for the other files	其余文件也同样处理
+Import the files still to come at once, each with the options last used for its kind of file	一次性导入其余文件，每个文件使用其类型上次使用的选项
+The object's name: its folder and files are named after it (Latin letters, as OMSI 2 needs)	物体名称：其文件夹和文件以此命名（按 OMSI 2 的要求使用拉丁字母）
+Where in the content folder's Sceneryobjects the object goes	物体放在内容文件夹 Sceneryobjects 中的位置
+Back to openMapper\\Imported	恢复为 openMapper\\Imported
+Collision	碰撞
+buses and cars hit it	公交车和汽车会撞上
+Its meshes are its collision mesh too, and it stands fixed: for walls, kiosks, barriers. Off for what vehicles pass through or over (signs high up, decals).	其网格同时作为碰撞网格，且物体固定不动：适用于墙、报亭、护栏。车辆会穿过或驶过的物体（高处的标志、贴花）请关闭。
+Format	格式
+as they are (PNG if OMSI 2 cannot read them)	保持原样（OMSI 2 无法读取时转为 PNG）
+DDS, compressed	DDS（压缩）
+Copied as they are where OMSI 2 reads their format (.dds .bmp .tga .jpg .png), the others written as PNG; or all as PNG, or as compressed DDS with mipmaps (smallest, loads fastest in OMSI 2)	OMSI 2 能读取的格式（.dds .bmp .tga .jpg .png）按原样复制，其余写为 PNG；或全部写为 PNG，或写为带 mipmap 的压缩 DDS（体积最小，在 OMSI 2 中加载最快）
+Power of two	2 的幂
+keep the size	保持尺寸
+nearest	最接近
+up	向上取整
+down	向下取整
+Sides of 256, 512, 1024 ... texels: what OMSI 2 shows sharpest and every graphics card takes	边长为 256、512、1024 ... 纹素：OMSI 2 显示最清晰，所有显卡都支持
+Largest side	最大边长
+Larger textures are brought down to this size	更大的纹理会缩小到此尺寸
+Size and axes	尺寸和轴
+Unit	单位
+as the file says	按文件设定
+metres (the file does not say)	米（文件未指定）
+metres	米
+centimetres	厘米
+millimetres	毫米
+inches	英寸
+feet	英尺
+What one unit of the file is: the size under the preview shows what comes out	文件的一个单位代表多少：显示的尺寸即为导入结果
+Made this many times larger after the unit	单位换算后放大的倍数
+Scale 1	缩放 1
+Up	上方
+as the file says (Y)	按文件设定（Y）
+as the file says (Z)	按文件设定（Z）
+Y up (glTF, Maya, most tools)	Y 向上（glTF、Maya 及大多数工具）
+Z up (Blender, 3ds Max, SketchUp, CAD)	Z 向上（Blender、3ds Max、SketchUp、CAD）
+Which of the file's axes points up: a model lying on its back stands up with the other	文件的哪个轴朝上：若模型仰躺，选另一个即可立起
+Front	正面
+the usual one	常规
+The axis the model's front looks along in the file: it is turned to look south, as an object placed unturned does (the arrow in the preview)	文件中模型正面朝向的轴：模型会被转为面朝南，与未旋转放置的物体一致（预览中的箭头）
+Origin	原点
+bottom centre: stands on the ground	底部中心：立于地面
+centre	中心
+as in the file	与文件相同
+Where the object's origin is: the point that is placed where you click and that it turns about	物体原点的位置：放置时对准点击处，也是旋转的中心
+Node transforms	节点变换
+apply	应用
+Each piece where the file puts it; off: every piece at the origin as it was modelled	每个部件放在文件指定的位置；关闭：所有部件按建模时的样子位于原点
+Geometry	几何体
+Meshes	网格
+one for each piece	每个部件一个
+all in one	全部合一
+one for each material	每种材质一个
+How the file's pieces become the object's meshes: separate ones can be hidden, edited and animated on their own; one mesh draws fastest	文件的部件如何变成物体的网格：分开的网格可单独隐藏、编辑和制作动画；单个网格绘制最快
+Normals	法线
+from the file	来自文件
+recompute smooth	重新计算（平滑）
+recompute flat	重新计算（平直）
+From the file: smooth where its normals are, faces turned to agree with them. Recomputed: from the faces as they wind, smooth up to 60° or all flat.	来自文件：文件法线平滑处即平滑，面的朝向随法线调整。重新计算：按面的绕序计算，60° 以内平滑或全部平直。
+turn inside out	内外翻转
+Every face turned round: for a model that shows its inside	翻转每个面：用于显示出内侧的模型
+Every face drawn from both sides (OMSI draws a face only from its front)	每个面都从两侧绘制（OMSI 只从正面绘制面）
+UV set	UV 集
+the one each texture uses	各纹理所用的
+The file has several texture layouts; OMSI uses one	文件有多套纹理展开；OMSI 只使用一套
+Vertex colours	顶点颜色
+as a colour texture	作为颜色纹理
+OMSI does not show vertex colours: untextured faces get their colour from a small texture made of the colours used	OMSI 不显示顶点颜色：无纹理的面从由所用颜色生成的小纹理中取色
+in the file	文件中
+no texture	无纹理
+transparency: auto	透明度：自动
+cut out (leaves, fences)	镂空（树叶、栅栏）
+see-through (glass)	半透明（玻璃）
+How the game treats the material's transparency ([matl_alpha]): auto takes what the file or the texture's alpha says	游戏如何处理材质的透明度（[matl_alpha]）：自动将采用文件或纹理 Alpha 的设定
+auto (from the picture)	自动（依图片）
+How the game treats the picture's alpha: cut out draws a texel or not (sharp edges, no sorting trouble), see-through blends it	游戏如何处理图片的 Alpha：镂空只决定纹素画或不画（边缘清晰，无排序问题），半透明则进行混合
+Made into	制作为
+a sign standing upright	直立标牌
+a decal on the ground	地面贴花
+a standee cut to its outline	按轮廓裁切的立牌
+A sign or billboard stands up; a decal lies on the ground (markings, a manhole); a standee is cut to the picture's see-through outline and has a thickness	标牌或广告牌直立；贴花平铺在地面（标线、井盖）；立牌按图片的透明轮廓裁切并具有厚度
+Its width in metres	宽度（米）
+Its height in metres (its depth for a decal)	高度（米；贴花为深度）
+keep the picture's proportions	保持图片比例
+The height follows the width as the picture is:	高度按图片比例随宽度变化：
+How thick the standee is	立牌的厚度
+Sides	显示面
+seen from both sides	双面可见
+Its back shows the picture too (mirrored); off: seen from the front only	背面也显示图片（镜像）；关闭：仅正面可见
+How high its lower edge is: a billboard on its posts	下边缘的高度：如立在支柱上的广告牌
+Drawing	图形
+Lies	摆放
+standing up, as a sign	像标牌一样直立
+flat on the ground	平铺于地面
+Standing up faces south; on the ground its top looks north	直立时面朝南；平铺于地面时图形顶部朝北
+The drawing's width in metres: its height follows	图形宽度（米）：高度随之变化
+Extruded this thick, holes kept, with walls round each shape; 0: flat	按此厚度挤出，保留孔洞，每个形状周围生成侧壁；0：平面
+the outlines too	包括描边
+The drawing's lines (strokes) as well as its filled shapes	除填充形状外，还包括图形的线条（描边）
+Its back shows the drawing too (mirrored); off: seen from the front only	背面也显示图形（镜像）；关闭：仅正面可见
+Reading the model	正在读取模型
+Texture not found:	未找到纹理：
+Reading the textures	正在读取纹理
+The texture cannot be read:	无法读取纹理：
+The file has no meshes	文件中没有网格
+Its animation and skinning are left out: it comes in as it stands	动画和蒙皮将被忽略：按原有姿态导入
+Materials file not found:	未找到材质文件：
+This is not a PLY file	这不是 PLY 文件
+The PLY file has no faces (a point cloud cannot be imported)	PLY 文件中没有面（无法导入点云）
+The STL file has no triangles	STL 文件中没有三角形
+Its text is left out: turn it into paths (outlines) in the drawing program	文本将被忽略：请在绘图软件中将其转为路径（轮廓）
+Pictures inside the drawing are left out	图形中的图片将被忽略
+The drawing has no filled shapes or lines	图形中没有填充形状或线条
+openMapper cannot import this kind of file	openMapper 无法导入此类文件
+Writing the textures	正在写入纹理
+Writing the meshes	正在写入网格
+Imported:	已导入：
+front	正面
+Could not write the shape	无法写入形状
+Now a plain mesh: Tab edits it	现已是普通网格：按 Tab 编辑
+Custom shape	自定义形状
+Edit custom shape	编辑自定义形状
+Back to moving the whole shape	返回移动整个形状
+Undo the last change of the shape	撤销形状的上一次更改
+Redo the change of the shape	重做形状的更改
+The name the object has in the catalogue	物体在目录中的名称
+Turn into a plain mesh	转为普通网格
+Scale U, V (m)	缩放 U, V (m)
+Metres one repeat of the texture covers along U	纹理重复一次在 U 方向覆盖的米数
+Scale U and V together, keeping their ratio	同时缩放 U 和 V，保持比例
+Metres one repeat of the texture covers along V	纹理重复一次在 V 方向覆盖的米数
+Offset U, V	偏移 U, V
+Moves the texture along U (1 is one repeat)	沿 U 移动纹理（1 为一次重复）
+Moves the texture along V (1 is one repeat)	沿 V 移动纹理（1 为一次重复）
+Turns the texture on the shape	在形状上旋转纹理
+Turn the texture 90° to the left	将纹理向左旋转 90°
+Turn the texture 90° to the right	将纹理向右旋转 90°
+Mirror the texture along U	沿 U 镜像纹理
+Mirror the texture along V	沿 V 镜像纹理
+Fit once	铺满一次
+Scale and move the texture so that it covers the shape exactly once (its turn and mirroring kept)	缩放并移动纹理，使其恰好覆盖形状一次（保留旋转和镜像）
+The texture back to 2 m a repeat, unturned and unmirrored	将纹理恢复为每次重复 2 m，不旋转、不镜像
+Part of the road	道路的一部分
+A surface as a junction's plate ([surface]): buses roll on it, and it is drawn over the road it lies on instead of flickering with it. Off for a shape that stands up (a wall, a sign)	像路口铺面一样的表面（[surface]）：巴士可在其上行驶，并绘制在所在道路之上，而不会与道路一起闪烁。竖立的形状（墙、标牌）请关闭
+Two-sided	双面
+Seen from below as well (OMSI draws only the front of a face)	从下方也可见（OMSI 只绘制面的正面）
+Fit To Mesh	贴合网格
+Above it (m)	高出表面 (m)
+How far above the surface it lies, so the two do not flicker through each other	高出表面多少，使两者不会相互穿插闪烁
+Lay it now	立即贴合
+Lay the shape on what is under it again (after the road under it has changed)	将形状重新贴合到其下方的表面（在下方道路更改之后）
+Done (Tab)	完成 (Tab)
+Undo (Ctrl+Z)	撤销 (Ctrl+Z)
+Redo (Ctrl+Y)	重做 (Ctrl+Y)
+Insert after	在后面插入
+Height; with Fit To Mesh on it is laid on the surface again	高度；开启贴合网格时会重新铺到表面上
+The outline keeps three vertices at least	轮廓至少保留三个顶点
+The shape lies outside the map	形状位于地图之外
+Custom shape made: drag its vertices, Ctrl+click adds one, Tab when done	已创建自定义形状：拖动其顶点，按住 Ctrl 点击可添加顶点，完成后按 Tab
+Click the vertices on the ground or the road; the first one again or Enter closes the outline, a right click or Esc takes the last one back	在地面或道路上点击顶点；再次点击第一个顶点或按 Enter 闭合轮廓，右键或 Esc 撤回最后一个顶点
+A shape needs three vertices	形状需要三个顶点
+Click its vertices on the ground or the road, as a lake's shore; the first one again or Enter closes it. Its vertices are then moved, added and taken away, and its texture turned, scaled, moved and mirrored. With Fit To Mesh it lies on the roads and ground under it as you drag it, curves and banking included	像描湖岸一样，在地面或道路上点击它的顶点；再次点击第一个顶点或按 Enter 闭合。之后可移动、添加和删除顶点，并旋转、缩放、移动和镜像纹理。开启贴合网格后，拖动时它会贴合在下方的道路和地面上，包括弯道和超高
+Done with the vertices (Tab)	完成顶点编辑 (Tab)
+Edit the vertices (Tab)	编辑顶点 (Tab)
+Move, add and delete the shape's vertices in the view, cut holes in it	在视图中移动、添加和删除形状的顶点，并在其中开洞
+holes	个洞
+Let go of the shape's vertices: the object keeps its mesh as it is now and is edited as any other (Tab, modifiers, UV). The shape cannot be edited as a shape after that	放开形状的顶点：物体保留当前的网格，并像其他物体一样编辑（Tab、修改器、UV）。之后将无法再作为形状编辑
+While on, the shape lies on what is under it: roads and splines (their height, gradient and banking), objects, else the ground. It is laid again as you drag it or its vertices	开启时，形状贴合在其下方的东西上：道路和 Spline 线（其高度、坡度和超高）、物体，否则为地面。拖动形状或其顶点时会重新贴合
+How finely it is cut to follow a curved or banked surface between its vertices: smaller is closer but more triangles	为贴合顶点之间弯曲或倾斜的表面而细分的程度：越小越精确，但三角形越多
+Click a vertex to pick it and drag it; Shift+click adds, a double click picks its whole outline or hole, a click on an edge both its ends, a drag on the ground a box. Ctrl+click on an edge puts a vertex in there, inside the shape a vertex for a relief, outside it a vertex of the outline. Delete removes, Tab or Esc: done	点击顶点可选中，拖动可移动；Shift+点击添加选择，双击选中其整个轮廓或洞，点击边选中其两端，在地面上拖动可框选。按住 Ctrl 点击边可在该处插入顶点，在形状内部点击添加起伏顶点，在外部点击添加轮廓顶点。Delete 删除，Tab 或 Esc 完成
+Leave the vertex mode	退出顶点模式
+A vertex after each picked one of the outline or a hole, halfway to the next (I)	在轮廓或洞中每个选中顶点之后、到下一个顶点的中点处添加顶点 (I)
+Take the picked vertices away; the outline keeps three, a hole left with fewer goes (Delete)	删除选中的顶点；轮廓至少保留三个，少于三个的洞会被移除 (Delete)
+Pick every vertex, or none if all are picked (A)	选中所有顶点，若已全部选中则取消选择 (A)
+Outline and holes	轮廓和洞
+Outline	轮廓
+Hole	洞
+Pick its vertices	选中其顶点
+Fill the hole again	重新填上该洞
+Relief vertices inside	内部的起伏顶点
+Pick the vertices inside the shape	选中形状内部的顶点
+Cut a hole…	开洞…
+Click the hole's vertices inside the shape; the first one again or Enter closes it	在形状内部点击洞的顶点；再次点击第一个顶点或按 Enter 闭合
+No vertex picked	未选中顶点
+Vertex (world, m)	顶点（世界，m）
+Middle of the picked vertices (world, m)	选中顶点的中心（世界，m）
+Type a place to move the picked vertices there	输入坐标，将选中的顶点移到该处
+Edit this spline's .sli: its cross-section in 2D and 3D, faces, textures and their mapping, lanes and height profiles	编辑此样条的 .sli：2D 和 3D 的横截面、面、纹理及其映射、车道和高度剖面
+Asphalt	沥青
+Concrete	混凝土
+Cobblestones	鹅卵石路
+Dirt	泥土
+Grass	草地
+Gravel	碎石
+Deep snow	深雪
+Snowfall	降雪
+Could not find the file	找不到文件
+A new spline	新样条
+Could not read the file	无法读取文件
+Not written	未写入
+Save the spline	保存样条
+new spline	新样条
+Start a new spline: one face 3 m wide with a lane	开始新样条：一个宽 3 m、带车道的面
+Open…	打开…
+Open a .sli file	打开 .sli 文件
+Selected road	所选道路
+Open the spline selected on the map:	打开地图上选中的样条：
+The other splines of this folder: pick one to open it	此文件夹中的其他样条：选择一个打开
+Save the .sli (Ctrl+S). A spline of the OMSI 2 installation is saved into the content folder, at the same place	保存 .sli (Ctrl+S)。OMSI 2 安装目录中的样条会保存到同一位置的内容文件夹
+Save the .sli under another name	将 .sli 另存为其他名称
+Save, then lay this road on the map with the Roads tool	先保存，再用“道路”工具把这条道路铺到地图上
+Insert .sli…	插入 .sli…
+Bring another spline's faces, textures and lanes in, beside this one on the right	把另一条样条的面、纹理和车道带入，放在此样条右侧
+2D + 3D	2D + 3D
+The cross-section and the road in 3D side by side	横截面与 3D 道路并排显示
+Only the cross-section	仅横截面
+Only the road in 3D	仅 3D 道路
+The file's text, to read or edit by hand	文件的文本：可阅读或手动编辑
+Back to a window	恢复为窗口
+Fill the screen	全屏
+Read the text as the spline (one step of the history)	将文本读取为样条（历史记录的一步）
+The text has no [texture], [profile] or [path]	文本中没有 [texture]、[profile] 或 [path]
+Show the text as the spline is now	按样条当前状态显示文本
+Changes not saved	更改未保存
+This spline has changes that are not saved.	此样条有未保存的更改。
+Save them, then go on	保存后继续
+Discard	放弃
+Drop the changes and go on	放弃更改并继续
+Stay with this spline	留在此样条
+A click picks corners of the cross-section (1); in 3D a corner is the edge it draws along the road	点击选取横截面的拐角 (1)；在 3D 中，拐角是沿道路绘出的边
+A click picks faces, the strips between two corners (2)	点击选取面，即两个拐角之间的条带 (2)
+Move joined corners together	连接的拐角一起移动
+Snap to grid	吸附到网格
+Dragged corners land on the grid, turns go in 5° steps, scales in 5% (Ctrl while dragging: the other way)	拖动的拐角落在网格上，旋转以 5° 为步长，缩放以 5% 为步长（拖动时按 Ctrl：相反）
+The grid's step	网格步长
+Nothing selected: click a corner or a face, or draw a box	未选择任何内容：点击拐角或面，或拉出一个框
+corners	拐角
+lanes	车道
+heights	高度
+no name in the file	文件中无名称
+Strip	条带
+The [profile] the selection is in, named by the comment the file has before it	所选内容所在的 [profile]，以文件中它前面的注释命名
+Select every corner or face (Ctrl+A)	全选拐角或面 (Ctrl+A)
+Whole strips	整条条带
+Grow the selection to the whole strips ([profile]) it touches (L)	将所选内容扩展到其接触的整条条带 ([profile]) (L)
+Select nothing (Esc)	取消选择 (Esc)
+Across	横向位置
+Where the selection's middle is, metres to the right of the spline's line: typed, the selection moves there	所选内容中心的位置：在样条线右侧多少米。输入后所选内容会移到该处
+The selection's middle above the spline's line	所选内容中心高出样条线的高度
+The face's width across: its right corner moves, and with "push" the road to its right goes along	面的横向宽度：其右侧拐角移动，勾选“推动”时其右侧的道路一起移动
+push	推动
+A wider face pushes everything to its right along, a narrower one pulls it in	面变宽会把右侧所有内容一起推走，变窄则拉近
+How much higher the face's second corner is than its first (a kerb's height, a slope)	面的第二个拐角比第一个高多少（路缘高度、坡度）
+Length · slope	长度 · 坡度
+The angle the buttons turn by	按钮每次旋转的角度
+Turn the selection anticlockwise about its middle	将所选内容绕其中心逆时针旋转
+Turn the selection clockwise about its middle	将所选内容绕其中心顺时针旋转
+Scale the selection about its middle by these factors	按这些系数绕中心缩放所选内容
+A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	在所选内容右侧复制一份 (Ctrl+D)。车道添加在末尾，所以地图中的引用不变
+Mirror the selection in place, about its middle (M)	将所选内容绕其中心就地镜像 (M)
+A mirrored copy on the other side of the spline's line: a footway on the left from the one on the right. Its lanes go the other way	在样条线另一侧生成镜像副本：由右侧人行道得到左侧人行道。其车道方向相反
+Halve each selected face with a new corner in its middle (right-click a face to split it where you click)	在每个选中面的中间加一个新拐角，将其一分为二（右键点击面可在点击处拆分）
+Extend	延伸
+A new face from the selected end corner of a strip, a metre on the way its last face goes	从条带选中的末端拐角起，沿最后一个面的走向新增 1 m 的面
+New face	新建面
+A new strip of one face, 3 m wide, to the right of everything, with the texture chosen below	在所有内容右侧新建一条含一个宽 3 m 面的条带，使用下方选中的纹理
+Take the selection away (Del): a face cuts its strip, a corner joins the faces either side	删除所选内容 (Del)：删除面会截断条带，删除拐角会连接两侧的面
+Faces UV mapping	面的 UV 映射
+Lay the texture evenly over the selected faces by their length, from its start over its width (a stretched mapping evened out)	按所选面的长度，从起点沿宽度方向均匀铺上纹理（拉伸的映射被拉匀）
+The texture once across the selected faces, from 0 to 1	在所选面上将纹理铺一次，从 0 到 1
+Slide the texture to the left by the step	将纹理向左滑动一个步长
+Slide the texture to the right by the step	将纹理向右滑动一个步长
+The texture the other way round across the faces	纹理在面上反向
+U start	U 起点
+Where across the texture the faces begin (0 its left edge, 1 its right)	面从纹理的哪个位置开始（0 为左边缘，1 为右边缘）
+U scale	U 缩放
+How much of the texture lies across the faces (1: once, 2: twice, negative: mirrored)	面上有多少纹理（1：一次，2：两次，负值：镜像）
+Keep U and V scale in step, so the texture keeps its proportions	同步 U 和 V 缩放，使纹理保持比例
+V scale	V 缩放
+How many times the texture repeats per metre along the road (OMSI's fourth value of a [profilepnt])	纹理沿道路每米重复多少次（OMSI 的 [profilepnt] 第四个值）
+How far the arrows slide the texture	箭头滑动纹理的距离
+[scaleTexByLength]: the texture runs once over the whole spline, however long (sagging wires), instead of V scale times per metre. It is the texture's, for all its faces	[scaleTexByLength]：无论多长，纹理在整条样条上只铺一次（下垂的电线），而不是每米 V 缩放次。它属于纹理，对其所有面生效
+Texture properties	纹理属性
+No texture: add one in the strip below	没有纹理：请在下方条带中添加
+The texture's file as the .sli names it: looked for in the spline's texture folder, then in Texture	.sli 中写的纹理文件：先在样条的 texture 文件夹中查找，再到 Texture 中查找
+Change main texture…	更改主纹理…
+Another picture for this texture (all its faces): one from the spline's texture folder or any (copied there)	此纹理（其所有面）的另一张图片：样条 texture 文件夹中的一张或任意图片（会复制到那里）
+Alpha mode	Alpha 模式
+No alpha	无 Alpha
+See-through	透明
+[matl_alpha]: the picture's alpha cuts holes in the face (a fence) or lets it be seen through (glass); none: solid	[matl_alpha]：图片的 Alpha 在面上挖出孔洞（围栏）或使其透明（玻璃）；无：不透明
+[scaleTexByLength]: the texture runs once over the whole spline, however long, instead of per metre	[scaleTexByLength]：无论多长，纹理在整条样条上只铺一次，而不是每米一次
+In the texture's .cfg (for everything using this picture)	在纹理的 .cfg 中（对所有使用此图片的内容生效）
+The picture is not found, so its .cfg cannot be set	找不到图片，因此无法设置其 .cfg
+Moisture	湿度
+[moisture]: the surface gets wet and dark in the rain	[moisture]：下雨时表面会变湿变暗
+Puddles	水坑
+[puddles]: water stands on it in puddles in the rain	[puddles]：下雨时会积水成坑
+Terrain mapping	地形映射
+[terrainmapping]: the texture is laid by the map's coordinates, as the ground is, not along the road	[terrainmapping]：纹理按地图坐标铺设，像地面一样，而不是沿道路
+with alpha	带 Alpha
+[terrainmapping_alpha]: terrain mapping with the picture's alpha blending into the ground	[terrainmapping_alpha]：地形映射，图片的 Alpha 与地面混合
+Not set (asphalt)	未设置（沥青）
+[surface]: what the wheels roll on (their sound and grip; the scripts' Axle_SurfaceID)	[surface]：车轮行驶的路面（声音和抓地力；脚本的 Axle_SurfaceID）
+Written with the next save	下次保存时写入
+Season pictures (folders beside the texture)	季节图片（纹理旁的文件夹）
+summer's	夏季的
+Choose the picture OMSI shows in this season: it is copied into	选择 OMSI 在此季节显示的图片：它会被复制到
+PBR settings… (openOMSI only)	PBR 设置…（仅 openOMSI）
+Normal, roughness and shadow maps made from this spline's textures. Only openOMSI draws them; OMSI 2 ignores them	由此样条的纹理生成的法线、粗糙度和阴影贴图。只有 openOMSI 会绘制，OMSI 2 会忽略
+Patchwork chain	拼接链
+[patchwork_chain]: the picture is cut lengthwise into parts that follow each other along the road in a random order, as the chain's letters allow	[patchwork_chain]：图片被纵向切成若干部分，按链的字母允许的方式以随机顺序沿道路依次排列
+Part length	部分长度
+About how many metres each part takes	每个部分大约多少米
+Chain	链
+Letters: part i runs from letter i to letter i+1; parts meet where their letters match	字母：第 i 部分从字母 i 到字母 i+1；字母相同处部分相接
+Weights	权重
+One digit per part: how often it is drawn	每个部分一个数字：被抽中的频率
+Reversible	可反向
+One 0 or 1 per part: whether it may also be laid backwards	每个部分一个 0 或 1：是否也可以反向铺设
+OMSI leaves this chain out: it needs one weight and one 0/1 per part (one fewer than letters)	OMSI 会忽略此链：每个部分需要一个权重和一个 0/1（比字母少一个）
+Lanes (paths)	车道（路径）
+Show the lanes in the views	在视图中显示车道
+Add lane	添加车道
+A new lane, 3.5 m wide, on the middle of the selection (or the spline's line), standing on the faces there. It is added at the end, so the numbers maps know the others by stay	在所选内容（或样条线）的中间新建一条宽 3.5 m 的车道，位于那里的面上。添加在末尾，所以地图用来识别其他车道的编号不变
+No lanes: nothing drives or walks on this spline	没有车道：没有车辆或行人会在此样条上通行
+Select the lane (its number is how maps and timetables know it)	选择车道（地图和时刻表靠其编号识别它）
+Who uses the lane: cars and buses, people, trains and trams	谁使用车道：汽车和巴士、行人、列车和电车
+The lane's middle, metres to the right of the spline's line	车道的中心，在样条线右侧多少米
+The lane's width	车道的宽度
+↑ along the spline	↑ 沿样条方向
+↓ against it	↓ 逆样条方向
+↕ both ways	↕ 双向
+Which way the lane is driven or walked	车道通行的方向
+Take the lane away (the lanes after it get numbers one lower: maps that use them may need checking)	删除车道（其后的车道编号减一：使用它们的地图可能需要检查）
+How high the lane runs above the spline's line	车道高出样条线的高度
+Written as [path_2], with a sixth value some add-ons use	写为 [path_2]，带有某些附加组件使用的第六个值
+[path_2]'s sixth value	[path_2] 的第六个值
+Show the height profiles in the views (dashed, light blue)	在视图中显示高度剖面（虚线，浅蓝色）
+From the faces	来自面
+Make the height profiles anew from the top of the faces (walls left out): where vehicles drive and people walk. The ones there are replaced	由面的顶部（不含墙）重新生成高度剖面：车辆行驶和行人行走的地方。现有的会被替换
+A height profile under each selected face (or a flat one 3 m wide)	在每个选中的面下生成一个高度剖面（或一个宽 3 m 的平坦剖面）
+Select the height profile	选择高度剖面
+Where it starts across	横向起点
+Where it ends across	横向终点
+Its height at the start	起点处的高度
+Its height at the end	终点处的高度
+Take it away	删除
+Half cant width	半超高宽度
+[halfcantwidth]: half the width a cant (superelevation) is measured over; rails use the gauge's half	[halfcantwidth]：测量超高 (cant) 所用宽度的一半；铁路使用轨距的一半
+Only in the editor	仅编辑器
+[onlyeditor]: the spline is not drawn in the game (an AI path under a road)	[onlyeditor]：此样条不在游戏中绘制（道路下的 AI 路径）
+[length] as the file gives it	文件中给出的 [length]
+Rail values ([rail_enh], [third_rail])	铁路值 ([rail_enh], [third_rail])
+A value of the block, in the order the file writes them	该块的一个值，按文件写入的顺序
+Terrain hole outlines	地形孔轮廓
+[terrainholeprofile]: kept as they are (edit them in the Text view)	[terrainholeprofile]：保持原样（在文本视图中编辑）
+Split the face here	在此拆分面
+A new corner in the face where you clicked	在点击处的面上新增一个拐角
+Select the whole strip	选择整条条带
+Every face of this [profile] (double-click does it too)	此 [profile] 的每个面（双击也可）
+Give this texture to the selected faces	将此纹理赋予所选面
+A copy beside it, to its right (Ctrl+D)	在右侧复制一份 (Ctrl+D)
+Mirror copy to the other side	镜像复制到另一侧
+A mirrored copy on the other side of the spline's line	在样条线另一侧生成镜像副本
+Mirror in place	就地镜像
+Mirror about the selection's middle (M)	绕所选内容的中心镜像 (M)
+Take the selection away (Del)	删除所选内容 (Del)
+Add a lane here	在此添加车道
+A new lane, 3.5 m wide, where you clicked, on the faces there	在点击处的面上新建一条宽 3.5 m 的车道
+No textures: add one	没有纹理：请添加
+TEXTURES	纹理
+Add new	新增
+Add a texture: one of the pictures in the spline's texture folder, or any picture (copied there)	添加纹理：样条 texture 文件夹中的一张图片或任意图片（会复制到那里）
+Move the texture one place to the left (its faces keep their picture)	将纹理左移一位（其面保留其图片）
+Move the texture one place to the right (its faces keep their picture)	将纹理右移一位（其面保留其图片）
+Take the texture away: its faces take the texture before it	删除纹理：其面改用前一个纹理
+Take the texture away	删除纹理
+The picture is not found	找不到图片
+Faces drawn with it:	使用它绘制的面：
+Click: give it to the selected faces	点击：赋予所选面
+Click: show its properties. Double-click: select its faces	点击：显示其属性。双击：选择其面
+The spline's texture folder has no pictures	样条的 texture 文件夹中没有图片
+In the spline's texture folder:	在样条的 texture 文件夹中：
+Other picture…	其他图片…
+Any picture: it is copied into the spline's texture folder	任意图片：会复制到样条的 texture 文件夹
+Turning (Ctrl: free)	旋转（Ctrl：自由）
+Scaling (Ctrl: free)	缩放（Ctrl：自由）
+Pick corners of the cross-section (1). In 3D a corner is the edge it draws along the road	选取横截面的拐角 (1)。在 3D 中，拐角是沿道路绘出的边
+Pick faces: the strip between two corners along the road (2)	选取面：沿道路两个拐角之间的条带 (2)
+Move handles (W): drag an arrow to move along it, the circle to move freely	移动手柄 (W)：拖动箭头沿其方向移动，拖动圆圈自由移动
+Turn handle (E): drag the ring to turn the selection about its middle (in 5° steps while snapping)	旋转手柄 (E)：拖动圆环使所选内容绕中心旋转（吸附时以 5° 为步长）
+Scale handles (R): drag a square to stretch along that axis, the circle for both	缩放手柄 (R)：拖动方块沿该轴拉伸，圆圈则两轴同时
+Show the whole cross-section (F)	显示整个横截面 (F)
+Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	显示纹理的哪些图片：OMSI 从其旁的 Winter、WinterSnow 和 WinterSnowfall 文件夹取季节图片
+How long a stretch of the road the view shows (only the view)	视图显示多长一段道路（仅视图）
+Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	将该段弯成此半径，以在弯道中查看横截面：向右为正，0 为直（仅视图）
+Look along the road from its start	从起点沿道路向前看
+Two neighbouring arms are almost parallel: their kerbs are joined straight	两个相邻入口几乎平行：其路缘以直线相连
+A junction needs at least two arms	路口至少需要两个入口
+Two arms are too close together: spread them out	两个入口离得太近：请把它们分开
+The roadway's outline crosses itself: make the corners smaller or the arms longer	路面轮廓自相交：请减小拐角或加长入口
+A road is too short to reach its arm: make the arm longer or the corner smaller	道路太短，无法到达其入口：请加长入口或减小拐角
+the junction's shape does not close	路口形状无法闭合
+Open a map first	请先打开地图
+Every arm needs a road type	每个入口都需要道路类型
+A junction made to measure where roads meet: its arms, rounded corners, zebra crossings and stop lines, with every lane joined	在道路交汇处量身定制的路口：入口、圆角、斑马线和停止线，所有车道都相连
+1. Where	1. 位置
+Click the place in the view… (Esc: stop)	在视图中点击位置…（Esc：停止）
+Pick another place	另选位置
+Click the place on the map	在地图上点击位置
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	点击道路交汇处。附近的道路端点成为路口的入口，从旁经过的道路被一分为二，那里的 openMapper 路口将被接管（在此创建的路口会打开以供修改）
+At the middle of the view	在视图中心
+Start at the point the view looks at, from the roads there	从视图所对的点开始，使用那里的道路
+Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	选择路口所在的位置。那里的道路会被自动找到；然后设置每个入口并建造。
+joined to roads on the map	连接到地图上的道路
+with a new road	带新道路
+Takes the place of the junction that is there now	替换目前在那里的路口
+2. Arms	2. 入口
+Each road running out of the junction. Pick one to set it; it is marked orange in the view	从路口延伸出去的每条道路。选择一个进行设置；它在视图中标为橙色
+no road type	无道路类型
+· road on the map	· 地图上的道路
+· new road	· 新道路
+Pick this arm to set it	选择此入口进行设置
+Add an arm	添加入口
+A new arm halfway round the widest gap, with a new road of its neighbour's type	在最宽空隙的中间新建一个入口，并带一条与相邻入口同类型的新道路
+Spread the new arms evenly	均匀分布新入口
+The arms with a new road spread evenly over the room the roads on the map leave	把带新道路的入口均匀分布在地图道路留出的空间中
+3. The whole junction	3. 整个路口
+How wide the zebra crossings are along the road	斑马线沿道路方向的宽度
+All on	全部开启
+A zebra crossing on every arm	每个入口都有斑马线
+All off	全部关闭
+No zebra crossings	无斑马线
+Every corner	所有拐角
+Set the kerb's radius of every corner at once	一次设置所有拐角的路缘半径
+Take back the last change made in the creator	撤销在创建器中的最后一次更改
+Do again what was taken back	重做已撤销的操作
+4. Build	4. 建造
+Apply the changes	应用更改
+Build the junction	建造路口
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	将路口作为一个带车道和人行道的物体放到地图上：地图上的道路被截短或延长到其入口，没有道路的入口会获得一段 20 m 的道路以便接续，地面会贴合路口。只算一步：Ctrl+Z 可撤销
+Put right what is marked red first (every arm needs a road type)	请先修正标红的部分（每个入口都需要道路类型）
+Forget this junction without building it (the map stays as it is)	不建造，放弃此路口（地图保持不变）
+In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	视图中：黄线为车道，蓝线为人行道，圆点为入口端点。
+This arm goes; a road of the map it joined stays as it is	此入口将被删除；它所连接的地图道路保持不变
+The way the arm leaves the junction, in degrees clockwise from north	入口离开路口的方向，以正北起顺时针的度数表示
+Turning an arm joined to a road bends the road's end onto it with a short piece	旋转连接到道路的入口时，道路末端会用一小段弯过来接上
+Drag or type the direction	拖动或输入方向
+Turn it 15° anticlockwise	逆时针旋转 15°
+Turn it 15° clockwise	顺时针旋转 15°
+Corner to arm	拐角至入口
+The kerb's radius round the corner between this arm and the next one clockwise	此入口与顺时针下一个入口之间拐角的路缘半径
+Bigger: a wider, smoother turn and longer arms; 0: a sharp corner	越大：转弯越宽越平顺，入口越长；0：尖角
+From the junction's centre to the arm's end, where its road joins	从路口中心到入口末端（其道路连接处）
+Shortest	最短
+As short as its corners, crossing and stop line allow	在拐角、斑马线和停止线允许的范围内尽量短
+It is never shorter than its corners and markings need	绝不会短于拐角和标线所需的长度
+Markings	标线
+Zebra crossing	斑马线
+A zebra crossing over this arm, with a footway over it joining the corners' footways	横跨此入口的斑马线，带一条连接各拐角人行道的人行道
+A stop line across the lanes coming in	横跨驶入车道的停止线
+footways	人行道
+kerb	路缘
+Joined to the road on the map: its lanes and widths are that road's, so they line up. Another road type: build the junction, then change the road's type.	已连接到地图上的道路：车道和宽度取自该道路，以便对齐。要换道路类型：先建造路口，再更改道路的类型。
+Road type (sets the lanes, widths and footways)	道路类型（决定车道、宽度和人行道）
+Lanes in	驶入车道
+Search road types	搜索道路类型
+Words of the road type's name or folder	道路类型名称或文件夹中的词
+No road type loaded so far fits: wait a moment, search, or make one	目前已加载的道路类型都不合适：请稍候、搜索或新建一个
+Make a road type…	新建道路类型…
+Opens the road types window, where a road of any lanes and widths is made; it then shows in this list	打开道路类型窗口，可在其中制作任意车道和宽度的道路；之后它会出现在此列表中
+Built: one step, Ctrl+Z takes it back. Change it here and apply again, or close this window.	已建造：只算一步，Ctrl+Z 可撤销。可在此修改后再次应用，或关闭此窗口。
+Complex junction built	复杂交叉口已建造
+No road ends there: a new crossing of four arms to begin with	那里没有道路端点：先从一个四入口的新路口开始
+A road runs past there: it is cut in two, two arms. Add the others	那里有道路经过：它被一分为二，成为两个入口。请添加其他入口
+road ends found: each is an arm	个道路端点已找到：每个都成为一个入口
+Show only road types with so many lanes	仅显示具有此车道数的道路类型
+Change in the junction creator…	在路口创建器中修改…
+Opens this junction in the complex junction creator: its arms, corners, crossings and road types	在复杂交叉口创建器中打开此路口：入口、拐角、斑马线和道路类型
+Make it a complex junction…	改为复杂交叉口…
+Opens the complex junction creator on the roads of this automatic junction: corners, crossings and markings of your own	在此自动路口的道路上打开复杂交叉口创建器：自定拐角、斑马线和标线
+A slip lane needs a round corner: give the corner a radius	分流道需要圆角：请给转角设置半径
+The slip lane's corner is too small for its island: make the corner's radius bigger or the slip lane narrower	分流道的转角对其交通岛来说太小：请加大转角半径或把分流道改窄
+A way through crosses an island: bend it round, or move the island	通行路径穿过了交通岛：请把它弯绕过去，或移动交通岛
+a lane has no lane of the road to come from or go on in	车道没有可接入或可驶向的道路车道
+A junction keeps two arms at least	路口至少保留两个入口
+An arm keeps one lane at least	入口至少保留一条车道
+An island keeps three corners at least: delete the island instead	交通岛至少保留三个转角：请直接删除交通岛
+Arms joined to roads on the map cannot be mirrored: mirror it before putting it on the map	连接到地图道路的入口不能镜像：请在放到地图上之前镜像
+Crossroads	十字路口
+Four arms at right angles	四个入口成直角
+T junction	T 形路口
+A road ending at another that runs on	一条道路止于另一条继续延伸的道路
+Y junction	Y 形路口
+Three arms, two of them at a sharp angle	三个入口，其中两个成锐角
+Five arms	五个入口
+Five arms at uneven angles	五个入口，角度不均
+Crossroads with turn lanes	带转弯车道的十字路口
+Every arm widens to a lane of its own for turning across, with a splitter island	每个入口都拓宽出一条专用车道，用于穿越对向车流转弯，并设分隔交通岛
+Crossroads with slip lanes	带分流道的十字路口
+Every corner has a slip lane cut off by an island, with a crossing over it	每个转角都有一条由交通岛隔开的分流道，上面设有人行横道
+not on the map yet	尚未放到地图上
+Junction editor	路口编辑器
+Click where the roads meet: their ends become the junction's arms	点击道路交汇处：道路的端点会成为路口的入口
+Click where the junction goes: its arms join the roads they reach there	点击路口的位置：其入口会连接到那里的道路
+Back to the editor (Esc)	返回编辑器 (Esc)
+arms joined to roads there; the others get a new road	个入口已连接到道路；其余的将生成新道路
+A new junction: put it on the map again to join it to the roads there	新路口：请再次放到地图上，以连接到那里的道路
+Start again from a template, with the road type of the arm picked (Ctrl+Z takes it back)	从模板重新开始，使用所选入口的道路类型 (Ctrl+Z 可撤销)
+From the map…	从地图…
+Click on the map where roads meet: their ends become the arms, a road running past is cut in two, a junction there is taken over (one made here opens to be changed)	在地图上点击道路交汇处：道路端点会成为入口，从旁经过的道路会被切成两段，那里的路口会被接管（在此创建的路口会打开供修改）
+Move on the map…	在地图上移动…
+Put on the map…	放到地图上…
+Click on the map where the junction goes: each arm joins the road whose free end it reaches there (taking its direction and type), the others get a new road. Nothing is built until you build it	在地图上点击路口的位置：每个入口会连接到其自由端能够到达的道路（沿用该道路的方向和类型），其余的生成新道路。在你执行建造之前不会建造任何东西
+Apply on the map	应用到地图
+Build on the map	在地图上建造
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road, the ground is brought to it. One step: Ctrl+Z on the map takes it back	把路口作为一个带车道和人行道的整体放到地图上：地图上的道路会被截短或延伸到入口，没有道路的入口会生成 20 m 道路，地面会被调整。只算一步：在地图上按 Ctrl+Z 即可撤销
+Put it on the map first	请先放到地图上
+Put right what the line at the bottom marks red first (every arm needs a road type)	请先修正底部一行用红色标出的问题（每个入口都需要道路类型）
+Undo in the editor (Ctrl+Z)	在编辑器中撤销 (Ctrl+Z)
+Redo in the editor (Ctrl+Y)	在编辑器中重做 (Ctrl+Y)
+Pick and drag (V): handles reshape, islands and crossings move	选择并拖动 (V)：手柄可改变形状，交通岛和人行横道可移动
+Draw a raised island with a kerb, corner by corner (I)	逐个转角绘制带路缘的凸起交通岛 (I)
+Draw a painted island: hatching on the road (H)	绘制划线交通岛：路面上的斜纹线 (H)
+Draw a zebra crossing anywhere, from footway or island to footway or island (C)	在任意位置绘制人行横道，从人行道或交通岛到人行道或交通岛 (C)
+Draw a way through from a lane coming in to a lane going out (L)	绘制从驶入车道到驶出车道的通行路径 (L)
+Delete what is picked (Del): a way through is taken away, a corner goes back to round	删除所选内容 (Del)：通行路径会被移除，转角恢复为圆角
+Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	复制所选内容 (Ctrl+D)：交通岛、人行横道、车道、入口
+Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	镜像 (M)：所选的交通岛和人行横道绕其中心镜像；未选这些时，整个路口东西镜像
+The plan and the junction in 3D side by side	平面图和 3D 路口并排显示
+Only the plan	仅平面图
+Only the junction in 3D	仅 3D 路口
+Show the traffic's ways through	显示车辆通行路径
+Show the footways' paths	显示行人路径
+Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	吸附：点吸附到四分之一米，方向吸附到整数度（拖动时按 Alt：反之）
+put it on the map to build it	放到地图上才能建造
+Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	已建造：在地图上算一步，在那里按 Ctrl+Z 可撤销。可在此修改后再次应用，或关闭此窗口。
+No road ends there: every arm gets a new road	那里没有道路端点：每个入口都会生成新道路
+Picked	已选择
+things picked: Del deletes them, Ctrl+D duplicates, M mirrors	个对象已选择：Del 删除，Ctrl+D 复制，M 镜像
+The junction	路口
+ · road	 · 道路
+A new arm halfway round the widest gap, of its neighbour's road type	在最宽空隙的正中添加新入口，道路类型与相邻入口相同
+Spread evenly	均匀分布
+The arms not joined to roads on the map spread evenly over the room the others leave	未连接到地图道路的入口会均匀分布在其他入口留下的空间里
+Turn it	旋转
+Turn the arms not joined to roads on the map round the centre	让未连接到地图道路的入口绕中心旋转
+Set the kerb's radius of every round corner at once	一次设置所有圆角的路缘半径
+How wide the zebra crossings are along the road (each arm may have its own)	人行横道沿道路方向的宽度（每个入口可单独设置）
+No zebra crossings over the arms	入口上没有人行横道
+Keeps left	靠左行驶
+Which side traffic keeps: the kerb's lane turns toward the kerb. A junction on the map takes the map's	车辆靠哪一侧行驶：路缘侧的车道向路缘方向转弯。地图上的路口沿用地图的设置
+All ways through as the arrows give	所有通行路径按箭头生成
+Forget the ways taken away, added and bent by hand	忘掉手动移除、添加和弯曲过的通行路径
+Another arm like this one, halfway into the wider gap beside it (Ctrl+D)	在旁边较宽的空隙正中再添加一个相同的入口 (Ctrl+D)
+Way out	朝向
+Drag or type; or drag the arm's end in the plan	拖动或输入；也可在平面图中拖动入口的端点
+Off the centre	偏离中心
+The arm's middle line this far right of the centre (looking out): roads that do not meet at one point	入口的中线在中心右侧这么远（朝外看）：用于不交于一点的道路
+From the centre to the arm's end, where its road joins. It is never shorter than its corners, markings and lanes need	从中心到入口端点，即道路连接处。不会短于转角、标线和车道所需的长度
+Zebra	斑马线
+A zebra crossing over this arm, joining the footways either side (drag it along the arm in the plan)	穿过此入口、连接两侧人行道的人行横道（在平面图中沿入口拖动）
+A stop line across the lanes coming in; the ways through begin at it	横跨驶入车道的停止线；通行路径从这里开始
+The road	道路
+Lanes at the stop line	停止线处的车道
+Pick this lane to set it	选择此车道以进行设置
+Turn lane across	穿越对向转弯车道
+A lane more coming in, by the middle, for turning across the traffic; the road widens to it over the taper	在中间一侧再加一条驶入车道，用于穿越对向车流转弯；道路在渐变段内拓宽到它
+Turn lane by the kerb	路缘侧转弯车道
+A lane more coming in, by the kerb, for turning toward it	在路缘侧再加一条驶入车道，用于向路缘方向转弯
+Lanes as the road's	车道与道路相同
+Forget the lanes laid out here: the road's own run straight through	忘掉在此设置的车道：使用道路本身的车道直通
+Held for	保持长度
+As given	按设置
+How far the lanes keep the stop line's layout past it (a turn lane's length)	车道在停止线之后保持停止线布局的距离（转弯车道的长度）
+Over how long the roadway turns from the stop line's lanes into the road's	车行道从停止线处的车道过渡到道路车道所用的长度
+Joined to the road on the map: its type is that road's, so they line up. Another road type: build the junction, then change the road's type.	已连接到地图上的道路：类型取自该道路，以便对齐。要用其他道路类型：先建造路口，再更改道路的类型。
+Road type	道路类型
+Goes	方向
+In	驶入
+Traffic on it comes into the junction	其上的车辆驶入路口
+Traffic on it leaves the junction	其上的车辆驶出路口
+Its middle, right of the arm's middle line looking out (or drag it in the plan)	其中心位于入口中线右侧（朝外看）（或在平面图中拖动）
+How wide it is (or drag its edge's handle in the plan)	它的宽度（或在平面图中拖动其边缘的手柄）
+Arrows: the ways traffic may go from it	箭头：从此车道可以行驶的方向
+Back the way it came (a U-turn)	沿来路返回（掉头）
+Turn left	左转
+Turn right	右转
+As it lies	按位置
+Given by where it lies: by the kerb it turns left, by the middle right, between straight on	按位置决定：靠路缘左转，靠中间右转，居中直行
+Given by where it lies: by the kerb it turns right, by the middle left, between straight on	按位置决定：靠路缘右转，靠中间左转，居中直行
+Lane on its left	左侧车道
+A lane like it on its left (looking out along the arm); the lanes further left move over	在其左侧添加一条相同的车道（沿入口朝外看）；更左边的车道依次移开
+Lane on its right	右侧车道
+A lane like it on its right (looking out along the arm); the lanes further right move over	在其右侧添加一条相同的车道（沿入口朝外看）；更右边的车道依次移开
+This lane goes; the roadway narrows to the others	移除此车道；车行道收窄到其余车道
+The arm's settings	入口设置
+Pick the arm this lane belongs to	选择此车道所属的入口
+Corner between arms	入口之间的转角
+Round	圆弧
+An arc of one radius (drag its diamond in the plan)	单一半径的圆弧（在平面图中拖动菱形）
+Free	自由
+A curve drawn freely: drag where it leaves each kerb and its two handles in the plan	自由绘制的曲线：在平面图中拖动它离开各路缘的位置和它的两个手柄
+Leaves this arm at	离开此入口的位置
+How far out from the centre the kerb leaves this arm's line	路缘离开此入口中线的位置，距中心的距离
+Meets the next at	与下一个入口相接的位置
+How far out from the centre the kerb meets the next arm's line	路缘与下一个入口中线相接的位置，距中心的距离
+Pull	拉力
+How far the curve runs on along this arm's kerb before it bends	曲线弯曲之前沿此入口路缘延伸多远
+How far it comes in along the next arm's kerb	它沿下一个入口的路缘延伸进来多远
+Slip lane	分流道
+With an island	带交通岛
+Turning traffic takes a lane of its own round the corner, cut off from the junction by an island, with a zebra crossing over it	转弯车辆在转角处走专用车道，由交通岛与路口隔开，上面设有人行横道
+How wide the slip lane is	分流道的宽度
+The roads'	与道路相同
+How wide the footway round this corner is; 0: none	此转角处人行道的宽度；0：没有人行道
+crossing and stop line	人行横道和停止线
+A zebra crossing over this arm	穿过此入口的人行横道
+At	位置
+By the corners	靠近转角
+Its near edge this far out from the centre (or drag it in the plan)	其近侧边缘距中心这么远（或在平面图中拖动）
+The junction's	与路口相同
+How wide it is along the road	它沿道路方向的宽度
+After the crossing	人行横道之后
+This far out from the centre (or drag it in the plan); the ways through begin at it	距中心这么远（或在平面图中拖动）；通行路径从这里开始
+Island	交通岛
+Raised	凸起
+Raised with a kerb round it, paved like the footways; walkers may cross over it	周围有路缘，铺装与人行道相同；行人可以从上面通过
+Only painted on the road: an outline and hatching	只在路面上划线：轮廓和斜纹线
+Rounded	圆角
+Its corners rounded this much	其转角圆化的程度
+Corner	转角
+East of the centre	中心以东
+North of the centre	中心以北
+drag them in the plan; Del removes the picked ones	在平面图中拖动；Del 移除所选的转角
+Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	其两端会连接到所在的人行道或交通岛（3 m 以内）：请在平面图中拖动。
+Way through	通行路径
+This way is taken away. Draw it again with the Connect tool, or delete nothing.	此路径已被移除。请用“路径”工具重新绘制。
+Given by the lane's arrows	按车道箭头生成
+Added by hand	手动添加
+Runs round the slip lane, along its kerb	沿分流道、贴着其路缘行驶
+How far it runs on straight from the stop line before it turns	转弯之前从停止线直行多远
+How far it comes in straight to the lane out	直行进入驶出车道多远
+As drawn by itself	按其自身绘制
+Forget the bend: the smooth turn again	忘掉弯曲：恢复平滑转弯
+Drag its two handles in the plan to bend it (round an island, say)	在平面图中拖动它的两个手柄来弯曲它（例如绕过交通岛）
+No traffic goes this way (Del)	没有车辆走这条路径 (Del)
+Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	点击交通岛的各个转角；再次点击第一个、双击或按 Enter 即可闭合。Backspace：撤回上一个转角，Esc：停止
+Drag from one footway or island across the road to the other: a zebra crossing	从一条人行道或交通岛横过道路拖到另一侧：人行横道
+Drag from a lane coming in (at its stop line) to a lane going out: a new way through	从驶入车道（在其停止线处）拖到驶出车道：新的通行路径
+road	道路
+back	掉头
+way out	朝向
+length	长度
+off the centre	偏离中心
+lanes hold for	车道保持长度
+taper	渐变段
+across	横向
+radius	半径
+pull	拉力
+crossing at	人行横道位置
+stop line at	停止线位置
+moved by	移动量
+Show the whole junction (F)	显示整个路口 (F)
+Drag (or right drag): turn the view, middle drag: pan, wheel: zoom	拖动（或右键拖动）：旋转视角，中键拖动：平移，滚轮：缩放
+Span wire	横向拉线
+A .sco across the road: its origin in the road's middle, y along the road; put instead of masts, one for all the wires over the road	横跨道路的 .sco：原点在道路中间，y 沿道路方向；代替立杆放置，道路上方所有导线共用一个
+No wire spline: nothing of the wire is shown on the map (openOMSI still runs on trolley.txt)	没有导线Spline线：地图上不会显示导线本身（openOMSI 仍按 trolley.txt 行驶）
+No mast and no span wire: nothing holds the wire	没有立杆也没有横向拉线：导线无物支撑
+No frog: nothing is hung where the wire branches	没有分线器：导线分岔处不会挂任何东西
+No insulator: nothing is hung where two sections meet	没有绝缘器：两个分段相接处不会挂任何东西
+No crossing piece: nothing is hung where two wires cross	没有交叉件：导线交叉处不会挂任何东西
+Your own models (made in Blender or anywhere, put into the content folder) show the wire on the map. Choose a file for each part; a part left empty is not put.	地图上的导线由你自己的模型显示（用 Blender 或其他方式制作，放入内容文件夹）。为每个部件选择一个文件；留空的部件不会放置。
+The set's files	套件的文件
+Not in the set yet	套件中暂无
+Parts left empty are simply not put on the map	留空的部件不会放到地图上
+Where supports stand	支撑物的位置
+How your mast stands: how far from the wire it holds, and which way its model's arm reaches	你的立杆如何摆放：离它所托的导线多远，以及模型的悬臂伸向哪一侧
+A span wire stands in the road's middle: masts are not put	横向拉线位于道路中间：不放置立杆
+none: not put	无：不放置
+chosen	已选择
+not there	未找到
+choose…	选择…
+Leave this part out of the set	将此部件从套件中去除
+search the catalogue	搜索目录
+The content's spline types: type part of a name or a folder	内容中的Spline线类型：输入名称或文件夹的一部分
+The content's objects: type part of a name or a folder	内容中的物体：输入名称或文件夹的一部分
+Close the catalogue	关闭目录
+The catalogue is still being read…	目录仍在读取中…
+Reading the models… the grey posts stand where they will be	正在读取模型… 灰色柱子立在它们将来的位置
+Save, then lay everything this set laid on the map again with its files as they now are (its wire spline, supports and pieces), in one undo step	保存，然后用当前文件（导线Spline线、支撑物和部件）重新铺设此套件在地图上铺设的全部内容，作为一步撤销
+no wire spline	没有导线Spline线
+the wire spline is no pair of wires	导线Spline线不是一对导线
+masts	立杆
+span wires	横向拉线
+nothing holds it	无物支撑
+The selection	所选内容
+What can be done to what is selected	可对所选内容执行的操作
+Beside the map	地图旁边
+Nothing here	此处没有内容
+How high above the point the camera's eye is	摄像机视点在该点上方的高度
+Words of its name or folder; empty: the same kind as this one	名称或文件夹中的词；留空：与此相同的类型
+More: type more of its name	更多：请输入更多名称
+Copy the file's path	复制文件路径
+Its path in the content folder, as the map's files name it	其在内容文件夹中的路径，即地图文件所用的名称
+Hide	隐藏
+Lock	锁定
+Show what is hidden	显示已隐藏项
+Unlock all	全部解锁
+Same type on this tile	此图块上的同类型
+Same type on the map	整张地图上的同类型
+Along the nearest road	沿最近的道路
+Reset rotation	重置旋转
+Reset scale	重置缩放
+Put on the nearest road	放到最近的道路上
+Level the ground under it	整平其下方的地面
+Open its folder	打开其文件夹
+The whole road	整条道路
+Join with the piece before	与前一段连接
+Straighten	拉直
+Make a junction here	在此创建路口
+Bus bay here	此处建巴士港湾
+Copy its profile	复制其断面
+Same east	东向对齐
+Same north	北向对齐
+Save as preset…	另存为预设…
+Measure from here	从此处测量
+Turn round this point	绕此点旋转
+East, north, height	东、北、高度
+Tile and place on it	图块及其上的位置
+Add a tile here	在此添加图块
+Tile properties	图块属性
+Export as OBJ…	导出为 OBJ…
+Remove the tile	移除图块
+Double-click	双击
+The selection to the clipboard	将所选内容复制到剪贴板
+The selection to the clipboard, taken off the map	将所选内容剪切到剪贴板（从地图上移除）
+What was copied, put where the click was	将复制的内容放到点击处
+A copy of the selection beside it	在旁边创建所选内容的副本
+The selection taken off the map (Undo brings it back)	将所选内容从地图上移除（撤销可恢复）
+Everything on the map	地图上的全部内容
+The view moves to the selection	视图移动到所选内容
+Keep these together: a click on one selects all of them	将它们绑在一起：点击其中一个即选中全部
+They are single things again	重新变回单独的个体
+Left out of the view and of clicks until shown again or the map is closed; the map files are not changed	从视图和点击中排除，直到重新显示或关闭地图；地图文件不会更改
+Clicks and boxes in the view pass it by, so it cannot be moved by mistake; until unlocked or the map is closed	视图中的点击和框选会穿过它，因此不会被误移动；直到解锁或关闭地图
+Everything hidden from this menu is drawn again and selected	通过此菜单隐藏的全部内容将重新显示并被选中
+Everything locked from this menu can be clicked again and is selected	通过此菜单锁定的全部内容可再次点击并被选中
+Every one of this type on the tile it stands on	它所在图块上的所有同类型对象
+This object takes this one's place, where it stands, turned so	此物体将按相同朝向取代它在原位的位置
+The selected roads become this type	所选道路将变为此类型
+Facing north and standing upright, as it was made	如出厂时那样朝北并保持直立
+Back to the object it was a scaled copy of	恢复为它所缩放自的原物体
+It becomes part of the nearest road's objects and follows the road from then on	成为最近道路的物体之一，此后跟随该道路
+The paths of a crossing or junction object, its blocking and its traffic light program, edited on the map	在地图上编辑路口物体的路径、阻挡及红绿灯程序
+Its file shown in the file manager	在文件管理器中显示其文件
+Two pieces where the click was, still joined	在点击处分成两段，仍保持连接
+One piece again with the one before it, where the two make one curve	若两段构成同一条曲线，则与前一段重新合为一段
+A straight line between its two ends; a road joined to it keeps its own shape	两端之间的直线；与其相连的道路保持自身形状
+A flat polygon object inside the selected splines (a square, a car park)	在所选Spline线内部创建平面多边形物体（广场、停车场）
+Where roads meet or cross within 25 m of the click, a junction is made, as Auto-Junction makes them	在点击处 25 m 范围内道路相遇或交叉的位置创建路口，与自动路口相同
+A bus bay on the side of the road that was clicked, with the bay settings of the Roads tool	在点击所在侧的道路旁创建巴士港湾，使用“道路”工具的港湾设置
+Edit this spline's .sli: its cross-section, textures and paths	编辑此Spline线的 .sli：断面、纹理和路径
+Remember its road type: Road type then offers it for other roads, and the Roads tool draws with it	记住其道路类型：“道路类型”会将其提供给其他道路，“道路”工具也用它绘制
+Each moved east or west to the east of the one in the properties (a column)	各自沿东西方向移动到属性中那一个的东坐标（一列）
+Each moved north or south to the north of the one in the properties (a row)	各自沿南北方向移动到属性中那一个的北坐标（一行）
+The selection kept to be placed again, here and in other maps	保存所选内容，以便在此地图及其他地图中再次放置
+The selection written as a 3D model (OBJ, glTF, FBX and more)	将所选内容写出为 3D 模型（OBJ、glTF、FBX 等）
+This object put where the click was	将此物体放到点击处
+The ground round the click made level at its height there, blending back 6 m further out	将点击处周围的地面整平到该处高度，并在向外 6 m 处平滑过渡
+The ruler starts here: the next click ends it	从此处开始测量：下次点击结束
+The camera turns round this point from now on, the eye staying where it is	此后摄像机绕此点旋转，视点位置保持不变
+The camera looks at this point from this height above it	摄像机从该点上方此高度看向该点
+The coordinates of the point clicked, to the clipboard	将点击点的坐标复制到剪贴板
+Click the corners of a flat polygon object on the map	在地图上点击平面多边形物体的各个角点
+An empty tile where the click was, next to the map	在点击处、地图旁边创建空图块
+The Tiles tool with this tile picked: its water, lamps and imagery on the right	选中此图块的“图块”工具：其水体、灯具和影像在右侧
+The tile's ground, roads and objects written as an OBJ model	将图块的地面、道路和物体写出为 OBJ 模型
+The tile and everything on it taken off the map (Undo brings it back)	将图块及其上全部内容从地图上移除（撤销可恢复）
+Select more things like this one	选择更多类似的对象
+Another object in its place: search the catalogue	在其位置换另一个物体：搜索目录
+Align	对齐
+Turn, lean and line up	旋转、倾斜和排列
+It hangs on another object	它悬挂在另一个物体上
+Not under a tree or a hanging object	不在树木或悬挂物体之下
+What it is: its type, file, place and size	它是什么：类型、文件、位置和大小
+Right-click on the road itself to cut it there	在道路本身上右键点击即可在该处切开
+Nothing runs on into its start	没有道路接入其起点
+Another road type for the selected roads: search the catalogue	为所选道路换另一种道路类型：搜索目录
+Straighten it, even its slope, lay it on the ground	拉直、均匀坡度、贴地
+It is straight already	它已经是直的
+Height and grade	高度和坡度
+Heights, gradients, cant and headings at its two ends	两端的高度、坡度、超高和朝向
+Rows of lamps, posts or trees along the road	沿道路排列的路灯、杆或树木
+The models are not loaded yet	模型尚未加载
+Right-click on the road where the bay is to be	在要放置港湾的道路上右键点击
+Needs two or more roads in one chain	需要同一链上的两条或更多道路
+What can be done to the selected roads	可对所选道路执行的操作
+Only objects can be hidden	只能隐藏物体
+Level the ground here	在此整平地面
+The ground round the click made level, this far out	将点击处周围的地面整平到这个范围
+The tile the click was on	点击所在的图块
+Right-click on the ground to paste there	在地面上右键点击以粘贴到那里
+Select two or more things to group them	选择两个或更多对象以编组
+It stands upright already	它已经直立
+It is not turned	它没有旋转
+It is not scaled	它没有缩放
+Needs three or more objects	需要三个或更多物体
+Needs two or more things	需要两个或更多对象
+Needs two or more objects	需要两个或更多物体
+Place here	放置在此
+The object chosen in the catalogue or one used lately, put where the click was	将在目录中选择的物体或最近使用的物体放到点击处
+Look at this point from above, or turn round it	从上方观察此点，或绕其旋转
+Copy coordinates	复制坐标
+Where the click was, to the clipboard	将点击处的位置复制到剪贴板
+Hidden:	已隐藏：
+Locked:	已锁定：
+Shown again:	已重新显示：
+Unlocked:	已解锁：
+No roads meet or cross here	此处没有道路相遇或交叉
+Profile copied: Road type offers it for other roads	已复制断面：“道路类型”会将其提供给其他道路
+Coordinates copied	坐标已复制
+Tile added:	已添加图块：
+Its ends are too close together	两端太近
+There is a tile here already	此处已有图块
+Only a free object can go onto a road	只有自由物体才能放到道路上
+files missing on this install:	本机安装中缺少的文件：
+click to put it down; R or Ctrl+wheel turns it, Shift puts it freely, Esc ends	点击放置；R 或 Ctrl+滚轮旋转，Shift 自由放置，Esc 结束
+Place preset	放置预设
+put down:	已放置：
+the rest is off the map	其余超出地图范围
+joined to roads:	已连接到道路：
+Toolbox…	工具箱…
+Crossings	人行横道
+Nature	自然
+Street furniture	街道设施
+Select what to keep as a preset in the view first	请先在视图中选择要保存为预设的内容
+Toolbox	工具箱
+Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	将视图中所选内容保存为预设：物体、道路及其连接、路口、信号灯和路径
+Select what to keep in the view first	请先在视图中选择要保存的内容
+Take in presets shared as .ompreset files	导入以 .ompreset 文件分享的预设
+openMapper preset	openMapper 预设
+Presets taken in:	已导入预设：
+Read the presets folder again	重新读取预设文件夹
+Search by name, category or tag	按名称、类别或标签搜索
+No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	还没有预设：在视图中选择内容（带候车亭的公交站、带红绿灯的路口），然后将其保存为预设。
+Shapes	形状
+Made by openMapper as objects of the map, to change after	由 openMapper 生成为地图物体，之后可修改
+Putting down	正在放置
+Stop putting it down (Esc)	停止放置（Esc）
+Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	在视图中点击放置。R / Shift+R 或 Ctrl+滚轮旋转；靠近道路的自由端时会吸附上去（Shift：自由放置）
+Missing on this install:	本机安装中缺少：
+Leave out what uses them	不放置使用这些文件的内容
+Otherwise they go into the map all the same, shown as markers, and appear once the files are installed	否则它们仍会放入地图，显示为标记，安装这些文件后即会出现
+Tags:	标签：
+objects:	物体：
+splines:	Spline线：
+Files missing on this install:	本机安装中缺少的文件：
+Click: put it down where you click. Drag onto the map: put it there. Right-click: more	点击：在点击处放置。拖到地图上：放在该处。右键：更多
+Put down	放置
+Click in the view to put it down, as often as wanted	在视图中点击放置，可重复任意次数
+Not a favourite	从收藏中移除
+Favourite	加入收藏
+Favourites are listed first	收藏的项目排在最前
+Rename, category, tags…	重命名、类别、标签…
+Change its name, category, tags and description	修改其名称、类别、标签和描述
+Update from the selection…	用所选内容更新…
+What is selected in the view becomes this preset's content (its name and category stay)	视图中所选内容成为此预设的内容（名称和类别保持不变）
+Select what it should hold in the view first	请先在视图中选择它应包含的内容
+Save it as one .ompreset file to share	保存为单个 .ompreset 文件以便分享
+Preset saved:	预设已保存：
+Move it to openMapper's bin	移入 openMapper 回收站
+Update preset	更新预设
+Save as preset	保存为预设
+drawing…	正在绘制…
+Picture from the view	从视图取图
+Take the middle of the 3D view as the picture (frame the selection first: F looks at it)	以 3D 视图的中央部分作为图片（请先让所选内容进入画面：按 F 可对准它）
+Plan picture	平面图
+Draw the picture from above again, as a plan	重新从上方绘制图片，作为平面图
+Bus stop with shelter	带候车亭的公交站
+Category	类别
+Choose a category the toolbox has	选择工具箱中已有的类别
+Tags	标签
+tram, shelter, city	有轨电车, 候车亭, 城市
+Words to find it by, separated by commas	用于查找它的词语，以逗号分隔
+Keep it in the toolbox, for every map	保存到工具箱，供所有地图使用
+Give it a name first	请先为其命名
+Preset updated	预设已更新
+Preset saved	预设已保存
+The preset could not be saved	无法保存预设
+Preset	预设
+Presets of one category are listed together	同一类别的预设会列在一起
+Keep the changes	保留更改
+Delete preset	删除预设
+goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	将移入 openMapper 回收站（content/openMapper/bin/presets），可从那里取回。
+Move the preset to the bin	将预设移入回收站
+Keep the preset	保留预设
+N	北
+Painted paving	涂绘铺面
+Verges and lawns	路肩和草坪
+Squares and car parks	广场和停车场
+Pavements and footpaths	人行道和小径
+Carriageways	车行道
+Rail and tram tracks	铁路和有轨电车轨道
+Tram and trolleybus wires	有轨电车和无轨电车架空线
+Bus lines' ways	公交线路走向
+Stop names	站点名称
+Street names	街道名称
+Legend	图例
+Scale bar	比例尺
+North arrow	指北针
+Title	标题
+Ground painted with asphalt, cobbles or gravel: the streets and yards some maps paint on the terrain instead of laying roads	用沥青、石块或碎石涂绘的地面：有些地图不铺设道路，而是在地形上涂绘出街道和院子
+Lakes and rivers: where the ground lies under a tile's water, and splines laid with a water texture	湖泊和河流：地面低于图块水面之处，以及使用水面纹理的Spline线
+The grass strips of roads and objects (verges, central reservations, lawns)	道路和物体的草带（路肩、中央分隔带、草坪）
+Paved ground with no traffic lanes: squares, car parks, yards	没有车道的铺装地面：广场、停车场、院子
+Pavements, kerbs and footpaths, as the roads' and objects' profiles lay them	按道路和物体的剖面铺设的人行道、路缘和小径
+The carriageways at their real width, from the roads' profiles and the junction and street objects	按真实宽度绘制的车行道，取自道路剖面以及路口和街道物体
+Each track's centre line, where its rail path runs	每条轨道的中心线，即其轨道路径经过之处
+Footprints of the houses: the roofs of the map's objects seen from above	房屋轮廓：从上方看到的地图物体的屋顶
+Each tree as a crown of its size	每棵树画成与其大小相符的树冠
+Overhead wires: wire splines and openOMSI's trolleybus spans	架空线：导线Spline线和 openOMSI 的无轨电车架空线线段
+Each line's way along the roads, in its own colour	每条线路沿道路的走向，用各自的颜色
+The edges of the map's tiles	地图图块的边界
+A dot at every bus stop	每个站点上的一个点
+Each stop's name, once for the stops on both sides of a road	每个站点的名称，道路两侧的站点只写一次
+The names street signs carry, written along their streets	路牌上的名称，沿各自的街道书写
+The key of the lines' colours and the layers shown	线路颜色和所显示图层的说明
+A bar of a round length and the scale (1:N)	一段整数长度的标尺及比例（1:N）
+An arrow pointing north	指向北方的箭头
+The map's name above the plan	平面图上方的地图名称
+None (transparent)	无（透明）
+Solid colour	纯色
+Tile fill	图块填充
+Fit to the area	适应区域
+Portrait	纵向
+Landscape	横向
+Sans serif	无衬线
+Serif	衬线
+Condensed	窄体
+Monospace	等宽
+Detailed plan	详细平面图
+Clean schematic	简洁示意图
+Transit map	公交线路图
+Blueprint	蓝图
+Print-friendly	适合打印
+Plan of the map	地图平面图
+The map seen from above, as it is built: each road at its width with its pavements, the junctions and streets made of objects, houses, water, tracks, the lines and the stops. Saved as an SVG with a layer for each kind of thing, or as a PNG.	从上方看到的地图，按实际构造呈现：每条道路按其宽度连同人行道、由物体组成的路口和街道、房屋、水体、轨道、线路和站点。保存为每类内容各占一个图层的 SVG，或保存为 PNG。
+Area and page	区域和页面
+Background	背景
+Line colours	线路颜色
+Style	样式
+A style that comes with openMapper	openMapper 自带的样式
+A style you saved	你保存的样式
+Start from a ready style: every setting below changes to it (the area stays)	从现成样式开始：下方所有设置都改为该样式的设置（区域保持不变）
+Name of your style	你的样式名称
+The name the style is saved under	保存样式所用的名称
+Save style	保存样式
+Keep these settings as a style of your own, offered in the list from now on (one of the same name is replaced)	将这些设置保存为你自己的样式，以后会出现在列表中（同名样式会被替换）
+Delete this style of yours from the list	从列表中删除你的这个样式
+Save SVG…	保存 SVG…
+Save the plan as an SVG drawing: each layer a group of its own to edit in Inkscape or Illustrator, at its size on paper	将平面图保存为 SVG 图纸：每个图层各为一组，可在 Inkscape 或 Illustrator 中编辑，尺寸与纸面一致
+Save PNG…	保存 PNG…
+Save the plan as a picture at the resolution beside	按旁边的分辨率将平面图保存为图片
+Dots per inch of the PNG: 96 for a screen, 300 for print	PNG 的每英寸点数：屏幕用 96，打印用 300
+Page	页面
+The page's size on paper and its scale; the PNG's longer side in pixels (at most 14000: a bigger page is made at a lower resolution)	页面在纸上的尺寸和比例；PNG 长边的像素数（最多 14000：更大的页面会以较低的分辨率生成）
+Whole map	整张地图
+Every tile of the map	地图的所有图块
+Pick no tile (the whole map is shown until you pick one)	不选图块（选取之前显示整张地图）
+Forget the rectangle (the whole map is shown until you draw one)	清除矩形（画出之前显示整张地图）
+Paper	纸张
+The page's size: as big as the area at the scale, or a paper size the plan is fitted onto	页面尺寸：按比例与区域一样大，或者是平面图要适配的纸张尺寸
+Orientation	方向
+Which way the paper lies; Automatic turns it to suit the area	纸张的摆放方向；“自动”会根据区域旋转纸张
+Automatic (1:5000)	自动（1:5000）
+Fit to the paper	适应纸张
+On: the area fills the paper (with Fit to the area: 1:5000). Off: the scale you give, the page centred on the area	开：区域铺满纸张（选“适应区域”时为 1:5000）。关：使用你给定的比例，页面以区域为中心
+Common scales	常用比例
+Margin	页边距
+The empty border round the plan	平面图四周的空白边
+The map's name	地图名称
+The words above the plan (the map's name when left empty)	平面图上方的文字（留空时为地图名称）
+No background: the plan on a transparent page, to lay over something else	无背景：平面图位于透明页面上，便于叠加到其他内容上
+The paper's colour all over, the tiles not marked	整页为纸张颜色，不标出图块
+The paper's colour, and the map's tiles filled with a colour of their own	纸张颜色，地图图块另以自己的颜色填充
+The paper's colour (also the halo round the words)	纸张颜色（也是文字周围光晕的颜色）
+The colour the tiles are filled with	图块的填充颜色
+The colour of the tiles' edges	图块边线的颜色
+Only the map's tiles	仅地图的图块
+Fill the tiles the map has; where it has none stays paper	填充地图已有的图块；没有图块的地方保持纸张颜色
+The whole rectangle	整个矩形
+Fill every tile of the rectangle round the map, the gaps too	填充地图外接矩形中的所有图块，包括空缺处
+Fill colour	填充颜色
+Edge colour	边线颜色
+Edge width on paper (0: none)	纸上的边线宽度（0：无）
+Line colour	线条颜色
+Line width on paper	纸上的线条宽度
+Text colour	文字颜色
+The legend's panel	图例底板
+Its words and edge	其文字和边框
+Edge width on paper	纸上的边线宽度
+The smallest a tree is drawn (bigger crowns at their size)	树木绘制的最小尺寸（更大的树冠按实际大小）
+The dot's size on paper	点在纸上的大小
+Text size in points	文字大小（磅）
+One edge round all the carriageways	所有车行道共用一条轮廓
+On: the carriageways' edge is drawn under all of them, so pieces and junctions join without seams. Off: each piece has its own edge	开：车行道的轮廓画在所有路段之下，路段与路口无缝衔接。关：每段各有自己的轮廓
+A line's colour (taken in turn)	线路的颜色（依次使用）
+Colour of line	此颜色的线路
+Default colours	默认颜色
+Give the lines the twenty colours they start with	恢复线路最初的二十种颜色
+Font	字体
+The typeface the SVG asks for (the preview and the PNG use the editor's own)	SVG 指定的字体（预览和 PNG 使用编辑器自身的字体）
+Stop names in bold	站点名称加粗
+Write the stops' names in bold letters	用粗体书写站点名称
+Leave out labels that overlap	省略重叠的标注
+On: a name that would cover one already written (or a stop) is moved or left out. Off: every name is written	开：会遮住已写名称（或站点）的名称会被移开或省略。关：写出所有名称
+The plan as it will be saved	将要保存的平面图
+The whole map: pick tiles or drag a rectangle to say what goes on the page	整张地图：选取图块或拖出矩形，决定页面上包含哪些内容
+Look closer at the page (scroll to move about)	放大查看页面（滚动以移动）
+Read the map again	重新读取地图
+Read the map again for its plan (after editing it with the window open)	为平面图重新读取地图（在窗口打开时编辑过地图之后）
+Reading the map's roads, objects and houses…	正在读取地图的道路、物体和房屋…
+Opening…	正在打开…
+The whole map goes on the page. Choose Tiles or Rectangle to pick a part of it.	整张地图都放在页面上。选择“图块”或“矩形”来选取其中一部分。
+Click tiles to add them to the plan or take them away.	点击图块，将其加入平面图或移除。
+Drag a rectangle round what goes on the page.	围绕要放到页面上的内容拖出一个矩形。
+Click a tile to pick it or let it go	点击图块以选取或取消选取
+Drag to draw the rectangle	拖动以画出矩形
+The whole map	整张地图
+Only the tiles you pick: click them on the Map area tab of the preview	仅你选取的图块：在预览的“地图区域”选项卡上点击它们
+A rectangle you draw: drag it out on the Map area tab of the preview	你画出的矩形：在预览的“地图区域”选项卡上拖出它
+Tiles picked:	已选取图块：
+Drag a rectangle on the Map area tab	在“地图区域”选项卡上拖出一个矩形
+Plan scale	平面图比例
+How many times smaller the plan is than the map (1:1000: a metre is a millimetre on paper; 1:5000: a fifth of one)	平面图比地图缩小多少倍（1:1000：1 米在纸上即 1 毫米；1:5000：即五分之一毫米）
+Map area	地图区域
+Export UV layout	导出 UV 布局
+UV layout written; part of the shape lies outside the picture (Fit once lays it on it once)	UV 布局已写入；形状有一部分在图片之外（“铺满一次”可将其恰好铺到图片上一次）
+UV layout written	UV 布局已写入
+Export UV grid	导出 UV 栅格
+UV grid written	UV 栅格已写入
+UV grid	UV 栅格
+No texture: the UV grid, whose named cells show how a texture would lie	无纹理：UV 栅格，以带名称的格子显示纹理的铺放方式
+The UV grid's picture, pixels a side: cells A1 to H8, A1 to P16 from 2048	UV 栅格图片的边长像素：格子 A1 到 H8，2048 起为 A1 到 P16
+UV layout	UV 布局
+The size of the pictures exported, pixels a side	导出图片的边长像素
+Over the grid	叠加在栅格上
+The layout drawn over the UV grid, else on a clear ground	在 UV 栅格上绘制布局，否则绘制在透明背景上
+Export UV layout…	导出 UV 布局…
+Export UV grid…	导出 UV 栅格…
+The UV grid itself as a PNG picture	UV 栅格本身，PNG 图片
+Choose the main texture first: a season's picture stands in for it	请先选择主纹理：季节图片会代替它
+Choose the season's picture	选择季节图片
+Season's picture set	季节图片已设置
+Pick a road, two lines (kerbs, road edges) or the splines round an outline first	请先选中一条道路、两条线（路缘、路边）或围成轮廓的样条
+That spline has no width to make a shape of	该样条没有可构成形状的宽度
+The picked splines do not make one outline: they have to join end to end (or pick two lines)	选中的样条无法构成一个轮廓：它们必须首尾相连（或选中两条线）
+Export to o3d	导出为 o3d
+Exported to o3d	已导出为 o3d
+Create shape from edges	由边缘创建形状
+A shape between the picked roads and splines: one road, its whole width along it; two lines (kerbs, road edges), the space between them; splines joining round an outline, what they close	选中的道路和样条之间的形状：一条道路时为沿道路的整个宽度；两条线（路缘、路边）时为它们之间的空间；首尾相连围成轮廓的样条时为其围住的区域
+Draw shape	绘制形状
+Mesh resolution (m)	网格分辨率 (m)
+The shape's mesh as an .o3d, OMSI's own model format, its textures beside it	形状的网格导出为 .o3d（OMSI 自己的模型格式），纹理放在旁边
+Shape selection	形状选择
+A click picks a vertex	单击选中一个顶点
+A click picks an edge (both its ends)	单击选中一条边（两个端点）
+A click picks a face: its own texture and mapping are given to it with Assign or a texture of the strip	单击选中一个面：用“指定”或条带中的纹理给它单独的纹理和映射
+Whole mesh	整个网格
+A click picks every vertex: the whole mesh moves together	单击选中所有顶点：整个网格一起移动
+The whole shape (pick faces for their own)	整个形状（选中面可单独设置）
+faces picked	个面已选中
+Give the picked faces this mapping and the texture picked in the strip below (or the main one)	为选中的面指定此映射和下方条带中选中的纹理（或主纹理）
+The picked faces back to the shape's own texture and mapping	让选中的面恢复为形状本身的纹理和映射
+Move the texture left by an eighth	将纹理向左移动八分之一
+Move the texture right by an eighth	将纹理向右移动八分之一
+Move the texture up by an eighth	将纹理向上移动八分之一
+Move the texture down by an eighth	将纹理向下移动八分之一
+No presets	没有预设
+Load preset	加载预设
+Use this texture mapping	使用此纹理映射
+Texture mapping presets kept under a name, for every map	以名称保存的纹理映射预设，所有地图通用
+Preset name	预设名称
+The name to keep the mapping under	保存映射所用的名称
+Save preset	保存预设
+Keep this texture mapping under that name (one of the same name is replaced)	以该名称保存此纹理映射（同名的会被替换）
+It gets wet and shines in the rain ([moisture] in the texture's .cfg)	下雨时变湿并反光（纹理 .cfg 中的 [moisture]）
+Puddles stand on it in the rain ([puddles])	下雨时上面会积水（[puddles]）
+The game lays the texture by the world's place, as the ground's, not by the shape's own mapping ([terrainmapping])	游戏按世界中的位置铺设纹理，像地面那样，而不是按形状自身的映射（[terrainmapping]）
+How the picture's transparency is drawn ([matl_alpha]): not at all, cut out where it is clear, or blended	图片透明部分的绘制方式（[matl_alpha]）：不处理、在透明处镂空，或混合
+Surface mode	路面模式
+What it is made of for the wheels: their grip and sound ([surface] in the texture's .cfg)	对车轮而言它是什么材质：抓地力和声音（纹理 .cfg 中的 [surface]）
+No texture: the shape shows its look (below). Change main texture, or add one to the strip	没有纹理：形状显示其外观（见下方）。请更换主纹理，或在条带中添加一个
+Change main texture	更换主纹理
+Choose a picture or a texture for the whole shape (it is copied beside the object and added to the strip)	为整个形状选择图片或纹理（会复制到物体旁并添加到条带）
+Change winter texture	更换冬季纹理
+The picture the texture shows in winter without snow (in the Winter folder beside it, as OMSI 2 looks for it)	纹理在无雪冬季显示的图片（在旁边的 Winter 文件夹中，OMSI 2 在那里查找）
+Change snow texture	更换雪天纹理
+The picture the texture shows in winter under snow (the WinterSnow folder)	纹理在冬季积雪时显示的图片（WinterSnow 文件夹）
+Change winter snowfall texture	更换降雪纹理
+The picture the texture shows while snow falls (the WinterSnowfall folder)	纹理在下雪时显示的图片（WinterSnowfall 文件夹）
+PBR settings	PBR 设置
+openOMSI's PBR maps of the object's textures (normal, roughness and metal), made from the pictures	由图片生成的物体纹理的 openOMSI PBR 贴图（法线、粗糙度和金属度）
+Without a texture	无纹理时
+rainbow	彩虹
+Rainbow bands along U: where the shape narrows or stretches they squeeze or fan out, so the mapping shows at a glance	沿 U 方向的彩虹条纹：形状变窄或拉伸处条纹会收紧或散开，映射一目了然
+The shape's triangles drawn where they lie on the texture, as PNG or SVG: paint a texture over it in any image editor and add it back (Fit once first makes the shape cover the picture once)	形状的三角形按其在纹理上的位置绘制，导出为 PNG 或 SVG：在任意图像编辑器中在上面绘制纹理，然后再添加回来（先用“铺满一次”让形状恰好覆盖图片一次）
+Fit shape	贴合形状
+Click: give it to the picked faces	单击：指定给选中的面
+Click: the whole shape wears it (the main texture)	单击：整个形状使用它（主纹理）
+Add a picture or a texture to the shape's textures (it is copied beside the object); the picked faces get it	将图片或纹理添加到形状的纹理中（会复制到物体旁）；选中的面会使用它
+Take the picked texture away: what wore it wears the main texture	移除选中的纹理：原本使用它的部分改用主纹理
+Give the junction a name first	请先给路口命名
+T junction on a main road	主路上的T形路口
+The road running through goes first; the side road gives way	直行的道路优先通行，支路让行
+Crossroads with traffic lights	带红绿灯的十字路口
+Turn lanes on every arm and lights in two stages, opposite arms together	每个入口都有转弯车道，红绿灯分两个相位，相对入口同时放行
+not saved	未保存
+No junction saved yet	还没有已保存的路口
+Open a junction saved before, to change it (every copy on the maps changes with it), or take one from the roads on the map	打开之前保存的路口进行修改（地图上的所有副本会随之改变），或从地图上的道路中提取
+Save the junction as one object of its own in the content folder (Ctrl+S): its surfaces, every lane's and footway's path, its lights and the points roads join it at. It shows in the objects' catalogue and is placed like any object, as many times as you like; saved again, every copy changes	将路口作为单个物体保存到内容文件夹 (Ctrl+S)：包括表面、每条车道和人行道的路径、红绿灯以及道路接入的点。它会出现在物体目录中，可像其他物体一样放置任意多次；再次保存时所有副本都会改变
+Save it under another name: a junction of its own	另存为其他名称：独立的路口
+Place on the map	放置到地图上
+Save it, then place copies with the Objects tool: each clicks onto the road ends near it, turned to meet them	保存后用“物体”工具放置副本：每个副本会吸附到附近的道路端点并转向对齐
+Click on the map to place the junction: it clicks onto the road ends near it	点击地图放置路口：它会吸附到附近的道路端点
+Build into the roads	嵌入道路
+One junction made for one place: the roads there are cut back or carried on to it	仅用于一处的路口：该处的道路会被截短或延伸到路口
+Instead of a saved object: build this junction into the roads at one place on the map	代替已保存的物体：将路口嵌入地图上某一处的道路
+Junction saved	路口已保存
+Save the junction	保存路口
+Its name (the object's file is named after it):	名称（物体文件以此命名）：
+Letters, digits, spaces; it shows in the objects' catalogue	字母、数字、空格；它会以此名称显示在物体目录中
+A junction of this name is saved already: saving replaces it, and every copy of it on the maps	已存在同名路口：保存将替换它及其在地图上的所有副本
+Save it under this name	以此名称保存
+Do not save	不保存
+Could not read the junction	无法读取路口
+Change this junction (every copy)…	修改此路口（所有副本）…
+Opens the saved junction in the junction editor: saved again, every copy of it on the maps changes	在路口编辑器中打开已保存的路口：再次保存后，它在地图上的所有副本都会改变
+name it to save it	命名后才能保存
+The name it is saved under and shows by in the objects' catalogue	保存时使用的名称，也是它在物体目录中显示的名称
+Surfaces and kerbs	表面与路缘
+Roadway	路面
+The roadway's picture: any texture file (copied beside the junction when it is saved); none: the editor's junction asphalt	路面贴图：任意纹理文件（保存时会复制到路口旁）；无：编辑器的路口沥青
+Kerbs lowered at crossings	人行横道处降低路缘
+Where a zebra crossing meets the footway the kerb comes down nearly to the road, with a ramp either side, for prams and wheelchairs	人行横道与人行道相接处，路缘降到几乎与路面齐平，两侧带坡道，方便婴儿车和轮椅
+Trams turn too	有轨电车也转弯
+Tram tracks run from every arm with track into every other; off: only straight on	有轨电车轨道从每个有轨道的入口通向其他所有入口；关：仅直行
+as given	默认
+Back to the picture given	恢复默认纹理
+Who goes first	谁先行
+Nobody	无
+No signs or lights: ways that cross block each other, who comes first goes first	无标志和红绿灯：交叉的路径互相阻挡，先到者先行
+The arms ticked below are the main road: their traffic goes first, the others give way; turning across gives way to traffic straight on	下方勾选的入口为主路：其车流优先，其他让行；穿越对向车流转弯的车辆让行直行车辆
+A light for each arm's lanes in, green in the stages below; turning across gives way to traffic straight on. Signal heads placed near the junction take their light from it	每个入口的进入车道各有一个红绿灯，在下方相位中为绿灯；穿越对向车流转弯的车辆让行直行车辆。附近放置的信号灯头从它获取信号
+Main road:	主路：
+This arm is part of the main road	此入口属于主路
+Tick the arms of the main road	请勾选主路的入口
+Stage	相位
+This arm's lanes in have green in this stage	此入口的进入车道在此相位为绿灯
+How long its green lasts	绿灯持续时间
+Remove this stage	移除此相位
+Another stage at the end of the cycle	在周期末尾再加一个相位
+Opposite arms together	相对同行
+Back to the program given: arms facing each other green together, every other arm alone	恢复默认方案：相对的入口同时绿灯，其余入口单独放行
+How long the yellow shows after green	绿灯后黄灯亮多久
+Red all round	全红
+Between stages, red for everyone so the junction clears (its last second red and yellow for the next)	相位之间所有方向红灯，让路口清空（最后一秒：下一相位红灯加黄灯）
+An arm has green in no stage: its traffic never goes	有入口在任何相位都没有绿灯：其车流永远无法通行
+Climbs	坡度
+How the arm climbs going out from the centre (− falls): arms at different heights. Its end, where the road joins, is that much higher	入口从中心向外爬升的幅度（−为下降）：入口高度不同。道路接入的端点会相应抬高
+A lane for all traffic	供所有车辆使用的车道
+Buses	巴士
+A bus lane: its surface red by the stop line	巴士车道：停止线附近路面涂成红色
+Bicycles	自行车
+A cycle lane: its surface green; no car's way runs along it (OMSI has no cyclists)	自行车道：路面涂成绿色；没有汽车路径经过（OMSI中没有骑行者）
+How high the kerb round this corner stands over the road; 0: level	此转角周围的路缘高出路面的高度；0：齐平
+A patch of another surface laid on the road: cobbles, a coloured box, a tram's track bed	铺在道路上的另一种表面：鹅卵石、彩色区域、有轨电车的轨道床
+Its top's picture: any texture file (copied beside the junction when it is saved); none: the footways'	其顶面的贴图：任意纹理文件（保存时会复制到路口旁）；无：与人行道相同
+main road	主路
+give way	让行
+never green	无绿灯
+green in stage	相位绿灯
+Editing	编辑
+Rotation fields, dragged	旋转栏位，拖动时
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	鼠标在 X、Y 或 Z 栏位上每移动一个像素，物体的旋转会改变多少度。输入的数字始终准确。
+The default	默认
+Edit in spline editor…	在样条编辑器中编辑…
+Open this spline's .sli in the spline editor	在样条编辑器中打开此样条的 .sli
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	用新样条打开样条编辑器：绘制其横断面，赋予纹理和车道，保存后用它建造
+Edit…	编辑…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	在样条编辑器中打开此道路类型：面、纹理、车道和高度（OMSI 2 安装中的样条会保存到内容文件夹）
+Draw roads of this type with the Roads tool	用道路工具绘制此类型的道路
+Pick a road type on the left, or start a new spline.	在左侧选择道路类型，或新建一个样条。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	此道路类型首先推荐的路口部件：安装中的某一个，或由 openMapper 按尺寸制作的
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	关闭：此类型的道路从其他道路上方经过，不形成路口（桥梁、高速公路）
+How large the kerb's curve is at this road type's junction corners	此道路类型路口转角处路缘弧线的大小
+Its junctions get traffic lights and their program when they are made	其路口在创建时获得信号灯及其程序
+Its junctions get a zebra crossing with its paths on each road coming in	其路口在每条驶入道路上获得带路径的斑马线
+Preview of the road type	道路类型预览
+Pick a road type in the list below to see it here.	在下方列表中选择道路类型以在此查看。
+tracks	轨道
+no lanes	无车道
+Could not read the spline's file	无法读取样条文件
+Drag to turn the road round	拖动以旋转道路
+Nothing drawn: a spline only the AI uses	看不到任何东西：仅供 AI 使用的样条
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	从带图片的列表中选择内容里的样条（或任意位置的 .sli 文件）
+Search by name or folder	按名称或文件夹搜索
+Letters of the spline's name or of its folder	样条名称或其文件夹中的字母
+Clear the search	清除搜索
+Every spline	所有样条
+Which splines to list: roads, tracks, footpaths, fences or every one	列出哪些样条：道路、轨道、人行道、围栏或全部
+Mine	我的
+Only the content folder's own splines: mods, imports and those made in the spline editor	仅内容文件夹自有的样条：模组、导入的以及在样条编辑器中制作的
+Nothing found: try fewer letters, or every spline	未找到：试试更少的字母，或所有样条
+Open a spline	打开样条
+Pick a spline on the left to see it here.	在左侧选择样条以在此查看。
+Open the picked spline in the spline editor (a double click on it does the same)	在样条编辑器中打开所选样条（双击它效果相同）
+From a file…	从文件…
+Choose a .sli file anywhere on the disk	选择磁盘上任意位置的 .sli 文件
+Close without opening anything	关闭且不打开任何内容
+Click: show it · double-click: open it · right-click: more	单击：显示 · 双击：打开 · 右键：更多
+Starred splines are listed first	收藏的样条排在最前
+along	顺向
+against	逆向
+both ways	双向
+More of the bar's buttons: the window is too narrow for them	工具栏的更多按钮：窗口太窄，放不下
+Customize the bar: add, remove and order its buttons (or right-click the bar)	自定义工具栏：添加、移除和排列按钮（或右键单击工具栏）
+(empty: add commands to it in Customize)	（空：在“自定义”中添加命令）
+Remove from the bar	从工具栏移除
+Customize the bar…	自定义工具栏…
+Names by the icons	图标旁显示名称
+Reset the bar to default	将工具栏恢复默认
+Standard	标准
+Customize the top bar	自定义顶部工具栏
+Commands	命令
+Adding to the group	正在添加到分组
+Adding to the bar, before its right end	正在添加到工具栏右端之前
+Switches on and off: shown pressed while on	开关切换：开启时显示为按下
+Already in the bar	已在工具栏中
+Click + or double-click to add it	单击 + 或双击以添加
+The bar	工具栏
+Names by the icons (icon and text)	图标旁显示名称（图标和文字）
+Drag the handles to change the order; right-click a command to put it in a group	拖动手柄改变顺序；右键单击命令可将其放入分组
+Separator	分隔线
+A line between buttons	按钮之间的线
+A button that opens a menu of commands: choose it, then add commands to it	打开命令菜单的按钮：选中它，然后向其中添加命令
+Right end	右端
+What comes after it stands at the bar's right end	其后的内容位于工具栏右端
+Reset to default	恢复默认
+The bar's buttons as openMapper first had them	openMapper 最初的工具栏按钮
+Layout	布局
+A new layout, starting from this one: switch between them by right-clicking the bar	以此为基础的新布局：右键单击工具栏切换
+Delete this layout	删除此布局
+Right end: what follows stands at the bar's right end	右端：后面的内容位于工具栏右端
+The bar is empty: add commands from the list on the left	工具栏为空：从左侧列表添加命令
+Drag to move it	拖动以移动
+no such command	没有此命令
+Its name is shown by its icon: click for the icon only	名称显示在图标旁：单击则只显示图标
+Show its name by its icon	在图标旁显示名称
+No groups yet: add one below	还没有分组：在下方添加一个
+Into the group	放入分组
+The group's name, in its button's help	分组名称，显示在其按钮的提示中
+Remove the group and its commands from the bar	从工具栏移除该分组及其命令
+Commands chosen on the left go into this group: click to add to the bar instead	左侧选中的命令会放入此分组：单击改为添加到工具栏
+Add the commands chosen on the left to this group	将左侧选中的命令添加到此分组
+Add here	添加到此
+Remove from the group	从分组移除
+Take it out of the group, onto the bar	移出分组，放到工具栏
+Empty: choose Add here, then commands on the left	空：选择“添加到此”，再选左侧的命令
+In the panels	面板中
+Keyboard commands	键盘命令
+Hide objects	隐藏物体
+Hide roads and splines	隐藏道路和Spline线
+Plant along a line	沿线种植
+Avenue	林荫道
+Scrub on slopes	坡地灌木
+Wood	树林
+Put the palette's items down	放下调色板中的物体
+Take items away; what goes is chosen below	移除物体；移除哪些在下方选择
+Paint with the mouse held down; Shift+wheel: size	按住鼠标涂绘；Shift+滚轮：大小
+Along a line	沿线
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	点出一条线（林荫道、树篱、一排柱子）；按 Enter 或点击其最后一点，物体便沿线摆放
+How far the items stand from one another: the less, the denser	物体彼此相隔多远：越小越密
+Falloff	衰减
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	圆的外圈（虚线环显示其起点）种得更稀、清除得更慢
+Flow	流量
+How fast the brush fills or clears while held: at 100 % it clears at once	按住时画笔填充或清除的速度：100 % 时立即清除
+None kept yet	尚未保存任何预设
+keeps the palette	保留调色板
+in the palette	项在调色板中
+Brushes kept under a name: the palette and every setting	以名称保存的画笔：调色板和所有设置
+Keep the brush as a preset…	将画笔保存为预设…
+Throw a preset away	丢弃一个预设
+Name of the preset	预设名称
+Keep (a preset of this name is replaced)	保存（同名预设会被替换）
+Preset kept	预设已保存
+Only the palette	仅调色板
+Trees and the palette	树木和调色板
+Every object	所有物体
+Takes:	清除范围：
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	“所有物体”会保留起点、其他物体依附的物体以及带交通路径的物体（站点、停车场）
+How often it is picked against the others; 0: never	与其他项相比被选中的频率；0：从不
+Along the line	沿线
+From the line	离线距离
+Rows this far from the line; 0: on the line itself	各排与线的距离；0：就在线上
+Sideways	侧向偏移
+Each item shifted sideways at random up to this far	每个物体随机侧移，最多这么远
+Rows on both sides	两侧成排
+A row either side of the line (else only on its right)	线的两侧各一排（否则只在右侧）
+Turned along the line	沿线转向
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	每个物体沿线朝向，左侧一排朝反方向（R 增加旋转）；否则按下方的旋转
+How items stand	物体摆放方式
+Turn ±	旋转 ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	每个物体在朝向两侧随机旋转，最多这么多（R 旋转它）；180°：任意方向
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	每个物体在两者之间随机取大小，步长 0.1：每种大小都是物体文件的一个缩放副本
+Lean	倾斜
+Each item leant at random up to this far	每个物体随机倾斜，最多这么多
+Tilted with the slope	随坡倾斜
+Items lean as the ground under them does (else they stand upright: trees grow upright)	物体随其下方地面倾斜（否则直立：树木直立生长）
+Where items go	物体放在哪里
+Not on roads, nor within	不在道路上，也不在其范围内
+Keeps off roads, rails and paths, and this far round them	避开道路、轨道和小路，以及其周围这么远的范围
+Not in water	不在水中
+Keeps off where a tile's water covers the ground	避开图块水面覆盖地面的地方
+Not on objects, nor within	不在物体上，也不在其范围内
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	避开其他物体的占地范围（房屋、站点、围栏）及其周围这么远的范围
+Not where the ground is steeper than this; 90°: anywhere	不放在比此更陡的地面上；90°：任何地方
+Only between heights	仅在高度之间
+Only where the ground is between these heights (above the sea, as the map gives them)	仅在地面高度介于这两者之间的地方（海拔，以地图中的值为准）
+Only on these ground textures:	仅在这些地面纹理上：
+None ticked: on any ground. A texture shows where it is painted over half	未勾选：任何地面。纹理在涂绘超过一半的地方才算
+The map has no ground textures	地图没有地面纹理
+not on this map (left out)	不在此地图中（已略过）
+Forget them	移除它们
+Objects turned into ground:	已转为地面的物体：
+Turn into ground…	转为地面…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	对所选内容使用“地形”工具的“物体转地面”：地面取其顶部形状，并在其下方涂绘
+Slope limit	坡度限制
+Stamp	图章
+Objects to ground	物体转地面
+Choose a picture for the stamp first	请先为图章选择图片
+Flatten to	抹平到
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	请先选取物体：在此模式下点击它们（Shift 添加），或用“选择”工具选中
+Nothing to do: turn on shaping the ground or painting it	无事可做：请开启塑造地面或涂绘地面
+The picked objects have no top to take: no model, or no face that looks up	所选物体没有可取的顶部：没有模型，或没有朝上的面
+The objects are too large to turn into ground at once	物体太大，无法一次转为地面
+The objects' top covers no ground	物体顶部没有覆盖任何地面
+Hill	山丘
+Plateau	台地
+Crater	环形坑
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	与画笔同宽的圆形山丘，中间最高；高度低于零则形成洼地
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	覆盖画笔一半范围的平顶，边缘平缓降到地面：用作坡上的平台或平整的院子。顶部高度为中心处地面高度加图章高度
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	按高度挖出的碗形坑，四周有隆起的坑沿（池塘的坑、采石场）
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	以画笔宽度压入地面的灰度图片：白色为最大高度，黑色不变。可用角度旋转
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	拖动画笔：比设定坡度更陡的地面会坍落到该坡度，像松土一样上部下降、坡脚填高。按住越久效果越强
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	点击即可将与画笔同宽的形状压入地面：山丘、台地、环形坑或灰度图片。每次点击为一步撤销
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	将物体转为地面：点击它们（Shift 添加）或用“选择”工具选中。地面取其顶部形状，并在其下方涂上地面图层；物体可以移除
+Steepest slope	最大坡度
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	画笔下地面允许的最陡坡度；更陡的地面会坍落到此坡度。30° 为松土，45° 为坚实地面，15° 为平缓土坡
+Embankment sides	路堤边坡
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	开启：路基横向水平，边坡按设定坡度向下（填方）或向上（挖方）延伸，直到与地面相交，无论多远。关闭：地面在画笔边缘平缓过渡回原状
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	边坡坡度：33.7° 为道路填方常用的 1 : 1.5，26.6° 为 1 : 2
+Pick a height	拾取高度
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	点击此按钮，再点击视图中的地面：“抹平”将整平到该处的高度（Esc 取消）
+Click the ground whose height to take	点击要拾取其高度的地面
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	图章在最高处抬高地面的量（低于零则下挖）。台地顶部比中心处地面高出此值；环形坑挖到此深度
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	灰度图片（PNG, TIFF, BMP, JPEG）：白色为最大高度，黑色不变；16-bit 图片得到最平滑的地面
+The picture turned anticlockwise; the square it fills is drawn on the ground	图片逆时针旋转的角度；其覆盖的正方形会画在地面上
+The line over the ground shows the shape the next click leaves.	地面上方的线显示下一次点击留下的形状。
+A picture for the stamp	图章图片
+Objects picked:	已选取物体：
+Shape the ground	塑造地面
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	物体下方的地面取其顶部（朝上的面）的高度，四周平缓过渡回原有高度
+Height offset	高度偏移
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	加到顶部高度上：略低于零可让保留的物体表面露出地面
+Blend width	过渡宽度
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	地面从物体边缘平缓过渡回原有高度的范围（0：边缘为台阶）
+Paint the ground	涂绘地面
+The ground under the objects is painted with the ground layer chosen	用所选地面图层涂绘物体下方的地面
+Material	材质
+One of the map's ground layers (the Paint tool adds more)	地图的地面图层之一（“涂绘地表”工具可添加更多）
+Paint edge	涂绘边缘
+How far out the paint fades round the objects' edge (0: a sharp edge)	涂绘在物体边缘外渐隐的范围（0：锐利边缘）
+Remove the objects afterwards	完成后移除物体
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	开启：地面取得物体形状后移除物体。关闭：物体留在原处（立在地面上的物体保持其高度）
+Turn into ground	转为地面
+The picked objects become the ground, as set above. One undo step	所选物体按上面的设置变为地面。一步撤销
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	弯道对内侧的行来说太急：请画得更宽，或让各行靠得更近
+Add the spline types of the set first (pick one in the catalogue, then Add)	请先添加组合中的Spline线类型（在目录中选择一个类型，然后点“添加”）
+Splines laid side by side:	并排铺设的Spline线：
+The set leaves the map: add tiles there first	组合超出地图：请先在那里添加图块
+Build splines side by side	并排建造Spline线
+Select the reference spline first, then the others	请先选择参考Spline线，再选择其他的
+Make parallel	设为平行
+No room between the reference and the farthest spline for those between	参考与最远的Spline线之间没有空间容纳中间的Spline线
+The reference spline is not selected	未选择参考Spline线
+Select the reference and at least one other road that is not linked to it	请选择参考道路，以及至少一条未与其链接的其他道路
+A selected spline lies on the reference: move it to one side first	一条所选Spline线与参考重合：请先将它移到一侧
+A selected spline runs across the reference, not along it	一条所选Spline线横穿参考，而不是沿着它
+A bend of the reference is too tight for a spline that far on its inner side	参考的弯道太急，内侧那么远处放不下Spline线
+The spline would leave the map: add tiles there first	Spline线会超出地图：请先在那里添加图块
+A set needs two rows or more	组合至少需要两行
+The rows alone are wider than that	仅各行本身就已比这更宽
+Multi-Spline Tool	多Spline线工具
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	一次并排绘制多条Spline线（人行道、道路、有轨电车轨道、人行道）：从左到右列出Spline线类型及其间距，然后点击组合的起点和去向。每一行都精确平行于所画的线铺设，弯道也一样，高度相同；落在道路自由端上的端点会与之相连。一次撤销即可移除整个组合
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	点击组合的起点和去向；从道路的自由端开始可延续该道路。Shift：直行。右键或 Esc 结束
+Sets kept by name	按名称保存的组合
+No sets kept yet	尚未保存任何组合
+Kept sets…	已保存的组合…
+Put a set kept before in place of the one shown	用之前保存的组合替换当前显示的组合
+The name the set is kept under	保存组合所用的名称
+Keep this set under the name (one of that name is replaced)	以此名称保存该组合（同名组合会被替换）
+Forget the set of this name	删除以此名称保存的组合
+No content folder	没有内容文件夹
+Set kept:	组合已保存：
+Set forgotten:	组合已删除：
+The sets could not be written:	无法写入组合：
+Splines from left to right across the way you draw:	横跨绘制方向从左到右的Spline线：
+Free space between this row's edge and the edge of the row before it	此行边缘与上一行边缘之间的空隙
+Distance from the centre line of the row before it to this one's	从上一行中心线到此行中心线的距离
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	镜像：左右互换（让人行道的路缘朝向道路）
+Runs against the way you draw (the other carriageway, the other track)	与绘制方向相反（另一半车行道、另一条轨道）
+One place to the left	左移一位
+One place to the right	右移一位
+Make it the type chosen in the catalogue	改为目录中选定的类型
+Take this row out of the set	将此行移出组合
+Add the chosen type	添加选定类型
+Add the spline type chosen in the catalogue as a new row on the right of the set	将目录中选定的Spline线类型作为新行添加到组合右侧
+Pick a spline type in the catalogue first	请先在目录中选择一个Spline线类型
+Each gap is the free space from one row's edge to the next one's	每个间距是一行边缘到下一行边缘的空隙
+Each gap is the distance from one row's centre line to the next one's	每个间距是一行中心线到下一行中心线的距离
+Line drawn	所画的线
+middle of the set	组合中间
+row	行
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	用鼠标画的线：整个组合的中间，或某一行的中心线
+Same gap for all	统一间距
+The gap to give every row	给每一行的间距
+Give every row this gap	将此间距应用于每一行
+Total width	总宽度
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	整个组合的宽度：从外缘到外缘（按边缘计算间距时），或从第一条中心线到最后一条
+Make the gaps equal so the set is this wide	使间距相等，让组合达到此宽度
+Width of the set:	组合宽度：
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	将其他所选道路和Spline线，在与第一个选中者（参考）并行的路段上，重新铺设为与其精确平行：手绘的人行道、轨道和车行道由此对齐。各自保留类型、方向和链接
+none (select a spline first)	无（请先选择一条Spline线）
+Reference:	参考：
+The spline selected first stays as it is; the others line up with it	第一个选中的Spline线保持不变；其余的与它对齐
+Keep distances	保持距离
+Each stays about as far from the reference as it is now, made exactly parallel	每条与参考的距离大致保持现状，并变为精确平行
+At steps	按步长
+On each side, one after another at the gap given from the reference and from each other	在每一侧依次排列，与参考及彼此之间都保持给定的间距
+Equal gaps	等间距
+The farthest on each side stays where it is; those between are spread at equal gaps	每侧最远的一条保持不动；中间的按相等间距分布
+The gap from the reference to the first on each side, and between the next ones	从参考到每侧第一条的间距，以及后续各条之间的间距
+Gaps are the free space between the splines' edges	间距为Spline线边缘之间的空隙
+Gaps are the distances between the splines' centre lines	间距为Spline线中心线之间的距离
+Take the reference's heights	采用参考的高度
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	每条位于旁边参考的高度，并延续其横向倾斜；关闭时，每条保持其高于或低于参考的高度差
+Show where they go	显示放置位置
+Draw the splines as they would be, in blue, before you make them so	在应用前用蓝色画出Spline线将会的样子
+To line up:	待对齐：
+How far each will lie right of the reference (negative: left), the way the reference runs	每条将位于参考右侧多远（负值：左侧），按参考的走向
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	按所示将其他所选Spline线重新铺设到参考旁边；一次撤销即可恢复
+Made parallel:	已设为平行：
+Gaps measured	间距基准
+edge to edge	边缘到边缘
+centre to centre	中心线到中心线
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG 的大小：1× 与页面在屏幕上显示的一样，2× 在大屏或高分辨率屏幕上清晰，3× 及以上用于打印。下方写有其像素尺寸
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	自动对齐在离道路多远时仍把物体吸到道路上（超出物体自身深度的距离；站点、停车场和路口部件在其一半以内）
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	近看页面（也可在页面上按 Ctrl + 滚轮；滚动以移动）
+Own:	自定义：
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	角度步长：方向吸附到的角度以及 R 旋转的角度（选一个，或在列表下方输入自己的值）
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	网格步长：物体和点吸附位置之间的间距（选一个，或在列表下方输入自己的值）
+Type any value (or drag)	输入任意值（或拖动）
+Priority road	主路
+Give way	让行
+No sign	无标志
+Overtaking ban	禁止超车
+This road has no lanes for cars	这条道路没有汽车车道
+The road has that already	道路已经有了
+Road pieces changed:	已更改的道路段:
+The arm has that sign already	这个入口已经有这个标志
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	点击道路进入 openMapper 所建路口的地方，或把标志拖到上面
+Traffic rules	交通规则
+No overtaking	禁止超车
+Right of way	通行权
+Overtaking	超车
+Its traffic straight on and round the kerb goes first	其直行和向路缘一侧转弯的车辆先行
+Its traffic waits for the others	其车辆等待其他车辆
+No rule: who comes first goes first	无规则：先到先行
+As the junction's main road gives it: the road through goes first, the others give way	按路口的主路决定：贯通的道路先行，其他道路让行
+Junctions made before have no right of way written until they are made again	之前建的路口在重建之前没有写入通行权
+A click bans overtaking on the road's lanes for cars	点击即在道路的汽车车道上禁止超车
+Eraser: a click takes the rule away	橡皮擦：点击即移除规则
+The whole road (or Shift + click, double-click)	整条道路（或 Shift + 点击、双击）
+Lanes coloured by	车道颜色依据
+Traffic density	交通密度
+whole road	整条道路
+No trucks	禁止卡车
+Traffic rules of a road type	道路类型的交通规则
+Traffic rules for it	它的交通规则
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	交通规则可设给内容文件夹中的道路类型(在此制作,或由样条编辑器保存到那里)。安装中类型的道路保留每条道路上设置的规则。
+Every lane	每条车道
+Not set	未设置
+As every lane	同每条车道
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	放到从现在起建造的此类型道路上(绘制、复制、切开、导入),按每条车道的路径编号:镜像的道路在相同车道上。道路已有的规则,无论是手动设置还是从切出它的道路保留下来的,都会保留。
+Apply to all roads of this type	应用到此类型的所有道路
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	一步将这些规则放到地图上此类型的每条道路:取代它们相同种类的规则
+Traffic rules set on road pieces:	已设置交通规则的道路段:
+Lanes through the junction	通过路口的车道
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	点击一条驶入车道(圆点),再点击一条驶出车道(圆圈),即可连接两者,或移除两者之间的路径。驶入车道会画上相应的箭头。
+Automatic: each lane leads on as the junction matches them	自动:每条车道按路口的配对继续行驶
+Lanes coming in that lead nowhere:	无处可去的驶入车道:
+Reset to automatic	重置为自动
+Junction lanes leading nowhere	无处可去的路口车道
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	通过某个 openMapper 路口的车道是手动选择的,而有一条驶入车道不通往任何驶出车道:其上的车流会停在路口。请选中该路口,在“通过路口的车道”中把这条车道连到一条驶出车道,或重置为自动。
+lane from the right	从右数的车道
+no lane beside it: the car stays put	旁边没有车道：车辆停着不动
+in the lane	在车道上
+on the wrong side of the lane	在车道的错误一侧
+from the lane	距车道
+facing against the traffic	逆着车流方向
+to the lane	相对车道
+at a lane's end	在车道尽头
+beside a lane closed to cars	在禁止车辆通行的车道旁
+car park	停车位
+row of car parks	一排停车位
+car parks stay empty	个停车位保持空置
+not installed, in	未安装，位于
+Car parks openOMSI's cars cannot use	openOMSI 车辆无法使用的停车位
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	只有当车位位于最近车道右侧 1.2 至 4.2 米（靠左行驶时为左侧）、朝向车道行进方向（12° 以内）、距车道起点至少 8 米且距终点至少 4 米、并且车道对车辆开放时，openOMSI 的车辆才会停进车位并再驶出。每段道路都是独立的车道，所以两段道路接缝旁的车位就在车道尽头：把它挪动几米。停在车道上的车会挡住交通。旁边没有车道的车位会一直留着车，这对远离街道的停车场来说没问题。“修复”会把车位转向车流方向，或移到路缘边。
+Parking lists	停车列表
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	停车位从地图的停车列表中取车（parklist_p.txt；第一个字符串为 n 的停车位用 parklist_p_n.txt）。没有列表或列表为空时，停车位保持空置；列表中未安装的车辆会被略过。在 地图 > 交通与 AI 中编辑列表，或用“修复”复制 OMSI 2 自带地图的列表（已安装的车辆）。
+Parking list from OMSI 2's maps	来自 OMSI 2 地图的停车列表
+Contour lines	等高线
+Show contour lines	显示等高线
+Spacing by the zoom	按缩放调整间距
+Colour by height	按高度着色
+ground	地面
+Contour lines over the terrain (right-click: spacing)	地形上的等高线（右键：间距）
+thick every	粗线每
+turning off	侧向
+straight on	直向
+switch	道岔
+New signal route	新建信号进路
+Pick it in the view	在视图中选取
+Ends at	终点
+the next signal	下一个信号
+the signal	该信号
+the track piece	轨道段
+Overlap	保护区段
+Track pieces past the target signal the route keeps clear too	进路在目标信号之后同样保持空闲的轨道段
+Ways over the rails (the one chosen in orange):	沿钢轨的路径（选中的为橙色）：
+There may be more ways: pick a track piece to end at for another one.	可能还有更多路径：选取一个作为终点的轨道段以得到另一条。
+No rail runs beside the signal (within 6 m) in the way it faces.	信号旁（6 米内）没有沿其朝向延伸的钢轨。
+The target has no rail beside it.	目标旁没有钢轨。
+No way within 5 km.	5 公里内没有路径。
+No rail leads there from the signal in the way it faces.	从信号沿其朝向没有钢轨通往那里。
+Pick the signal in the view.	在视图中选取信号。
+Create route	创建进路
+No track there: click on a rail	那里没有轨道：请点击钢轨
+Not a signal: click on one	不是信号：请点击一个信号
+signal	信号
+New route from a signal…	从信号新建进路…
+Pick the signal, and the rails are searched from it for the ways to the next signal	选取信号后，会从它开始沿钢轨搜索到下一个信号的路径
+Make the junctions of a road type again	重建道路类型的路口
+Rows of objects of a road type	道路类型的物体行
+its rows of objects changed: lay them on all roads of this type in the Road types window	它的物体行已更改：请在“道路类型”窗口中将其铺到此类型的所有道路上
+no car park object in the catalogue for its parking lanes	目录中没有可用于其停车道的停车位物体
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	地图上按其旧形状生成的路口（道路类型：重建此类型的路口）：
+Bike lane	自行车道
+Parking lane	停车道
+Tram track	有轨电车轨道
+Asphalt grey	沥青灰
+No line	无标线
+Solid line	实线
+Lanes of a kind	特殊车道
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	自有颜色，每 25 米画一辆自行车，靠行车道一侧有一条宽线。无路径：汽车不会驶入（OMSI 没有自行车）。
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	行车道的沥青和一条细线，无路径。停着的汽车是一行停车位，道路类型在修建其道路时沿它铺设：把 Spline 保存到内容文件夹，“道路类型”窗口会保留这一行。
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	嵌在沥青中的槽型轨和一条轨道路径。在汽车车道上两者共用，各有自己的路径；在独立车道上，汽车也可以行驶。
+Car lane	汽车车道
+A lane of its own	独立车道
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	把轨道铺在汽车车道上（汽车与电车共用），或插入一条独立车道
+Goes in at	插入位置
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	横向插入的位置，Spline 线右侧的米数：其外侧的部分按其宽度向外移动
+The lane lies right of that place	车道位于该位置右侧
+The lane lies left of that place	车道位于该位置左侧
+Roadway's edge	行车道边缘
+The edge of the roadway on that side, where its kerb starts	该侧行车道的边缘，即路缘开始处
+Selected corner	所选顶点
+Where the selected corner stands across	所选顶点在横向上的位置
+Way	方向
+A bike painted on it	画一辆自行车
+Cars drive on it too	汽车也在上面行驶
+A car path along the track as well, the way the trams run	沿轨道再加一条汽车路径，方向与电车相同
+Put it in	插入
+Put the lane into the cross-section (Ctrl+Z takes it back)	将车道插入横断面（Ctrl+Z 撤销）
+The spline's line	Spline 线
+Left edge	左边缘
+Right edge	右边缘
+Lane	车道
+From there, to the right of the road type's way; negative: left	从那里起，沿道路类型方向向右；负数：向左
+Free at each end	两端留空
+Kept free at the start and the end of each road	每条道路的起点和终点留空
+Objects along its roads	沿其道路的物体
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	物体行可赋给内容文件夹中的道路类型（在此创建，或由样条编辑器保存到那里）。
+car parks of a parking lane	停车道的停车位
+Use the object chosen in the catalogue for this row	本行改用目录中选中的物体
+Take the row away (laying the rows on all roads again takes it off them)	删除此行（再次在所有道路上铺设各行时会将其移除）
+Across the road type:	道路类型横向：
+Add a row of	添加一行：
+A row of the object chosen in the catalogue, beside the right edge of the road type	目录中选中物体的一行，位于道路类型右边缘旁
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	在“物体”工具的目录中选择一个物体（树、路灯、护柱）以添加它的一行。
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	沿此后修建的此类型道路铺设，按类型的设定放在各侧：镜像的道路放在另一侧。铺到此类型的所有道路上时，类型之前铺的行会被替换，手动放置的行保留。
+Lay on all roads of this type	铺到此类型的所有道路上
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	一步内沿地图上此类型的每条道路铺设这些行：替换那里此类型的行
+Rebuild junctions of this type	重建此类型的路口
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	修改道路类型后（宽度、车道或路缘）：一步内按当前类型重建其道路进入的 openMapper 路口
+No junction of openMapper's has a road of this type	没有任何 openMapper 路口有此类型的道路
+Traffic light conflicts	信号灯冲突
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	路口的信号灯程序让相互交叉的车流同时通行，在一股车流的绿灯和与之交叉的车流的绿灯之间留的时间太短，或者从不让某股车流通行。选中路口查看其信号配时方案，或在路口编辑器中打开它：时间轴会标出位置。
+The crossing's plate needs a content folder to be written into	人行横道的路面需要一个用来写入的内容文件夹
+A crossing goes into a road, not a track or a path	人行横道只能放在道路上，不能放在轨道或小路上
+Insert crossing	插入人行横道
+Crossing put in: cars give way to people on it	已插入人行横道：汽车会给上面的行人让行
+There is no room for a crossing here: too near the road's end or a junction	这里没有空间放人行横道：离道路尽头或路口太近
+{a} and {b} go at the same time, {s} s a cycle	{a} 和 {b} 同时通行，每周期 {s} 秒
+{a} and {b} cross on one light	{a} 和 {b} 在同一个灯下交叉
+Only {s} s from {a} to {b} (at least {n} s)	从 {a} 到 {b} 只有 {s} 秒（至少需要 {n} 秒）
+{a} is never green	{a} 从不亮绿灯
+Two phases	两相位
+Two phases and a turning phase	两相位加转弯相位
+Three phases (T junction)	三相位（丁字路口）
+Crossing on request	按钮式人行横道
+Walk across road {}	穿过道路 {} 的行人
+Main road, turning	主干道，转弯
+Side roads	次要道路
+Pedestrians	行人
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	勾选后在道路上按下：会在那里插入同一道路的一小段，带斑马线、降低的路缘石和横穿的小路，并与两侧的人行道相连。汽车会给上面的行人让行。撤销一次即可去掉；在它的属性里可以加信号灯或再去掉人行横道
+With lights on request	带按钮式信号灯
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	在人行横道旁等候的人按下之前一直对车辆亮绿灯的信号灯，带机动车灯头和两侧路缘的行人灯头
+Signal plan	信号配时方案
+proposed	推荐
+Green, stage	绿灯，相位
+All red	全红
+Remove the plan	移除方案
+Take the crossing out	去掉人行横道
+The piece goes and the road is joined across the gap again	这一段会被去掉，道路重新跨过缺口连接起来
+They cross	交叉
+They merge	合流
+The turn gives way	转弯让行
+No conflicts: no two crossing streams are green at once	无冲突：没有两股交叉的车流同时亮绿灯
+Conflicts	冲突
+A road with tracks gets no turning lane or island here	有轨道的道路在这里不设转弯车道或交通岛
+Only a road with traffic both ways gets a turning lane	只有双向通行的道路才能设转弯车道
+The road's lanes each way do not lie side by side	道路两个方向的车道不是并排的
+This road has no raised median to end as an island	这条道路没有可以收成交通岛的凸起中央分隔带
+The road is too short before the junction for the turning lane	路口前的道路太短，放不下转弯车道
+Right-turn lanes	右转车道
+Left-turn lanes	左转车道
+How long the road takes to widen for the lane	道路为这条车道逐渐加宽的长度
+Storage	待转段
+How long the lane runs at its full width, for the cars waiting to turn	车道以全宽延伸的长度，供等待转弯的车辆停留
+Usual lengths	常规长度
+Median ends as an island	中央分隔带收成交通岛
+The median stops short of the junction with a rounded, kerbed nose	中央分隔带在路口前以带路缘石的圆头结束
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	道路缩短渐变段和待转段的长度，由路口取代：更宽，车道画好标线，箭头按通过路口的车道绘制
+Tool: Traffic rules	工具：交通规则
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	在左侧选择一个标志，然后点击道路或路口的入口，或把标志拖到上面；Shift+点击可设置整条道路
+km/h	km/h
+Density	密度
+End of the speed limit	限速结束
+End of the overtaking ban	禁止超车结束
+Density as the map's own	密度同地图
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AI 在该道路的汽车车道上不会更快行驶；玩家的巴士会显示限速
+The AI does not overtake on the road's lanes for cars	AI 不会在该道路的汽车车道上超车
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	车道获得多少 AI 交通，为地图自身的倍数：0 为无，2 为两倍
+A click takes the rule off the road	点击即从道路上移除规则
+Speed	速度
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	点击道路以将限速设置到其汽车车道上，或把标志拖到上面
+Click a road to set how much AI traffic its lanes get	点击道路以设置其车道获得多少 AI 交通
+Main	主路
+Auto	自动
+Ban	禁止
+Own speed	自定速度
+ km/h	 km/h
+Own factor	自定系数
+Put on	应用于
+This piece	此段
+Only the road piece clicked (between two of its points)	仅点击的路段（其两个点之间）
+Every piece of the road of that type, up to its junctions	该类型道路的每一段，直到其路口
+Shift+click or a double-click: the whole road	Shift+点击或双击：整条道路
+In the view	视图中
+speed	速度
+density	密度
+Signs on the lanes: speed limits and bans	车道上的标志：限速和禁令
+Beside the cursor: the rules of the road under it	光标旁：其下方道路的规则
+Rules by lane	按车道的规则
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	用“选择”工具选中道路（Shift+点击可追加），以在其中一条车道上设置规则、把一条车道的规则复制到其他车道，或将其保存为预设
+More for traffic	更多交通功能
+Rules of road types…	道路类型的规则…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	保存在道路类型中的限速、密度和巴士车道，适用于该类型的每条道路
+Traffic lights and their phases…	红绿灯及其相位…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	路口编辑器：哪个方向何时通行、方案的冲突、行人信号灯
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	跨路口连接的车道、转弯车道、量身定制的路口标志和信号灯
+The map's vehicles and how many of them drive, by the hour	地图的车辆以及每小时有多少在行驶
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	其他还有：通向无处的车道、相互冲突的信号灯、游戏无法使用的停车场
+no speed limit	无限速
+no overtaking	禁止超车
+priority	优先级
+trucks	卡车
+buses only	仅限巴士
+no cars	禁止小汽车
+now	当前
+set by hand	手动设置
+from the main road	来自主路
+No lanes for cars	没有汽车车道
+Click	点击
+Quick actions	快捷操作
+Ticked: on the top bar	已勾选：在顶部工具栏上
+Close this crossing	关闭此路口
+Save and close it	保存并关闭
+Close it without saving	不保存直接关闭
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	结束编辑此对象，返回地图的路口列表（有改动时会先询问）
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	地图的车场文件不在地图文件夹里，而在游戏同样能找到的地方：巴士的文件夹或内容的 HOFs 中：
+Copy into the map to edit	复制到地图中以编辑
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	保存地图时会将其副本放入地图文件夹（及内容的 HOFs）；巴士自己的文件不会被改动
+Signs of the roads' rules, a row on each piece	道路规则标志，每段一排
+Crossing editor: traffic lights…	路口编辑器：红绿灯…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	路口红绿灯的各阶段在路口编辑器的“红绿灯”页面编辑：哪个方向何时通行、方案的冲突、行人信号灯。请先选中路口，或在那里的列表中选取
+no arm of a junction made by openMapper here	此处没有 openMapper 建造的路口进口
+The arm under the cursor:	光标下的进口：
+automatic, from the main road	自动，按主路
+Point at a junction's arm: the tile of what it has now gets a tick	指向路口的进口：其当前设置的图块会打勾
+Reload automatically	自动重新加载
+Keys of other programs	其他程序的按键
+On the map	地图上
+Or choose what to do next:	或选择接下来要做的事：
+Draw roads, tracks and paths	绘制道路、轨道和小路
+Place buildings, trees, signs and other objects	放置建筑、树木、标志等物体
+Bus stops, start points, car parks and AI paths	公交站、起点、停车场和 AI 路径
+Right of way, speed limits and other rules of the roads	路权、限速等道路规则
+Raise, lower and smooth the ground	抬高、降低和平滑地面
+Paint the ground with textures	用纹理绘制地面
+Grow the map; water and imagery of a tile	扩大地图；图块的水和影像
+Automation	自动化
+What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	建造时 openMapper 自动做的事。只作用于今后建造的内容；已有的不会改变
+Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	自动化：建造时 openMapper 自动做的事（路口、宽度过渡、道岔、贴合地面、对齐物体）
+A global.cfg from anywhere on the disk	磁盘上任意位置的 global.cfg
+First steps	入门步骤
+Make a new map or open one	新建地图或打开一张
+Draw the streets with Roads	用“道路”画出街道
+Place buildings and trees with Objects	用“物体”放置建筑和树木
+Add a start point and bus stops with Game logic	用“游戏逻辑”添加起点和公交站
+Drive it in openOMSI with Test drive	用“试驾”在 openOMSI 中驾驶
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	新建内容贴合地面：道路、路径和轨道采用地面高度（关闭：从起点起保持水平）
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	顶点吸附：点击所选 Spline 上的来源顶点（Esc 取消）
+Edge snap: click a source edge on the selected spline (Esc to cancel)	边缘吸附：点击所选 Spline 上的来源边缘（Esc 取消）
+Parallel splines move with this one:	平行 Spline 会一起移动：
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	已选取、两端并排（约 0.3 至 45 米）、高度相差约 3 米以内、同向或反向的 Spline。同一条路的下一段不算。改长度、半径、两端，或拖动圆点，会一起改变
+Snap a vertex of this spline to another vertex	将这条 Spline 的顶点吸附到另一个顶点
+Snap an edge of this spline to another edge or road	将这条 Spline 的边吸附到另一条边或道路
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	此排边缘与上一排边缘之间的空隙。负数：两排重叠
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	上一排中心线到这一排中心线的距离。负数：这一排的中心在左边
+Add spline types and the set is shown here in 3D	加入 Spline 类型后，组合会在这里以 3D 显示
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	组合铺设后的样子。拖动旋转，滚轮缩放，双击再置中。黄线是你画的线；数字是每一排
+UV layout of the building	建筑的 UV 布局
+Export the building	导出建筑
+Files written:	已写入文件：
+the selected building is now a copy of its own to paint (Textures and looks puts the painted picture on)	所选建筑现在是供绘制的自身副本（“纹理和外观”会套上绘制好的图片）
+The building could not be exported	无法导出建筑
+Select an object to change its textures	选择一个物体以更改其纹理
+Look put on:	已套用外观：
+Look deleted; back to the original:	已删除外观；已回到原始：
+The look could not be deleted	无法删除外观
+Export tiles	导出图块
+This object has no openMapper source	此物体没有 openMapper 源
+painted	已绘制
+Hide the selection	隐藏选择
+Hide everything else (isolate the selection)	隐藏其余一切（只留选择）
+Show everything hidden	显示所有已隐藏的
+Paste special: copies with an offset, turn and size step…	特殊粘贴：带偏移、旋转和大小步进的副本…
+Hide everything else	隐藏其余一切
+Paste special…	特殊粘贴…
+Randomize…	随机散布…
+Cordon to the selection	视域框对齐选择
+Cordon off: the whole map	关闭视域框：整张地图
+Paths through this junction…	经过此路口的路径…
+Textures and looks…	纹理和外观…
+Export the building (OBJ)…	导出建筑 (OBJ)…
+UV layout to paint…	供绘制的 UV 布局…
+Export as OBJ or .x…	导出为 OBJ 或 .x…
+Back as last saved	回到上次保存的状态
+Only the selection stays in sight, as Hammer's isolate; the map files are not changed	只有选择保持可见，如同 Hammer 的隔离；地图文件不会改变
+Everything hidden is drawn again (and selected, when it is a handful)	已隐藏的会再画出来（若只有少数，还会被选中）
+Copies of the selection with an offset, a turn and a size step, or along a road; one undo step	选择的副本，带偏移、旋转和大小步进，或沿道路排列；撤销算一步
+Each selected object turned, tilted, grown and moved by its own random amount	每个选中的物体都按各自的随机量旋转、倾斜、放大并移动
+Outside a box round the selection nothing is drawn or picked; only the view, the map is saved whole	选择周围的框以外不会绘制或点选；只影响视图，地图仍完整保存
+The cordon box goes: everything is drawn again	视域框消失：一切再画出来
+Its looks (texture variants) side by side; one click puts one on, or change a picture of it	它的外观（纹理变体）并排；点一下就套上一个，或更换其中一张图片
+The made building as a Wavefront OBJ with its textures (PNG)	已生成的建筑，连同纹理 (PNG) 输出为 Wavefront OBJ
+This building becomes a copy of its own with one texture; its UV layout (2048 px PNG) and that texture are written to paint on	此建筑变成只有一张纹理的自身副本；其 UV 布局（2048 px PNG）与该纹理会写出供绘制
+The tile's ground, roads and objects written as an OBJ or DirectX .x model	图块的地面、道路和物体会写成 OBJ 或 DirectX .x 模型
+This tile alone read again from the saved map: its changes since go, the other tiles keep theirs (Undo brings them back)	只把这个图块从已保存的地图重新读入：之后的更改会消失，其他图块保留自己的（撤销可带回）
+No changes since it was saved	自保存后没有更改
+Visibility	可见性
+Hide it, hide everything else, lock it, cut the view down to it	隐藏它、隐藏其余一切、锁定它、把视图裁到它
+The view is cut down to the cordon; the status bar turns it off	视图已裁到视域框；状态栏可把它关掉
+No road within 60 m to put the copies along	60 m 内没有可沿其放置副本的道路
+No copies to make	没有要做的副本
+Paste special	特殊粘贴
+Randomize	随机散布
+Cordon: click one corner on the map, then the other (or drag); Esc calls it off	视域框：在地图上点一个角，再点另一个（或拖动）；Esc 取消
+The cordon box is too small	视域框太小
+Set	集合
+Stops placed:	已放置车站：
+already there:	原本已有：
+no road near:	附近没有道路：
+off the map:	在地图外：
+trips:	班次：
+found their way:	已找到路径：
+tours:	车班：
+departures:	次发车：
+Stops from GTFS	来自 GTFS 的车站
+Import GTFS	导入 GTFS
+Lines from GTFS	来自 GTFS 的线路
+not given	未给出
+latitude / longitude	纬度 / 经度
+not supported: placed at the view	不支持：放在视图中心
+never classified	从未分类
+unclassified	未分类
+low vegetation	低矮植被
+medium vegetation	中等植被
+high vegetation	高大植被
+building	建筑
+noise	噪声
+rail	钢轨
+road surface	路面
+bridge deck	桥面
+high noise	强噪声
+class	类别
+the cloud cannot be placed on the map	点云无法放到地图上
+the cloud is empty	点云是空的
+the cloud lies outside the map's tiles	点云位于地图的图块之外
+Import LiDAR	导入 LiDAR
+Road type from LiDAR	由 LiDAR 得出的道路类型
+street lamps	路灯
+benches	长椅
+bins	垃圾桶
+hydrants	消防栓
+bollards	护柱
+post boxes	邮筒
+bicycle stands	自行车架
+fields	田地
+grass	草地
+forest floor	林床
+sand	沙
+gravel	碎石
+Ground from LiDAR	由 LiDAR 得出的地面
+No asphalt texture was found in the installation's Texture folder: roads were left out	安装目录的 Texture 文件夹找不到沥青纹理：道路已略过
+No track spline in the catalogue: rails and tram tracks were left out	目录中没有轨道 Spline：钢轨与有轨电车轨道已略过
+Map generator: objects	地图生成器：物体
+Map generator	地图生成器
+Ground layer for the map generator	地图生成器用的地面图层
+Ground by land use	按土地用途的地面
+roads	道路
+divided	有分隔带
+made	生成
+water areas	水域
+crossings	过街处
+fences and walls	围栏和墙
+ground areas painted	已绘制的地面区域
+Vegetation	植被
+Street lamps, furniture and street trees	路灯、街道设施与行道树
+Plan ready	计划已就绪
+Roads:	道路：
+lamps and furniture:	路灯和设施：
+fences and walls:	围栏和墙：
+tracks:	轨道：
+buildings made:	已生成建筑：
+ground painted by land use	已按土地用途绘制地面
+streets	街道
+divided (two carriageways made one)	分隔（两条车行道合成一条）
+lanes from tags	由标签得出的车道
+measured on LiDAR	在 LiDAR 上测量
+Slip roads merging:	汇合的匝道：
+[switch] but no path sets the points ([switchdir])	有 [switch]，但没有路径设置道岔（[switchdir]）
+[switchdir] on path	路径上的 [switchdir]
+that is no track	那不是轨道
+only one path sets the points: the train cannot be sent the other way	只有一条路径设置道岔：火车不能被送到另一方向
+every [switchdir] is	每个 [switchdir] 都是
+the points never change	道岔从不改变
+the paths that set the points do not part at one point	设置道岔的路径并非在同一点分开
+tracks go on, no switch sets which	轨道继续延伸，没有道岔决定走哪一条
+Tracks ending in the open	悬空终止的轨道
+Switch branches leading nowhere	没有去向的道岔分支
+Switches whose data cannot work	数据无法工作的道岔
+Tracks parting without a switch	没有道岔就分开的轨道
+A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	一条轨道在此终止，没有接到任何其他轨道（两端须在 1.5 米内相接，续行角度在 40° 以内），而且远离地图边缘和任何车挡：有轨电车或火车会冲出末端。请把它接到应继续驶入的轨道，或在该处放置车挡。
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	一个道岔物体的分支没有接到任何轨道：火车若被送到该方向会冲出末端。请从该分支铺设轨道，或从另一条轨道画出分支，让 openMapper 铺设道岔。
+A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	一个道岔物体的文件不正确：它的路径这样设置道岔（[path] 之后的 [switchdir]），以致游戏无法把火车送到两个方向。它至少需要两条轨道在岔尖处分开，每条在 [switch] 的位置范围内各有自己的 [switchdir]。请改用另一个道岔，或修正该文件。
+Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	一条轨道的末端有两条或更多轨道继续延伸，该处却没有道岔物体决定走哪一条：有轨电车和火车无法被送到其中一个方向。请用轨道工具从轨道画出分支（它会铺设道岔），或在该处放置道岔物体并把轨道接到它。
+Tile back as saved	将图块恢复为已保存
+The tile has no saved file to go back to	此图块没有可恢复的已保存文件
+Tile back as saved:	将图块恢复为已保存：
+Tools (the left bar)	工具（左侧栏）
+Toolbox of presets…	预设工具箱…
+Save the selection as a preset…	将选择保存为预设…
+Editors	编辑器
+Paths through a junction object…	穿过路口物体的路径…
+The top bar	顶栏
+From the real world	来自现实世界
+Real place: satellite, terrain, OSM…	真实地点：卫星、地形、OSM…
+Import LiDAR…	导入 LiDAR…
+This map	此地图
+Check and fix	检查并修正
+Road types from LiDAR…	由 LiDAR 得出的道路类型…
+Drive it	驾驶
+Transit	公共交通
+Import GTFS (stops, lines, timetable)…	导入 GTFS（站点、线路、时刻表）…
+On the road	在道路上
+Draw custom shape	绘制自定义形状
+Primitives and lamps	基本形体与灯具
+Export tiles as OBJ or DirectX .x…	将图块导出为 OBJ 或 DirectX .x…
+Click a tile, Shift+click to add more. Writes the ground and every object, road and row of objects on those tiles into one OBJ for Blender, or one DirectX .x (choose the type in the file dialog).	点选一个图块，按住 Shift 再点以加入更多。会把这些图块上的地面，以及每一个物体、道路和一排物体，写入一个给 Blender 的 OBJ，或一个 DirectX .x（在文件对话框中选择类型）。
+Spray brush: paint trees or any objects	喷刷：绘上树木或任何物体
+Change the object's pictures or put on another look of it: one model, as many looks as you like, for one object or every one of its kind	更改物体的图片，或为它套上另一种外观：一个模型可以有任意多种外观，用于单个物体或该类的每一个
+Export OBJ…	导出 OBJ…
+The building as a Wavefront OBJ with its textures (PNG)	将建筑物导出为带纹理的 Wavefront OBJ（PNG）
+UV layout…	UV 布局…
+The selected building becomes a copy of its own with one texture (its look baked in; the others of its kind stay as they are), and its UV layout is written as a 2048 px PNG with that texture beside it: paint it, then put it on in Textures and looks	选择的建筑物会变成自身的一个副本，只带一种纹理（外观已烘焙进去；同类的其他建筑物保持原样），其 UV 布局会写成一张 2048 px 的 PNG，该纹理放在旁边：先绘制它，再在「纹理与外观」中套上
+Texture offset	纹理偏移
+Where along its textures the spline starts: the markings, sleepers or kerb stones slide along it (OMSI counts it on along a linked road)	Spline 沿其纹理从何处开始：标线、枕木或路缘石会沿它滑动（OMSI 会沿相连的道路继续计算）
+Spray it with the brush	用笔刷喷上
+Paint it over the map with the mouse held down, scattered and turned at random (the Objects tool's spray brush)	按住鼠标在地图上绘制，随机散布并旋转（物体工具的喷刷）
+Add to the spray mix	加入喷洒组合
+Shift+click more assets in the grid to spray a mix	在网格中按住 Shift 再点更多素材，以喷洒组合
+Play the program: the drawing and the signal heads on the map show each second of it	播放程序：地图上的示意图和信号灯头会显示其中每一秒
+Stop: the map shows the lights as the game runs them again	停止：地图再次显示游戏实际点亮灯光的方式
+Drag a ball of one of them: the matching balls of the others beside it come along, and splines lying side by side stay parallel	拖动其中一个的圆点：旁边其他 Spline 上对应的圆点会跟着来，并排的 Spline 保持平行
+Custom shape between them	它们之间的自定义形状
+A custom shape filling the space between the selected splines (two kerbs, road edges), or what they close when they join round an outline. Its vertices, texture and Flip UV are then on the right	一个自定义形状，填满所选 Spline 之间的空间（两条路缘、道路边缘），或它们围成轮廓时所封闭的范围。其顶点、纹理和翻转 UV 随后显示在右侧
+Place the map on the Earth first (Real place: satellite, terrain, OSM…)	请先把地图放在地球上（真实地点：卫星、地形、OSM…）
+Real place: satellite, terrain, OSM	真实地点：卫星、地形、OSM
+Take out single-pixel spikes and pits	去除单像素的尖峰与凹坑
+A point of the data far above or below all the points round it (a building, a bridge or a hole the satellite saw) takes their height	数据中远高于或远低于周围所有点的一点（卫星看到的建筑物、桥梁或洞）会采用它们的高度
+Lay lakes and rivers flat at their banks (OpenStreetMap)	把湖泊和河流按其岸边铺平（OpenStreetMap）
+The water areas of OpenStreetMap are fetched with the heights; the ground under each is laid flat at the height of its banks	OpenStreetMap 的水域会与高度一并获取；每片水域下的地面会按其岸边高度铺平
+Generate the map from OpenStreetMap (+ LiDAR)	由 OpenStreetMap 生成地图（+ LiDAR）
+Precise placement	精确放置
+Map point	地图点
+The middle of what is selected in the view	视图中所选内容的中心
+lies at	位于
+latitude, longitude (paste from a web map)	纬度、经度（从网页地图粘贴）
+Put it there	放到该处
+The map moves so that this point lies at these coordinates; its turn and scale stay	地图会移动，使此点落在这些坐标上；其旋转和比例保持不变
+Keep as point 1	保留为点 1
+Keep as point 2	保留为点 2
+Fit turn and scale to the two points	按两点拟合旋转与比例
+scale	比例
+The two points lie on one another	两点互相重叠
+Move the map by	移动地图，距离为
+South	南
+West	西
+Metres on the ground to a metre of the map (1: true size)	地面上的米数对地图上的一米（1：真实大小）
+True size	真实大小
+tiles show imagery made for an earlier placement.	图块显示的是为较早放置位置制作的影像。
+Make it again	重新制作
+Bus	公共汽车
+Trolleybus	无轨电车
+Tram	有轨电车
+Monday	星期一
+Tuesday	星期二
+Wednesday	星期三
+Thursday	星期四
+Friday	星期五
+Saturday	星期六
+Sunday	星期日
+Reading the feed…	正在读取数据源…
+stops near the map	地图附近的站点
+routes through it	穿过此地图的线路
+Could not read the feed	无法读取数据源
+A transit agency's GTFS timetable (a .zip): its stops put down at the roads of the map, its routes made lines with their trips, and its departures of a day the lines' tours. Build the roads first.	一个公共交通机构的 GTFS 时刻表（一个 .zip）：其站点会放到地图的道路上，其路线会变成带班次的线路，一天的发车会成为线路的车次。请先建造道路。
+The map does not lie on the Earth yet: place it in Real place (Map menu, I) first.	地图尚未放在地球上：请先在「真实地点」（地图菜单，I）中放置。
+Open a GTFS zip…	打开 GTFS zip…
+A folder…	一个文件夹…
+A GTFS feed unpacked into a folder	已解压到文件夹的 GTFS 数据源
+Day	日
+The busiest weekday, every day	最繁忙的工作日，每一天
+The weekday of the feed with the most trips; its tours run every day	数据源中班次最多的工作日；其车次每天运行
+Weekdays, Saturday and Sunday	工作日、星期六和星期日
+The busiest of each, each with its own tours (Sunday's on holidays too)	每一类中最繁忙的一天，各有自己的车次（星期日的班次在假日也运行）
+On a date	在某一日期
+No such day in the feed's calendar	数据源的日历中没有这一天
+Place stops at the nearest road	把站点放到最近的道路
+Each stop at the kerb of the road beside it, on the side its buses go, as one placed by hand; a stop with no road within 25 m is left out. Off: each where the feed has it.	每个站点放在旁边道路的路缘，在其公共汽车行驶的一侧，如同手工放置的一样；25 米内没有道路的站点会略去。关闭：每个站点留在数据源所给的位置。
+Leave out stops nearer the map's edge than	略过比此更靠近地图边缘的站点
+Make lines, trips and tours	创建线路、班次和车次
+A line for each route, a trip for each way it goes through the map's stops (the way found along the roads), and the day's departures put into tours	每条路线一条线路，每种经过地图站点的走法一个班次（沿道路找出路径），当天的发车编入车次
+Timetable from stop_times (exact)	从 stop_times 取得时刻表（精确）
+Each departure at the feed's own time, the times at the stops too	每次发车用数据源自己的时间，站点时间也一样
+By headway (first to last, evenly)	按发车间隔（从第一班到最后一班，均匀）
+As many departures as the feed has, spread evenly from its first to its last	发车次数与数据源相同，从第一班到最后一班均匀分布
+Stop object	站点物体
+none in the catalogue	目录中没有
+Stops on the map:	地图上的站点：
+off it	在地图外
+None of the chosen routes' stops on that day lie on the map	所选路线在当天的站点都不在地图上
+A real place? Map > Real place: find it, load the satellite and the terrain, then Generate the map from OpenStreetMap (+ LiDAR) builds its roads, buildings, trees, water and stops.	真实地点？地图 > 真实地点：找到它，加载卫星与地形，然后「从 OpenStreetMap 生成地图 (+ LiDAR)」会建出其道路、建筑、树木、水体和站点。
+The selection copied again and again, each copy a step on from the one before: the green ghosts show where they go	选择内容一再复制，每个副本都比前一个再进一步：绿色虚影显示它们会到哪里
+From one copy to the next: east, north and up	从一个副本到下一个：东、北与向上
+Each copy turned this much more than the one before, round its own middle	每个副本都比前一个再转这么多，绕着自己的中心
+Grow each	逐个放大
+Each object copy this much bigger than the one before (scaled copies of its type are made, as the scale handles make them)	每个物体副本都比前一个大这么多（会做出其类型的缩放副本，做法与缩放控制柄相同）
+The copies follow a road and turn as it does: the selected road (it is not copied), else the nearest one	副本沿着道路走并跟着转弯：已选择的道路（不会复制它），否则用最近的一条
+every 	每隔 
+selected	已选择
+copies, one undo step	份副本，一次撤销
+Make the copies	创建副本
+Select what is to be copied	请先选择要复制的内容
+Made:	已创建：
+Each selected object turned, tilted, grown and moved by its own random amount, up to these (a wood, rocks, a car park that looks lived in)	每个已选择的物体各自随机转动、倾斜、放大和移动，不超过这些上限（一片树林、岩石、看起来有人用过的停车场）
+Tilt	倾斜
+From the smaller to the larger, 1 being as it is (scaled copies of its type are made)	从较小到较大，1 表示保持原样（会做出其类型的缩放副本）
+One undo step; again for another throw	一次撤销；再来一次换一组随机
+Select some objects	请选择一些物体
+Randomized:	已随机：
+Select what is to stay in sight first	请先选择要保持可见的内容
+shows it all again	会再次全部显示
+Choose an object in the catalogue first	请先在目录中选择物体
+Copies of the selection with an offset, a turn and a size step, or along a road	以偏移、旋转和大小步进复制选择内容，或沿着道路
+Random turns, tilts, sizes and places for the selected objects	为已选择的物体随机设置转向、倾斜、大小和位置
+Replace with the chosen asset	用选中的素材替换
+The selected objects become the object chosen in the catalogue, where they stand and turned as they were	已选择的物体会变成目录中选择的物体，位置与朝向保持不变
+Not drawn and not picked until shown again; the map files are not changed	再次显示之前不绘制也不能点选；地图文件不会改动
+Only the selection stays in sight (isolate it)	只有选择内容保持可见（单独显示）
+Everything hidden is drawn again	所有隐藏的内容再次绘出
+Hidden things	隐藏的东西
+Cordon	视域框
+A box on the map: outside it nothing is drawn or picked. Only the view; the map is saved whole	地图上的一个框：框外不绘制也不能点选。只影响视图；地图仍完整保存
+Cordon on	视域框开启
+Draw a cordon box first	请先画出视域框
+Draw a cordon box	画出视域框
+Click two corners on the map, or drag from one to the other	在地图上点两个角，或从一个角拖到另一个角
+The box round what is selected, 10 m more each way	围住选择内容的框，每一侧再多 10 m
+Clear the cordon	清除视域框
+The whole map in sight again	整张地图再次可见
+Click to show them all again	点击以再次全部显示
+cordon	视域框
+The view is cut down to the cordon box. Click to see the whole map (right-click: more)	视图已缩到视域框。点击可看整张地图（右键：更多）
+The cordon is off. Click to cut the view down to its box again (right-click: more)	视域框已关闭。点击可再把视图缩到其框（右键：更多）
+A point cloud (LAS, LAZ, XYZ) or an elevation GeoTIFF laid on the map as its ground	点云（LAS、LAZ、XYZ）或高程 GeoTIFF，铺在地图上作为地面
+Road types…	道路类型…
+The roads whose type does not fit what the LiDAR measured	类型与 LiDAR 测量不符的道路
+LiDAR point clouds or elevation rasters	LiDAR 点云或高程栅格
+Reading the files…	正在读取文件…
+By its coordinates on the map's place on the Earth	按其在地图于地球上的位置的坐标
+By its coordinates, moved by hand	按其坐标，并手动移动
+Its middle on the view's middle	其中心对准视图中心
+Its coordinate system is not known: its middle goes on the view's middle	其坐标系未知：其中心放到视图中心
+The map is not placed on the Earth (Real place): its middle goes on the view's middle	地图尚未放在地球上（真实地点）：其中心放到视图中心
+The map has no tiles	地图没有图块
+no ground points fell on the map's tiles	没有地面点落在地图的图块上
+Gathering the points…	正在收集点…
+The LiDAR import stopped	LiDAR 导入已停止
+The LiDAR could not be imported	无法导入 LiDAR
+The LiDAR surface could not be kept with the map	LiDAR 表面无法与地图一并保存
+The cloud covers none of the map's terrain	点云没有覆盖地图的任何地形
+LiDAR laid on	已铺上 LiDAR 的
+cells of ground	个地面单元
+Road types from LiDAR	由 LiDAR 得出的道路类型
+Choose files…	选择文件…
+Choose one or more files of one area. Classified clouds (ground = class 2) give the cleanest ground; LAZ is read as it is.	选择同一地区的一个或多个文件。已分类的点云（地面 = 类别 2）能得到最干净的地面；LAZ 会照原样读取。
+points/m²	点/m²
+Coordinates	坐标
+No ground class: the lowest point of each cell is taken as the ground	没有地面类别：每个单元的最低点当作地面
+Classes	类别
+Placement	放置
+By coordinates	按坐标
+Move by	移动
+east 	东 
+north 	北 
+Blend at the edges	在边缘混合
+Heights	高度
+The map's (base taken off)	地图的（已扣除基准）
+The height the map's fetched terrain was lowered by (or an earlier LiDAR import's) is taken off, so the ground lies near 0 m	会扣掉地图已获取地形（或先前一次 LiDAR 导入）被降低的高度，使地面接近 0 m
+Above the sea	海拔
+Raise by	抬高
+Detail	细节
+Ground points only (class 2)	仅地面点（类别 2）
+Roads and objects keep their heights: best done before building. The fine surface is kept with the map for the road types' fit.	道路和物体保持原有高度：最好在建造前做。精细表面会跟地图一起保存，供道路类型比对。
+Measured:	测量：
+Few kerbs found: the edges are read from the asphalt	找到的路缘很少：边缘改从沥青读取
+Recommended:	建议：
+The road's type fits	道路类型相符
+▾ other fits	▾ 其他相符
+ · now	 · 当前
+The map has no LiDAR yet: Terrain tool > Import LiDAR…	此地图还没有 LiDAR：地形工具 > 导入 LiDAR…
+Look at every road	查看每条道路
+Apply all	全部应用
+Roads given another type:	已改类型的道路：
+Each road read across every 3 m: kerbs, the asphalt's width and the footways, compared with the road types of the catalogue	每条道路每隔 3 m 横向读取：路缘、沥青宽度和人行道，并与目录中的道路类型比较
+Every road the LiDAR covers has a type that fits	LiDAR 覆盖的每条道路都有相符的类型
+Measured	测量
+Recommended	建议
+Download OSM for the map's area	下载地图范围的 OSM
+Find the map's place above first	请先在上方找到地图的位置
+Open a file (.osm, .json)…	打开文件（.osm、.json）…
+areas	个区域
+the map's surface is used (heights of ground, buildings and trees)	使用地图的表面（地面、建筑和树木的高度）
+LiDAR: none for this map (Map → LiDAR… imports it); OSM alone is used	LiDAR：此地图没有（地图 → LiDAR… 可导入）；仅使用 OSM
+Reading the installation's models	正在读取安装内容的模型
+building models	建筑物模型
+tree models	树木模型
+street furniture models	街道设施模型
+ground textures	地面纹理
+asphalt found	已找到沥青
+no asphalt texture	没有沥青纹理
+A street lamp model was found	已找到路灯模型
+No street lamp model: openMapper's own lamp is made	没有路灯模型：会制作 openMapper 自己的路灯
+What to make	要制作什么
+Roads and junctions	道路与路口
+Footpaths and cycleways	人行道与自行车道
+Zebra crossings at junctions	路口的斑马线
+Street lamps	路灯
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	沿每条道路的路缘，较宽和有分隔的道路两侧都放；道路在 OSM 有自己的路灯时按其放置。安装内容没有路灯模型时，使用夜间会亮的 openMapper 自己的路灯
+Benches, bins, hydrants, bollards, post boxes	长椅、垃圾桶、消防栓、护柱、邮筒
+Where OSM has them, turned to the street; each with a fitting model of the installation	在 OSM 有它们的地方，朝向道路；各自使用安装内容中合适的模型
+Fences and walls	围栏与墙
+Where OSM draws them, with the installation's fence and wall splines; cut where they would cross a road	在 OSM 画出它们的地方，使用安装内容的围栏与墙 Spline；会横穿道路的地方会被切断
+Bus and tram stops	公交与有轨电车站
+Buildings from OSM footprints (with their parts)	依 OSM 占地轮廓的建筑物（含其部分）
+Make 3D buildings (heights, roof shapes)	制作 3D 建筑物（高度、屋顶形状）
+library models where they fit	尺寸相符时使用模型库模型
+0: every building made from its footprint. Higher: a model of the installation is put where its size fits the footprint this well	0：每栋建筑物都依占地轮廓制作。越高：安装内容的模型会放在其尺寸与此相符程度的轮廓上
+Woods, parks, tree rows, hedges	树林、公园、树列、树篱
+trees a hectare in woods	树林中每公顷的树木数
+Where LiDAR does not show the crowns themselves	在 LiDAR 没有显示树冠本身的地方
+Trees along residential streets	住宅道路沿线的树木
+In the verge behind the sidewalk, where there is room before the houses	在人行道后方、房屋前仍有空间的绿化带
+Paint the ground by land use	按土地用途为地面上色
+Grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways: with the installation's ground textures, each on its own layer	公园与草坪的草、树林的林床、田地、沙、铁路旁的碎石：使用安装内容的地面纹理，各自一层
+The map has no LiDAR surface (Map → LiDAR…)	地图没有 LiDAR 表面（地图 → LiDAR…）
+Left-hand traffic	靠左行驶
+Variation 	变体 
+The same variation gives the same map every time; another one picks other models and turns	同一个变体每次都生成相同的地图；另一个会改选其他模型与转向
+Plan, then generate	先规划，再生成
+Work out the plan	算出计划
+How it was read	读取方式
+Generate (one undo step)	生成（一步撤销）
+Import roads by hand instead (types per road class, bus lines)…	改为手动导入道路（按道路等级的类型、公交线路）…
+Download failed:	下载失败：
+The plan could not be made (see the log)	无法建立计划（见日志）
+LiDAR	LiDAR
+Load the terrain heights first (Real place): the roads follow the ground as it is when they are built.	请先加载地形高度（真实地点）：道路会按建造时的地面铺设。
+Objects only	仅物体
+Splines	Spline
+Roads and splines only	仅道路与 Spline
+hidden	已隐藏
+Show all	全部显示
+Selection sets	选择集
+Save the selection as a set	将选择保存为集合
+Kept until the map is closed: a click selects it again (Shift: adds it). Unlike a group, its things are picked one by one as before	保留到地图关闭：点击会再次选择（Shift：加选）。与组不同，其中的东西仍像先前一样逐一被选择
+Select something first	请先选择一些内容
+Select it again (Shift: add it to the selection)	再次选择（Shift：加入选择）
+Forget this set	忘掉此集合
+Saved as	已保存为
+Hidden: click to show it	已隐藏：点击以显示
+Partly hidden: click to hide all of it	部分隐藏：点击以全部隐藏
+Click to hide it in the view (the map files are not changed)	点击以在视图中隐藏（地图文件不会更改）
+Hide or show it	隐藏或显示
+Hide or show all of them	全部隐藏或显示
+Replace the selection with the chosen asset	以所选素材替换选择内容
+Custom shape: draw on the map	自定义形状：在地图上绘制
+Custom shape from the selected splines	由所选 Spline 建立自定义形状
+Generate the map from OpenStreetMap…	从 OpenStreetMap 生成地图…
+Import GTFS…	导入 GTFS…
+Cordon on / off	范围框 开 / 关
+Suggest types for all roads from LiDAR	依 LiDAR 为所有道路建议类型
+Original	原始
+look:	外观:
+Looks — click one to put it on	外观 — 点击一个以套用
+Put on:	应用到：
+all of this kind on the map	地图上所有此类
+Every object on the map of the same file as the selected ones	地图上与所选物体同一文件的每个物体
+Select the objects to put the look on first	请先选择要应用外观的物体
+This object has no textures to change.	此物体没有可更改的纹理。
+Before	之前
+After	之后
+Another picture…	另一张图片…
+Put a picture of your own in its place (or drop one onto this window): it is made the original's size	放入自己的图片取代它（或拖一张到此窗口）：会做成与原始相同的大小
+Own picture off	关闭自有图片
+Hue	色相
+Saturation	饱和度
+Brightness	亮度
+Contrast	对比
+Laid over the picture, its light and dark kept: a white sign takes the colour, its black letters stay black	叠在图片上，明暗保留：白色标志会染上颜色，黑色文字仍是黑色
+left–right	左–右
+up–down	上–下
+As the original	如同原始
+New look:	新外观：
+The pictures as changed here saved as a look of their own (the original is not touched) and put on the objects chosen above	在此更改的图片会另存为自己的外观（原始不会被改动），并应用到上方所选的物体
+Save as new look	另存为新外观
+A look of that name is there already	已有同名外观
+Look saved:	已保存外观：
+Every object wearing this look changes with it	应用此外观的每个物体都会跟着改变
+Save into	保存到
+Delete look	删除外观
+The objects wearing it go back to the original	应用它的物体会回到原始
+Delete its files?	删除其文件？
+The original stays as it is: changes are saved as a look of its own.	原始保持不变：更改会另存为独立外观。
+Custom shapes	自定义形状
+A surface of your own (a square, a platform, a pavement, an island): click its outline on the map, or pick roads or kerbs first and make it between them. Its vertices, texture, Flip UV and Fit To Mesh are on the right once it is made	自己的表面（广场、站台、人行道、安全岛）：在地图上点击其轮廓，或先选择道路或路缘再在其间制作。完成后，顶点、纹理、Flip UV 与 Fit To Mesh 在右侧
+Click the hole's vertices inside the shape, one after another round it	在形状内依序点击孔洞的顶点，绕一圈
+Click the shape's vertices on the ground or a road, one after another round it	在地面或道路上依序点击形状的顶点，绕一圈
+The first vertex clicked again, or Enter, closes the outline. A right click, Esc or Backspace takes the last vertex back	再点一次第一个顶点，或按 Enter，会闭合轮廓。右键、Esc 或 Backspace 会退回最后一个顶点
+Vertices:	顶点：
+Close the outline (Enter)	闭合轮廓 (Enter)
+Last vertex back (Esc)	退回上一个顶点 (Esc)
+Stop drawing: no shape is made	停止绘制：不会建立形状
+Then: drag its vertices, Ctrl+click on an edge adds one, Tab when done. Its texture, Flip UV and Fit To Mesh are in the properties on the right	然后：拖动其顶点，在边上 Ctrl+点击会新增一个，完成时按 Tab。纹理、Flip UV 与 Fit To Mesh 在右侧的属性中
+Flip U	Flip U
+Flip the texture left to right (mirror along U); again to put it back	将纹理左右翻转（沿 U 镜像）；再一次会还原
+Flip V	Flip V
+Flip the texture top to bottom (mirror along V); again to put it back	将纹理上下翻转（沿 V 镜像）；再一次会还原
+Place the map on the Earth first (Map > Real place)	请先将地图放在地球上（地图 > 真实地点）
+all	全部
+Only the roads of the bus lines:	仅公交线路的道路：
+No bus lines in the data (an older download, or none mapped here): download OSM again	数据中没有公交线路（较旧的下载，或此处没有绘制）：请重新下载 OSM
+The ring is wider than the roundabout: no room for its middle island	环道比环岛还宽：没有空间放置中心岛
+The arms are too close together round the ring: make it bigger or the corners smaller	环道周围的进口道太近：请放大环岛或缩小转角
+Roundabouts built as rings:	建成环道的环岛：
+By kind	按类型
+Only where buses run	仅公交经过的道路
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	数据中没有公交线路：请重新下载 OSM（较旧的下载和没有关系的文件不包含线路）
+every line	所有线路
+lines	条线路
+None ticked: every line	未勾选：所有线路
+Motorways, trunk, primary and secondary roads	高速公路、快速路、主干道和次干道
+Tertiary	三级道路
+Tertiary and unclassified roads	三级道路和未分类道路
+Residential	住宅
+Residential and living streets	住宅道路和生活街道
+Service	服务道路
+Yards, car parks' ways in, depots	院落、停车场入口、车场
+Railways and tram tracks	铁路和有轨电车轨道
+Laid as single splines, without switches or junctions: a start to finish by hand	铺设为单独的样条，没有道岔或交叉：供手动完成的起点
+Connect these two paths	接上这两条路径
+Select one path, then the other with Shift+click	请先选择一条路径，再按 Shift+点击另一条
+A new spline is laid between a free path of each, so those paths meet. The splines themselves are not linked. This is not J	两个空着的末端之间会加一段新 Spline，让两边的路径接上。两边的 Spline 不会连在一起。这不是 J
+These two have no path	这两条没有路径
+Move the node closer to the road to keep it connected	将节点移近道路以保持连接
+Could not reconnect the junction	无法重新连接路口
+Move junction node	移动路口节点
+Groups of short ramps simplified:	已简化的短匝道组数：
+Six arms	六岔路口
+Three roads crossing at 60°	三条道路以 60° 角相交
+Eight arms	八岔路口
+Four roads crossing at 45°	四条道路以 45° 角相交
+Staggered junction	错位路口
+Two side streets offset by eight metres	两条支路相互错开八米
+Drag a blue square to move a road node. Drag the circle to change direction.	拖动蓝色方块移动道路节点。拖动圆圈改变方向。
+Cannot read the junction or its connected roads	无法读取路口或与其相连的道路
+Edit junction nodes…	编辑路口节点…
+Select tool · drag a blue node on the map or click to edit.	选择工具 · 在地图上拖动蓝色节点，或点击进行编辑。
+Cannot find all attached roads	未能找到所有相连的道路
+Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	拖动道路末端的方块可在保持方向的同时移动连接点。拖动圆圈可旋转。

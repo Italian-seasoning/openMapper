@@ -7,7 +7,7 @@ fn a_street_is_measured_on_a_picture_and_moved_onto_its_carriageway() {
     let axis = vec![DVec2::new(0.0, 0.0), DVec2::new(200.0, 0.0)];
     let m = measure(&axis, 1, &colour).unwrap();
     assert!((m.width - 12.5).abs() < 1.0 && (m.offset + 3.0).abs() < 0.5, "{m:?}");
-    let mut net = Network { nodes: vec![axis[0], axis[1]], streets: vec![Street { ways: vec![], name: String::new(), class: 1, oneway: false, median: 0.0, width: 7.0, sidewalk: [None, None], axis, ends: [0, 1], link: false }], ..Default::default() };
+    let mut net = Network { nodes: vec![axis[0], axis[1]], streets: vec![Street { ways: vec![], name: String::new(), class: 1, oneway: false, median: 0.0, width: 7.0, sidewalk: [None, None], axis, ends: [0, 1], link: false, lanes: None, ring: false }], ..Default::default() };
     apply_imagery(&mut net, &colour);
     assert!((net.streets[0].width - 12.5).abs() < 1.0);
     assert!(net.streets[0].axis.iter().all(|p| (p.y - 3.0).abs() < 0.5), "{:?}", net.streets[0].axis);

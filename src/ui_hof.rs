@@ -26,6 +26,9 @@ pub struct HofUi {
     filter: String,
     /// The file name being typed (renamed once it is a good one).
     file_name: Option<String>,
+    /// The depot files the map's depots name that lie outside its folder (in the buses' folders
+    /// or the content's HOFs, where the game finds them), and the names they were looked for by.
+    elsewhere: Option<(Vec<String>, Vec<(String, std::path::PathBuf)>)>,
 }
 
 fn hint(ui: &mut egui::Ui, text: &str) {
@@ -104,15 +107,32 @@ impl HofUi {
         };
     }
 
-    pub fn panel(&mut self, ui: &mut egui::Ui, doc: &mut Document) {
+    pub fn panel(&mut self, ui: &mut egui::Ui, doc: &mut Document, roots: Option<&crate::install::Roots>) {
         let before = doc.traffic.depots.clone();
-        self.contents(ui, doc);
+        self.contents(ui, doc, roots);
         if doc.traffic.depots != before {
             doc.traffic.touch(File::Depots);
         }
     }
 
-    fn contents(&mut self, ui: &mut egui::Ui, doc: &mut Document) {
+    /// The depot files the map's depot groups name that the game finds outside the map's
+    /// folder: looked for again only when the names change.
+    fn found_elsewhere(&mut self, doc: &Document, roots: Option<&crate::install::Roots>) -> &[(String, std::path::PathBuf)] {
+        let mut names: Vec<String> = doc.traffic.depots().filter_map(|g| g.hof.clone()).map(|h| h.trim().to_string()).filter(|h| !h.is_empty()).collect();
+        names.sort_by_key(|n| n.to_lowercase());
+        names.dedup_by(|a, b| a.eq_ignore_ascii_case(b));
+        if self.elsewhere.as_ref().is_none_or(|(n, _)| *n != names) {
+            let dirs: Vec<std::path::PathBuf> = roots.map(|r| vec![r.content.clone(), r.omsi.clone()]).unwrap_or_default();
+            let found = names.iter().filter_map(|n| match crate::check::depot_file(n, doc, &dirs) {
+                Some(Some(p)) => Some((n.clone(), p)),
+                _ => None,
+            }).collect();
+            self.elsewhere = Some((names, found));
+        }
+        self.elsewhere.as_ref().map(|(_, f)| f.as_slice()).unwrap_or(&[])
+    }
+
+    fn contents(&mut self, ui: &mut egui::Ui, doc: &mut Document, roots: Option<&crate::install::Roots>) {
         hint(ui, tr(
             "A depot file tells the buses of the map their destinations, the names their displays and announcements give the stops, and the routes the IBIS knows (the line, the route's code, its stops). OMSI 2 finds it in the map's folder, openOMSI in the content's HOFs folder: saving puts it in both.",
             "Файл депо сообщает автобусам карты их конечные, имена остановок для табло и объявлений и маршруты, которые знает IBIS (линия, код маршрута, его остановки). OMSI 2 ищет его в папке карты, openOMSI в папке HOFs контента: при сохранении он попадает в обе.",
@@ -120,6 +140,27 @@ impl HofUi {
         ui.add_space(4.0);
         let has_trips = doc.timetable.trips.iter().any(|t| t.stations.len() >= 2);
         if doc.traffic.depots.is_empty() {
+            // (OMSI 2's own maps keep theirs in the buses' folders: the game finds them there)
+            let found = self.found_elsewhere(doc, roots).to_vec();
+            if !found.is_empty() {
+                ui.label(RichText::new(tr("The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:", "Файлы депо карты лежат не в её папке, а там, где их тоже находит игра: в папках автобусов или в HOFs контента:")).color(pal().text));
+                let mut take = None;
+                for (name, path) in &found {
+                    ui.horizontal(|ui| {
+                        let shown = roots.and_then(|r| path.strip_prefix(&r.content).or_else(|_| path.strip_prefix(&r.omsi)).ok()).unwrap_or(path).display().to_string();
+                        ui.label(RichText::new(format!("{name}: {shown}")).small());
+                        if ui.small_button(tr("Copy into the map to edit", "Скопировать в карту, чтобы править")).on_hover_text(tr("A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched", "Его копия ляжет в папку карты (и в HOFs контента) при сохранении карты; файл автобуса не трогается")).clicked() {
+                            take = Some(path.clone());
+                        }
+                    });
+                }
+                if let Some(h) = take.and_then(|p| Hof::load(&p)) {
+                    doc.traffic.depots.push(h);
+                    self.pick = doc.traffic.depots.len() - 1;
+                    self.file_name = None;
+                }
+                return;
+            }
             ui.label(RichText::new(tr("The map has no depot file.", "У карты нет файла депо.")).color(pal().warn));
             ui.horizontal(|ui| {
                 if ui.add_enabled(has_trips, egui::Button::new(icons::labelled(Icon::Add, tr("Make one from the lines", "Создать по линиям")))).on_disabled_hover_text(tr("The map has no trips yet (Map > Lines and timetable)", "У карты ещё нет рейсов (Карта > Линии и расписание)")).clicked() {

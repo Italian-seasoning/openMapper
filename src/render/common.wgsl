@@ -24,6 +24,8 @@ struct Globals {
     // OMSI's other two lights: from above (envir.cfg's B) and all round (C)
     light_b: vec4<f32>,
     light_c: vec4<f32>,
+    // contour lines: spacing (0 none), colour band on, lowest and highest height
+    contour: vec4<f32>,
 };
 
 @group(0) @binding(0) var<uniform> g: Globals;

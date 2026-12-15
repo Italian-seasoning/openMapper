@@ -149,7 +149,7 @@ pub fn editor(ui: &mut egui::Ui, doc: &mut crate::doc::Document, history: &mut c
     let label = |code: &str| if code.is_empty() { tr("The map's own (global.cfg)", "Своё карты (global.cfg)").to_string() } else { LANGS.iter().find(|l| l.0 == code).map(|l| format!("{} ({code})", l.1)).unwrap_or_else(|| code.to_string()) };
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Description", "Описание")).color(pal().text_dim));
-        egui::ComboBox::from_id_salt("dsc lang").selected_text(label(&lang)).width(170.0).show_ui(ui, |ui| {
+        egui::ComboBox::from_id_salt("dsc lang").selected_text(label(&lang)).width((ui.available_width() - 8.0).min(220.0)).truncate().show_ui(ui, |ui| {
             ui.selectable_value(&mut lang, String::new(), label(""));
             for (code, _) in LANGS {
                 let has = doc.descriptions.langs.contains_key(*code);

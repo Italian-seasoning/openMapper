@@ -40,6 +40,8 @@ pub struct TrafficUi {
     roots: Vec<std::path::PathBuf>,
     stock: Option<Vec<omsi_map::AiGroup>>,
     hof: crate::ui_hof::HofUi,
+    /// Where the depot files the map's depots name are looked for (the buses' folders, HOFs).
+    hof_roots: Option<Roots>,
 }
 
 /// Typical days to start a curve from: (hour, factor).
@@ -98,6 +100,7 @@ impl TrafficUi {
         if !self.open {
             return;
         }
+        self.hof_roots = roots.cloned();
         if self.catalogue.is_none() {
             if let Some(r) = roots {
                 let t0 = std::time::Instant::now();
@@ -149,11 +152,12 @@ impl TrafficUi {
             }
         });
         ui.separator();
+        let roots = self.hof_roots.clone();
         egui::ScrollArea::vertical().id_salt("traffic scroll").show(ui, |ui| match self.tab {
             Tab::Day => day_panel(ui, doc),
             Tab::Groups => self.groups_panel(ui, doc),
             Tab::Lists => self.lists_panel(ui, doc),
-            Tab::Depots => self.hof.panel(ui, doc),
+            Tab::Depots => self.hof.panel(ui, doc, roots.as_ref()),
         });
     }
 

@@ -20,6 +20,10 @@ impl Renderer {
         if crate::gpu::take_out_of_memory() {
             self.free_memory();
         }
+        // (pictures read again: put up in place of the old ones before anything is drawn)
+        for p in std::mem::take(&mut assets.replaced_textures) {
+            self.replace_texture(device, queue, assets, &p);
+        }
         // the map's anchor: a tile corner in its middle (everything on the GPU is relative to it)
         if self.anchor_for != doc.global_rev || !self.anchored {
             let keys: Vec<TileKey> = doc.tiles.keys().copied().collect();
@@ -30,6 +34,7 @@ impl Renderer {
                     self.anchor = DVec3::new(o.x, o.y, 0.0);
                     self.tiles.clear();
                     self.splines.clear();
+                    self.spline_swaps.clear();
                     self.chunks.clear();
                     self.editor_chunks.clear();
                     self.builder.reset();
@@ -158,7 +163,8 @@ impl Renderer {
         // objects: instance lists are made again when anything about them changed (not
         // when only the selection or the hover moves: those just tint a few instances)
         // (while models come in, the tiles look again a few times a second, not each frame)
-        let assets_now = (assets.objects.len(), assets.pending);
+        // (and when models read before were replaced by their files read again)
+        let assets_now = (assets.objects.len(), assets.pending, assets.rev);
         if assets_now != self.assets_seen && (assets.pending == 0 || self.assets_seen_at.elapsed().as_millis() > 400) {
             self.assets_seen = assets_now;
             self.assets_seen_at = std::time::Instant::now();
@@ -272,6 +278,8 @@ impl Renderer {
             }
             queue.write_buffer(self.scene_buf.as_ref().unwrap(), 0, bytes);
         }
+        // (models and roads read again whose materials are not up yet: put up, then swapped in)
+        self.put_up_swaps(device, queue, assets);
         // the selected and the hovered object: their instances tinted in place
         let mut want: Vec<(Sel, [f32; 4])> = Vec::new();
         if let Some(s) = extras.selected {
@@ -342,26 +350,42 @@ impl Renderer {
         // a third of an idle frame on a city)
         let taken = self.builder.take();
         let picked = extras.selected_more.iter().fold(extras.selected_more.len() as u64, |a, s| a.wrapping_add(hash_of(s)));
+        // (a spline hidden or shown again changes them too)
+        let picked = extras.hidden_splines.iter().fold(picked ^ (extras.hidden_splines.len() as u64).rotate_left(32), |a, s| a.wrapping_add(hash_of(s).rotate_left(7)));
         let stamp = self.splines_stamp(extras, assets, picked, anchor);
-        let quiet = taken.is_empty() && self.builder.busy() == 0 && self.splines_quiet.as_ref().is_some_and(|q| q.0 == stamp);
+        let quiet = taken.is_empty() && self.spline_swaps.is_empty() && self.builder.busy() == 0 && self.splines_quiet.as_ref().is_some_and(|q| q.0 == stamp);
         let (spline_instances, mut complete) = if let (true, Some(q)) = (quiet, &self.splines_quiet) {
             (q.1.clone(), q.2)
         } else {
             let mut alive: Vec<(TileKey, i64)> = Vec::new();
             let mut complete = assets.pending == 0;
-            for (key, e) in taken {
+            // (a road built again of its type's new read takes the old mesh's place once its
+            // materials are put up: until then the old one is drawn; a newer build of one
+            // waiting takes its place)
+            let mut waiting = std::mem::take(&mut self.spline_swaps);
+            waiting.retain(|(k, _)| !taken.iter().any(|(t, _)| t == k));
+            for (key, e) in waiting.into_iter().chain(taken) {
+                // (a mesh of its own, or its part of the tile's chunk)
+                let built = |e: &SplineEntry| e.mesh.is_some() || e.cpu.is_some();
+                if built(&e) && self.splines.get(&key).is_some_and(built) && !self.mats_ready(e.materials.iter()) {
+                    self.spline_swaps.push((key, e));
+                    complete = false;
+                    continue;
+                }
                 self.note_spline_materials(&e.materials);
                 self.splines.insert(key, e);
                 self.warm_pending = true;
             }
             let start = std::time::Instant::now();
             let mut spline_instances: Vec<Instance> = Vec::new();
-            // (each tile's splines' hashes, made again only when the tile changed)
+            // (each tile's splines' hashes, made again only when the tile changed, or spline
+            // types were read again: a road is built again of its type's new read, and drawn
+            // as it was until then)
             for (k, t) in &disp {
-                let rev = self.display.get(k).map(|d| d.0).unwrap_or(0);
+                let rev = hash_of(&(self.display.get(k).map(|d| d.0).unwrap_or(0), assets.rev));
                 if self.spline_hashes.get(k).map(|(r, _)| *r != rev).unwrap_or(true) {
                     let org = tile_origin(*k);
-                    let v: Vec<u64> = t.splines.iter().map(|s| spline_hash(s, org)).collect();
+                    let v: Vec<u64> = t.splines.iter().map(|s| spline_key(s, org, assets)).collect();
                     self.spline_hashes.insert(*k, (rev, std::sync::Arc::new(v)));
                 }
             }
@@ -372,7 +396,7 @@ impl Renderer {
                 let hashes = self.spline_hashes.get(k).map(|(_, v)| v.clone()).unwrap_or_default();
                 for (i, s) in t.splines.iter().enumerate().filter(|(_, s)| !s.deleted && !s.file.trim().is_empty()) {
                     alive.push((*k, s.id));
-                    let h = hashes.get(i).copied().unwrap_or_else(|| spline_hash(s, org));
+                    let h = hashes.get(i).copied().unwrap_or_else(|| spline_key(s, org, assets));
                     let sel = Some(Sel::Spline(*k, s.id));
                     let tint = if extras.selected == sel || extras.selected_more.contains(&Sel::Spline(*k, s.id)) {
                         SELECTED
@@ -399,7 +423,7 @@ impl Renderer {
                         }
                     }
                     if let Some(e) = self.splines.get_mut(&(*k, s.id)) {
-                        e.hidden = spline_hidden(e.technical, extras);
+                        e.hidden = spline_hidden(e.technical, extras) || extras.hidden_splines.contains(&Sel::Spline(*k, s.id));
                         e.instance = spline_instances.len() as u32;
                         spline_instances.push(Instance::new(Mat4::from_translation(corner), tint).surface(SURF_SPLINE));
                     }
@@ -434,7 +458,7 @@ impl Renderer {
                     let mut bbox = Aabb::EMPTY;
                     m.positions.iter().for_each(|p| bbox.add_sphere(*p + corner, 0.0));
                     let material = Material { texture: water_tex.clone(), color: [0.22, 0.38, 0.45, 0.72], alpha: Alpha::Blend, glow: None };
-                    let mesh = Some(upload_mesh(device, &m));
+                    let mesh = Some(upload_mesh(device, &self.queue, &m));
                     self.splines.insert(key, SplineEntry { hash: h, mesh, cpu: None, bounds: [0.0, 0.0, t, t], bbox, cuts: false, drivable: false, technical: true, hidden: false, outlines: Vec::new(), rims: Vec::new(), trough: None, materials: vec![material], instance: 0, in_chunk: false });
                     self.warm_pending = true;
                 }
@@ -486,6 +510,25 @@ impl Renderer {
                 ghost_groups.entry("\u{0}marker".into()).or_default().1.push(Pending { inst: Instance::new(object_matrix(g.world - anchor, g.rot), g.tint), radius: 2.0, sel: None });
             }
         }
+        // (a model not on disk yet: a custom shape being changed, drawn with its pictures while
+        // its map object waits for the files; its mesh is put up again only when it was made
+        // again, its pictures and materials are the ones the map's objects share)
+        for l in &extras.live {
+            self.model(device, &l.key, &l.model);
+            for m in l.model.parts.iter().flat_map(|p| p.materials.iter()) {
+                if !self.materials.contains_key(&mat_key_with(m, effective_alpha(m, &self.picture_alpha))) {
+                    self.material(device, queue, assets, m);
+                }
+            }
+            let tint = if extras.selected == Some(l.sel) || extras.selected_more.contains(&l.sel) {
+                SELECTED
+            } else if extras.hover == Some(l.sel) {
+                HOVERED
+            } else {
+                [0.0; 4]
+            };
+            push_object(&mut ghost_groups, &l.key, &l.model, None, (glam::DMat4::from_translation(-anchor) * l.place).as_mat4(), tint, None, true);
+        }
         if !self.ghost_spline_meshes.is_empty() || !extras.ghost_splines.is_empty() || !ghost_groups.is_empty() {
             self.warm_pending = true;
         }
@@ -498,7 +541,7 @@ impl Renderer {
             s.pos[1] -= anchor.y;
             let mesh = build_spline(&model, &s, DVec2::ZERO);
             ghost_spline_instances.push(Instance::new(Mat4::IDENTITY, *tint).surface(SURF_SPLINE));
-            self.ghost_spline_meshes.push((0, mesh.map(|m| upload_mesh(device, &m)), model.materials.clone(), 0));
+            self.ghost_spline_meshes.push((0, mesh.map(|m| upload_mesh(device, &self.queue, &m)), model.materials.clone(), 0));
         }
 
         // what changes from frame to frame (splines, ghosts) in a buffer of its own: the
@@ -521,12 +564,14 @@ impl Renderer {
         for h in &self.signal_heads {
             // (a head Omsi.exe cannot link to a crossing - no `[varparent]`, one that leads
             // nowhere, a light with no phases - shows phase 0: red, as the game leaves it)
-            let state = match &h.program {
-                Some(p) => match p.lights.get(h.light) {
+            let played = extras.signal_preview.as_ref().filter(|(id, _)| h.parent == Some(*id)).and_then(|(_, s)| s.get(h.light).copied());
+            let state = match (played, &h.program) {
+                (Some(s), _) => s,
+                (None, Some(p)) => match p.lights.get(h.light) {
                     Some(light) if !light.phases.is_empty() => traffic_lights::state_at(&light.phases, p.cycle, self.time),
                     _ => traffic_lights::UNLINKED_STATE,
                 },
-                None => traffic_lights::UNLINKED_STATE,
+                (None, None) => traffic_lights::UNLINKED_STATE,
             };
             let lit = traffic_lights::Lit::of_state(state);
             if lit.is_dark() {
@@ -590,7 +635,7 @@ impl Renderer {
                 list
             };
             let verts: Vec<OverlayVertex> = list.iter().map(|p| OverlayVertex { pos: (p.pos - anchor).as_vec3().to_array(), color: p.color }).collect();
-            let b = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some(label), contents: bytemuck::cast_slice(&verts), usage: wgpu::BufferUsages::VERTEX });
+            let b = crate::gpu::buffer_with(device, queue, label, bytemuck::cast_slice(&verts), wgpu::BufferUsages::VERTEX);
             Some((b, list.len() as u32))
         };
         self.overlay_buf = upload(&extras.overlay, "overlay");
@@ -626,7 +671,8 @@ impl Renderer {
             for s in t.splines.iter().filter(|s| !s.deleted) {
                 let Some(e) = self.splines.get(&(*k, s.id)) else { continue };
                 let sel = Sel::Spline(*k, s.id);
-                let picked = extras.selected == Some(sel) || extras.hover == Some(sel) || extras.selected_more.contains(&sel);
+                // (a hidden one is kept out of the merged mesh as a picked one is, and not drawn)
+                let picked = extras.selected == Some(sel) || extras.hover == Some(sel) || extras.selected_more.contains(&sel) || extras.hidden_splines.contains(&sel);
                 match spline_batch(e.technical, picked, e.cpu.is_some()) {
                     Some(false) => {
                         members.insert(s.id, e.hash);
@@ -646,8 +692,8 @@ impl Renderer {
                 e.in_chunk = road == Some(e.hash) || editor == Some(e.hash);
                 if e.in_chunk {
                     e.mesh = None;
-                } else if e.mesh.is_none() {
-                    e.mesh = e.cpu.as_deref().map(|m| upload_mesh(device, m));
+                } else if e.mesh.is_none() && !e.hidden {
+                    e.mesh = e.cpu.as_deref().map(|m| upload_mesh(device, &self.queue, m));
                 }
             }
             let at = Instance::new(Mat4::from_translation(Vec3::new((org.x - anchor.x) as f32, (org.y - anchor.y) as f32, 0.0)), [0.0; 4]).surface(SURF_SPLINE);
@@ -683,7 +729,7 @@ impl Renderer {
             let parts: Vec<(&MeshData, &[Material], Aabb)> = ids.iter().filter_map(|id| self.splines.get(&(key, *id))).filter_map(|e| e.cpu.as_deref().map(|m| (m, e.materials.as_slice(), e.bbox))).collect();
             merge_meshes(&parts, &self.picture_alpha)
         };
-        let mesh = (!mesh.indices.is_empty()).then(|| upload_mesh(device, &mesh));
+        let mesh = (!mesh.indices.is_empty()).then(|| upload_mesh(device, &self.queue, &mesh));
         let chunks = if editor { &mut self.editor_chunks } else { &mut self.chunks };
         chunks.insert(key, Chunk { members, mesh, materials, bbox, instance: 0 });
     }
@@ -691,6 +737,14 @@ impl Renderer {
     /// What the splines' instances hang on, besides the scene's key: the selection (`picked`
     /// is the extra picks' hash), what is built and loaded, where the map is anchored.
     fn splines_stamp(&self, extras: &FrameExtras, assets: &Assets, picked: u64, anchor: DVec3) -> u64 {
-        hash_of(&(self.scene_key, extras.selected, extras.hover, picked, self.splines.len(), self.chunks.len(), self.editor_chunks.len(), assets.splines.len(), assets.pending, anchor.x.to_bits(), anchor.y.to_bits()))
+        hash_of(&(self.scene_key, extras.selected, extras.hover, picked, self.splines.len(), self.chunks.len(), self.editor_chunks.len(), assets.splines.len(), assets.pending, assets.rev, anchor.x.to_bits(), anchor.y.to_bits()))
+    }
+}
+
+/// A spline's hash with how many times its type was read again: built again when either changed.
+fn spline_key(s: &MapSpline, org: DVec2, assets: &Assets) -> u64 {
+    match assets.spline_swaps(&s.file) {
+        0 => spline_hash(s, org),
+        n => hash_of(&(spline_hash(s, org), n)),
     }
 }

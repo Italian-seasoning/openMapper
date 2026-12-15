@@ -44,6 +44,8 @@ icons! {
     Terrain = "landscape" 0xe564,
     Paint = "format_paint" 0xe243,
     Tiles = "grid_on" 0xe3ec,
+    /// Snapping to the grid (the tile grid is `Tiles`).
+    Grid = "grid_4x4" 0xf016,
     Sensors = "sensors" 0xe51e,
     Move = "open_with" 0xe89f,
     Rotate = "rotate_right" 0xe41a,
@@ -113,6 +115,8 @@ icons! {
     Satellite = "satellite_alt" 0xeb3a,
     Public = "public" 0xe80b,
     Model3d = "view_in_ar" 0xefc9,
+    /// The asset browser (every object and road type with its picture).
+    Assets = "photo_library" 0xe413,
     Construction = "construction" 0xea3c,
     // files and commands
     NewFile = "note_add" 0xe89c,
@@ -237,6 +241,10 @@ impl Icon {
 pub fn fonts() -> FontDefinitions {
     let mut f = FontDefinitions::default();
     f.font_data.insert(FAMILY.into(), std::sync::Arc::new(FontData::from_static(include_bytes!("../assets/fonts/MaterialSymbolsSubset.ttf"))));
+    // the text in Inter, the logo's face, made for screens at small sizes (egui's own font
+    // stays behind it for what Inter lacks; `tools/subset-inter.py` makes the file)
+    f.font_data.insert("inter".into(), std::sync::Arc::new(FontData::from_static(include_bytes!("../assets/fonts/InterUI.ttf"))));
+    f.families.entry(FontFamily::Proportional).or_default().insert(0, "inter".into());
     // the system's font for a script the interface font has not (else the language shows
     // English rather than squares)
     let lang = crate::i18n::get();

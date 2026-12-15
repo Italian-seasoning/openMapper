@@ -200,7 +200,7 @@ pub struct LaneTip {
 }
 
 /// The ends within `radius` of `centre`, and nothing else. [`near_skipping`] lays out every
-/// lane in full — hundreds of points a path, then a link check over all of them — which is
+/// lane in full (hundreds of points a path, then a link check over all of them) which is
 /// what the lines on the map need. A click on an end needs the two ends only, and doing the
 /// whole of that every frame is what made the nearby-path modes stall.
 pub fn tips_skipping(doc: &Document, assets: &mut Assets, centre: DVec2, radius: f64, skip: Option<(TileKey, i64)>) -> Vec<LaneTip> {
@@ -287,6 +287,96 @@ pub fn tips_skipping(doc: &Document, assets: &mut Assets, centre: DVec2, radius:
 /// one object: the crossing editor knows its own object already and used to sample all 787
 /// of its paths only to throw them away afterwards. That object is skipped before anything
 /// of it is read.
+/// The lanes of the splines and objects of tile `k` within `radius` of `centre` (all of them
+/// with an infinite radius) into `lanes`. True when a model of the tile is still being read
+/// (its lanes are not there yet).
+fn tile_lanes(doc: &Document, assets: &mut Assets, k: &TileKey, t: &crate::doc::TileDoc, centre: DVec2, radius: f64, skip: Option<(TileKey, i64)>, lanes: &mut Vec<Lane>) -> bool {
+    let mut missing = false;
+    let org = tile_origin(*k);
+    // (with the chrono scenarios active today laid over, as the view draws the tile: a
+    // junction one puts in showed no lanes, #147)
+    let t = t.display(k.1);
+    for s in t.splines.iter().filter(|s| !s.deleted) {
+        let start = DVec2::new(org.x + s.pos[0], org.y + s.pos[1]);
+        // (a lane sits a few metres off the centre line, so the line's own reach is
+        // not quite enough)
+        if (start - centre).length() > s.length + radius + 40.0 {
+            continue;
+        }
+        let Some(m) = assets.spline(&s.file) else {
+            missing |= matches!(assets.splines.get(&crate::assets::norm_asset_key(&s.file)), Some(crate::assets::Slot::Loading));
+            continue;
+        };
+        if m.def.paths.is_empty() {
+            continue;
+        }
+        let c = SplineCurve::from_map(s, org);
+        // (a step of 3 m, and a ceiling on it: a map with a broken length on a spline
+        // used to ask for millions of samples, and the lanes of it filled memory)
+        let n = ((s.length / 3.0).ceil().max(1.0) as usize).min(400);
+        let mirror = if s.mirror { -1.0 } else { 1.0 };
+        for (index, p) in m.def.paths.iter().enumerate() {
+            let x = p.start[0] as f64 * mirror;
+            let z = p.start[2] as f64;
+            let pts: Vec<DVec3> = (0..=n).map(|i| c.offset_point(s.length * i as f64 / n as f64, x, z)).collect();
+            // (a mirrored spline's lanes run the other way)
+            let direction = match (p.direction, s.mirror) {
+                (0, true) => 1,
+                (1, true) => 0,
+                (d, _) => d,
+            };
+            lanes.push(Lane { pts, kind: p.kind, direction, spline: Some((*k, s.id, s.length)), object: None, index });
+        }
+    }
+    for o in &t.objects {
+        if skip == Some((*k, o.id)) {
+            continue;
+        }
+        let Some(model) = assets.object(&o.file) else {
+            missing |= matches!(assets.objects.get(&crate::assets::norm_asset_key(&o.file)), Some(crate::assets::Slot::Loading));
+            continue;
+        };
+        if model.paths.is_empty() {
+            continue;
+        }
+        let world = doc.object_world(*k, o, model.abs_height);
+        // (a path runs out past the mesh: the mesh's radius alone hid junctions whose
+        // roads leave the plate)
+        let mesh = model.radius() as f64;
+        let paths = model.paths.iter().fold(0.0_f64, |m, p| {
+            let start = (p.start[0] as f64).hypot(p.start[1] as f64);
+            m.max(start + (p.end[2] as f64).abs())
+        });
+        if (world.truncate() - centre).length() > radius + mesh.max(paths) {
+            continue;
+        }
+        let pose = Pose::of_object(world, o.rot);
+        // (an object of hundreds of paths is sampled coarsely: only its ends matter for
+        // snapping, and 787 paths at 2 m would be most of the frame's work)
+        let step = if model.paths.len() > 600 { 8.0 } else { 2.0 };
+        for (index, p) in model.paths.iter().enumerate() {
+            let c = object_path_curve(p);
+            if !(c.length > 0.05) {
+                continue;
+            }
+            let n = ((c.length / step).ceil().max(1.0) as usize).min(400);
+            // (draped by the object's height field, as its mesh is)
+            let pts = (0..=n).map(|i| crate::object_paths::world_point(&c, c.length * i as f64 / n as f64, &pose, model.deform.as_deref())).collect();
+            lanes.push(Lane { pts, kind: p.kind, direction: p.direction, spline: None, object: Some((*k, o.id)), index });
+        }
+    }
+    missing
+}
+
+/// The lanes of tile `k`'s own splines and objects, and whether a model of them is still
+/// being read (then there are more to come).
+pub fn of_tile(doc: &Document, assets: &mut Assets, k: TileKey) -> (Vec<Lane>, bool) {
+    let mut lanes = Vec::new();
+    let Some(t) = doc.tiles.get(&k) else { return (lanes, false) };
+    let missing = tile_lanes(doc, assets, &k, t, DVec2::ZERO, f64::INFINITY, None, &mut lanes);
+    (lanes, missing)
+}
+
 pub fn near_skipping(doc: &Document, assets: &mut Assets, centre: DVec2, radius: f64, skip: Option<(TileKey, i64)>) -> (Vec<Lane>, Vec<LaneEnd>) {
     let mut lanes = Vec::new();
     for (k, t) in &doc.tiles {
@@ -294,72 +384,7 @@ pub fn near_skipping(doc: &Document, assets: &mut Assets, centre: DVec2, radius:
         if (org + DVec2::splat(crate::doc::tile_size() * 0.5) - centre).length() > radius + crate::doc::tile_size() {
             continue;
         }
-        // (with the chrono scenarios active today laid over, as the view draws the tile: a
-        // junction one puts in showed no lanes, #147)
-        let t = t.display(k.1);
-        for s in t.splines.iter().filter(|s| !s.deleted) {
-            let start = DVec2::new(org.x + s.pos[0], org.y + s.pos[1]);
-            // (a lane sits a few metres off the centre line, so the line's own reach is
-            // not quite enough)
-            if (start - centre).length() > s.length + radius + 40.0 {
-                continue;
-            }
-            let Some(m) = assets.spline(&s.file) else { continue };
-            if m.def.paths.is_empty() {
-                continue;
-            }
-            let c = SplineCurve::from_map(s, org);
-            // (a step of 3 m, and a ceiling on it: a map with a broken length on a spline
-            // used to ask for millions of samples, and the lanes of it filled memory)
-            let n = ((s.length / 3.0).ceil().max(1.0) as usize).min(400);
-            let mirror = if s.mirror { -1.0 } else { 1.0 };
-            for (index, p) in m.def.paths.iter().enumerate() {
-                let x = p.start[0] as f64 * mirror;
-                let z = p.start[2] as f64;
-                let pts: Vec<DVec3> = (0..=n).map(|i| c.offset_point(s.length * i as f64 / n as f64, x, z)).collect();
-                // (a mirrored spline's lanes run the other way)
-                let direction = match (p.direction, s.mirror) {
-                    (0, true) => 1,
-                    (1, true) => 0,
-                    (d, _) => d,
-                };
-                lanes.push(Lane { pts, kind: p.kind, direction, spline: Some((*k, s.id, s.length)), object: None, index });
-            }
-        }
-        for o in &t.objects {
-            if skip == Some((*k, o.id)) {
-                continue;
-            }
-            let Some(model) = assets.object(&o.file) else { continue };
-            if model.paths.is_empty() {
-                continue;
-            }
-            let world = doc.object_world(*k, o, model.abs_height);
-            // (a path runs out past the mesh: the mesh's radius alone hid junctions whose
-            // roads leave the plate)
-            let mesh = model.radius() as f64;
-            let paths = model.paths.iter().fold(0.0_f64, |m, p| {
-                let start = (p.start[0] as f64).hypot(p.start[1] as f64);
-                m.max(start + (p.end[2] as f64).abs())
-            });
-            if (world.truncate() - centre).length() > radius + mesh.max(paths) {
-                continue;
-            }
-            let pose = Pose::of_object(world, o.rot);
-            // (an object of hundreds of paths is sampled coarsely: only its ends matter for
-            // snapping, and 787 paths at 2 m would be most of the frame's work)
-            let step = if model.paths.len() > 600 { 8.0 } else { 2.0 };
-            for (index, p) in model.paths.iter().enumerate() {
-                let c = object_path_curve(p);
-                if !(c.length > 0.05) {
-                    continue;
-                }
-                let n = ((c.length / step).ceil().max(1.0) as usize).min(400);
-                // (draped by the object's height field, as its mesh is)
-                let pts = (0..=n).map(|i| crate::object_paths::world_point(&c, c.length * i as f64 / n as f64, &pose, model.deform.as_deref())).collect();
-                lanes.push(Lane { pts, kind: p.kind, direction: p.direction, spline: None, object: Some((*k, o.id)), index });
-            }
-        }
+        tile_lanes(doc, assets, k, t, centre, radius, skip, &mut lanes);
     }
     let mut ends: Vec<LaneEnd> = lanes.iter().filter(|l| l.pts.len() >= 2).flat_map(|l| l.ends()).collect();
     // (linked: another lane of the kind ends there; found through a grid of LINK cells)

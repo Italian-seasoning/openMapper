@@ -2,6 +2,12 @@
 //! their own (never into the map). Saving, closing or quitting normally clears it; found at
 //! the next start, it means openMapper ended without saving, and the changes are offered
 //! back.
+//!
+//! Each openMapper running keeps its own folder (`openMapper/autosaves/<id>`) and holds a lock
+//! beside it (`<id>.lock`) for as long as it runs: one shared folder was cleared by any other
+//! openMapper that ended (a check run, a second window), and the first one's crash then lost
+//! its changes; started while the first ran, a second offered the first's changes back. A
+//! folder found whose lock no one holds is one whose openMapper ended without saving.
 
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
@@ -46,6 +52,9 @@ pub struct Meta {
     /// back puts older tiles over newer ones.
     #[serde(skip)]
     pub disk_newer: bool,
+    /// The folder it was found in.
+    #[serde(skip)]
+    pub at: PathBuf,
 }
 
 impl Meta {
@@ -61,9 +70,73 @@ impl Meta {
     }
 }
 
-/// The autosave folder of a content folder.
-pub fn dir(content: &Path) -> PathBuf {
+/// Where the autosaves of a content folder are, one folder for each openMapper.
+fn autosaves(content: &Path) -> PathBuf {
+    content.join("openMapper").join("autosaves")
+}
+
+/// The one shared folder of before 0.3.5, read as one left behind.
+fn legacy(content: &Path) -> PathBuf {
     content.join("openMapper").join("autosave")
+}
+
+/// This openMapper's name among the autosaves: its process and when it started (a process id
+/// comes back after a restart).
+fn own_id() -> &'static str {
+    static ID: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    ID.get_or_init(|| format!("{}-{}", std::process::id(), std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0)))
+}
+
+/// This openMapper's autosave folder, its lock taken first (held till it ends, however it
+/// ends: the system lets go of it).
+pub fn dir(content: &Path) -> PathBuf {
+    static HELD: std::sync::Mutex<Vec<(PathBuf, std::fs::File)>> = std::sync::Mutex::new(Vec::new());
+    let all = autosaves(content);
+    let mut held = HELD.lock().unwrap_or_else(|e| e.into_inner());
+    if !held.iter().any(|(d, _)| *d == all) {
+        let _ = std::fs::create_dir_all(&all);
+        match lock(&all.join(format!("{}.lock", own_id()))) {
+            Some(f) => held.push((all.clone(), f)),
+            None => log::warn!("autosave: no lock beside {}", all.display()),
+        }
+    }
+    all.join(own_id())
+}
+
+/// The lock file opened and locked, or None (another holds it, or it cannot be opened).
+fn lock(path: &Path) -> Option<std::fs::File> {
+    let mut o = std::fs::OpenOptions::new();
+    o.read(true).write(true).create(true).truncate(false);
+    #[cfg(windows)]
+    {
+        // (shared with no one: another opening it is refused while this one is open)
+        use std::os::windows::fs::OpenOptionsExt;
+        o.share_mode(0);
+    }
+    let f = o.open(path).ok()?;
+    #[cfg(unix)]
+    {
+        use std::os::fd::AsRawFd;
+        if unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+            return None;
+        }
+    }
+    Some(f)
+}
+
+/// Where an autosave folder is written before it takes the old one's place.
+fn new_beside(target: &Path) -> PathBuf {
+    target.with_file_name(format!("{}.new", target.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default()))
+}
+
+/// Whether a running openMapper holds the autosave folder `id`'s lock.
+fn held(all: &Path, id: &str) -> bool {
+    let path = all.join(format!("{id}.lock"));
+    if !path.is_file() {
+        return false;
+    }
+    // (taken and let go at once: its openMapper is gone)
+    lock(&path).is_none()
 }
 
 /// Keep the map's changes (the changed tiles, the global settings). The folder is written
@@ -121,18 +194,18 @@ pub fn snapshot(doc: &Document) -> Snapshot {
 pub fn prepare(doc: &Document, content: &Path) -> Job {
     let known: std::collections::HashSet<TileKey> = doc.tiles.keys().copied().collect();
     let epoch = *EPOCH.lock().unwrap_or_else(|e| e.into_inner());
-    prepare_from(doc, &known, epoch, content)
+    // (as one an openMapper that ended left: a check reads it back as found)
+    prepare_from(doc, &known, epoch, autosaves(content).join(format!("test-{}", std::process::id())))
 }
 
 impl Snapshot {
     pub fn prepare(&self, content: &Path) -> Job {
-        prepare_from(&self.doc, &self.tiles, self.epoch, content)
+        prepare_from(&self.doc, &self.tiles, self.epoch, dir(content))
     }
 }
 
-fn prepare_from(doc: &Document, known: &std::collections::HashSet<TileKey>, epoch: u64, content: &Path) -> Job {
-    let target = dir(content);
-    let fresh_dir = target.with_extension("new");
+fn prepare_from(doc: &Document, known: &std::collections::HashSet<TileKey>, epoch: u64, target: PathBuf) -> Job {
+    let fresh_dir = new_beside(&target);
     let (ops, tiles) = super::save::plan_known(doc, &fresh_dir, false, &|k| known.contains(k));
     let mut ops: Vec<_> = ops.into_iter().filter(|o| matches!(o, super::safe::Op::Write(..))).collect();
     // the timetable and the traffic through their own writers, every file of them (a copy
@@ -163,6 +236,7 @@ fn prepare_from(doc: &Document, known: &std::collections::HashSet<TileKey>, epoc
         descriptions: doc.descriptions.dirty,
         time: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         disk_newer: false,
+        at: PathBuf::new(),
     };
     Job {
         target,
@@ -178,7 +252,7 @@ impl Job {
         if self.protected_source {
             anyhow::bail!("publisher-protected maps cannot be written to an autosave");
         }
-        let fresh_dir = self.target.with_extension("new");
+        let fresh_dir = new_beside(&self.target);
         let _ = std::fs::remove_dir_all(&fresh_dir);
         std::fs::create_dir_all(&fresh_dir)?;
         super::safe::commit(&self.ops)?;
@@ -196,10 +270,38 @@ impl Job {
     }
 }
 
-/// The autosave left by a session that did not end normally.
+/// The autosave left by a session that did not end normally (the latest, when there are
+/// more); never one of an openMapper still running.
 pub fn pending(content: &Path) -> Option<Meta> {
-    let s = std::fs::read_to_string(dir(content).join(META)).ok()?;
-    let mut meta: Meta = serde_json::from_str(&s).ok()?;
+    let all = autosaves(content);
+    // (the locks of openMappers that ended with nothing to keep go)
+    for e in std::fs::read_dir(&all).into_iter().flatten().flatten() {
+        let name = e.file_name().to_string_lossy().to_string();
+        if let Some(id) = name.strip_suffix(".lock") {
+            if id != own_id() && !all.join(id).exists() && !held(&all, id) {
+                let _ = std::fs::remove_file(e.path());
+            }
+        }
+    }
+    let read = |at: PathBuf| -> Option<Meta> {
+        let s = std::fs::read_to_string(at.join(META)).ok()?;
+        let mut meta: Meta = serde_json::from_str(&s).ok()?;
+        meta.at = at;
+        Some(meta)
+    };
+    let left = std::fs::read_dir(&all)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.path().is_dir())
+        .filter_map(|e| {
+            let id = e.file_name().to_string_lossy().to_string();
+            (!id.ends_with(".new") && id != own_id() && !held(&all, &id)).then(|| e.path())
+        })
+        .chain(std::iter::once(legacy(content)))
+        .filter_map(read)
+        .max_by_key(|m| m.time);
+    let mut meta = left?;
     meta.disk_newer = !meta.fresh && newer_on_disk(&meta);
     Some(meta)
 }
@@ -210,11 +312,12 @@ fn newer_on_disk(meta: &Meta) -> bool {
     [Some(meta.dir.clone()), meta.source.clone()].into_iter().flatten().any(|d| super::sync::stamp(&d).files.values().any(|s| s.1 >= after))
 }
 
-/// Nothing to keep any more (saved, or the changes were dropped).
+/// Nothing to keep any more (saved, or the changes were dropped): this openMapper's own
+/// autosave goes, never another's.
 pub fn clear(content: &Path) {
     let mut epoch = EPOCH.lock().unwrap_or_else(|e| e.into_inner());
     *epoch += 1;
-    let d = dir(content);
+    let d = autosaves(content).join(own_id());
     if d.exists() {
         if let Err(e) = std::fs::remove_dir_all(&d) {
             log::warn!("{}: {e}", d.display());
@@ -222,10 +325,42 @@ pub fn clear(content: &Path) {
     }
 }
 
+/// An autosave found at the start not wanted: it goes, and the lock its openMapper left.
+pub fn drop_found(meta: &Meta) {
+    remove_found(&meta.at);
+}
+
+fn remove_found(at: &Path) {
+    if let Err(e) = std::fs::remove_dir_all(at) {
+        log::warn!("{}: {e}", at.display());
+    }
+    if let (Some(all), Some(id)) = (at.parent(), at.file_name()) {
+        let _ = std::fs::remove_file(all.join(format!("{}.lock", id.to_string_lossy())));
+    }
+}
+
+/// An autosave found at the start brought back: this openMapper's own from now on (kept till
+/// the map is saved or its own next autosave takes its place, cleared as its own are).
+pub fn adopt(content: &Path, meta: &Meta) {
+    let own = dir(content);
+    if meta.at == own {
+        return;
+    }
+    let _ = std::fs::remove_dir_all(&own);
+    match std::fs::rename(&meta.at, &own) {
+        Ok(()) => {
+            if let (Some(all), Some(id)) = (meta.at.parent(), meta.at.file_name()) {
+                let _ = std::fs::remove_file(all.join(format!("{}.lock", id.to_string_lossy())));
+            }
+        }
+        Err(e) => log::warn!("autosave: {} kept where it is: {e}", meta.at.display()),
+    }
+}
+
 /// The map with the autosaved changes laid over it: read from its folder (or where it came
 /// from), then the kept global settings and tiles put in, marked as not saved yet.
 pub fn restore(roots: &crate::install::Roots, meta: &Meta) -> anyhow::Result<Document> {
-    let saved = dir(&roots.content);
+    let saved = meta.at.clone();
     let base = [meta.dir.join("global.cfg"), meta.source.clone().unwrap_or_default().join("global.cfg")].into_iter().find(|p| p.is_file() && !meta.fresh);
     let mut doc = match &base {
         Some(cfg) => Document::load(roots, cfg, |_| {})?,
@@ -378,7 +513,7 @@ mod tests {
         write(&doc, &content).unwrap();
         let meta = pending(&content).unwrap();
         assert_eq!(meta.tiles, vec![(0, 0)]);
-        let d = dir(&content);
+        let d = meta.at.clone();
         assert!(d.join("tile_0_0.map").is_file() && !d.join("tile_1_0.map").exists() && d.join("global.cfg").is_file());
         // the tile reads back with what was on it
         let t = omsi_map::Tile::load(&d.join("tile_0_0.map")).unwrap();
@@ -390,8 +525,66 @@ mod tests {
         let mut old = meta.clone();
         old.time -= 60;
         assert!(newer_on_disk(&old) && !newer_on_disk(&Meta { time: old.time + 3600, ..old.clone() }));
-        clear(&content);
+        drop_found(&meta);
         assert!(pending(&content).is_none());
+        let _ = std::fs::remove_dir_all(&content);
+    }
+
+    /// Two openMappers on one content folder: each clears only its own autosave, and one still
+    /// running is never offered back; one that ended without saving (or of before 0.3.5, in the
+    /// one shared folder) is, and brought back it is the bringer's own.
+    #[test]
+    fn an_openmapper_keeps_to_its_own_autosave() {
+        let _map = crate::doc::one_map();
+        let content = std::env::temp_dir().join(format!("openmapper-test-autosave-two-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&content);
+        let mut doc = Document {
+            global: Default::default(),
+            tiles: Default::default(),
+            order: Vec::new(),
+            dir: content.join("maps").join("M"),
+            source: None,
+            global_dirty: true,
+            fresh: true,
+            global_rev: 0,
+            timetable: Default::default(),
+            traffic: Default::default(),
+            descriptions: Default::default(),
+            groups: Vec::new(),
+            global_extra: Vec::new(),
+        };
+        doc.global.name = "M".into();
+        doc.add_tile((0, 0));
+        let all = autosaves(&content);
+        // another openMapper's, still running (its lock held): not offered, not cleared
+        write(&doc, &content).unwrap();
+        let other = all.join(format!("test-{}", std::process::id()));
+        let lock_of_other = lock(&all.join(format!("test-{}.lock", std::process::id()))).expect("the other's lock");
+        assert!(pending(&content).is_none(), "a running openMapper's autosave offered");
+        // this one's own: never offered to itself; cleared, the other's stays
+        snapshot(&doc).prepare(&content).run().unwrap();
+        let own = dir(&content);
+        assert!(own.join(META).is_file());
+        assert!(pending(&content).is_none());
+        clear(&content);
+        assert!(!own.exists() && other.join(META).is_file(), "another's autosave cleared");
+        // the other ends without saving: its autosave is offered, and brought back is this one's
+        drop(lock_of_other);
+        let found = pending(&content).expect("the autosave of one that ended");
+        assert_eq!(found.at, other);
+        adopt(&content, &found);
+        assert!(own.join(META).is_file() && !other.exists());
+        assert!(pending(&content).is_none());
+        clear(&content);
+        assert!(!own.exists());
+        // the one shared folder of before is found as left behind, and dropped
+        let old = legacy(&content);
+        std::fs::create_dir_all(&old).unwrap();
+        std::fs::write(old.join(META), serde_json::to_string(&Meta { at: PathBuf::new(), ..found.clone() }).unwrap()).unwrap();
+        let found = pending(&content).expect("the old folder's autosave");
+        assert_eq!(found.at, old);
+        drop_found(&found);
+        assert!(!old.exists() && pending(&content).is_none());
         let _ = std::fs::remove_dir_all(&content);
     }
 }

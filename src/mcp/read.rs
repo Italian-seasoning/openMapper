@@ -480,7 +480,7 @@ impl Server {
             "place_heading": e.place_heading, "align_to_road": e.align_to_road,
             "auto_junctions": e.auto_junctions, "auto_terrain": e.auto_terrain, "follow_ground": e.follow_ground, "snap_roads": e.snap_roads, "keep_drawing": e.keep_drawing,
             "roundabout": e.roundabout, "bus_pocket": e.bus_pocket,
-            "plant_brush": e.plant_brush, "plant_area": e.plant_area, "plant_spacing": e.plant_spacing, "plant_mix": e.plant_mix,
+            "plant_brush": e.plant_brush, "plant_area": e.plant_area, "plant_spacing": e.plant_spacing, "plant_mix": e.plant_mix, "plant_line": e.plant_line, "plant_options": e.scatter,
             "drawing_road": e.road_start_active(),
             "selection": sel,
             "undo_steps": undo.iter().rev().take(10).collect::<Vec<_>>(),

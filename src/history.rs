@@ -1,7 +1,7 @@
 //! Undo and redo: every edit keeps the tiles it changed (and the global settings, the
 //! timetable) as they were before it, and stepping back swaps them in again.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use omsi_map::GlobalCfg;
 
@@ -80,6 +80,11 @@ pub struct History {
     kept: u64,
     /// What changed since `take_changed`.
     changed: Changed,
+    /// Whether `built` is kept (some road type has traffic rules to give the roads built).
+    pub watch_built: bool,
+    /// For each edit kept since `take_built`: the tiles it changed and the splines on them
+    /// before it (what it built is what is there now and was not).
+    built: Vec<(Vec<TileKey>, HashSet<i64>)>,
 }
 
 const LIMIT: usize = 100;
@@ -155,6 +160,13 @@ impl History {
                 return;
             }
             self.changed.add(&s);
+            if self.watch_built && !s.tiles.is_empty() {
+                let ids = s.tiles.values().flatten().flat_map(|t| t.tile.splines.iter().map(|p| p.id)).collect();
+                self.built.push((s.tiles.keys().copied().collect(), ids));
+                if self.built.len() > LIMIT {
+                    self.built.remove(0);
+                }
+            }
             self.undo.push(s);
             self.kept += 1;
             if self.undo.len() > LIMIT {
@@ -277,6 +289,19 @@ impl History {
         self.redo.clear();
         self.open = None;
         self.changed = Changed::default();
+        self.built.clear();
+    }
+
+    /// The edits kept since the last call (when `watch_built`): the tiles each changed and the
+    /// IDCodes of the splines on them before it.
+    pub fn take_built(&mut self) -> Vec<(Vec<TileKey>, HashSet<i64>)> {
+        std::mem::take(&mut self.built)
+    }
+
+    /// A tile changed after the step that changed it was kept, as part of it (the step keeps
+    /// it as it was before, so an undo takes this back too): passed on as changed.
+    pub fn changed_after(&mut self, k: TileKey) {
+        self.changed.tiles.insert(k);
     }
 
     /// What the kept edits, undos and redos changed since the last call.

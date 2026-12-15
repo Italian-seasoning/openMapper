@@ -1,12 +1,12 @@
 [package]
 name = "openmapper"
-version = "0.3.0"
+version = "0.3.14"
 edition = "2024"
 rust-version = "1.93"
 license = "AGPL-3.0-only"
 description = "openMapper: a simple map editor for openOMSI"
-repository = "https://github.com/openOMSI-org/openMapper"
-homepage = "https://openomsi.org/"
+repository = "https://github.com/turbo-devv/openMapper"
+homepage = "https://turbo-devv.github.io/openMapper/"
 default-run = "openmapper"
 
 [dependencies]
@@ -35,6 +35,9 @@ egui-wgpu = { git = "https://github.com/openOMSI-org/egui-openomsi", rev = "0119
 egui-winit = { git = "https://github.com/openOMSI-org/egui-openomsi", rev = "0119a7a0a8de46a931640912685605223f28da04", default-features = false, features = ["clipboard", "links", "wayland", "x11"] }
 
 glam = "0.30"
+# custom shapes cut into triangles between their vertices (src/shape.rs): the constrained
+# Delaunay triangulation openOMSI's geometry already builds with
+spade = "2"
 # openMapper's own polygon meshes: primitives, booleans, modifiers, UVs, baking, export
 openmapper-mesh = { path = "crates/mesh" }
 # editing one map together (src/collab): the connection, and openOMSI's own Cloudflare tunnel
@@ -55,9 +58,21 @@ sha2 = "0.11"
 flate2 = "1"
 zip = { version = "9.0", default-features = false, features = ["deflate"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "bmp", "webp"] }
+# LiDAR import (src/lidar): GeoTIFF elevation rasters read with their geo tags (the same
+# tiff reader the image crate uses), and LAZ point clouds decompressed in pure Rust
+tiff = { version = "0.11", default-features = false }
+laz = { version = "0.9", default-features = false }
 # model import: glTF / GLB, FBX (ufbx: a small C library, built with the crate)
 gltf = "1.4"
 ufbx = "0.11"
+# .svg drawings made into meshes: parsed without fonts or text (usvg), paths filled and
+# stroked into triangles (lyon)
+usvg = { version = "0.50", default-features = false }
+# OpenStreetMap .osm files read by the map generator (src/mapgen/osm.rs): the XML reader usvg already brings
+roxmltree = "0.21"
+lyon_tessellation = "1"
+# a glTF's pictures given inline (data: URIs)
+data-url = "0.3"
 # satellite imagery, terrain heights and place search (src/geo): a small blocking client
 # the OpenStreetMap map drawn as a picture (src/osm_map.rs): shapes and the street names
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }

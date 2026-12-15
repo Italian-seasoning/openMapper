@@ -7,13 +7,20 @@ impl App {
 
     pub(super) fn key(&mut self, code: Option<KeyCode>, logical: &Key, pressed: bool, el: &ActiveEventLoop) {
         let map = Keymap::of(&self.prefs.keys, Preset::of(&self.prefs.keys_set, self.prefs.omsi_controls));
+        if pressed && code == Some(KeyCode::Escape) && self.cj.cancel_node() {
+            return;
+        }
         if let Some(code) = code {
             if pressed && self.ui.key_capture.is_some() {
                 self.capture_key(code);
                 return;
             }
+            // (the spline editor's or the junction editor's window under the pointer takes its own keys)
+            if self.spline_ed.takes_keys || self.cj.takes_keys {
+                return;
+            }
             // (the edit mode of a mesh takes its keys first, Blender's where it can)
-            if pressed && self.mesh_key(code) {
+            if pressed && (self.shape_key(code) || self.mesh_key(code)) {
                 return;
             }
             let held = [(Cmd::Forward, 0), (Cmd::Back, 1), (Cmd::Left, 2), (Cmd::Right, 3), (Cmd::TurnLeft, 4), (Cmd::TurnRight, 5)];
@@ -158,6 +165,8 @@ impl App {
                 self.ed.cancel_edge_snap();
             } else if std::mem::take(&mut self.ed.cutting) {
                 // (only the knife goes, the selection stays)
+            } else if self.ed.hammer.cordon.drawing.take().is_some() {
+                // (only the cordon being drawn is called off)
             } else if self.ed.link_pick.take().is_some() | self.ed.link_pick_many.take().is_some() {
                 // (only the linking is called off, the object stays selected)
             } else if self.ed.take_path_connect() {
@@ -282,6 +291,7 @@ impl App {
             Cmd::ToolTerrain => self.ed.set_tool(Tool::Terrain),
             Cmd::ToolPaint => self.ed.set_tool(Tool::Paint),
             Cmd::ToolTiles => self.ed.set_tool(Tool::Tiles),
+            Cmd::ToolTraffic => self.ed.set_tool(Tool::Traffic),
             Cmd::Rotate => {
                 // (Blender's R: the selection is taken hold of and turns with the pointer, as G
                 // moves it. The OMSI key set keeps R as one turn of the angle step, and Shift
@@ -327,6 +337,7 @@ impl App {
                 // and follows the pointer at once; X, Y, Z lock it. Nothing selected: the
                 // handles come up instead, as openMapper has them)
                 let grab = x == Xform::Move && matches!(Preset::of(&self.prefs.keys_set, self.prefs.omsi_controls), Preset::Omsi | Preset::Blender);
+                self.ed.include_parallel();
                 if grab {
                     self.ed.set_tool(Tool::Select);
                 }
@@ -358,13 +369,17 @@ impl App {
             Cmd::Focus => actions.push(Action::FocusSelection),
             Cmd::TestDrive => actions.push(if shift { Action::PlayHere(false) } else { Action::Play }),
             Cmd::Picture => actions.push(Action::ViewPicture),
+            Cmd::HideSelected => crate::ui_hammer::hide_selected(&mut self.ed),
+            Cmd::HideUnselected => crate::ui_hammer::isolate(&mut self.ed),
+            Cmd::UnhideAll => crate::ui_hammer::unhide_all(&mut self.ed),
+            Cmd::PasteSpecial => self.ui.hammer.open(crate::ui_hammer::Window::Array),
             // (the crossing editor has its own use for the keys)
             Cmd::SnapVertex | Cmd::SnapEdge => {}
         }
     }
 
     pub(super) fn ed_has_pending(&self) -> bool {
-        self.ed.selected.is_some() || !self.ed.plant_outline.is_empty() || self.ed.ramp_start.is_some()
+        self.ed.selected.is_some() || !self.ed.plant_outline.is_empty() || self.ed.ramp_start.is_some() || self.ed.terrain_x.picking_height
     }
 
     /// The camera moves like a fly-through (Unity / Unreal) rather than over a map.
@@ -591,7 +606,7 @@ impl App {
         let Some((world, m)) = self.crossing_place() else { return };
         let Some((o, d)) = self.view_ray() else { return };
         // (the disc is drawn just above the end: the ray meets that height, not the object's
-        // own ground — meeting the ground put the point tens of metres from the cursor
+        // own ground, meeting the ground put the point tens of metres from the cursor
         // whenever the path sat above the pivot)
         let handle = self.crossing.map_ends().into_iter().find(|(ii, ae, _)| *ii == i && *ae == at_end).map(|(_, _, q)| q);
         let Some(q) = handle else { return };

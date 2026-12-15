@@ -49,7 +49,7 @@ impl CrossingPaths {
                 });
                 ui.horizontal(|ui| {
                     let mut on = sheet.crossing.has_cycle();
-                    if ui.checkbox(&mut on, tr("Cycle", "Цикл")).on_hover_text(tr("`[traffic_lights_group]`: the seconds of one run. Unset, the longest light's phases add up to it", "`[traffic_lights_group]`: секунды одного круга. Если не задан — сумма фаз самой длинной программы")).changed() {
+                    if ui.checkbox(&mut on, tr("Cycle", "Цикл")).on_hover_text(tr("`[traffic_lights_group]`: the seconds of one run. Unset, the longest light's phases add up to it", "`[traffic_lights_group]`: секунды одного круга. Если не задан: сумма фаз самой длинной программы")).changed() {
                         sheet.crossing.cycle = if on { Some(sheet.crossing.phases_sum().max(1.0)) } else { None };
                     }
                     let len = sheet.crossing.cycle_len();
@@ -202,6 +202,8 @@ impl CrossingPaths {
             if ui.small_button(icons::labelled(Icon::Fit, tr("Fit", "Вписать"))).on_hover_text(tr("The whole cycle across the width (as the traffic light window has it)", "Весь цикл по ширине (как в окне светофора)")).clicked() {
                 self.sec_fit = true;
             }
+            ui.separator();
+            self.play_controls(ui);
         });
         // (a second per pixel width the whole cycle fits in, until the zoom is used: the
         // window shows the program end to end, as OMSI's own does)
@@ -211,6 +213,8 @@ impl CrossingPaths {
         }
         ui.label(RichText::new(tr("Click a block to edit that phase; drag its right edge to change how long it lasts", "Нажмите на блок, чтобы править эту фазу; потяните его правый край, чтобы изменить её длительность")).small().color(pal().text_dim));
 
+        // (what the check of the program finds: the timeline marks where)
+        crate::ui_signal_wizard::findings_list(ui, &sheet.crossing);
         let rows = sheet.crossing.lights.len();
         let size = Vec2::new((GUTTER + cycle * self.sec_px + 18.0).max(ui.available_width()), HEAD + rows.max(1) as f32 * ROW_H + 2.0);
         egui::ScrollArea::both().id_salt("crossing timeline").auto_shrink([false, false]).show(ui, |ui| {
@@ -274,7 +278,12 @@ impl CrossingPaths {
                     }
                 }
             }
+            // (where the program lets conflicting streams go: see the list under it)
+            crate::ui_signal_wizard::timeline_marks(ui, &p, &sheet.crossing, &x, top, ROW_H);
             p.rect_stroke(rect, egui::CornerRadius::ZERO, Stroke::new(1.0, Color32::from_white_alpha(30)), egui::StrokeKind::Inside);
+            if let Some(t) = self.play.t {
+                super::playback::cursor(&p, x(t), rect);
+            }
 
             // ---- the mouse
             let time_at = |pos: Pos2| ((pos.x - rect.left() - GUTTER) / self.sec_px).clamp(0.0, cycle);
@@ -298,6 +307,11 @@ impl CrossingPaths {
                 // (where the press went down: by the time a drag starts the pointer has moved)
                 let origin = ui.input(|i| i.pointer.press_origin()).or(resp.interact_pointer_pos());
                 if let Some(pos) = origin {
+                    // (the seconds along the top: the play cursor is dragged there)
+                    if pos.y < top && pos.x >= rect.left() + GUTTER {
+                        self.play.scrub = true;
+                        self.play.t = Some(time_at(pos));
+                    }
                     if let Some(i) = row_at(pos) {
                         if pos.x < rect.left() + GUTTER {
                             self.light = Some(i);
@@ -315,15 +329,22 @@ impl CrossingPaths {
                 }
             }
             if resp.dragged_by(egui::PointerButton::Primary) {
+                if let (true, Some(pos)) = (self.play.scrub, resp.interact_pointer_pos()) {
+                    self.play.t = Some(time_at(pos));
+                }
                 if let (Some((l, ph)), Some(pos)) = (self.edge, resp.interact_pointer_pos()) {
                     sheet.crossing.resize_phase(l, ph, time_at(pos));
                 }
             }
             if resp.drag_stopped_by(egui::PointerButton::Primary) {
                 self.edge = None;
+                self.play.scrub = false;
             }
             if resp.clicked() {
                 if let Some(pos) = resp.interact_pointer_pos() {
+                    if pos.y < top && pos.x >= rect.left() + GUTTER {
+                        self.play.t = Some(time_at(pos));
+                    }
                     if let Some(i) = row_at(pos) {
                         self.light = Some(i);
                         if pos.x < rect.left() + GUTTER {

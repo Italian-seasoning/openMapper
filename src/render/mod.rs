@@ -30,6 +30,7 @@ pub mod daylight;
 pub mod imagery;
 pub mod profile;
 pub mod quality;
+pub mod trace;
 pub mod traffic_lights;
 
 use cull::{Aabb, Frustum};
@@ -55,6 +56,7 @@ struct Globals {
     shadow: [f32; 4],
     light_b: [f32; 4],
     light_c: [f32; 4],
+    contour: [f32; 4],
 }
 
 #[repr(C)]
@@ -167,6 +169,16 @@ pub const NEIGHBOUR_POINTS: usize = 480_000;
 /// allow).
 const OVERLAY_POINTS: usize = 2_000_000;
 
+/// A model drawn where the map does not have it yet (a custom shape being changed, its files
+/// not written): its key among the GPU's models (not a file's: a map object of that file is
+/// drawn too), the model, where it stands and the map object it is.
+pub struct LiveModel {
+    pub key: String,
+    pub model: Arc<ObjectModel>,
+    pub place: glam::DMat4,
+    pub sel: Sel,
+}
+
 /// What a frame shows besides the map.
 #[derive(Default)]
 pub struct FrameExtras {
@@ -174,6 +186,8 @@ pub struct FrameExtras {
     pub grid: bool,
     pub overlay: Vec<OverlayPoint>,
     pub ghosts: Vec<Ghost>,
+    /// Models drawn that are not on disk yet (see `LiveModel`).
+    pub live: Vec<LiveModel>,
     /// Splines being drawn: (type, curve in world coordinates).
     pub ghost_splines: Vec<(String, MapSpline, [f32; 4])>,
     pub selected: Option<Sel>,
@@ -191,11 +205,20 @@ pub struct FrameExtras {
     /// Objects drawn at another size along their own axes (a scale being dragged); zero
     /// hides one (an object whose mesh is being edited is drawn by the edit view).
     pub resized: Vec<(Sel, DVec3)>,
+    /// Splines left out of the view: hidden (H, Shift+H) or outside the cordon. They are kept
+    /// out of their tile's merged mesh and not drawn.
+    pub hidden_splines: std::collections::HashSet<Sel>,
     /// Triangles drawn solid among the map (hidden by what is in front, hiding what is
     /// behind): a mesh being edited.
     pub solid: Vec<OverlayPoint>,
     /// Like `overlay`, but hidden by what is in front: its edges and vertices.
     pub overlay_depth: Vec<OverlayPoint>,
+    /// Contour lines over the terrain: spacing (0: none), colour band on, lowest and highest
+    /// height (`contours::Contours::uniform`).
+    pub contours: [f32; 4],
+    /// A crossing's light program being played in its window: the crossing object's IDCode
+    /// and what each of its lights shows at the play cursor. The heads linked to it show that.
+    pub signal_preview: Option<(i64, Vec<i32>)>,
 }
 
 struct GpuMesh {
@@ -266,6 +289,9 @@ struct MatKey {
 
 struct GpuModel {
     parts: Vec<(GpuMesh, Vec<Material>)>,
+    /// The model it was made of: one read again (its files changed) is made again in its
+    /// place, this one drawn until then.
+    src: std::sync::Weak<ObjectModel>,
     /// Not seen in the game: casts no shadow.
     technical: bool,
 }
@@ -307,6 +333,8 @@ struct Head {
     /// The light of the program it shows: its first label (`[stringvarnamelist]`), which
     /// openMapper writes as the light's place; none names the first.
     light: usize,
+    /// The crossing object it is linked to (`[varparent]`).
+    parent: Option<i64>,
     /// Where it stands, relative to the render anchor.
     mat: Mat4,
     radius: f32,
@@ -383,6 +411,8 @@ pub struct Thumb {
 pub const THUMB: u32 = 112;
 
 pub struct Renderer {
+    /// The GPU's queue, for what is uploaded where only the device is passed (gpu::buffer_with).
+    queue: wgpu::Queue,
     /// The hour the view is lit at (View menu; None: openOMSI's plain day).
     pub daytime: Option<daylight::Daytime>,
     /// The splines are left out of the view (FrameExtras::hide).
@@ -446,6 +476,17 @@ pub struct Renderer {
     uncut: wgpu::TextureView,
     textures: HashMap<PathBuf, GpuTexture>,
     materials: HashMap<MatKey, wgpu::BindGroup>,
+    /// What each bind group was made of: a picture read again makes its materials again at
+    /// once, in place of the old ones (a material missing for a frame is a part not drawn).
+    mat_src: HashMap<MatKey, Material>,
+    /// Materials of models and roads read again, to be put up before those take the old ones'
+    /// place (`Renderer::swap_ready`), and the pictures' count when the swap last waited for
+    /// some (`u64::MAX`: none missing, the swap is tried next frame).
+    swap_mats: Vec<Material>,
+    swap_wait: Option<u64>,
+    /// Roads built again of their type's new read, waiting for their materials to be put up
+    /// (the old mesh drawn until then).
+    spline_swaps: Vec<(build::Key, SplineEntry)>,
     /// How each picture's transparency really is (opaque, cut out, fading), read from the
     /// picture itself. A `[matl_alpha] 2` slot showing one is drawn the way the picture says
     /// rather than blended, so that its solid part writes depth and what is drawn after it
@@ -465,7 +506,7 @@ pub struct Renderer {
     tile_groups: HashMap<TileKey, (u64, Groups)>,
     /// Counts up when models have come in since the tiles last looked.
     asset_epoch: u64,
-    assets_seen: (usize, usize),
+    assets_seen: (usize, usize, u64),
     assets_seen_at: std::time::Instant,
     tinted: Vec<(Sel, [f32; 4])>,
     /// Instances drawn resized, and their matrices as built.
@@ -633,7 +674,7 @@ fn tile_bind(device: &wgpu::Device, layout: &wgpu::BindGroupLayout, uniform: &wg
     })
 }
 
-fn upload_mesh(device: &wgpu::Device, m: &MeshData) -> GpuMesh {
+fn upload_mesh(device: &wgpu::Device, queue: &wgpu::Queue, m: &MeshData) -> GpuMesh {
     let verts: Vec<MeshVertex> = (0..m.positions.len())
         .map(|i| MeshVertex {
             pos: m.positions[i].to_array(),
@@ -641,8 +682,8 @@ fn upload_mesh(device: &wgpu::Device, m: &MeshData) -> GpuMesh {
             uv: m.uvs.get(i).map(|u| u.to_array()).unwrap_or([0.0, 0.0]),
         })
         .collect();
-    let vb = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("mesh vb"), contents: bytemuck::cast_slice(&verts), usage: wgpu::BufferUsages::VERTEX });
-    let ib = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("mesh ib"), contents: bytemuck::cast_slice(&m.indices), usage: wgpu::BufferUsages::INDEX });
+    let vb = crate::gpu::buffer_with(device, queue, "mesh vb", bytemuck::cast_slice(&verts), wgpu::BufferUsages::VERTEX);
+    let ib = crate::gpu::buffer_with(device, queue, "mesh ib", bytemuck::cast_slice(&m.indices), wgpu::BufferUsages::INDEX);
     GpuMesh { vb, ib, ranges: m.ranges.clone(), one_sided: m.one_sided }
 }
 
@@ -727,6 +768,7 @@ impl Renderer {
         log::warn!("graphics memory ran out: letting go of the map's graphics ({} tiles, {} models, {} textures)", self.tiles.len(), self.models.len(), self.textures.len());
         self.tiles.clear();
         self.splines.clear();
+        self.spline_swaps.clear();
         self.chunks.clear();
         self.editor_chunks.clear();
         self.builder.reset();
@@ -738,23 +780,31 @@ impl Renderer {
         self.textures.clear();
         self.picture_alpha.clear();
         self.materials.clear();
+        self.mat_src.clear();
         self.models.clear();
         self.anchored = false;
     }
 
-    /// Forget the map (another one is opened).
-    pub fn reset_map(&mut self) {
+    /// Forget the map (another one is opened). `same`: the map open is opened again (Reload
+    /// from disk): its roads' meshes are kept where it is anchored, each built again only if
+    /// its spline is not as it was (they are checked by what they were built of, not by the
+    /// tiles' revisions, which begin again), so the roads do not go while it is read.
+    pub fn reset_map(&mut self, same: bool) {
         self.profile.opened = Some(std::time::Instant::now());
         self.tiles.clear();
-        self.splines.clear();
-        self.chunks.clear();
-        self.editor_chunks.clear();
-        self.builder.reset();
+        if !same {
+            self.splines.clear();
+            self.spline_swaps.clear();
+            self.chunks.clear();
+            self.editor_chunks.clear();
+            self.builder.reset();
+            self.anchor = DVec3::ZERO;
+            self.anchored = false;
+        }
+        self.spline_hashes.clear();
         self.splines_quiet = None;
         self.cut_quiet = None;
         self.display.clear();
-        self.anchor = DVec3::ZERO;
-        self.anchored = false;
         self.ground_key.clear();
         self.ground_bind = None;
         self.scene_key = 0;
@@ -764,28 +814,47 @@ impl Renderer {
         self.signal_batches.clear();
     }
 
-    /// Forget one object's model and the pictures in its folder (its files were written
-    /// anew): they are made again when it is next drawn.
-    pub fn forget_model(&mut self, rel: &str, dir: &std::path::Path) {
-        let k = rel.to_lowercase();
-        let labelled = format!("{k}\u{1}");
-        let lens = format!("{k}\u{3}");
-        self.models.retain(|key, _| *key != k && !key.starts_with(&labelled) && !key.starts_with(&lens));
-        self.textures.retain(|p, _| !p.starts_with(dir));
-        self.materials.retain(|m, _| !m.texture.as_ref().map(|t| t.starts_with(dir)).unwrap_or(false) && !m.glow.as_ref().map(|g| g.0.starts_with(dir)).unwrap_or(false));
-        self.thumbs.remove(&k);
+    /// One object's files were written anew and its model read again
+    /// (`Assets::reread_object`): the scene is made again at once with the new one. Its GPU
+    /// model is replaced in place when the scene meets the new model, and its pictures when
+    /// they are read (`replace_texture`): nothing is let go before what replaces it is there.
+    pub fn model_written(&mut self, rel: &str) {
+        self.forget_thumbs(&[rel.to_string()]);
         self.asset_epoch += 1;
         self.tile_groups.clear();
     }
 
-    /// Forget loaded models (files changed on disk).
+    /// Content files are being read again in place (`Assets::refresh`): what is drawn stays
+    /// until its new read is here, and is replaced then (the models by what they were made
+    /// of, the pictures by `replace_texture`, the roads by their type's reads). Only the
+    /// thumbnails of the objects read again (None: all) are made again.
+    pub fn refresh_models(&mut self, objects: Option<&[String]>) {
+        match objects {
+            Some(keys) => self.forget_thumbs(keys),
+            None => self.thumbs.clear(),
+        }
+        self.asset_epoch += 1;
+    }
+
+    fn forget_thumbs(&mut self, keys: &[String]) {
+        for k in keys {
+            let k = k.to_lowercase();
+            self.thumbs.remove(&k.replace('/', "\\"));
+            self.thumbs.remove(&k.replace('\\', "/"));
+        }
+    }
+
+    /// Let go of every model, picture and road mesh (the first frame of another set of
+    /// content, as an MCP shot's renderer meets it: nothing of it is on the screen).
     pub fn reset_models(&mut self) {
         self.models.clear();
         self.materials.clear();
+        self.mat_src.clear();
         // (a texture's PBR maps may have been made or taken away)
         self.textures.clear();
         self.picture_alpha.clear();
         self.splines.clear();
+        self.spline_swaps.clear();
         self.chunks.clear();
         self.editor_chunks.clear();
         self.builder.reset();
@@ -904,14 +973,14 @@ fn mat_key_with(m: &Material, alpha: Alpha) -> MatKey {
 /// How a material is really drawn: a `[matl_alpha] 2` slot that has nothing to fade by is drawn
 /// as an opaque one, so that it writes depth.
 ///
-/// Omsi.exe's blend writes depth there — its ZWRITEENABLE is cleared by `[matl_noZwrite]` alone
-/// — which is why a sign panel or a road marking stays whole there, while a slot drawn as a
+/// Omsi.exe's blend writes depth there (its ZWRITEENABLE is cleared by `[matl_noZwrite]` alone),
+/// which is why a sign panel or a road marking stays whole there, while a slot drawn as a
 /// no-write blend here was eaten in bands by the surfaces drawn after it (the road, the terrain,
 /// the markings), coming back as the camera moved. That is what a panel shows as the wide
 /// pale band in a gantry's face.
 ///
-/// A slot has nothing to fade by when its picture has no transparency at all — no alpha channel,
-/// or 255 throughout, as many sign and marking textures are — and then blending it draws exactly
+/// A slot has nothing to fade by when its picture has no transparency at all, no alpha channel,
+/// or 255 throughout, as many sign and marking textures are, and then blending it draws exactly
 /// what drawing it opaque draws, only without the depth. A picture with a real fade stays blended
 /// (glass, a soft shadow, a feathered border). So does a slot with a tint of its own
 /// (`[matl] … alpha`), which is how a glass panel gets its look from a picture that is opaque.

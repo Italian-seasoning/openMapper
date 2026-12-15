@@ -47,8 +47,8 @@ impl CrossingPaths {
                     }
                     self.seen = crossing;
                     crate::hot::own_change();
-                    assets.forget_object_model(&self.rel);
-                    let _ = assets.object(&self.rel);
+                    // (read again in place: the old model shows until the new one is read)
+                    assets.reread_object(&self.rel, None, 0);
                     // (the GPU model too, and only that one: the catalogue is not read again)
                     actions.push(crate::ui::Action::CrossingSaved(self.rel.clone()));
                     self.message = Some((tr("Saved", "Сохранено").into(), false));
@@ -94,8 +94,7 @@ impl CrossingPaths {
         }
         self.seen = crossing;
         crate::hot::own_change();
-        assets.forget_object_model(&rel);
-        let _ = assets.object(&rel);
+        assets.reread_object(&rel, None, 0);
         if fresh || !on_ours {
             ed.set_object_file(k, id, &rel);
         }

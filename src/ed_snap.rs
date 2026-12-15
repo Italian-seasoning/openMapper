@@ -162,12 +162,17 @@ impl Editor {
 
     /// What the ray meets first, then a vertex of that thing. The source object is stepped
     /// through, so the snap lands on whatever is behind it.
-    pub(crate) fn vertex_on_aimed(&self, assets: &mut Assets, o: DVec3, dir: DVec3, g: Option<DVec3>, skip: &[(TileKey, i64)]) -> Option<DVec3> {
+    pub(crate) fn vertex_on_aimed(&self, assets: &mut Assets, o: DVec3, dir: DVec3, g: Option<DVec3>, skip: &[(TileKey, i64)], skip_splines: &[(TileKey, i64)]) -> Option<DVec3> {
         let mut stack = Vec::new();
         self.pick_into(assets, o, dir, g, &mut stack);
         for sel in stack {
             if let Sel::Object(k, id) = sel {
                 if skip.iter().any(|&(sk, sid)| sk == k && sid == id) {
+                    continue;
+                }
+            }
+            if let Sel::Spline(k, id) = sel {
+                if skip_splines.iter().any(|&(sk, sid)| sk == k && sid == id) {
                     continue;
                 }
             }
@@ -225,12 +230,17 @@ impl Editor {
     }
 
     /// What the ray meets first, then an edge of that thing.
-    pub(crate) fn edge_on_aimed(&self, assets: &mut Assets, o: DVec3, dir: DVec3, g: Option<DVec3>, skip: &[(TileKey, i64)]) -> Option<([DVec3; 2], DVec3)> {
+    pub(crate) fn edge_on_aimed(&self, assets: &mut Assets, o: DVec3, dir: DVec3, g: Option<DVec3>, skip: &[(TileKey, i64)], skip_splines: &[(TileKey, i64)]) -> Option<([DVec3; 2], DVec3)> {
         let mut stack = Vec::new();
         self.pick_into(assets, o, dir, g, &mut stack);
         for sel in stack {
             if let Sel::Object(k, id) = sel {
                 if skip.iter().any(|&(sk, sid)| sk == k && sid == id) {
+                    continue;
+                }
+            }
+            if let Sel::Spline(k, id) = sel {
+                if skip_splines.iter().any(|&(sk, sid)| sk == k && sid == id) {
                     continue;
                 }
             }

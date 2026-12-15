@@ -100,8 +100,8 @@ impl Renderer {
             }
             let upload = |m: MeshData, label: &str| {
                 let verts: Vec<TerrainVertex> = m.positions.iter().zip(&m.normals).map(|(p, n)| TerrainVertex { pos: p.to_array(), normal: n.to_array() }).collect();
-                let vb = gpu.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some(label), contents: bytemuck::cast_slice(&verts), usage: wgpu::BufferUsages::VERTEX });
-                let ib = gpu.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some(label), contents: bytemuck::cast_slice(&m.indices), usage: wgpu::BufferUsages::INDEX });
+                let vb = crate::gpu::buffer_with(&gpu.device, &gpu.queue, label, bytemuck::cast_slice(&verts), wgpu::BufferUsages::VERTEX);
+                let ib = crate::gpu::buffer_with(&gpu.device, &gpu.queue, label, bytemuck::cast_slice(&m.indices), wgpu::BufferUsages::INDEX);
                 (vb, ib, m.indices.len() as u32)
             };
             g.walls = cut.walls.map(|m| upload(m, "walls"));
@@ -302,7 +302,7 @@ impl Renderer {
         for (i, x) in imgs.iter().enumerate() {
             u.layers[i] = [x.2, x.3, 0.0, 0.0];
         }
-        let buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("ground"), contents: bytemuck::bytes_of(&u), usage: wgpu::BufferUsages::UNIFORM });
+        let buf = crate::gpu::buffer_with(device, queue, "ground", bytemuck::bytes_of(&u), wgpu::BufferUsages::UNIFORM);
         self.ground_bind = Some(device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("ground"),
             layout: &self.ground_layout,

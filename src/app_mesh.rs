@@ -176,12 +176,12 @@ impl App {
         let (dir, _) = editable::folder_of(roots, rel);
         crate::hot::own_change();
         if let Some(a) = &mut self.assets {
-            a.forget_object(rel, &dir);
-            // (read it back before the frame draws, or the object is missing until the load arrives)
-            let _ = a.object_wait(rel, 2000);
+            // (read again in place, the old model and pictures drawn until the new ones are
+            // here; the model waited for, that the next frame draws the new one)
+            a.reread_object(rel, Some(&dir), 2000);
         }
         if let Some(g) = &mut self.gfx {
-            g.renderer.forget_model(rel, &dir);
+            g.renderer.model_written(rel);
         }
     }
 
@@ -211,6 +211,9 @@ impl App {
     /// openMapper's yet), or out of it. A Tab pressed by mistake leaves nothing behind: the map
     /// object is handed the copy at the first change, and the copy goes if there was none.
     pub(super) fn toggle_edit_mode(&mut self) {
+        if self.shape_toggle() {
+            return;
+        }
         if let Some(m) = self.ed.mesh.as_mut().filter(|m| m.editing) {
             m.cancel();
             m.editing = false;
@@ -616,7 +619,7 @@ impl App {
             anyhow::bail!("{}", tr("Click a tile first (Shift+click adds more)", "Сначала кликните тайл (Shift+клик добавляет ещё)"));
         }
         let stem = if keys.len() == 1 { format!("tile_{}_{}", keys[0].0, keys[0].1) } else { "tiles".into() };
-        let Some(path) = rfd::FileDialog::new().set_title(tr("Export tiles as OBJ", "Экспорт тайлов в OBJ")).set_file_name(format!("{stem}.obj")).add_filter("OBJ", &["obj"]).save_file() else { return Ok(()) };
+        let Some(path) = rfd::FileDialog::new().set_title(tr("Export tiles", "Экспорт тайлов")).set_file_name(format!("{stem}.obj")).add_filter("OBJ", &["obj"]).add_filter("DirectX (.x)", &["x"]).save_file() else { return Ok(()) };
         let path = if path.extension().is_none() {
             let mut p = path;
             p.set_extension("obj");
@@ -624,6 +627,9 @@ impl App {
         } else {
             path
         };
+        // (DirectX as OMSI's own models are written: the ground and all on it for a model tool
+        // that reads .x)
+        let format = if path.extension().map(|e| e.eq_ignore_ascii_case("x")).unwrap_or(false) { Format::X } else { Format::Obj };
         let (Some(doc), Some(assets)) = (self.ed.doc.as_ref(), self.assets.as_mut()) else { return Ok(()) };
         let mut centre = DVec2::ZERO;
         for k in &keys {
@@ -636,9 +642,12 @@ impl App {
         let mut waiting = 0;
         let rows = crate::place::row_index(doc);
         let stem_of = |file: &str, end: &str| file.rsplit(['\\', '/']).next().unwrap_or("object").trim_end_matches(end).to_string();
+        let ground = scene.materials.len() as u32;
+        scene.materials.push(Material { name: "ground".into(), color: [0.42, 0.47, 0.33, 1.0], ..Default::default() });
         for k in &keys {
             let Some(tile) = doc.tiles.get(k) else { continue };
             let org = tile_origin(*k);
+            scene.objects.push(ExportObject { name: format!("ground_{}_{}", k.0, k.1), mesh: ground_mesh(&tile.terrain, org - origin.truncate(), origin.z, ground), transform: glam::Mat4::IDENTITY });
             for o in &tile.tile.objects {
                 let Some(model) = assets.object(&o.file) else {
                     waiting += 1;
@@ -699,7 +708,7 @@ impl App {
                 }
             }
         }
-        self.write_scene(scene, textures, waiting, Format::Obj, path)
+        self.write_scene(scene, textures, waiting, format, path)
     }
 
     /// Write a gathered scene. Pictures that are not PNG or JPEG become PNG when the format needs it.
@@ -972,7 +981,7 @@ impl App {
             self.ed.select(Some(s));
         }
         self.lib.start_scan(&roots);
-        self.ed.toast(tr("Made into an object: Tab edits its mesh", "Превращено в объект: Tab — редактировать меш"));
+        self.ed.toast(tr("Made into an object: Tab edits its mesh", "Превращено в объект (Tab: редактировать меш)"));
         Ok(())
     }
 
@@ -1025,12 +1034,12 @@ impl App {
         };
         self.lib.start_scan(&roots);
         self.ed.select(Some(added));
-        self.ed.toast(tr("Polygon made: Tab edits its mesh", "Многоугольник создан: Tab — редактировать меш"));
+        self.ed.toast(tr("Polygon made: Tab edits its mesh", "Многоугольник создан (Tab: редактировать меш)"));
         Ok(())
     }
 
     /// The object saved and put on the map at `world`, if the map has a tile there.
-    fn add_map_object_abs_pending(&mut self, roots: &crate::install::Roots, rel: &str, src: &editable::Source, world: DVec3) -> anyhow::Result<Option<Sel>> {
+    pub(super) fn add_map_object_abs_pending(&mut self, roots: &crate::install::Roots, rel: &str, src: &editable::Source, world: DVec3) -> anyhow::Result<Option<Sel>> {
         let k = crate::doc::tile_of(world.truncate());
         if !self.ed.doc.as_ref().map_or(false, |d| d.tiles.contains_key(&k)) {
             return Ok(None);
@@ -1168,12 +1177,12 @@ fn copy_missing(from: &Path, to: &Path) {
     }
 }
 
-/// A picture copied into `dir` under `stem` (as PNG when OMSI does not read its format); the
+/// A picture copied into `dir` under `stem` (as PNG when OMSI 2 does not read its format); the
 /// file name it has there.
 pub fn bring_picture(file: &Path, dir: &Path, stem: &str) -> anyhow::Result<String> {
     std::fs::create_dir_all(dir)?;
     let ext = file.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
-    if omsi_texture::EXTENSIONS.contains(&ext.as_str()) {
+    if crate::import3d::textures::OMSI2.contains(&ext.as_str()) {
         let name = format!("{stem}.{ext}");
         std::fs::copy(file, dir.join(&name))?;
         return Ok(name);
@@ -1197,6 +1206,33 @@ pub fn save_picture(img: &image::RgbaImage, path: &Path) -> anyhow::Result<()> {
 
 /// A drawn mesh (of an object's part or a road) as a mesh to write, its materials added to
 /// `materials` (textures by file name, their files kept in `textures`).
+/// A tile's ground as a grid of its terrain samples, two triangles a cell, its south-west
+/// corner at `corner` and its heights less `base` (the export's origin); UV 0..1 over the tile.
+pub(crate) fn ground_mesh(t: &omsi_map::Terrain, corner: DVec2, base: f64, material: u32) -> Mesh {
+    let s = t.samples();
+    let cell = crate::doc::tile_size() / (s - 1).max(1) as f64;
+    let mut mesh = Mesh::default();
+    for j in 0..s {
+        for i in 0..s {
+            let h = t.heights.get(j * s + i).copied().unwrap_or(0.0) as f64;
+            mesh.positions.push(Vec3::new((corner.x + i as f64 * cell) as f32, (corner.y + j as f64 * cell) as f32, (h - base) as f32));
+        }
+    }
+    let uv = |i: usize, j: usize| Vec2::new(i as f32 / (s - 1).max(1) as f32, j as f32 / (s - 1).max(1) as f32);
+    for j in 0..s.saturating_sub(1) {
+        for i in 0..s - 1 {
+            let at = |i: usize, j: usize| (j * s + i) as u32;
+            // (counter-clockwise seen from above: the ground faces up)
+            for tri in [[(i, j), (i + 1, j), (i + 1, j + 1)], [(i, j), (i + 1, j + 1), (i, j + 1)]] {
+                let mut f = openmapper_mesh::Face::new(tri.iter().map(|&(x, y)| at(x, y)).collect(), tri.iter().map(|&(x, y)| uv(x, y)).collect(), material);
+                f.smooth = true;
+                mesh.faces.push(f);
+            }
+        }
+    }
+    mesh
+}
+
 pub(crate) fn mesh_of(md: &omsi_geometry::MeshData, mats: &[crate::assets::Material], materials: &mut Vec<Material>, textures: &mut std::collections::HashMap<String, PathBuf>) -> Mesh {
     let mut slot_mat = Vec::with_capacity(mats.len());
     for m in mats {
@@ -1241,4 +1277,24 @@ pub(crate) fn mesh_of(md: &omsi_geometry::MeshData, mats: &[crate::assets::Mater
     }
     mesh.weld(1e-5);
     mesh
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_tile_s_ground_is_a_grid_facing_up() {
+        let mut t = omsi_map::Terrain::flat();
+        let s = t.samples();
+        t.heights[s + 1] = 7.0;
+        let m = ground_mesh(&t, DVec2::new(-150.0, -150.0), 2.0, 0);
+        assert_eq!((m.positions.len(), m.faces.len()), (s * s, (s - 1) * (s - 1) * 2));
+        let cell = (crate::doc::tile_size() / (s - 1) as f64) as f32;
+        assert_eq!(m.positions[s + 1], Vec3::new(-150.0 + cell, -150.0 + cell, 5.0));
+        for f in &m.faces {
+            let p: Vec<Vec3> = f.verts.iter().map(|&v| m.positions[v as usize]).collect();
+            assert!((p[1] - p[0]).cross(p[2] - p[0]).z > 0.0, "faces up");
+        }
+    }
 }

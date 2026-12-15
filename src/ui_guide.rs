@@ -178,7 +178,7 @@ impl Guide {
                 }
                 // (a real place: most of it can come at once)
                 if !s.road {
-                    ui.label(RichText::new(tr("A real place? Put the map on the Earth (Map > Satellite and terrain), then Map > From OpenStreetMap brings its streets, stops, lines and trees.", "Реальное место? Привяжите карту к Земле («Карта > Спутник и рельеф»), затем «Карта > Из OpenStreetMap» привезёт её улицы, остановки, линии и деревья.")).small().color(pal().text_dim));
+                    ui.label(RichText::new(tr("A real place? Map > Real place: find it, load the satellite and the terrain, then Generate the map from OpenStreetMap (+ LiDAR) builds its roads, buildings, trees, water and stops.", "Реальное место? «Карта > Реальное место»: найдите его, загрузите спутник и рельеф, затем «Сгенерировать карту по OpenStreetMap (+ LiDAR)» построит дороги, здания, деревья, воду и остановки.")).small().color(pal().text_dim));
                 }
                 ui.separator();
                 let auto = !prefs.guide_off;

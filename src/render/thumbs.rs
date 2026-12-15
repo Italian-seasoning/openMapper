@@ -35,7 +35,7 @@ impl Renderer {
                     lo = lo.min(*p);
                     hi = hi.max(*p);
                 }
-                (vec![(upload_mesh(device, &mesh), m.materials.clone())], lo, hi)
+                (vec![(upload_mesh(device, &self.queue, &mesh), m.materials.clone())], lo, hi)
             } else {
                 let Some(m) = assets.object(rel) else {
                     if assets.object_failed(rel) {
@@ -47,7 +47,7 @@ impl Renderer {
                     self.thumbs.insert(key, None);
                     continue;
                 }
-                (m.parts.iter().map(|p| (upload_mesh(device, &p.mesh), p.materials.clone())).collect(), m.lo, m.hi)
+                (m.parts.iter().map(|p| (upload_mesh(device, &self.queue, &p.mesh), p.materials.clone())).collect(), m.lo, m.hi)
             };
             // every texture must be there before the picture is taken
             let mut ready = true;
@@ -126,7 +126,7 @@ impl Renderer {
             gl.light_b = [0.45, 0.47, 0.52, 0.0];
             gl.light_c = [0.95, 0.95, 0.98, 0.0];
             queue.write_buffer(&self.thumb_globals, 0, bytemuck::bytes_of(&gl));
-            let inst = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("thumb inst"), contents: bytemuck::bytes_of(&Instance::new(Mat4::IDENTITY, [0.0; 4])), usage: wgpu::BufferUsages::VERTEX });
+            let inst = crate::gpu::buffer_with(device, queue, "thumb inst", bytemuck::bytes_of(&Instance::new(Mat4::IDENTITY, [0.0; 4])), wgpu::BufferUsages::VERTEX);
             let mut enc = device.create_command_encoder(&Default::default());
             {
                 let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {

@@ -109,7 +109,7 @@ pub(super) fn controls(ctx: &egui::Context, st: &mut UiState, prefs: &Prefs, act
                 }
                 ui.label(cmd.label());
                 let waiting = st.key_capture == Some(*cmd);
-                let text = if waiting { tr("press a key…", "нажмите клавишу…").to_string() } else { map.chord(*cmd).map(|k| k.text()).unwrap_or_else(|| "—".into()) };
+                let text = if waiting { tr("press a key…", "нажмите клавишу…").to_string() } else { map.chord(*cmd).map(|k| k.text()).unwrap_or_else(|| "-".into()) };
                 let also = cmd.also();
                 let mut b = ui.add_sized([130.0, 20.0], egui::Button::new(RichText::new(text).monospace()).selected(waiting));
                 if !also.is_empty() {
@@ -173,6 +173,9 @@ pub(super) fn controls(ctx: &egui::Context, st: &mut UiState, prefs: &Prefs, act
     st.help_open = open;
 }
 
+/// The rotation fields' drag steps offered in Settings > General (degrees a pixel).
+const ROT_DRAG_STEPS: [f64; 5] = [0.01, 0.05, 0.1, 0.5, 1.0];
+
 /// Settings > General: language, interface size, how the camera and tiles behave.
 pub(super) fn settings_general(ui: &mut egui::Ui, prefs: &Prefs, actions: &mut Vec<Action>) {
     ui.label(RichText::new(tr("Interface", "Интерфейс")).strong().color(pal().accent));
@@ -210,6 +213,19 @@ pub(super) fn settings_general(ui: &mut egui::Ui, prefs: &Prefs, actions: &mut V
     if ui.checkbox(&mut omsi, tr("OMSI 2's editor: mouse and keys", "Редактор OMSI 2: мышь и клавиши")).clicked() {
         actions.push(Action::SetOmsiControls(omsi));
     }
+    ui.add_space(8.0);
+    ui.label(RichText::new(tr("Editing", "Редактирование")).strong().color(pal().accent));
+    ui.horizontal(|ui| {
+        ui.label(tr("Rotation fields, dragged", "Поля поворота при перетаскивании")).on_hover_text(tr("How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.", "На сколько градусов меняется поворот объекта за каждый пиксель движения мыши по полю X, Y или Z. Введённое число всегда точное."));
+        let now = prefs.snap.rot_drag;
+        for d in ROT_DRAG_STEPS {
+            let r = ui.selectable_label((now - d).abs() < 1e-9, format!("{d}°"));
+            let r = if d == crate::install::default_rot_drag() { r.on_hover_text(tr("The default", "По умолчанию")) } else { r };
+            if r.clicked() {
+                actions.push(Action::SetRotDrag(d));
+            }
+        }
+    });
     ui.add_space(8.0);
     ui.label(RichText::new(tr("Big maps", "Большие карты")).strong().color(pal().accent));
     let mut streaming = prefs.tile_streaming == Some(true);

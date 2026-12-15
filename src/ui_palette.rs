@@ -13,33 +13,110 @@ use crate::theme::pal;
 
 type Run = fn(&mut UiState, &mut Editor, &mut Vec<Action>);
 
-struct Command {
-    icon: Icon,
-    name: &'static str,
+pub(crate) struct Command {
+    /// What the settings keep it by (the top bar's Quick Actions): the English name, which
+    /// does not change with the language chosen; "key:" and its id for a keyboard command.
+    pub(crate) id: &'static str,
+    pub(crate) icon: Icon,
+    pub(crate) name: &'static str,
     /// Other words it is found by (both languages).
     words: &'static str,
     /// The default key, shown as the user has it now.
-    key: String,
+    pub(crate) key: String,
+    /// The menu it is listed under (`listed` says where each begins).
+    pub(crate) cat: Cat,
     run: Run,
     /// A keyboard command it runs instead of `run`.
     key_cmd: Option<crate::controls::Cmd>,
 }
 
+/// Where a command belongs, for the Quick Actions' list of them: the menus', then the
+/// features found in the panels and the commands only on keys.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Cat {
+    File,
+    Edit,
+    Tools,
+    Map,
+    View,
+    Help,
+    Language,
+    Panels,
+    Keys,
+}
+
+impl Cat {
+    pub(crate) const ALL: [Cat; 9] = [Cat::File, Cat::Edit, Cat::Tools, Cat::Map, Cat::View, Cat::Help, Cat::Language, Cat::Panels, Cat::Keys];
+
+    pub(crate) fn label(self) -> &'static str {
+        match self {
+            Cat::File => tr("File", "Файл"),
+            Cat::Edit => tr("Edit", "Правка"),
+            Cat::Tools => tr("Tools", "Инструменты"),
+            Cat::Map => tr("Map", "Карта"),
+            Cat::View => tr("View", "Вид"),
+            Cat::Help => tr("Help", "Справка"),
+            Cat::Language => tr("Language", "Язык"),
+            Cat::Panels => tr("In the panels", "В панелях"),
+            Cat::Keys => tr("Keyboard commands", "Команды клавиш"),
+        }
+    }
+}
+
 macro_rules! cmd {
     ($icon:expr_2021, $en:literal, $ru:literal, $words:literal, $key:literal, $run:expr_2021) => {
-        Command { icon: $icon, name: tr($en, $ru), words: concat!($en, " ", $ru, " ", $words), key: $key.to_string(), run: $run, key_cmd: None }
+        Command { id: $en, icon: $icon, name: tr($en, $ru), words: concat!($en, " ", $ru, " ", $words), key: $key.to_string(), cat: Cat::File, run: $run, key_cmd: None }
     };
 }
 
 macro_rules! lang_cmd {
     ($l:ident, $name:literal, $words:literal) => {
-        Command { icon: Icon::Translate, name: $name, words: concat!("language interface язык интерфейс ", $words), key: String::new(), run: |_, _, a| a.push(Action::SetLang(crate::i18n::Lang::$l)), key_cmd: None }
+        Command { id: concat!("lang:", $name), icon: Icon::Translate, name: $name, words: concat!("language interface язык интерфейс ", $words), key: String::new(), cat: Cat::Language, run: |_, _, a| a.push(Action::SetLang(crate::i18n::Lang::$l)), key_cmd: None }
     };
+}
+
+/// The first command of each menu in `listed`: the ones after it, up to the next, are its.
+/// (Kept apart from the list so a command added in its place needs nothing more.)
+const SECTIONS: [(&str, Cat); 8] = [
+    ("New map…", Cat::File),
+    ("Undo", Cat::Edit),
+    ("Select", Cat::Tools),
+    ("Map settings…", Cat::Map),
+    ("Saved views…", Cat::View),
+    ("Getting started", Cat::Help),
+    ("lang:English", Cat::Language),
+    ("Place a bus stop", Cat::Panels),
+];
+
+/// Every command (the search's, the top bar's Quick Actions').
+pub(crate) fn catalogue() -> Vec<Command> {
+    commands()
+}
+
+/// Runs a command as the search does: on the interface, the editor or as an action.
+pub(crate) fn run(c: &Command, st: &mut UiState, ed: &mut Editor, actions: &mut Vec<Action>) {
+    match c.key_cmd {
+        Some(k) => actions.push(Action::RunCmd(k)),
+        None => (c.run)(st, ed, actions),
+    }
+}
+
+/// The Select tool with no handles up (the toolbar's, the search's).
+fn plain_select(ed: &mut Editor) {
+    ed.set_tool(Tool::Select);
+    ed.xform = crate::editor::Xform::Select;
+}
+
+/// The handles to move, turn or scale what is selected, or none if they are up (the toolbar's
+/// buttons: unlike the key, never Blender's grab, which follows the pointer from the button).
+fn toggle_xform(ed: &mut Editor, x: crate::editor::Xform) {
+    ed.set_tool(Tool::Select);
+    ed.xform = if ed.xform == x { crate::editor::Xform::Select } else { x };
 }
 
 /// A command's key as the user has it: the list names the default keys, and one the user
 /// moved is shown where it is now.
-fn shown_key(default: &str) -> String {
+pub(crate) fn shown_key(default: &str) -> String {
     crate::controls::ALL.iter().find(|c| c.default().text() == default).map(|c| crate::controls::key_text(*c)).unwrap_or_else(|| default.to_string())
 }
 
@@ -57,12 +134,32 @@ fn commands() -> Vec<Command> {
         if all.iter().any(|x| x.key.split(" / ").any(|k| k == key) || x.name == c.label()) {
             continue;
         }
-        all.push(Command { icon: Icon::Keyboard, name: c.label(), words: c.id(), key, run: |_, _, _| {}, key_cmd: Some(c) });
+        all.push(Command { id: key_id(c), icon: Icon::Keyboard, name: c.label(), words: c.id(), key, cat: Cat::Keys, run: |_, _, _| {}, key_cmd: Some(c) });
     }
     all
 }
 
+/// A keyboard command's id among the commands ("key:" and the one the settings keep).
+pub(crate) fn key_id(c: crate::controls::Cmd) -> &'static str {
+    crate::controls::ALL.iter().position(|x| *x == c).map(|i| KEY_IDS[i]).unwrap_or("key:")
+}
+
+/// "key:" and each keyboard command's id, in `controls::ALL`'s order (`&'static` for the list).
+static KEY_IDS: std::sync::LazyLock<Vec<&'static str>> = std::sync::LazyLock::new(|| crate::controls::ALL.iter().map(|c| &*Box::leak(format!("key:{}", c.id()).into_boxed_str())).collect());
+
 fn listed() -> Vec<Command> {
+    let mut all = menus();
+    let mut cat = Cat::File;
+    for c in &mut all {
+        if let Some((_, k)) = SECTIONS.iter().find(|(first, _)| *first == c.id) {
+            cat = *k;
+        }
+        c.cat = cat;
+    }
+    all
+}
+
+fn menus() -> Vec<Command> {
     vec![
         // File
         cmd!(Icon::NewFile, "New map…", "Новая карта…", "create make start", "", |st, _, _| st.new_map = Some(Default::default())),
@@ -70,7 +167,7 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Save, "Save", "Сохранить", "write", "Ctrl+S", |_, _, a| a.push(Action::Save)),
         cmd!(Icon::Share, "Export map for sharing…", "Экспорт карты для обмена…", "zip share publish upload экспорт поделиться", "", |_, _, a| a.push(Action::Export)),
         cmd!(Icon::UploadFile, "Export a plan of the map…", "Экспорт плана карты…", "svg picture print network scheme картинка печать схема", "", |_, _, a| a.push(Action::ExportPlan)),
-        cmd!(Icon::Import, "Import assets…", "Импорт ассетов…", "model obj fbx gltf blender mod zip модель мод", "", |_, _, a| a.push(Action::Import)),
+        cmd!(Icon::Import, "Import assets…", "Импорт ассетов…", "model obj fbx gltf glb stl ply svg picture blender mod zip модель мод картинка", "", |_, _, a| a.push(Action::Import)),
         cmd!(Icon::Backup, "Earlier versions…", "Прошлые версии…", "backup restore бэкап восстановить", "", |st, _, _| st.versions_open = true),
         cmd!(Icon::History, "History and branches…", "История и ветки…", "version branch merge diff proposal git версия ветка слияние сравнить предложение", "", |st, _, _| st.vcs.open = true),
         cmd!(Icon::People, "Multiplayer…", "Совместная правка…", "collaborate together network host join вместе сеть", "", |_, _, a| a.push(Action::Multiplayer)),
@@ -85,11 +182,21 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Cut, "Cut", "Вырезать", "", "Ctrl+X", |_, _, a| a.push(Action::Cut)),
         cmd!(Icon::Paste, "Paste", "Вставить", "", "Ctrl+V", |_, _, a| a.push(Action::Paste)),
         cmd!(Icon::Duplicate, "Duplicate", "Дублировать", "clone", "Ctrl+D", |_, _, a| a.push(Action::Duplicate)),
+        cmd!(Icon::Duplicate, "Paste special…", "Особая вставка…", "array copies offset rotate scale along road hammer массив копии сдвиг поворот вдоль дороги", "Ctrl+Shift+V", |st, _, _| st.hammer.open(crate::ui_hammer::Window::Array)),
+        cmd!(Icon::Shuffle, "Randomize…", "Случайный разброс…", "random transform jitter scatter rotation scale tilt hammer случайно поворот масштаб наклон", "", |st, _, _| st.hammer.open(crate::ui_hammer::Window::Randomize)),
+        cmd!(Icon::Swap, "Replace the selection with the chosen asset", "Заменить выделенное выбранным ассетом", "swap model entity hammer заменить модель", "", |_, ed, _| crate::ui_hammer::replace_with_chosen(ed)),
+        cmd!(Icon::Bookmark, "Save the selection as a set", "Сохранить выделенное как набор", "selection set hammer набор выделения", "", |st, ed, _| {
+            if ed.save_selection_set().is_some() {
+                ed.set_tool(Tool::Select);
+                st.outliner.open = true;
+            }
+        }),
         cmd!(Icon::SelectAll, "Select all", "Выбрать всё", "", "Ctrl+A", |_, _, a| a.push(Action::SelectAll)),
         cmd!(Icon::Delete, "Delete", "Удалить", "remove erase убрать стереть", "Del", |_, ed, _| ed.delete_selected()),
         cmd!(Icon::History, "Edit history…", "История правок…", "undo steps шаги", "", |st, _, _| st.history_open = true),
         cmd!(Icon::Deselect, "Deselect", "Снять выделение", "none clear ничего", "Esc", |_, ed, _| ed.select(None)),
-        cmd!(Icon::Inventory, "Groups for other maps…", "Группы для других карт…", "keep prefab template group сохранить шаблон группа", "", |st, _, _| st.groups.open = true),
+        cmd!(Icon::Inventory, "Toolbox…", "Инструментарий…", "presets prefab template group other maps building blocks пресеты шаблон группа другие карты", "", |st, _, _| st.groups.open = true),
+        cmd!(Icon::Inventory, "Save as preset…", "Сохранить как пресет…", "keep prefab template group other maps сохранить шаблон группа другие карты", "", |_, _, a| a.push(Action::SavedGroups)),
         cmd!(Icon::Search, "Find in map…", "Поиск по карте…", "search replace stop tile go to найти заменить остановка тайл перейти", "Ctrl+F", |st, _, _| st.find.show()),
         cmd!(Icon::Junction, "Make the junctions again", "Перестроить перекрёстки", "junction plate rebuild asphalt texture перекрёсток плита асфальт текстура", "", |_, ed, _| {
             let n = ed.remake_all_junctions();
@@ -100,14 +207,18 @@ fn listed() -> Vec<Command> {
             st.outliner.open = true;
         }),
         // Tools
-        cmd!(Icon::Select, "Select", "Выбор", "tool move инструмент", "1", |_, ed, _| ed.set_tool(Tool::Select)),
+        cmd!(Icon::Select, "Select", "Выбор", "tool move инструмент", "1", |_, ed, _| plain_select(ed)),
+        cmd!(Icon::Move, "Move handles", "Ручки перемещения", "gizmo arrows translate гизмо стрелки переместить", "V", |_, ed, _| toggle_xform(ed, crate::editor::Xform::Move)),
+        cmd!(Icon::Rotate, "Rotate handles", "Ручки поворота", "gizmo ring turn гизмо кольцо повернуть", "C", |_, ed, _| toggle_xform(ed, crate::editor::Xform::Rotate)),
+        cmd!(Icon::Scale, "Scale handles", "Ручки масштаба", "gizmo size resize гизмо размер", "X", |_, ed, _| toggle_xform(ed, crate::editor::Xform::Scale)),
         cmd!(Icon::Road, "Roads", "Дороги", "tool draw street track rail spline инструмент рисовать улица рельсы сплайн", "2", |_, ed, _| ed.set_tool(Tool::Roads)),
         cmd!(Icon::Objects, "Objects", "Объекты", "tool place building house инструмент поставить здание дом", "3", |_, ed, _| ed.set_tool(Tool::Objects)),
         cmd!(Icon::Sensors, "Game logic", "Служебное", "tool инструмент игровая логика", "4", |_, ed, _| ed.set_tool(Tool::Logic)),
         cmd!(Icon::Terrain, "Terrain", "Рельеф", "tool raise lower smooth flatten hill инструмент поднять опустить сгладить холм", "5", |_, ed, _| ed.set_tool(Tool::Terrain)),
         cmd!(Icon::Paint, "Paint", "Покраска", "tool ground texture инструмент текстура земли", "6", |_, ed, _| ed.set_tool(Tool::Paint)),
         cmd!(Icon::Tiles, "Tiles", "Тайлы", "tool add remove grow инструмент добавить удалить", "7", |_, ed, _| ed.set_tool(Tool::Tiles)),
-        cmd!(Icon::Road, "Road types and junctions…", "Типы дорог и перекрёстки…", "road maker lanes width полосы ширина", "", |_, _, a| a.push(Action::RoadTypes)),
+        cmd!(Icon::Road, "Road types and junctions…", "Типы дорог и перекрёстки…", "road types spline editor preview junctions сплайн редактор просмотр", "", |_, _, a| a.push(Action::RoadTypes)),
+        cmd!(Icon::Profile, "Spline editor…", "Редактор сплайнов…", "sli profile road type cross section профиль тип дороги поперечное сечение", "", |_, _, a| a.push(Action::SplineEditor(None))),
         cmd!(Icon::Crossing, "Crossing editor…", "Редактор перекрёстков…", "crossing paths lights blocks object перекрёсток пути светофор блокировки объект", "", |_, _, a| a.push(Action::CrossingPaths)),
         cmd!(Icon::Junction, "Complex junction editor…", "Редактор сложных перекрёстков…", "custom junction top view splines markings кастомный перекрёсток вид сверху разметка", "", |_, _, a| a.push(Action::ComplexJunctions)),
         cmd!(Icon::Texture, "PBR maps for a picture…", "PBR-карты для картинки…", "normal roughness нормали", "", |_, _, a| a.push(Action::PbrMaker)),
@@ -138,7 +249,10 @@ fn listed() -> Vec<Command> {
                 ed.start_edge_snap();
             }
         }),
+        cmd!(Icon::Traffic, "Traffic rules", "Правила движения", "tool right of way priority give way sign speed limit overtaking ban lanes density инструмент право проезда приоритет главная уступите знак ограничение скорости обгон полосы плотность", "8", |_, ed, _| ed.set_tool(Tool::Traffic)),
         cmd!(Icon::Straighten, "Ruler", "Линейка", "measure distance gradient area perimeter square metres hectares измерить расстояние уклон площадь периметр гектар", "U", |_, ed, _| ed.toggle_ruler()),
+        cmd!(Icon::Polygon, "Custom shape: draw on the map", "Произвольная форма: нарисовать на карте", "custom shape surface area square platform pavement fill outline vertices uv flip texture nEditor произвольная форма поверхность площадь площадка тротуар заливка контур вершины текстура", "", |_, _, a| a.push(Action::Shape(crate::ui_shape::ShapeAction::New))),
+        cmd!(Icon::Shapes, "Custom shape from the selected splines", "Произвольная форма по выделенным сплайнам", "custom shape edges kerbs between road fill произвольная форма края бордюры между дорога заливка", "", |_, _, a| a.push(Action::Shape(crate::ui_shape::ShapeAction::FromEdges))),
         // Map
         cmd!(Icon::Tune, "Map settings…", "Настройки карты…", "money tickets depot years seasons деньги билеты депо годы", "", |_, _, a| a.push(Action::MapSettings)),
         cmd!(Icon::Code, "Scripts…", "Скрипты…", "lua osc script code plugin скрипт код плагин программа", "", |_, _, a| a.push(Action::Scripts)),
@@ -153,8 +267,9 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Bus, "Lines and timetable…", "Линии и расписание…", "route trips tours schedule bus line маршрут рейсы туры автобус", "L", |_, _, a| a.push(Action::Timetable)),
         cmd!(Icon::Car, "Traffic and AI…", "Трафик и ИИ…", "cars density ailists depot машины плотность", "T", |_, _, a| a.push(Action::Traffic)),
         cmd!(Icon::Signpost, "Depot files (destinations)…", "Файлы депо (конечные)…", "hof destinations ibis routes terminus signs конечные указатели маршруты", "", |_, _, a| a.push(Action::Depots)),
-        cmd!(Icon::Satellite, "Satellite and terrain…", "Спутник и рельеф…", "imagery aerial photo heights place world спутник снимок высоты место", "I", |_, _, a| a.push(Action::Geo)),
-        cmd!(Icon::Public, "From OpenStreetMap…", "Из OpenStreetMap…", "osm real place streets buildings реальное место улицы здания", "", |_, _, a| a.push(Action::Osm)),
+        cmd!(Icon::Satellite, "Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…", "imagery aerial photo heights place world спутник снимок высоты место", "I", |_, _, a| a.push(Action::Geo)),
+        cmd!(Icon::Public, "Generate the map from OpenStreetMap…", "Сгенерировать карту по OpenStreetMap…", "osm generator real place streets buildings lidar генератор реальное место улицы здания", "", |_, _, a| a.push(Action::MapGen)),
+        cmd!(Icon::Bus, "Import GTFS…", "Импорт GTFS…", "gtfs transit feed timetable stops routes trips import zip расписание остановки маршруты рейсы импорт", "", |_, _, a| a.push(Action::Gtfs)),
         cmd!(Icon::Gps, "GPS tracks to trace…", "GPS-треки для обводки…", "gpx kml geojson trace route recorded phone трек маршрут телефон", "", |_, _, a| a.push(Action::Trace)),
         cmd!(Icon::Polygon, "Draw a polygon", "Нарисовать многоугольник", "fill area shape island sheet slab многоугольник площадь", "Shift+P", |_, _, a| a.push(Action::Mesh(crate::ui_mesh::MeshAction::PolygonDraw))),
         cmd!(Icon::Line, "From the selected splines", "По выделенным сплайнам", "polygon fill outline kerb island многоугольник контур", "P", |_, _, a| a.push(Action::Mesh(crate::ui_mesh::MeshAction::PolygonFromSplines))),
@@ -168,11 +283,12 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Bookmark, "Saved views…", "Сохранённые виды…", "bookmark camera закладка камера", "Ctrl+1…9", |st, _, _| st.views.open = true),
         cmd!(Icon::Focus, "Go to selection", "К выделенному", "focus фокус", "F", |_, _, a| a.push(Action::FocusSelection)),
         cmd!(Icon::Map, "Overview map", "Обзорная карта", "minimap миникарта", "M", |st, _, _| st.minimap.open = !st.minimap.open),
-        cmd!(Icon::Objects, "Assets", "Ассеты", "catalogue browser каталог", "B", |st, _, _| st.assets.open = !st.assets.open),
+        cmd!(Icon::Assets, "Assets", "Ассеты", "catalogue browser каталог", "B", |st, _, _| st.assets.open = !st.assets.open),
         cmd!(Icon::Tiles, "Tile grid", "Сетка тайлов", "show показать", "G / Shift+G", |_, ed, _| ed.show_grid = !ed.show_grid),
         cmd!(Icon::Visible, "What the game does not show", "То, чего не видно в игре", "technical helpers invisible технические помощники", "", |_, ed, _| ed.show_technical = !ed.show_technical),
         cmd!(Icon::Route, "AI lanes", "Полосы ИИ", "paths arrows пути стрелки", "", |_, ed, _| ed.show_lanes = !ed.show_lanes),
         cmd!(Icon::Label, "Names of stops and start points", "Названия остановок и точек старта", "labels show подписи показать", "", |_, ed, _| ed.show_names = !ed.show_names),
+        cmd!(Icon::Terrain, "Contour lines", "Горизонтали", "topology topography heights isolines relief топография высоты изолинии рельеф", "", |_, ed, _| ed.contours.on = !ed.contours.on),
         cmd!(Icon::Satellite, "Satellite overlay", "Спутниковая подложка", "imagery aerial show hide снимок показать скрыть", "", |st, _, _| {
             let on = !st.geo.overlay;
             st.geo.requests.push(crate::ui_geo::Request::Overlay(on));
@@ -180,6 +296,16 @@ fn listed() -> Vec<Command> {
         cmd!(Icon::Flatten, "Flatten the terrain (roads follow)", "Убрать рельеф (дороги подстроятся)", "level flat ровно плоский", "", |_, _, a| a.push(Action::FlattenTerrain)),
         cmd!(Icon::Texture, "Ground textures…", "Текстуры земли…", "paint layers покраска слои", "", |_, ed, _| ed.set_tool(Tool::Paint)),
         cmd!(Icon::Tree, "Hide trees", "Скрыть деревья", "trees foliage bushes show hide деревья кусты скрыть показать", "", |_, ed, _| ed.hide[0] = !ed.hide[0]),
+        cmd!(Icon::Fit, "Draw a cordon box", "Нарисовать рамку кордона", "cordon clip region box hammer кордон рамка область", "", |_, ed, _| ed.draw_cordon()),
+        cmd!(Icon::Fit, "Cordon to the selection", "Кордон по выделенному", "cordon clip region isolate hammer кордон область", "", |_, ed, _| {
+            ed.cordon_to_selection();
+        }),
+        cmd!(Icon::Fit, "Cordon on / off", "Кордон вкл / выкл", "cordon clip region hammer кордон", "", |_, ed, _| {
+            let c = &mut ed.hammer.cordon;
+            c.on = !c.on && c.has_box();
+        }),
+        cmd!(Icon::Building, "Hide objects", "Скрыть объекты", "buildings houses show hide здания дома скрыть показать", "", |_, ed, _| ed.hide[1] = !ed.hide[1]),
+        cmd!(Icon::Road, "Hide roads and splines", "Скрыть дороги и сплайны", "streets tracks show hide улицы пути скрыть показать", "", |_, ed, _| ed.hide[2] = !ed.hide[2]),
         cmd!(Icon::Camera, "Save a picture of the view", "Сохранить картинку вида", "screenshot скриншот", "F12", |_, _, a| a.push(Action::ViewPicture)),
         cmd!(Icon::Import, "Import the map's thumbnail", "Импорт картинки карты", "picture.jpg thumbnail превью", "", |_, _, a| a.push(Action::ImportMapPicture)),
         // Help
@@ -240,12 +366,14 @@ fn listed() -> Vec<Command> {
             ed.set_tool(Tool::Objects);
             ed.plant_brush = true;
             ed.plant_area = false;
+            ed.plant_line = false;
             ed.toast(tr("Pick a tree in the catalogue, then paint", "Выберите дерево в каталоге и ведите кистью"));
         }),
         cmd!(Icon::Tree, "Plant a wood or a park", "Засадить лес или парк", "forest area outline fill лес участок контур заполнить", "", |_, ed, _| {
             ed.set_tool(Tool::Objects);
             ed.plant_brush = true;
             ed.plant_area = true;
+            ed.plant_line = false;
             ed.toast(tr("Pick a tree in the catalogue, then click round the area", "Выберите дерево в каталоге и обведите участок кликами"));
         }),
         cmd!(Icon::Roundabout, "Roundabout", "Кольцо", "circle ring круговое движение", "", |_, ed, _| {
@@ -274,6 +402,7 @@ fn listed() -> Vec<Command> {
             ed.toast(tr("Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties", "Выберите путь (двойной клик: весь): «Контактный провод» под «Параллельной копией» в свойствах"));
         }),
         cmd!(Icon::Complete, "Complete to", "Достроить до", "join connect close ring loop gap fill splines kerb соединить замкнуть кольцо разрыв сплайны бордюр", "J", |_, ed, _| ed.complete_to()),
+        cmd!(Icon::Link, "Connect these two paths", "Соединить эти два пути", "join two selected paths new spline not link omsi соединить два пути", "", |_, ed, _| ed.connect_selected_splines()),
         cmd!(Icon::Duplicate, "Parallel copy of a road", "Параллельная копия дороги", "second track carriageway второй путь проезжая часть", "", |_, ed, _| {
             ed.set_tool(Tool::Select);
             ed.toast(tr("Select a road or a chain: Parallel copy in its properties", "Выберите дорогу или цепочку: «Параллельная копия» в свойствах"));
@@ -290,6 +419,8 @@ fn listed() -> Vec<Command> {
             ed.set_tool(Tool::Terrain);
             ed.terrain_mode = crate::editor::TerrainMode::Ramp;
         }),
+        cmd!(Icon::Terrain, "Import LiDAR…", "Импорт LiDAR…", "lidar point cloud las laz xyz geotiff dem dtm elevation scan облако точек рельеф", "", |st, _, _| st.lidar.open = true),
+        cmd!(Icon::Road, "Suggest types for all roads from LiDAR", "Подобрать типы всех дорог по LiDAR", "lidar road type width kerb footway fit тип дороги ширина бордюр тротуар", "", |st, _, _| st.lidar.suggest_open = true),
         cmd!(Icon::Terrain, "Height map import or export", "Импорт или экспорт карты высот", "heightmap png world machine gaea", "", |_, ed, _| {
             ed.set_tool(Tool::Terrain);
             ed.toast(tr("Height map: at the end of the Terrain panel", "Карта высот: в конце панели «Рельеф»"));
@@ -387,7 +518,7 @@ pub fn window(ctx: &egui::Context, st: &mut UiState, ed: &mut Editor, actions: &
     if up {
         p.chosen = p.chosen.saturating_sub(1);
     }
-    let mut run: Option<usize> = enter.then_some(p.chosen);
+    let mut pick: Option<usize> = enter.then_some(p.chosen);
     let width = 440.0;
     let area = egui::Area::new(egui::Id::new("command palette")).anchor(egui::Align2::CENTER_TOP, Vec2::new(0.0, 90.0)).order(egui::Order::Foreground).show(ctx, |ui| {
         egui::Frame::popup(ui.style()).show(ui, |ui| {
@@ -422,7 +553,7 @@ pub fn window(ctx: &egui::Context, st: &mut UiState, ed: &mut Editor, actions: &
                         ui.painter().text(rect.right_center() - Vec2::new(8.0, 0.0), egui::Align2::RIGHT_CENTER, shown_key(&c.key), egui::FontId::proportional(11.5), pal().text_dim);
                     }
                     if resp.clicked() {
-                        run = Some(i);
+                        pick = Some(i);
                     }
                 }
             });
@@ -433,17 +564,13 @@ pub fn window(ctx: &egui::Context, st: &mut UiState, ed: &mut Editor, actions: &
     if esc || outside {
         p.open = false;
     }
-    if let Some(c) = run.and_then(|i| list.get(i)) {
-        let (f, key_cmd) = (c.run, c.key_cmd);
+    if let Some(c) = pick.and_then(|i| list.get(i)) {
         let name = c.name;
         p.open = false;
         p.recent.retain(|r| *r != name);
         p.recent.insert(0, name);
         p.recent.truncate(5);
-        match key_cmd {
-            Some(k) => actions.push(Action::RunCmd(k)),
-            None => f(st, ed, actions),
-        }
+        run(c, st, ed, actions);
     }
 }
 
@@ -478,7 +605,7 @@ mod tests {
     #[test]
     fn every_menu_and_key_command_is_found_once() {
         let mut p = Palette::default();
-        for (q, want) in [("move handles", "Move handles"), ("mesh", "Edit the mesh (vertices, edges, faces)"), ("ungroup", "Ungroup"), ("straight down", "Look straight down, north up"), ("other maps", "Groups for other maps…"), ("reload", "Reload from disk"), ("quit", "Quit"), ("deselect", "Deselect"), ("settings", "Settings…")] {
+        for (q, want) in [("move handles", "Move handles"), ("mesh", "Edit the mesh (vertices, edges, faces)"), ("ungroup", "Ungroup"), ("straight down", "Look straight down, north up"), ("other maps", "Toolbox…"), ("reload", "Reload from disk"), ("quit", "Quit"), ("deselect", "Deselect"), ("settings", "Settings…")] {
             p.query = q.into();
             assert!(p.found().contains(&want), "{q}: {:?}", p.found());
         }

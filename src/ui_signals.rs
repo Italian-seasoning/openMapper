@@ -20,10 +20,12 @@ pub struct SignalWindow {
     pub open: bool,
     /// The route shown below the list.
     current: Option<usize>,
+    /// New route from a signal, and the shown route drawn on the map.
+    finder: crate::ui_signal_finder::Finder,
 }
 
 /// An object's name in the catalogue, else its IDCode.
-fn name_of(ed: &Editor, lib: &Library, id: i64) -> String {
+pub(crate) fn name_of(ed: &Editor, lib: &Library, id: i64) -> String {
     // (a signal may also hang on another object, or stand in a row along a track)
     let file = ed.doc.as_ref().and_then(|d| d.tiles.values().find_map(|t| t.tile.objects.iter().chain(&t.tile.attach_objects).find(|o| o.id == id).map(|o| o.file.clone()).or_else(|| t.tile.spline_attachments.iter().find(|a| a.id == id).map(|a| a.file.clone()))));
     match file {
@@ -33,8 +35,19 @@ fn name_of(ed: &Editor, lib: &Library, id: i64) -> String {
 }
 
 impl SignalWindow {
+    /// The route shown, or the new one being planned, on the map.
+    pub fn paint(&self, ctx: &egui::Context, cam: &crate::camera::Camera, view: egui::Rect) {
+        if self.open {
+            self.finder.paint(ctx, cam, view);
+        }
+    }
+
     pub fn window(&mut self, ctx: &egui::Context, ed: &mut Editor, lib: &Library, roots: Option<&Roots>, actions: &mut Vec<Action>) {
         if !self.open {
+            if self.finder.open {
+                self.finder.open = false;
+                ed.pick_mode = false;
+            }
             return;
         }
         let (Some(roots), Some(doc)) = (roots, ed.doc.as_ref()) else { return };
@@ -54,6 +67,7 @@ impl SignalWindow {
                 }
             }
         }
+        self.finder.show_route(ed, roots, self.current.and_then(|i| routes.get(i)));
         let mut show: Option<Vec<Sel>> = None;
         let mut open = self.open;
         egui::Window::new(icons::labelled(Icon::Traffic, tr("Signal routes", "Маршруты сигналов"))).id(egui::Id::new("signal routes")).open(&mut open).default_pos([330.0, 90.0]).default_size([480.0, 560.0]).resizable(true).show(ctx, |ui| {
@@ -65,6 +79,9 @@ impl SignalWindow {
                         routes.push(SignalRoute { kind: 0, signal: (id, 1), ..Default::default() });
                         self.current = Some(routes.len() - 1);
                     }
+                }
+                if ui.button(icons::labelled(Icon::Route, tr("New route from a signal…", "Новый маршрут от сигнала…"))).on_hover_text(tr("Pick the signal, and the rails are searched from it for the ways to the next signal", "Выберите сигнал, и от него по рельсам будут найдены пути до следующего сигнала")).clicked() {
+                    self.finder.start(ed);
                 }
             });
             if let Some((_, false)) = sel_object {
@@ -101,7 +118,7 @@ impl SignalWindow {
                         }
                     });
                     prop_row(ui, tr("Aspect", "Показание"), |ui| {
-                        ui.add(egui::DragValue::new(&mut r.signal.1).range(0..=9)).on_hover_text(tr("What the signal shows when this route is clear: 1 proceed, 2 proceed slowly (with a speed limit)…", "Что показывает сигнал, когда маршрут свободен: 1 — ехать, 2 — ехать медленно (с ограничением)…"));
+                        ui.add(egui::DragValue::new(&mut r.signal.1).range(0..=9)).on_hover_text(tr("What the signal shows when this route is clear: 1 proceed, 2 proceed slowly (with a speed limit)…", "Что показывает сигнал, когда маршрут свободен: 1: ехать, 2: ехать медленно (с ограничением)…"));
                     });
                     for (label, v) in [(tr("Distant signal", "Предсигнал"), &mut r.dist_signal), (tr("Next signal", "Следующий сигнал"), &mut r.next_signal)] {
                         prop_row(ui, label, |ui| {
@@ -132,9 +149,10 @@ impl SignalWindow {
                 });
                 ui.add_space(4.0);
                 ui.label(RichText::new(format!("{}: {}", tr("Track pieces", "Участки пути"), r.entries.len())).strong());
+                self.finder.switches_ui(ui);
                 ui.horizontal_wrapped(|ui| {
                     let label = format!("{} ({})", tr("Take the selected track", "Взять выбранные пути"), pieces.len());
-                    if ui.add_enabled(!pieces.is_empty(), egui::Button::new(label)).on_hover_text(tr("Every rail path of the selected tracks and switches (double-click a track: all of it); replaces the pieces", "Все рельсовые пути выбранных рельсов и стрелок (двойной клик по пути — весь); заменяет участки")).clicked() {
+                    if ui.add_enabled(!pieces.is_empty(), egui::Button::new(label)).on_hover_text(tr("Every rail path of the selected tracks and switches (double-click a track: all of it); replaces the pieces", "Все рельсовые пути выбранных рельсов и стрелок (двойной клик по пути: весь); заменяет участки")).clicked() {
                         r.entries = pieces.iter().map(|(id, p)| [*id, *p, 0, 0]).collect();
                     }
                     if ui.add_enabled(!pieces.is_empty(), egui::Button::new(icons::labelled(Icon::Add, tr("Add them", "Добавить их")))).clicked() {
@@ -161,6 +179,7 @@ impl SignalWindow {
             }
         });
         self.open = open;
+        self.finder.window(ctx, ed, lib, roots, &mut routes, &mut self.current);
         if let Some(v) = show {
             if !v.is_empty() {
                 ed.set_selection(v);

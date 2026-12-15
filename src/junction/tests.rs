@@ -1,13 +1,15 @@
 #[test]
 fn options_are_read_back_from_the_line_written() {
-    let o = Options { lights: true, main_green: 42.0, side_green: 17.0, crossings: vec![90.0, 270.5], fork: true };
+    let o = Options { lights: true, main_green: 42.0, side_green: 17.0, crossings: vec![90.0, 270.5], fork: true, signs: vec![(90.0, crate::traffic_rules::ArmSign::GiveWay)], ..Options::default() };
     let text = format!("{}\r\n\r\n[friendlyname]\r\nJunction 1\r\n", o.line());
     let back = Options::parse(&text);
     assert_eq!(back.lights, true);
     assert_eq!((back.main_green, back.side_green), (42.0, 17.0));
     assert!(back.crossing_at(91.0) && back.crossing_at(270.0) && !back.crossing_at(0.0));
     assert!(back.fork);
+    assert_eq!(back.signs, o.signs);
     assert!(!Options::default().line().contains("fork"), "a junction says nothing of forks");
+    assert!(!Options::default().line().contains("signs"), "nor of signs it has none of");
     assert_eq!(Options::parse("[friendlyname]\nx"), Options::default());
 }
 
@@ -16,7 +18,7 @@ fn options_are_read_back_from_the_line_written() {
 /// blinking not. As a Y, each branch blinks its own way (the left one 2).
 #[test]
 fn a_fork_sends_each_lane_into_the_branch_on_its_side() {
-    let lane = |arm: usize, x: f64, y: f64, flow: f64, side: f64, incoming: bool| LaneEnd { arm, pos: DVec3::new(x, y, 0.0), flow, kind: 0, width: 3.5, side, incoming };
+    let lane = |arm: usize, x: f64, y: f64, flow: f64, side: f64, incoming: bool| LaneEnd { arm, pos: DVec3::new(x, y, 0.0), flow, kind: 0, width: 3.5, side, incoming, turn: None };
     let exit = |slip_out: f64, main_out: f64| {
         vec![
             // (the road, coming in from the south)
@@ -85,7 +87,7 @@ fn a_corner_grows_each_part_of_the_footway_into_its_own() {
 #[test]
 fn the_main_road_is_the_pair_most_in_line_and_its_light_comes_first() {
     assert_eq!(main_road(&[0.5, 90.0, 270.0]), (1, 2));
-    let p = light_program(&Options { lights: true, main_green: 30.0, side_green: 20.0, crossings: vec![], fork: false });
+    let p = light_program(&Options { lights: true, main_green: 30.0, side_green: 20.0, crossings: vec![], ..Options::default() });
     // a cycle of both greens, their yellows, red-yellows and all-red times
     assert!(p.starts_with("[traffic_lights_group]\n64\n"), "{p}");
     assert_eq!(p.matches("[traffic_light]").count(), 2);
@@ -118,6 +120,21 @@ fn two_roads_crossing_meet_once() {
     assert_eq!(x.len(), 1);
     assert!((x[0].0 - DVec2::new(5.0, 0.0)).length() < 1e-9);
     assert!((x[0].1 - 55.0).abs() < 1e-9 && (x[0].2 - 50.0).abs() < 1e-9);
+}
+
+/// A road crossing another right where two of its pieces join (one ending a hair short of
+/// where the next begins) meets it: it fell between the two pieces and got no junction.
+#[test]
+fn a_road_crossing_at_a_joint_meets_it() {
+    let road: Vec<(DVec2, f64)> = (0..=10).map(|i| (DVec2::new(i as f64 * 10.0 - 50.0, 0.0), i as f64 * 10.0)).collect();
+    let first: Vec<(DVec2, f64)> = (0..=5).map(|i| (DVec2::new(5.0, i as f64 * 2.0 - 10.0 - 1e-6), i as f64 * 2.0)).collect();
+    let next: Vec<(DVec2, f64)> = (0..=5).map(|i| (DVec2::new(5.0, i as f64 * 2.0 + 1e-6), i as f64 * 2.0)).collect();
+    let found: Vec<_> = [&first, &next].iter().flat_map(|piece| crossings(piece, &road)).collect();
+    assert!(!found.is_empty(), "the crossing at the joint is found");
+    assert!(found.iter().all(|x| (x.0 - DVec2::new(5.0, 0.0)).length() < 1e-5), "{found:?}");
+    // (and nothing a centimetre off the end)
+    let short: Vec<(DVec2, f64)> = (0..=5).map(|i| (DVec2::new(5.0, i as f64 * 2.0 - 10.01), i as f64 * 2.0)).collect();
+    assert!(crossings(&short, &road).is_empty());
 }
 
 #[test]
@@ -424,11 +441,50 @@ fn a_plates_asphalt_brings_its_seasons_cfg_and_surf() {
     std::fs::write(road.join("asph.png.cfg"), "[matl_nightmap]\r\n").unwrap();
     std::fs::write(road.join("asph.surf"), "[surface]\r\n1\r\n").unwrap();
     let out = plain_like(&road.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).expect("the plate's asphalt");
-    assert_eq!(out, to.join("asph_junction2.png"));
-    assert!(omsi_texture::decode_file(&to.join("asph_junction2_wintersnow.png")).is_ok(), "the winter picture, made the same way");
-    assert_eq!(std::fs::read_to_string(to.join("asph_junction2.png.cfg")).unwrap(), "[matl_nightmap]\r\n");
-    assert_eq!(std::fs::read_to_string(to.join("asph_junction2.surf")).unwrap(), "[surface]\r\n1\r\n");
+    let stem = out.file_stem().unwrap().to_string_lossy().to_string();
+    assert!(stem.starts_with("asph_junction2_800_") && out.extension().unwrap() == "png", "{out:?}");
+    assert!(omsi_texture::decode_file(&to.join(format!("{stem}_wintersnow.png"))).is_ok(), "the winter picture, made the same way");
+    assert_eq!(std::fs::read_to_string(to.join(format!("{stem}.png.cfg"))).unwrap(), "[matl_nightmap]\r\n");
+    assert_eq!(std::fs::read_to_string(to.join(format!("{stem}.surf"))).unwrap(), "[surface]\r\n1\r\n");
     assert!(!std::fs::read_dir(&to).unwrap().flatten().any(|e| e.file_name().to_string_lossy().contains("old")), "another texture taken along");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Two packs' pictures of one name (one pack's footway paving, the other's grass) each go
+/// beside the junctions as they are: the second under a name of its own, with its companions;
+/// the first again is the one already there. Asphalt of one name from two packs is made into
+/// two plate pictures, not the first's for both.
+#[test]
+fn two_packs_pictures_of_one_name_each_keep_their_own() {
+    let dir = test_dir("one_name");
+    let (a, b, to) = (dir.join("Marcel/texture"), dir.join("Other/texture"), dir.join("junctions"));
+    for d in [&a, &b, &to] {
+        std::fs::create_dir_all(d).unwrap();
+    }
+    std::fs::write(a.join("str_side1.bmp"), b"paving").unwrap();
+    std::fs::write(b.join("STR_SIDE1.bmp"), b"grass").unwrap();
+    std::fs::write(b.join("STR_SIDE1.bmp.cfg"), b"grass cfg").unwrap();
+    assert_eq!(place_texture(&b.join("STR_SIDE1.bmp"), &to).as_deref(), Some("STR_SIDE1.bmp"));
+    let paving = place_texture(&a.join("str_side1.bmp"), &to).unwrap();
+    assert!(!paving.eq_ignore_ascii_case("str_side1.bmp"), "{paving}");
+    assert_eq!(std::fs::read(to.join(&paving)).unwrap(), b"paving");
+    assert_eq!(place_texture(&a.join("str_side1.bmp"), &to).as_deref(), Some(paving.as_str()), "the same picture once");
+    assert_eq!(place_texture(&b.join("STR_SIDE1.bmp"), &to).as_deref(), Some("STR_SIDE1.bmp"));
+    assert_eq!(std::fs::read(to.join("STR_SIDE1.bmp.cfg")).unwrap(), b"grass cfg");
+    assert!(!to.join(format!("{paving}.cfg")).exists(), "the other pack's .cfg taken along");
+
+    let img = lane_texture(false);
+    let mut other = img.rgba.clone();
+    for px in other.chunks_mut(4) {
+        px[0] = px[0].saturating_add(40);
+    }
+    image::RgbaImage::from_raw(256, 128, img.rgba.clone()).unwrap().save(a.join("asph.png")).unwrap();
+    image::RgbaImage::from_raw(256, 128, other).unwrap().save(b.join("asph.png")).unwrap();
+    let pa = plain_like(&a.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).unwrap();
+    let pb = plain_like(&b.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).unwrap();
+    assert_ne!(pa, pb);
+    assert_ne!(std::fs::read(&pa).unwrap(), std::fs::read(&pb).unwrap());
+    assert_eq!(plain_like(&a.join("asph.png"), 0.25, 0.125, 8.0, 3.0 / 0.9, &to).unwrap(), pa);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -554,4 +610,355 @@ fn a_junction_mesh_reads_back_through_openomsi() {
     let m = omsi_o3d::load_mesh(&dir.join("j.x")).unwrap();
     assert_eq!(m.triangles.len(), mesh.tris.len() * 2);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A road `half` metres each side of its line whose texture (the painted one of
+/// `painted_road`) repeats every 8 m along it.
+fn textured_road(dir: &Path, half: f32) -> SplineModel {
+    let mut m = painted_road(dir, true, false);
+    m.def.profiles[0].points[0].x = -half;
+    m.def.profiles[0].points[1].x = half;
+    for p in &mut m.def.profiles[0].points {
+        p.v_scale = 0.125;
+    }
+    m.half_width = half;
+    m
+}
+
+/// The plate `make_with` makes where `roads` meet (each its road type, its heading out of the
+/// junction on the map, and whether its spline ends there rather than starts), the roads' ends
+/// 10 m out: the way its roadway's asphalt runs on the map (a heading, 0..180) and the metres
+/// it repeats over across and along, triangle by triangle.
+fn asphalt_on_map(roads: &[(&SplineModel, f64, bool)], dir: &Path) -> Vec<Asphalt> {
+    let centre = DVec3::new(300.0, 200.0, 0.0);
+    let geo: Vec<ArmGeo> = roads.iter().map(|(m, out, at_end)| arm_geo_of(m, false, *at_end, centre + (roads::dir(*out) * 10.0).extend(0.0), *out, 0.0)).collect();
+    let files: Vec<String> = roads.iter().map(|(m, _, _)| format!("splines\\w{}.sli", m.half_width)).collect();
+    let plate = plate_frame(&geo, &files, &[], centre, false);
+    let (tex, period, along) = roadway_texture(&plate.arms, Some(dir), None);
+    assert!(tex.is_some(), "the plate's asphalt is made from its roads'");
+    let mesh = junction_mesh(&plate.arms, DVec3::ZERO, tex, period, along);
+    let tris: Vec<_> = mesh.tris.iter().filter(|(_, mat)| *mat == 0).collect();
+    assert!(!tris.is_empty());
+    tris.iter()
+        .filter_map(|(t, _)| {
+            let p = |k: usize| DVec2::new(mesh.verts[t[k]].0[0], mesh.verts[t[k]].0[1]);
+            let uv = |k: usize| DVec2::from(mesh.verts[t[k]].2);
+            let (e1, e2) = (p(1) - p(0), p(2) - p(0));
+            let det = e1.perp_dot(e2);
+            if det.abs() < 1e-3 {
+                return None;
+            }
+            // (how u and v change over the map: solved from the triangle's two sides)
+            let grad = |d1: f64, d2: f64| DVec2::new(d1 * e2.y - d2 * e1.y, d2 * e1.x - d1 * e2.x) / det;
+            let (du, dv) = ((uv(1) - uv(0)), (uv(2) - uv(0)));
+            let (gu, gv) = (grad(du.x, dv.x), grad(du.y, dv.y));
+            assert!(gu.dot(gv).abs() < 1e-9, "the asphalt is not sheared");
+            let way = roads::norm_deg(roads::heading_of(gv) + plate.turn) % 180.0;
+            Some((way, 1.0 / gu.length(), 1.0 / gv.length()))
+        })
+        .collect()
+}
+
+/// A plate's asphalt, triangle by triangle: its way on the map (0..180), the metres it repeats
+/// over across and along.
+type Asphalt = (f64, f64, f64);
+
+/// Headings the same way along a line (mod 180), to a tenth of a degree.
+fn same_way(a: f64, b: f64) -> bool {
+    let d = (a - b).rem_euclid(180.0);
+    d.min(180.0 - d) < 0.1
+}
+
+/// Every order the arms can be listed in (turned round) and both ways each spline can run (its
+/// end or its start at the junction: bit `r` of `ends` for road `r`), the junction turned to
+/// `turns` on the map: `check` sees the turn, `ends` and each plate's asphalt (its way on the
+/// map, its repeat across and along).
+fn every_way(roads: &[(&SplineModel, f64)], turns: &[f64], dir: &Path, check: &dyn Fn(f64, u32, &[Asphalt])) {
+    let n = roads.len();
+    for &turn in turns {
+        for ends in 0..(1u32 << n) {
+            for first in 0..n {
+                let arms: Vec<(&SplineModel, f64, bool)> = (0..n).map(|k| {
+                    let r = (first + k) % n;
+                    (roads[r].0, roads::norm_deg(turn + roads[r].1), ends >> r & 1 == 1)
+                }).collect();
+                check(turn, ends, &asphalt_on_map(&arms, dir));
+            }
+        }
+    }
+}
+
+/// A plate's asphalt runs along the main road through it, at the roads' own scale, however the
+/// junction is turned on the map, in whatever order its roads are listed and whichever way
+/// their splines run. (It ran along the widest arm, the last of equals in the plate's order of
+/// arms: as often the side road of a T, the asphalt then slanting across the road carried on.)
+#[test]
+fn a_plates_asphalt_runs_along_its_main_road() {
+    let dir = test_dir("asphalt-way");
+    let road = textured_road(&dir, 4.0);
+    let turns = [0.0, 23.0, 37.5, 101.0, 200.0, 333.0];
+    // a T: along the road carried on, not the side road
+    every_way(&[(&road, 0.0), (&road, 90.0), (&road, 270.0)], &turns, &dir, &|turn, _, a| {
+        for (way, across, along) in a {
+            assert!(same_way(*way, turn + 90.0), "turned {turn}: {way}");
+            assert!((across - 8.0).abs() < 1e-6 && (along - 8.0).abs() < 1e-6, "the road's 8 m: {across} {along}");
+        }
+    });
+    // the main road bent 10° at the T: along the middle of its two arms
+    every_way(&[(&road, 0.0), (&road, 85.0), (&road, 275.0)], &turns, &dir, &|turn, _, a| {
+        assert!(a.iter().all(|(way, _, _)| same_way(*way, turn + 90.0)), "turned {turn}: {a:?}");
+    });
+    // a side road at a slant (a T at 50°)
+    every_way(&[(&road, 50.0), (&road, 90.0), (&road, 270.0)], &turns, &dir, &|turn, _, a| {
+        assert!(a.iter().all(|(way, _, _)| same_way(*way, turn + 90.0)), "turned {turn}: {a:?}");
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Two roads crossing at 60°: of equals, the asphalt runs along one of them, the same one
+/// whichever order and way they come in; of a wide and a narrow one, along the wide one.
+#[test]
+fn a_crossings_asphalt_runs_along_one_of_its_roads() {
+    let dir = test_dir("asphalt-cross");
+    let (road, wide) = (textured_road(&dir, 4.0), textured_road(&dir, 6.0));
+    let turns = [0.0, 37.5, 200.0];
+    // (the road the asphalt follows, by how the roads' splines run)
+    let seen = std::cell::RefCell::new(std::collections::HashMap::<u32, f64>::new());
+    every_way(&[(&road, 0.0), (&road, 60.0), (&road, 180.0), (&road, 240.0)], &turns, &dir, &|turn, ends, a| {
+        let way = a[0].0;
+        assert!(a.iter().all(|(w, _, _)| same_way(*w, way)), "one way over the whole plate: {a:?}");
+        let rel = roads::norm_deg(way - turn) % 180.0;
+        assert!(same_way(rel, 0.0) || same_way(rel, 60.0), "turned {turn}: {way}");
+        let first = *seen.borrow_mut().entry(ends).or_insert(rel);
+        assert!(same_way(rel, first), "turned {turn}, ends {ends:b}: {rel} where it was {first}");
+    });
+    every_way(&[(&road, 0.0), (&wide, 60.0), (&road, 180.0), (&wide, 240.0)], &turns, &dir, &|turn, _, a| {
+        assert!(a.iter().all(|(way, _, _)| same_way(*way, turn + 60.0)), "turned {turn}: {a:?}");
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A fork: the asphalt runs along the road that splits, not along a branch.
+#[test]
+fn a_forks_asphalt_runs_along_the_road_that_splits() {
+    let dir = test_dir("asphalt-fork");
+    let road = textured_road(&dir, 4.0);
+    every_way(&[(&road, 0.0), (&road, 165.0), (&road, 195.0)], &[0.0, 71.0], &dir, &|turn, _, a| {
+        assert!(a.iter().all(|(way, _, _)| same_way(*way, turn)), "turned {turn}: {a:?}");
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A bridge's road type has its deck's underside (a profile 0.75 m below the lanes) before its
+/// roadway in the file, both across the lanes' middle: the plate is laid at the lanes' height,
+/// with the roadway's texture, not the underside's (it was laid under the road, out of sight).
+/// The profiles are those of ADDON_SimpleStreets' `RQ_10,5_2spur_7,5m_Bridge.sli`, in short.
+#[test]
+fn a_bridge_plate_lies_at_its_lanes_not_under_its_deck() {
+    let pt = |x: f32, z: f32| omsi_scenery::SplineProfilePoint { x, z, ..Default::default() };
+    let lane = |x: f32, direction: i32| omsi_scenery::PathDef { kind: 0, start: [x, 0.0, 0.1], width: 3.5, direction, ..Default::default() };
+    let model = SplineModel {
+        def: omsi_scenery::Spline {
+            profiles: vec![
+                // (the deck's underside and wall: the file's first profile)
+                omsi_scenery::SplineProfile { texture: 0, points: vec![pt(0.0, -0.65), pt(-4.45, -0.65), pt(-4.95, -0.15), pt(-4.95, 0.25)] },
+                omsi_scenery::SplineProfile { texture: 0, points: vec![pt(4.95, 0.25), pt(4.95, -0.15), pt(4.45, -0.65), pt(0.0, -0.65)] },
+                // (the roadway)
+                omsi_scenery::SplineProfile { texture: 1, points: vec![pt(-3.75, 0.1), pt(3.75, 0.1)] },
+            ],
+            paths: vec![lane(1.75, 0), lane(-1.75, 1)],
+            ..Default::default()
+        },
+        materials: Vec::new(),
+        half_width: 4.95,
+    };
+    let g = arm_geo_of(&model, false, false, DVec3::ZERO, 0.0, 0.0);
+    assert!((g.road_z - 0.1).abs() < 1e-6, "the plate at the lanes' height, not the deck's underside: {}", g.road_z);
+    // (and only as wide as the roadway: the underside reaching out to the walls is no roadway)
+    assert!(g.right_w <= 3.8 && g.left_w <= 3.8, "{} {}", g.right_w, g.left_w);
+}
+
+#[test]
+fn a_mirrored_one_way_lane_reverses_its_flow() {
+    let mut model = test_road();
+    model.def.paths.truncate(1);
+    model.def.paths.push(omsi_scenery::PathDef { kind: 1, start: [4.0, 0.0, 0.25], width: 1.2, direction: 2, ..Default::default() });
+    let along = 35.0;
+    let place = |x, z| DVec3::new(x, 0.0, z);
+    for direction in [0, 1] {
+        model.def.paths[0].direction = direction;
+        for at_end in [false, true] {
+            let normal = lanes_at(&model, 1.0, 0, at_end, place, along);
+            let mirrored = lanes_at(&model, -1.0, 0, at_end, place, along);
+            assert_eq!(normal.len(), 3);
+            assert_eq!(mirrored.len(), normal.len());
+            for (lane, mirror) in normal.iter().zip(&mirrored) {
+                assert_eq!(mirror.pos.x, -lane.pos.x);
+                if lane.kind == 0 {
+                    assert_eq!(mirror.incoming, !lane.incoming);
+                    assert_eq!(mirror.flow, roads::norm_deg(lane.flow + 180.0));
+                } else {
+                    assert_eq!((mirror.incoming, mirror.flow), (lane.incoming, lane.flow));
+                }
+            }
+        }
+    }
+}
+
+/// The Altonaer two-lane road bends into the four-lane 2L4L22M road.
+fn two_arm_bend() -> [(SplineModel, PlateArm); 2] {
+    let model = |half_width: f32, road: f32, paths: &[(i32, f32, f32, f32, i32)]| {
+        let pt = |x, z| omsi_scenery::SplineProfilePoint { x, z, ..Default::default() };
+        let profile = |points| omsi_scenery::SplineProfile { texture: 0, points };
+        SplineModel {
+            def: omsi_scenery::Spline {
+                profiles: vec![
+                    profile(vec![pt(-road, 0.1), pt(road, 0.1)]),
+                    profile(vec![pt(-road, 0.1), pt(-road, 0.25), pt(-half_width, 0.25)]),
+                    profile(vec![pt(road, 0.1), pt(road, 0.25), pt(half_width, 0.25)]),
+                ],
+                paths: paths.iter().map(|&(kind, x, z, width, direction)| omsi_scenery::PathDef {
+                    kind, start: [x, 0.0, z], width, direction, ..Default::default()
+                }).collect(),
+                ..Default::default()
+            },
+            materials: Vec::new(),
+            half_width,
+        }
+    };
+    [
+        (
+            model(9.0, 5.5, &[
+                (1, -7.806, 0.25, 1.176, 2), (0, -2.0, 0.1, 2.5, 0),
+                (0, 2.0, 0.1, 2.5, 1), (1, 7.806, 0.25, 1.176, 2),
+            ]),
+            PlateArm { file: "Splines\\2spur_11m_altonaer.sli".into(), pos: DVec2::new(20.0, 0.0), out: 90.0, at_end: true },
+        ),
+        (
+            model(11.0, 8.0, &[
+                (1, -9.5, 0.25, 1.2, 2), (0, -6.0, 0.1, 3.6, 1),
+                (0, -2.0, 0.1, 3.6, 1), (0, 2.0, 0.1, 3.6, 0),
+                (0, 6.0, 0.1, 3.6, 0), (1, 9.5, 0.25, 1.2, 2),
+            ]),
+            PlateArm { file: "Splines\\2L4L22M_400_300_A.sli".into(), pos: DVec2::new(0.0, 20.0), out: 0.0, at_end: false },
+        ),
+    ]
+}
+
+#[test]
+fn every_vehicle_lane_continues_around_a_two_arm_bend() {
+    let mut lanes = Vec::new();
+    for (i, (model, arm)) in two_arm_bend().iter().enumerate() {
+        let along = if arm.at_end { arm.out + 180.0 } else { arm.out };
+        let place = |x: f64, z: f64| (arm.pos + roads::right(along) * x).extend(z);
+        lanes.extend(lanes_at(model, 1.0, i, arm.at_end, place, along));
+    }
+    // A third arm without paths still makes this a multi-arm junction.
+    assert_eq!(auto_ways(&lanes, 3, false).len(), 2);
+    let ways = auto_ways(&lanes, 2, false);
+    assert!(ways.iter().all(|&(_, _, blinker, _)| blinker == 0));
+    let recs = paths_of(DVec3::ZERO, &[None; 2], ways);
+    for lane in lanes.iter().filter(|l| l.kind == 0) {
+        assert!(recs.iter().filter(|p| p.kind == 0).any(|p| {
+            let end = if lane.incoming { p.seg.start } else { p.seg.end() };
+            end.distance(lane.pos.truncate()) < 1e-6
+        }), "no path for vehicle lane at {lane:?}");
+    }
+    assert!(recs.iter().filter(|p| p.kind == 0).all(|p| p.blinker == 0));
+}
+
+#[test]
+fn both_footways_follow_the_kerbs_around_a_two_arm_bend() {
+    let bend = two_arm_bend();
+    let roots = crate::doc::tests::scratch("two-arm-bend-footways");
+    let mut assets = Assets::new(roots.omsi, roots.content.clone());
+    let arms = bend.each_ref().map(|(_, arm)| arm.clone());
+    let walk_offsets = bend.each_ref().map(|(model, _)| f64::from(model.def.paths.iter().find(|p| p.kind == 1).unwrap().start[0].abs()));
+    for (model, arm) in bend {
+        assets.splines.insert(arm.file.to_lowercase(), crate::assets::Slot::Ready(std::sync::Arc::new(model)));
+    }
+    let plate = layout_plate(&mut assets, &arms, None, None).unwrap();
+    let _ = std::fs::remove_dir_all(&roots.content);
+    let walks: Vec<_> = plate.lanes.iter().filter(|(_, kind, _)| *kind == 1).collect();
+    let foot_end = |i: usize, side: f64| {
+        let arm = &arms[i];
+        arm.pos + roads::right(arm.out) * (walk_offsets[i] * side)
+    };
+    let near = |a: DVec2, b: DVec2| a.distance(b) < 1e-6;
+    let mut used = vec![false; walks.len()];
+    let mid = (arms[0].pos + arms[1].pos) * 0.5;
+    for (i, j) in [(0, 1), (1, 0)] {
+        let from = foot_end(i, -1.0);
+        let to = foot_end(j, 1.0);
+        let road_widths = [5.5, 8.0];
+        let kerb_from = arms[i].pos - roads::right(arms[i].out) * road_widths[i];
+        let kerb_to = arms[j].pos + roads::right(arms[j].out) * road_widths[j];
+        let kerb = kerb_round(kerb_from, arms[i].out, kerb_to, arms[j].out);
+        let kerb_samples: Vec<_> = kerb.iter().flat_map(|s| {
+            let steps = (s.length / 0.02).ceil() as usize;
+            (0..=steps).map(move |k| s.point(s.length * k as f64 / steps as f64))
+        }).collect();
+        let mut now = from;
+        let mut count = 0;
+        let mut curved = false;
+        while !near(now, to) {
+            let (n, (seg, _, direction)) = walks.iter().enumerate().find(|(k, (seg, _, _))| {
+                !used[*k] && (near(seg.start, now) || near(seg.end(), now))
+            }).unwrap_or_else(|| panic!("corner {i} to {j} has no footway from {now:?} to {to:?}"));
+            used[n] = true;
+            count += 1;
+            assert_eq!(*direction, 2);
+            curved |= seg.radius != 0.0;
+            let steps = (seg.length / 0.5).ceil() as usize;
+            for k in 0..=steps {
+                let p = seg.point((k as f64 * 0.5).min(seg.length));
+                let distance = kerb_samples.iter().map(|q| p.distance(*q)).fold(f64::INFINITY, f64::min);
+                // Even the narrower end of the swept paving is 3 m wide.
+                assert!(distance <= 3.0 + 1e-6, "footway point {p:?} is {distance:.2} m from the kerb");
+                assert!(plate.mesh.roadway_z(p - mid).is_none(), "footway point {p:?} is in the carriageway");
+            }
+            now = if near(seg.start, now) { seg.end() } else { seg.start };
+        }
+        assert!(count <= 4, "corner {i} to {j} used {count} paths");
+        assert!(curved, "corner {i} to {j} has no arc");
+    }
+    assert!(used.into_iter().all(|used| used), "extra footway paths");
+}
+
+#[test]
+fn all_four_footways_follow_the_kerbs_at_a_crossroads() {
+    let [(model, _), _] = two_arm_bend();
+    let dir = test_dir("four-arm-footways");
+    let plate = plate_at(model, &dir, &[(0.0, false), (90.0, false), (180.0, false), (270.0, false)], 20.0);
+    let _ = std::fs::remove_dir_all(&dir);
+
+    let centre = DVec2::splat(50.0);
+    let quadrant = |p: DVec2| ((p.x > centre.x), (p.y > centre.y));
+    let walks: Vec<_> = plate.lanes.iter().filter(|(_, kind, _)| *kind == 1).map(|(seg, _, _)| seg).collect();
+    assert_eq!(plate.mesh.corners.len(), 4);
+    let mut checked = 0;
+    for corner in &plate.mesh.corners {
+        let first = corner.kerb.first().unwrap();
+        let last = corner.kerb.last().unwrap();
+        let side = quadrant((first.start + last.end()) * 0.5);
+        let paths: Vec<_> = walks.iter().filter(|s| quadrant(s.point(s.length * 0.5)) == side).collect();
+        assert!((1..=4).contains(&paths.len()), "corner {side:?} has {} footway paths", paths.len());
+        checked += paths.len();
+
+        let kerb_samples: Vec<_> = corner.kerb.iter().flat_map(|s| {
+            let steps = (s.length / 0.02).ceil() as usize;
+            (0..=steps).map(move |k| s.point(s.length * k as f64 / steps as f64))
+        }).collect();
+        for seg in paths {
+            let steps = (seg.length / 0.5).ceil() as usize;
+            for k in 0..=steps {
+                let point = seg.point((k as f64 * 0.5).min(seg.length));
+                let distance = kerb_samples.iter().map(|p| p.distance(point)).fold(f64::INFINITY, f64::min);
+                // The fixture's sidewalk extends from 5.5 m to 9 m across each arm.
+                assert!((0.0..=3.5).contains(&distance), "corner {side:?}: {point:?} is {distance:.2} m from the kerb");
+                assert!(plate.mesh.roadway_z(point - centre).is_none(), "corner {side:?}: {point:?} is in the carriageway");
+            }
+        }
+    }
+    assert_eq!(checked, walks.len());
 }

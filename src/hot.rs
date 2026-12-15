@@ -1,11 +1,13 @@
 //! Hot reload: a background thread watches the object, spline and texture folders of the
-//! content folder (often) and of the installation (now and then) and says when files there
-//! came, went or changed, so the catalogue and the models follow without a restart.
+//! content folder (often) and of the installation (now and then) and says which files there
+//! came, went or changed, so the catalogue and the models they bear on follow without a
+//! restart (and nothing else is read again).
 //!
 //! Changes the editor makes itself (it writes objects, textures and splines too) are not
 //! reported: [`own_change`] marks them.
 
 use std::collections::hash_map::DefaultHasher;
+use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -53,8 +55,16 @@ fn is_own_write(own: Option<Instant>, last_ok: Instant, probe: Instant, grace: D
     own.is_some_and(|t| t > last_ok && probe <= t + grace)
 }
 
+/// Each file below a root's watched folders, with a number that changes when it is resized or
+/// written to.
+type Snapshot = HashMap<PathBuf, u64>;
+
+/// A file that changed between two snapshots, and whether it came or went (rather than being
+/// written to).
+pub type Change = (PathBuf, bool);
+
 pub struct Watcher {
-    rx: Receiver<usize>,
+    rx: Receiver<Vec<Change>>,
     stop: Arc<AtomicBool>,
 }
 
@@ -65,7 +75,7 @@ impl Watcher {
         let stop = Arc::new(AtomicBool::new(false));
         let flag = stop.clone();
         let spawned = std::thread::Builder::new().name("hot-reload".into()).spawn(move || {
-            let mut prints = [fingerprint(&content), fingerprint(&omsi)];
+            let mut prints = [snapshot(&content), snapshot(&omsi)];
             // (when each root was last seen unchanged: a write made after this is one the
             // editor did itself)
             let mut last_ok = [Instant::now(), Instant::now()];
@@ -74,7 +84,7 @@ impl Watcher {
                 std::thread::sleep(Duration::from_millis(1500));
                 tick = tick.wrapping_add(1);
                 let roots: [(&Path, bool); 2] = [(&content, true), (&omsi, tick % 4 == 0)];
-                let mut changed = false;
+                let mut changed: Vec<Change> = Vec::new();
                 for (i, (root, due)) in roots.into_iter().enumerate() {
                     if !due {
                         continue;
@@ -82,7 +92,7 @@ impl Watcher {
                     // (the time is taken before the walk: a write landing while a big folder
                     // is walked, behind the walk, is then still newer than the clean snapshot)
                     let walked = Instant::now();
-                    let now = fingerprint(root);
+                    let now = snapshot(root);
                     if now == prints[i] {
                         last_ok[i] = walked;
                         continue;
@@ -100,7 +110,7 @@ impl Watcher {
                     loop {
                         std::thread::sleep(SETTLE);
                         settled = Instant::now();
-                        let again = fingerprint(root);
+                        let again = snapshot(root);
                         if again == last || flag.load(Ordering::Relaxed) {
                             last = again;
                             break;
@@ -108,7 +118,7 @@ impl Watcher {
                         still = false;
                         last = again;
                     }
-                    prints[i] = last;
+                    let was = std::mem::replace(&mut prints[i], last);
                     // (the settled snapshot is a clean one from now on: a change after this is
                     // somebody else's)
                     let own = own_at();
@@ -118,10 +128,10 @@ impl Watcher {
                     if mine {
                         log::debug!("hot reload: {} changed by the editor itself", root.display());
                     } else {
-                        changed = true;
+                        changed.extend(changes(&was, &prints[i]));
                     }
                 }
-                if changed && tx.send(tick as usize).is_err() {
+                if !changed.is_empty() && tx.send(changed).is_err() {
                     break;
                 }
             }
@@ -132,13 +142,13 @@ impl Watcher {
         Watcher { rx, stop }
     }
 
-    /// Whether files changed since the last call.
-    pub fn poll(&self) -> bool {
-        let mut any = false;
-        while self.rx.try_recv().is_ok() {
-            any = true;
+    /// The files that changed since the last call (None: none).
+    pub fn poll(&self) -> Option<Vec<Change>> {
+        let mut all: Vec<Change> = Vec::new();
+        while let Ok(v) = self.rx.try_recv() {
+            all.extend(v);
         }
-        any
+        (!all.is_empty()).then_some(all)
     }
 }
 
@@ -148,22 +158,28 @@ impl Drop for Watcher {
     }
 }
 
-/// A number that changes when any file below the watched folders of `root` is added,
-/// removed, resized or written to.
-fn fingerprint(root: &Path) -> u64 {
-    let mut h = 0u64;
+/// Every file below the watched folders of `root` (see `Snapshot`).
+fn snapshot(root: &Path) -> Snapshot {
+    let mut s = Snapshot::new();
     for name in WATCHED {
         let Some(dir) = child(root, name) else { continue };
-        visit(&dir, &mut h, 0);
+        visit(&dir, &mut s, 0);
     }
-    h
+    s
+}
+
+/// What changed from `was` to `now`: the files written to, and those that came or went.
+fn changes(was: &Snapshot, now: &Snapshot) -> Vec<Change> {
+    let mut v: Vec<Change> = now.iter().filter(|(p, n)| was.get(*p) != Some(n)).map(|(p, _)| (p.clone(), !was.contains_key(p))).collect();
+    v.extend(was.keys().filter(|p| !now.contains_key(*p)).map(|p| (p.clone(), true)));
+    v
 }
 
 fn child(dir: &Path, name: &str) -> Option<PathBuf> {
     std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).find(|p| p.is_dir() && p.file_name().map(|f| f.to_string_lossy().eq_ignore_ascii_case(name)).unwrap_or(false))
 }
 
-fn visit(dir: &Path, acc: &mut u64, depth: u32) {
+fn visit(dir: &Path, acc: &mut Snapshot, depth: u32) {
     if depth > 12 {
         return;
     }
@@ -183,11 +199,9 @@ fn visit(dir: &Path, acc: &mut u64, depth: u32) {
             continue;
         }
         let mut one = DefaultHasher::new();
-        p.hash(&mut one);
         meta.len().hash(&mut one);
         meta.modified().ok().and_then(|t| t.duration_since(SystemTime::UNIX_EPOCH).ok()).map(|d| d.as_millis()).hash(&mut one);
-        // (a sum: the order the folder lists in does not matter)
-        *acc = acc.wrapping_add(one.finish());
+        acc.insert(p, one.finish());
     }
 }
 
@@ -195,40 +209,48 @@ fn visit(dir: &Path, acc: &mut u64, depth: u32) {
 mod tests {
     use super::*;
 
+    /// The watcher says which files changed, and whether they came or went: the models they
+    /// bear on are read again, and nothing else.
     #[test]
-    fn a_new_file_changes_the_fingerprint() {
+    fn a_change_names_the_files_it_was() {
         let dir = std::env::temp_dir().join(format!("openmapper-hot-{}", std::process::id()));
         let objs = dir.join("sceneryobjects").join("My");
         std::fs::create_dir_all(&objs).unwrap();
-        let before = fingerprint(&dir);
-        assert_eq!(before, fingerprint(&dir));
-        std::fs::write(objs.join("house.sco"), "x").unwrap();
-        let added = fingerprint(&dir);
-        assert_ne!(before, added);
-        std::fs::write(objs.join("house.sco"), "xy").unwrap();
-        assert_ne!(added, fingerprint(&dir));
+        std::fs::write(objs.join("shed.sco"), "x").unwrap();
+        let before = snapshot(&dir);
+        assert_eq!(before, snapshot(&dir));
+        assert!(changes(&before, &snapshot(&dir)).is_empty());
+        let house = objs.join("house.sco");
+        std::fs::write(&house, "x").unwrap();
+        let added = snapshot(&dir);
+        assert_eq!(changes(&before, &added), vec![(house.clone(), true)]);
+        std::fs::write(&house, "xy").unwrap();
+        let written = snapshot(&dir);
+        assert_eq!(changes(&added, &written), vec![(house.clone(), false)]);
         std::fs::write(objs.join("house.part"), "partial").unwrap();
-        assert_eq!(fingerprint(&dir), fingerprint(&dir));
+        assert_eq!(snapshot(&dir), written);
+        std::fs::remove_file(objs.join("shed.sco")).unwrap();
+        assert_eq!(changes(&written, &snapshot(&dir)), vec![(objs.join("shed.sco"), true)]);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
     /// The editor's own `.bak` and the crossing writer's trial file must not keep the watcher
     /// busy: they are bookkeeping beside the content, not content.
     #[test]
-    fn a_backup_and_a_crossing_trial_do_not_change_the_fingerprint() {
+    fn a_backup_and_a_crossing_trial_do_not_change_the_snapshot() {
         let dir = std::env::temp_dir().join(format!("openmapper-hot-bak-{}", std::process::id()));
         let objs = dir.join("sceneryobjects").join("My");
         std::fs::create_dir_all(&objs).unwrap();
         let sco = objs.join("Kreuzung.sco");
         std::fs::write(&sco, "object").unwrap();
-        let before = fingerprint(&dir);
+        let before = snapshot(&dir);
         std::fs::write(objs.join("Kreuzung.sco.bak"), "old").unwrap();
-        assert_eq!(fingerprint(&dir), before);
+        assert_eq!(snapshot(&dir), before);
         std::fs::write(objs.join("Kreuzung.crossing-check.sco"), "trial").unwrap();
-        assert_eq!(fingerprint(&dir), before);
+        assert_eq!(snapshot(&dir), before);
         // (the real file still counts)
         std::fs::write(&sco, "object, changed").unwrap();
-        assert_ne!(fingerprint(&dir), before);
+        assert_ne!(snapshot(&dir), before);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

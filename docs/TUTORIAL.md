@@ -126,5 +126,7 @@ A **roundabout** is a Roads tool option: click its centre, then its ring.
 | `Ctrl+C / V / D` | copy, paste at the cursor, duplicate |
 | `Ctrl+F` | find stops, start points or any object by name |
 | `F12` | save a picture of the view |
+| `H`, `Shift+H`, `Ctrl+H` | hide the selection, hide everything else, show it all again (`Cmd+Shift+H` on a Mac) |
+| `Ctrl+Shift+V` | paste special: copies with an offset, a turn and a size step |
 
 File > Controls lists every key and mouse button, and any key can be changed there.

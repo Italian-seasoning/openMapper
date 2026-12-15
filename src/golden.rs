@@ -103,12 +103,7 @@ fn a_made_road_is_written_byte_for_byte() {
     let spec = crate::road_maker::RoadSpec { name: "Main street 4".into(), lanes_fwd: 2, lanes_back: 1, lane_width: 3.25, median: 1.0, footway: 2.5, kerb: 0.15, roadway_tex: tex, footway_tex: side, ..Default::default() };
     let content = dir.join("content");
     spec.write(&content).unwrap();
-    // (the road's own settings name where its textures came from, here a folder of this run:
-    // they are read back instead)
-    let sli = content.join("Splines/openMapper/Main_street_4.sli");
-    assert_eq!(crate::road_maker::RoadSpec::of(&sli).unwrap(), spec);
-    let mut files = hashes(&content);
-    files.remove("Splines/openMapper/Main_street_4.road.json");
+    let files = hashes(&content);
     check(
         "a made road",
         &files,

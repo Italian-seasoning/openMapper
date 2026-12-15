@@ -3513,3 +3513,2513 @@ Save the .sli inside your OMSI Splines folder to place it on the map	マップ�
 Hide trees	木を非表示
 Trees hidden: click to show trees in the view again	木は非表示です：クリックするとビューに再表示します
 Hide trees: hide 2D and 3D trees in the view so roads and crossings underneath are easy to see	木を非表示：ビュー内の2D・3Dの木を隠し、下の道路や交差点を見やすくします
+Save the map first: a version is the map as saved	先にマップを保存してください。バージョンは保存されたときのマップです
+You are on branch	現在のブランチ:
+What are branches?	ブランチとは?
+Unsaved changes: save the map before switching or merging.	未保存の変更があります。切り替えやマージの前にマップを保存してください。
+Switch branch	ブランチを切り替え
+(you are here)	(現在地)
+The map's files become the chosen branch's and the map is opened again. Nothing is lost: the branch you leave keeps its versions.	マップのファイルが選んだブランチのものになり、マップが開き直されます。何も失われません。離れるブランチは自分のバージョンを保ちます。
+A new branch starting from the map as it is now	今のマップから始まる新しいブランチ
+the latest version of	の最新バージョン:
+Merge into	マージ先:
+Bring a branch's changes into the one you are on:	あるブランチの変更を今いるブランチに取り込みます:
+nothing new	新しいものなし
+versions	バージョン
+There is no other branch to merge yet	マージできる他のブランチはまだありません
+Delete a branch	ブランチを削除
+Only the branch you are on: it cannot be deleted	今いるブランチしかありません。削除できません
+Send a branch as a proposal	ブランチを提案として送信
+Its changes, as one file someone else can open in their copy of the map	その変更を、他の人がマップのコピーで開ける1つのファイルにします
+Delete the branch	ブランチを削除
+Its versions that no other branch has are no longer shown.	他のブランチにないバージョンは表示されなくなります。
+Branch deleted:	ブランチを削除しました:
+Now on branch	現在のブランチ:
+New branch, starting from	新しいブランチ、開始点:
+its name, e.g. new-district	名前(例: new-district)
+Switch to it now (your changes go on it)	すぐに切り替える(変更はそのブランチに入ります)
+Type a name no other branch has	他のブランチにない名前を入力してください
+Rename the branch	ブランチ名を変更
+Branch created; now on	ブランチを作成しました。現在:
+Branch created:	ブランチを作成しました:
+New branch from here	ここから新しいブランチ
+A new branch that starts from this version	このバージョンから始まる新しいブランチ
+There is no content folder to write the bay's road types into	バスベイの道路タイプを書き込むコンテンツフォルダがありません
+This side of the road has no kerb and footway to move out: a bay is cut in behind a kerb	道路のこちら側には、動かせる縁石と歩道がありません。バスベイは縁石の後ろに切り込んで作ります
+A road type of the bay could not be read	バスベイの道路タイプを読み込めませんでした
+There is a bay here already	ここにはすでにバスベイがあります
+The road changes its type where the bay would be: put the bay where the road is all one type	バスベイを置く場所で道路のタイプが変わっています。道路が同じタイプの場所にバスベイを置いてください
+The road bends too tightly here for a bay of that size	この大きさのバスベイには、ここの道路のカーブは急すぎます
+The bay would reach off the map's tiles	バスベイがマップのタイルからはみ出します
+Point at a road, on the side the bay is to be	バスベイを置く側の道路を指してください
+Bus bay	バスベイ
+No bus stop in the catalogue: the bay is laid without one	カタログにバス停がありません。バスベイはバス停なしで作られます
+Bus bay laid on the right of the road	道路の右側にバスベイを作りました
+Bus bay laid on the left of the road	道路の左側にバスベイを作りました
+The road could not be cut where the bay starts and ends	バスベイの始点と終点で道路を分割できませんでした
+Bus Bay Tool	バスベイツール
+Tick it, then point at a road: the bay is shown on the side of the road the cursor is on, its stop where the cursor is along the road; press to lay it. The kerb moves out, never into the roadway; the road beside it keeps its type, and one undo takes the whole bay away. It stays on, bay after bay, until you untick it	オンにして道路を指すと、カーソルのある側の道路にバスベイが、道路沿いのカーソル位置にそのバス停が表示されます。クリックで作成します。縁石は外側へ動き、車道側には決して入りません。隣の道路は元のタイプのままで、元に戻すを1回行うとバスベイ全体が取り除かれます。オフにするまで、バスベイを続けて作れます
+Stop length	停留長
+How long the stretch at the bay's full depth is, where a bus stands (an articulated bus needs 20 m)	バスが停まる、バスベイの全深さの区間の長さ（連節バスは20 m必要）
+How far the kerb and the footway move out from the road's edge; the roadway itself stays as it is	縁石と歩道を道路の端からどれだけ外側へ動かすか。車道そのものは変わりません
+How long along the road the kerb takes to move out to the bay's depth, where buses come in	バスが入る側で、縁石がバスベイの深さまで外へ動くのに道路沿いでどれだけの長さを使うか
+Taper out	出口の先細り
+How long along the road the kerb takes to come back, where buses leave	バスが出る側で、縁石が戻るのに道路沿いでどれだけの長さを使うか
+Untick "Both tapers alike" to give it its own length	独自の長さを設定するには、「両方の先細りを同じにする」のチェックを外してください
+Both tapers alike	両方の先細りを同じにする
+The taper out is as long as the taper in	出口の先細りは入口の先細りと同じ長さになります
+Lay markings	路面標示を引く
+A dashed line along the road's edge between the lane and the bay, laid as a marking spline over the asphalt (none unless this is ticked)	車線とバスベイの間の道路の端に沿った破線で、アスファルトの上に標示スプラインとして敷設されます（チェックなしでは引かれません）
+Put a bus stop at it	バス停を置く
+A bus stop on the footway beside the middle of the bay, as long as the stop, facing the bay's traffic (the stop chosen in the catalogue, else the first one there)	バスベイの中央の横の歩道に置くバス停。バス停の長さで、バスベイの交通の向きに向きます（カタログで選んだバス停、なければ最初のもの）
+not saved yet: its files are made when it is saved	まだ保存されていません：ファイルは保存時に作成されます
+the crossing piece	交差金具
+Lay the wire again with its wire set	架線をセットに合わせて敷き直す
+Straight	直線
+A two-way street wired both ways, a section insulator in one wire	両方向に架線を張った双方向の道路。片方の架線にセクションインシュレーターあり
+A right-angle bend: the supports stand closer, so the wire keeps over the lane	直角カーブ：支柱の間隔が狭くなり、架線が車線の上に保たれます
+A branch leaving the line: a frog where the wire splits	本線からの分岐：架線が分かれる所に分岐金具
+Two wired streets crossing: a crossing piece where the wires cross	架線のある2本の道路の交差：架線が交わる所に交差金具
+A T junction: right turns in and out, a frog at each	T字路：右折の出入り、それぞれに分岐金具
+Drag: turn · scroll: nearer · double-click: back	ドラッグ：回転 · スクロール：近づける · ダブルクリック：元に戻す
+Masts with arms	腕金付き支柱
+Span wires	スパンワイヤ
+Wires only	架線のみ
+A mast at the kerb beside each pair of wires, its arm reaching over them	各架線ペアの隣の縁石際に支柱を立て、腕金が架線の上に伸びます
+Two poles across the road with a wire between them; every pair of wires over the road hangs from it	道路を横切る2本のポールとその間のワイヤ。道路上のすべての架線ペアがそこから吊られます
+The wires alone, nothing holds them (under a bridge, or with masts already on the map)	架線のみで、支えるものはありません（橋の下、または支柱が既にマップにある場合）
+steel tube	鋼管
+concrete	コンクリート
+City span wires	市街地スパンワイヤ
+Poles either side of the street, a wire across it every 30 m; the usual city line	通りの両側にポール、30 m ごとに道路を横切るワイヤ。標準的な市街地の架線
+Side masts with arms	側方腕金付き支柱
+A green steel mast at the kerb, its arm over the wires; wide or quiet streets	縁石際の緑色の鋼製支柱で、腕金が架線の上に出ます。広い通りや静かな通り向け
+Concrete masts	コンクリート支柱
+Grey square concrete posts with arms, a little higher wire; suburbs and depots	腕金付きの灰色の角形コンクリート柱で、架線は少し高め。郊外と車庫向け
+The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	分岐金具と絶縁器付きの架線のみで、支えるものはありません：橋の下、またはマップに既に支柱がある場合
+The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	トロリーバスが走る架空線です。openMapper は架線スプライン、支柱、分岐金具をマップに配置し（OMSI 2 が表示します）、マップの隣に trolley.txt を書き出します（openOMSI のトロリーバスはこれで走ります）。
+Make the map's wire with its first section; then lay it over roads	最初のセクションとともにマップの架線を作成し、その後道路の上に敷設します
+A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	架線がすでにスプライン（細い架線のペア）で描かれている OMSI 2 用マップ：openOMSI の読み方に合わせ、各スプラインに沿ってスパンを作成
+The wire set and laying the wire	セットと架線の敷設
+Stretches fed by one substation, and the insulators between them	1つの変電所から給電される区間と、その間の絶縁器
+The pieces of wire laid: picked in the view or in the list	敷設済みの架線の部品：ビューまたはリストから選択
+How each frog is set: by current, indicator, radio or fixed	各分岐金具の切り替え方式：電流、ウインカー、無線、または固定
+Pick	選択
+Wire set	架線セット
+The chosen set on a straight street, as it will be laid	選択したセットを直線道路に敷設した様子
+None: the wire for openOMSI only	なし：openOMSI 専用の架線
+Nothing is laid on the map: trolley.txt alone, for openOMSI	マップには何も敷設されません：openOMSI 用の trolley.txt のみ
+The wire set new wire is laid with	新しい架線の敷設に使うセット
+Your own models	独自モデル
+Nothing shows the wire on the map. Make a wire set naming your own models of the wire, its masts and frogs.	マップ上に架線を表示するものがありません。架線・支柱・分岐の自作モデルで架線セットを作成してください。
+New set	新規セット
+Make a wire set of your own models, seen as it will be laid	自作モデルで架線セットを作成し、敷設される姿で確認する
+Change this set: its height, supports, pieces; then lay the map's wire again with it	このセットを変更：高さ、支持物、部品。その後、マップの架線をこのセットで敷き直します
+Choose a set first	先にセットを選択してください
+its wire splines	そのセットの架線スプライン
+Lay the set's wire spline along the new wire (OMSI 2 draws it)	新しい架線に沿ってセットの架線スプラインを敷設（OMSI 2 が描画）
+its supports	そのセットの支持物
+Put the set's masts or span wires along roads	セットの支柱またはスパンワイヤを道路沿いに配置
+The set has no supports	このセットには支持物がありません
+Along roads	道路沿い
+Over the kerb lane of roads, following their bends: click roads in the view, or lay over the roads selected	カーブに沿って道路の縁石側の車線上に敷設：ビューで道路をクリックするか、選択中の道路の上に敷設
+Over the lanes of a junction you tick: turns that leave or join the line get frogs	チェックした交差点の車線上に敷設：線から出入りする曲がり部には分岐金具が付きます
+By hand	手動
+Draw a span point by point; started or ended on a span's middle it branches off with a frog	スパンを点ごとに描画。スパンの途中から始めるか終えると、分岐金具付きで分岐します
+Frogs, section insulators and crossing pieces are put by themselves where the wire has them.	分岐金具、セクションインシュレーター、交差金具は、架線にある箇所に自動で配置されます。
+The wire set's height: change it in the set	架線セットの高さ：セットで変更します
+Which lanes of a road get the wire: both ways, or one	道路のどの車線に架線を張るか：両方向、または片方
+Click roads in the view	ビューで道路をクリック
+While on, the road under the cursor shows the wire it would get (light blue); a click lays it over the whole road, up to its junctions	オンの間、カーソル下の道路に張られる架線が水色で表示されます。クリックすると交差点までの道路全体に敷設します
+Lay the wire over the roads selected now (shown light blue in the view)	現在選択中の道路の上に架線を敷設（ビューでは水色）
+Tick the lanes of the selected junction the wire goes over. Three spans meeting make a frog.	架線を通す選択中の交差点の車線にチェックを入れてください。3つのスパンが合流すると分岐金具になります。
+Shown white in the view	ビューでは白で表示
+Lay the wire over the lanes ticked	チェックした車線の上に架線を敷設
+Tick lanes first	先に車線にチェックを入れてください
+Select one junction in the view to lay the wire over its lanes.	車線上に架線を敷設するには、ビューで交差点を1つ選択してください。
+Draw a span	スパンを描画
+Lay the span drawn	描いたスパンを敷設
+A span needs two points	スパンには2点が必要です
+Leave the span undrawn	スパンの描画をやめる
+The line's nominal voltage (600 V in most cities)	路線の公称電圧（多くの都市で 600 V）
+The distance between the two wires the game's poles run on	ゲームのポールが走る2本の架線の間隔
+Everything laid goes; trolley.txt goes with the next save, and the game reads the map's wire splines again (undo brings it back)	敷設したものすべてが削除されます。trolley.txt は次回の保存時に削除され、ゲームはマップの架線スプラインを再び読み込みます（元に戻すで復元）
+The section's name (its substation, say)	セクション名（たとえば変電所名）
+A substation feeds it; off: a dead section	変電所から給電されます。オフ：無電区間
+Delete the section (no span is in it)	セクションを削除（スパンが含まれていません）
+A new section; choose it under Lay for the wire laid next	新しいセクション。次に敷設する架線には「敷設」で選択してください
+How long the dead stretch is	無電区間の長さ
+pieces laid with	個の部品を敷設したセット：
+Change the wire set it is laid with	敷設に使ったセットを変更
+This span's own distance between the wires, not the network's	このスパン独自の架線間隔（路線全体の値ではありません）
+The view goes to the span	ビューがスパンに移動します
+The span goes, with the wire splines and supports laid for it	スパンを削除します。そのために敷設した架線スプラインと支持物も削除されます
+Pick a span in the view (Pick), select a mast or wire laid for it, or choose it in the list.	ビューでスパンを選択（「選択」）、そのために敷設した支柱か架線を選択、またはリストから選んでください。
+Pick it and go there	選択してそこへ移動
+The view goes to the switch	ビューがポイントに移動します
+Spans laid again:	敷き直したスパン：
+Wire set saved:	架線セットを保存しました：
+The section (substation) the wire is in	架線が属するセクション（変電所）
+A switch display on the map shows the switch of its name	マップ上のポイント表示器が同じ名前のポイントを表示します
+What sets the switch as a bus comes	バスが来たときにポイントを切り替えるもの
+Where the contact plate that reads the bus is	バスを検知する接触板の位置
+The current that counts as power on: the bus takes the branch	通電とみなす電流：バスは分岐側に進みます
+Power on (or the indicator) goes straight, coasting takes the branch	通電（またはウインカー）で直進、惰行で分岐側
+Only buses sending on this channel set it	このチャンネルで送信するバスだけが切り替えます
+How far from the frog a bus's request is heard	分岐金具から何 m 離れたバスの要求を受信するか
+A route code a bus sends	バスが送信する路線コード
+The way that route takes	その路線が進む方向
+Add a route code and the way it takes	路線コードとその進路を追加
+What the set is called in the lists	リストでのセットの表示名
+The name is the set's file: make a copy to rename it	名前はセットのファイル名です：名前を変えるにはコピーを作成してください
+Kept in the map's folder: only this map lists it	マップのフォルダーに保存：このマップだけに表示されます
+Kept in the content folder: every map can use it	コンテンツフォルダーに保存：すべてのマップで使えます
+The set's .cfg file as text, to change it by hand	セットの .cfg ファイルをテキストで表示。手作業で変更できます
+openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper が下の数値から、OMSI 2 と openOMSI 用の架線スプライン、支柱、分岐金具、絶縁器、交差金具を作成します
+My own models	自作モデル
+Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Blender などで作成してコンテンツフォルダーに入れた、独自の架線スプラインとオブジェクトを指定
+The wire	架線
+The wires over the road, at their middle; trolleybus wire hangs 5.5 to 6 m high	道路上の架線（中央部）。トロリーバスの架線は高さ 5.5～6 m に張られます
+Between the wires	架線の間隔
+The distance between the positive and the negative wire (0.6 m almost everywhere; openOMSI's buses take their poles' spread from it)	プラス線とマイナス線の間隔（ほぼどこでも 0.6 m。openOMSI のバスはこれからポールの開きを決めます）
+A wire's thickness as drawn (a contact wire of 100 mm² is about 12 mm)	描画される架線の太さ（100 mm² のトロリー線で約 12 mm）
+The wire's colour: copper brown, or grey for old wire	架線の色：銅色の茶、または古い架線用の灰色
+What holds it	支持方法
+Metres between supports on a straight road	直線道路での支持物の間隔（m）
+On bends	カーブ
+On a bend the supports stand so close that a straight wire between two strays at most this far off the lane (closer on tighter bends)	カーブでは、2本の支持物の間の直線の架線が車線からずれる距離がこの値以内になるよう、支持物が密に立ちます（急カーブではさらに密）
+within	以内
+Poles	ポール
+What the poles are made of	ポールの材質
+The poles' kind	ポールの種類
+Pole height	ポールの高さ
+From the road to the pole's top; it stands at least a little over the arm or span wire	道路面からポール先端まで。腕金またはスパンワイヤより少なくとも少し高く立ちます
+From the wires	架線から
+From a pole's foot to the middle of the nearest pair of wires, across the road (the pole stands on the footway)	ポールの根元から道路を横切って最も近い架線ペアの中央まで（ポールは歩道上に立ちます）
+Pole colour	ポールの色
+The poles' and arms' colour	ポールと腕金の色
+Insulators on the hangers and arms	吊り金具と腕金の絶縁器
+Dark insulators in every hanger, arm and span wire, as real ones have	本物と同じ、すべての吊り金具、腕金、スパンワイヤに暗色の絶縁器
+Pieces where the wire meets	架線の接合部品
+Frogs	分岐金具
+Hung where three spans meet: the wire branches	スパンが3本合流する所に取り付け：架線が分岐します
+Section insulators	セクションインシュレーター
+Hung where two sections meet: the dead stretch between two substations	2つのセクションが接する所に取り付け：2つの変電所の間の無電区間
+Crossing pieces	交差金具
+Hung where two wires cross without meeting	2本の架線が接せず交差する所に取り付け
+They are put by themselves wherever the wire has them, and again after every change.	架線にある箇所に自動で配置され、変更のたびに配置し直されます。
+frog	分岐金具
+frogs	分岐金具
+section insulator	セクションインシュレーター
+section insulators	セクションインシュレーター
+crossing piece	交差金具
+crossing pieces	交差金具
+Your own models are not drawn here: the grey posts show where your masts will stand, the wires where your wire spline has them.	独自モデルはここには描画されません：灰色の柱は独自の支柱が立つ位置、架線は独自の架線スプラインが通る位置を示します。
+Write the set and make its files (the wire spline, the masts and pieces) in the content folder	セットを書き込み、そのファイル（架線スプライン、支柱、部品）をコンテンツフォルダーに作成
+Write the set's file	セットのファイルを書き込む
+Nothing changed	変更はありません
+Save and lay the map's wire again	保存してマップの架線を敷き直す
+Save, then lay everything this set laid on the map again as the set now is (its height, supports and pieces), in one undo step	保存後、このセットがマップに敷設したものすべてを現在のセット（高さ、支持物、部品）で敷き直します。元に戻すは1回で済みます
+The map's wire is not laid with this set	マップの架線はこのセットで敷設されていません
+Back to the set as it was saved	保存済みの状態にセットを戻す
+A new set from this one (to rename it, or change it apart)	このセットから新規セットを作成（名前変更や別途変更のため）
+The set's .cfg file in the file manager	セットの .cfg ファイルをファイルマネージャーで表示
+Your own models (made in Blender or anywhere, put into the content folder) that show the wire on the map.	マップ上に架線を表示する独自モデル（Blender などで作成してコンテンツフォルダーに入れたもの）。
+A .sco hung where two wires cross: its origin where they cross, y along one of them	2本の架線が交差する所に取り付ける .sco：原点は交差点、y はどちらかの架線に沿う
+How far apart masts stand along a road, and from the wire they hold	道路沿いの支柱の間隔と、支える架線からの距離
+Metres between masts on a straight road	直線道路での支柱の間隔（m）
+Where your mast model's arm points	自作支柱モデルの腕金が向く方向
+openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapperはこの種類のファイルをインポートできません（フォルダ、.zip、.obj、.gltf、.glb、.fbx、.stl、.ply、.x、.o3d、.svg、または画像を使用してください）
+A large mesh slows the game down	大きなメッシュはゲームを重くします
+Importing	インポート中
+Import:	インポート：
+The import stopped unexpectedly	インポートが予期せず停止しました
+The file could not be read	ファイルを読み込めませんでした
+ m	 m
+Next file	次のファイル
+Go on with the next file	次のファイルへ進む
+Close the import	インポートを閉じる
+Reading the file	ファイルを読み込み中
+Stop and close the import	インポートを中止して閉じる
+Drag to turn it, scroll to come closer, double-click to look again from the front. Faces seen from behind are not drawn, as in the game.	ドラッグで回転、スクロールで拡大、ダブルクリックで正面に戻ります。ゲームと同様、裏側から見える面は描画されません。
+m	m
+Width (east), depth (north) and height of the object as it will come out	インポート後のオブジェクトの幅（東）、奥行き（北）、高さ
+Triangles:	三角形：
+meshes:	メッシュ：
+materials:	マテリアル：
+Very large: is the file in centimetres or millimetres? Choose its unit.	非常に大きい：ファイルはセンチメートルかミリメートル単位ではありませんか？単位を選んでください。
+Very small: is the file in metres while the unit says less? Choose its unit.	非常に小さい：ファイルはメートル単位なのに、より小さい単位が指定されていませんか？単位を選んでください。
+Import	インポート
+Write the object into the content folder and pick it to place on the map	オブジェクトをコンテンツフォルダに書き出し、マップに配置するために選択します
+Close without importing	インポートせずに閉じる
+Skip	スキップ
+Leave this file out and go on with the next	このファイルを飛ばして次へ進む
+the same way for the other files	他のファイルも同じ設定で
+Import the files still to come at once, each with the options last used for its kind of file	残りのファイルを一括でインポートします（それぞれ、その種類のファイルで最後に使った設定を使用）
+The object's name: its folder and files are named after it (Latin letters, as OMSI 2 needs)	オブジェクト名：フォルダとファイルの名前になります（OMSI 2 の要件によりラテン文字）
+Where in the content folder's Sceneryobjects the object goes	コンテンツフォルダの Sceneryobjects 内でオブジェクトを置く場所
+Back to openMapper\\Imported	openMapper\\Imported に戻す
+Collision	衝突
+buses and cars hit it	バスや車が衝突する
+Its meshes are its collision mesh too, and it stands fixed: for walls, kiosks, barriers. Off for what vehicles pass through or over (signs high up, decals).	メッシュがそのまま衝突メッシュになり、固定されます：壁、キオスク、柵などに。車両が通り抜けたり上を通過したりするもの（高い位置の標識、デカール）ではオフにします。
+Format	フォーマット
+as they are (PNG if OMSI 2 cannot read them)	そのまま（OMSI 2 が読めない場合は PNG）
+DDS, compressed	DDS（圧縮）
+Copied as they are where OMSI 2 reads their format (.dds .bmp .tga .jpg .png), the others written as PNG; or all as PNG, or as compressed DDS with mipmaps (smallest, loads fastest in OMSI 2)	OMSI 2 が読める形式（.dds .bmp .tga .jpg .png）はそのままコピーし、それ以外は PNG で書き出します。またはすべて PNG、またはミップマップ付きの圧縮 DDS（最も小さく、OMSI 2 で最も速く読み込まれます）
+Power of two	2のべき乗
+keep the size	サイズを維持
+nearest	最も近い
+up	切り上げ
+down	切り捨て
+Sides of 256, 512, 1024 ... texels: what OMSI 2 shows sharpest and every graphics card takes	辺を 256、512、1024 … テクセルに：OMSI 2 で最も鮮明に表示され、どのグラフィックカードでも扱えます
+Largest side	最大辺
+Larger textures are brought down to this size	これより大きいテクスチャはこのサイズに縮小されます
+Size and axes	サイズと軸
+Unit	単位
+as the file says	ファイルの指定どおり
+metres (the file does not say)	メートル（ファイルに指定なし）
+metres	メートル
+centimetres	センチメートル
+millimetres	ミリメートル
+inches	インチ
+feet	フィート
+What one unit of the file is: the size under the preview shows what comes out	ファイルの1単位の大きさ：表示されるサイズで結果を確認できます
+Made this many times larger after the unit	単位換算後にこの倍率で拡大します
+Scale 1	倍率 1
+Up	上方向
+as the file says (Y)	ファイルの指定どおり（Y）
+as the file says (Z)	ファイルの指定どおり（Z）
+Y up (glTF, Maya, most tools)	Y が上（glTF、Maya、多くのツール）
+Z up (Blender, 3ds Max, SketchUp, CAD)	Z が上（Blender、3ds Max、SketchUp、CAD）
+Which of the file's axes points up: a model lying on its back stands up with the other	ファイルのどの軸が上を向くか：仰向けに寝たモデルは、もう一方を選ぶと立ち上がります
+Front	正面
+the usual one	通常
+The axis the model's front looks along in the file: it is turned to look south, as an object placed unturned does (the arrow in the preview)	ファイル内でモデルの正面が向いている軸：回転せずに置いたオブジェクトと同じく、南を向くように回転されます（プレビューの矢印）
+Origin	原点
+bottom centre: stands on the ground	底面中央：地面に立つ
+centre	中心
+as in the file	ファイルどおり
+Where the object's origin is: the point that is placed where you click and that it turns about	オブジェクトの原点の位置：クリックした場所に置かれ、回転の中心となる点
+Node transforms	ノードのトランスフォーム
+apply	適用
+Each piece where the file puts it; off: every piece at the origin as it was modelled	各パーツをファイルの指定位置に配置。オフ：すべてのパーツをモデリング時のまま原点に置きます
+Geometry	ジオメトリ
+Meshes	メッシュ
+one for each piece	パーツごとに1つ
+all in one	すべて1つに
+one for each material	マテリアルごとに1つ
+How the file's pieces become the object's meshes: separate ones can be hidden, edited and animated on their own; one mesh draws fastest	ファイルのパーツをオブジェクトのメッシュにする方法：分けると個別に非表示・編集・アニメーションでき、1つのメッシュは最も速く描画されます
+Normals	法線
+from the file	ファイルから
+recompute smooth	スムーズで再計算
+recompute flat	フラットで再計算
+From the file: smooth where its normals are, faces turned to agree with them. Recomputed: from the faces as they wind, smooth up to 60° or all flat.	ファイルから：ファイルの法線が滑らかな所は滑らかにし、面の向きを法線に合わせます。再計算：面の巻き順から求め、60°まで滑らか、またはすべてフラット。
+turn inside out	裏返す
+Every face turned round: for a model that shows its inside	すべての面を反転：内側が見えてしまうモデル用
+Every face drawn from both sides (OMSI draws a face only from its front)	すべての面を両側から描画（OMSI は面を表側からのみ描画します）
+UV set	UVセット
+the one each texture uses	各テクスチャが使うもの
+The file has several texture layouts; OMSI uses one	ファイルには複数のUV展開があり、OMSI はそのうち1つを使います
+Vertex colours	頂点カラー
+as a colour texture	カラーテクスチャとして
+OMSI does not show vertex colours: untextured faces get their colour from a small texture made of the colours used	OMSI は頂点カラーを表示しません：テクスチャのない面は、使われている色で作った小さなテクスチャから色を得ます
+in the file	ファイル内
+no texture	テクスチャなし
+transparency: auto	透明度：自動
+cut out (leaves, fences)	切り抜き（葉、フェンス）
+see-through (glass)	半透明（ガラス）
+How the game treats the material's transparency ([matl_alpha]): auto takes what the file or the texture's alpha says	ゲームでのマテリアルの透明度の扱い（[matl_alpha]）：自動ではファイルまたはテクスチャのアルファに従います
+auto (from the picture)	自動（画像から）
+How the game treats the picture's alpha: cut out draws a texel or not (sharp edges, no sorting trouble), see-through blends it	ゲームでの画像のアルファの扱い：切り抜きはテクセルを描くか描かないか（輪郭がシャープで、ソートの問題なし）、半透明はブレンドします
+Made into	作成するもの
+a sign standing upright	直立した看板
+a decal on the ground	地面のデカール
+a standee cut to its outline	輪郭で切り抜いた立て看板
+A sign or billboard stands up; a decal lies on the ground (markings, a manhole); a standee is cut to the picture's see-through outline and has a thickness	看板やビルボードは直立し、デカールは地面に置かれ（路面標示、マンホール）、立て看板は画像の透明部分の輪郭で切り抜かれ、厚みを持ちます
+Its width in metres	幅（メートル）
+Its height in metres (its depth for a decal)	高さ（メートル、デカールでは奥行き）
+keep the picture's proportions	画像の縦横比を維持
+The height follows the width as the picture is:	高さは画像どおりに幅に連動します：
+How thick the standee is	立て看板の厚さ
+Sides	表示面
+seen from both sides	両面から見える
+Its back shows the picture too (mirrored); off: seen from the front only	裏面にも画像を表示（左右反転）。オフ：表からのみ見えます
+How high its lower edge is: a billboard on its posts	下端の高さ：支柱に載ったビルボードなど
+Drawing	図形
+Lies	向き
+standing up, as a sign	看板のように直立
+flat on the ground	地面に平置き
+Standing up faces south; on the ground its top looks north	直立時は南向き。地面では図形の上端が北を向きます
+The drawing's width in metres: its height follows	図形の幅（メートル）：高さは連動します
+Extruded this thick, holes kept, with walls round each shape; 0: flat	この厚さで押し出し、穴は保持され、各形状の周りに側面が付きます。0：平面
+the outlines too	輪郭線も
+The drawing's lines (strokes) as well as its filled shapes	塗りつぶした形状に加え、図形の線（ストローク）も
+Its back shows the drawing too (mirrored); off: seen from the front only	裏面にも図形を表示（左右反転）。オフ：表からのみ見えます
+Reading the model	モデルを読み込み中
+Texture not found:	テクスチャが見つかりません：
+Reading the textures	テクスチャを読み込み中
+The texture cannot be read:	テクスチャを読み込めません：
+The file has no meshes	ファイルにメッシュがありません
+Its animation and skinning are left out: it comes in as it stands	アニメーションとスキニングは省略されます：現在のポーズのままインポートされます
+Materials file not found:	マテリアルファイルが見つかりません：
+This is not a PLY file	これは PLY ファイルではありません
+The PLY file has no faces (a point cloud cannot be imported)	PLY ファイルに面がありません（点群はインポートできません）
+The STL file has no triangles	STL ファイルに三角形がありません
+Its text is left out: turn it into paths (outlines) in the drawing program	テキストは省略されます：描画ソフトでパス（アウトライン）に変換してください
+Pictures inside the drawing are left out	図形内の画像は省略されます
+The drawing has no filled shapes or lines	図形に塗りつぶし形状も線もありません
+openMapper cannot import this kind of file	openMapperはこの種類のファイルをインポートできません
+Writing the textures	テクスチャを書き出し中
+Writing the meshes	メッシュを書き出し中
+Imported:	インポートしました：
+front	前方
+Could not write the shape	シェイプを書き出せませんでした
+Now a plain mesh: Tab edits it	通常のメッシュになりました：Tabで編集
+Custom shape	カスタムシェイプ
+Edit custom shape	カスタムシェイプを編集
+Back to moving the whole shape	シェイプ全体の移動に戻る
+Undo the last change of the shape	シェイプの最後の変更を元に戻す
+Redo the change of the shape	シェイプの変更をやり直す
+The name the object has in the catalogue	カタログでのオブジェクトの名前
+Turn into a plain mesh	通常のメッシュに変換
+Scale U, V (m)	拡大縮小 U, V（m）
+Metres one repeat of the texture covers along U	テクスチャ1回分がU方向に占めるメートル数
+Scale U and V together, keeping their ratio	比率を保ってUとVを一緒に拡大縮小
+Metres one repeat of the texture covers along V	テクスチャ1回分がV方向に占めるメートル数
+Offset U, V	オフセット U, V
+Moves the texture along U (1 is one repeat)	テクスチャをU方向にずらします（1で1回分）
+Moves the texture along V (1 is one repeat)	テクスチャをV方向にずらします（1で1回分）
+Turns the texture on the shape	シェイプ上でテクスチャを回転します
+Turn the texture 90° to the left	テクスチャを左に90°回転
+Turn the texture 90° to the right	テクスチャを右に90°回転
+Mirror the texture along U	テクスチャをU方向にミラー
+Mirror the texture along V	テクスチャをV方向にミラー
+Fit once	1回分に合わせる
+Scale and move the texture so that it covers the shape exactly once (its turn and mirroring kept)	テクスチャがシェイプをちょうど1回分で覆うように拡大縮小・移動します（回転とミラーは維持）
+The texture back to 2 m a repeat, unturned and unmirrored	テクスチャを1回分2 m、回転・ミラーなしに戻します
+Part of the road	道路の一部
+A surface as a junction's plate ([surface]): buses roll on it, and it is drawn over the road it lies on instead of flickering with it. Off for a shape that stands up (a wall, a sign)	交差点のプレートのような面（[surface]）：バスがその上を走り、下の道路とちらつかずにその上に描画されます。立っているシェイプ（壁、標識）ではオフにします
+Two-sided	両面
+Seen from below as well (OMSI draws only the front of a face)	下からも見えます（OMSIは面の表側しか描画しません）
+Fit To Mesh	メッシュに沿わせる
+Above it (m)	面からの高さ（m）
+How far above the surface it lies, so the two do not flicker through each other	面からどれだけ上に置くか。両者が互いに透けてちらつかないようにします
+Lay it now	今すぐ沿わせる
+Lay the shape on what is under it again (after the road under it has changed)	シェイプを下にあるものに改めて沿わせます（下の道路が変わった後に）
+Done (Tab)	完了（Tab）
+Undo (Ctrl+Z)	元に戻す（Ctrl+Z）
+Redo (Ctrl+Y)	やり直し（Ctrl+Y）
+Insert after	後ろに挿入
+Height; with Fit To Mesh on it is laid on the surface again	高さ。「メッシュに沿わせる」がオンなら再び面の上に置かれます
+The outline keeps three vertices at least	輪郭には少なくとも3つの頂点が残ります
+The shape lies outside the map	シェイプがマップの外にあります
+Custom shape made: drag its vertices, Ctrl+click adds one, Tab when done	カスタムシェイプを作成しました：頂点をドラッグ、Ctrl+クリックで頂点を追加、終わったらTab
+Click the vertices on the ground or the road; the first one again or Enter closes the outline, a right click or Esc takes the last one back	地面または道路上で頂点をクリックします。最初の頂点をもう一度クリックするかEnterで輪郭を閉じ、右クリックまたはEscで最後の頂点を取り消します
+A shape needs three vertices	シェイプには3つの頂点が必要です
+Click its vertices on the ground or the road, as a lake's shore; the first one again or Enter closes it. Its vertices are then moved, added and taken away, and its texture turned, scaled, moved and mirrored. With Fit To Mesh it lies on the roads and ground under it as you drag it, curves and banking included	湖の岸をなぞるように、地面または道路上で頂点をクリックします。最初の頂点をもう一度クリックするかEnterで閉じます。その後は頂点を移動・追加・削除でき、テクスチャを回転・拡大縮小・移動・ミラーできます。「メッシュに沿わせる」がオンなら、ドラッグに合わせて下の道路や地面に沿って置かれます（カーブやカントも含む）
+Done with the vertices (Tab)	頂点の編集を終了（Tab）
+Edit the vertices (Tab)	頂点を編集（Tab）
+Move, add and delete the shape's vertices in the view, cut holes in it	ビューでシェイプの頂点を移動・追加・削除し、穴を開けます
+holes	穴
+Let go of the shape's vertices: the object keeps its mesh as it is now and is edited as any other (Tab, modifiers, UV). The shape cannot be edited as a shape after that	シェイプの頂点を手放します：オブジェクトは現在のメッシュをそのまま保ち、他のオブジェクトと同じように編集されます（Tab、モディファイアー、UV）。以後はシェイプとして編集できません
+While on, the shape lies on what is under it: roads and splines (their height, gradient and banking), objects, else the ground. It is laid again as you drag it or its vertices	オンの間、シェイプは下にあるものの上に置かれます：道路とスプライン（その高さ、勾配、カント）、オブジェクト、それ以外は地面。シェイプやその頂点をドラッグすると置き直されます
+How finely it is cut to follow a curved or banked surface between its vertices: smaller is closer but more triangles	頂点の間の曲がった面や傾いた面に沿うためにどれだけ細かく分割するか：小さいほど正確ですが三角形が増えます
+Click a vertex to pick it and drag it; Shift+click adds, a double click picks its whole outline or hole, a click on an edge both its ends, a drag on the ground a box. Ctrl+click on an edge puts a vertex in there, inside the shape a vertex for a relief, outside it a vertex of the outline. Delete removes, Tab or Esc: done	頂点をクリックで選択、ドラッグで移動。Shift+クリックで追加、ダブルクリックでその輪郭または穴全体を選択、辺をクリックでその両端を選択、地面をドラッグで矩形選択。辺をCtrl+クリックするとそこに頂点を挿入、シェイプの内側では起伏の頂点、外側では輪郭の頂点を追加します。Deleteで削除、TabまたはEscで完了
+Leave the vertex mode	頂点モードを終了
+A vertex after each picked one of the outline or a hole, halfway to the next (I)	輪郭または穴の選択した各頂点の後ろ、次の頂点との中間に頂点を追加（I）
+Take the picked vertices away; the outline keeps three, a hole left with fewer goes (Delete)	選択した頂点を削除。輪郭には3つ残り、それより少なくなった穴は消えます（Delete）
+Pick every vertex, or none if all are picked (A)	すべての頂点を選択、すべて選択済みなら選択を解除（A）
+Outline and holes	輪郭と穴
+Outline	輪郭
+Hole	穴
+Pick its vertices	その頂点を選択
+Fill the hole again	穴を埋め戻す
+Relief vertices inside	内側の起伏の頂点
+Pick the vertices inside the shape	シェイプ内側の頂点を選択
+Cut a hole…	穴を開ける…
+Click the hole's vertices inside the shape; the first one again or Enter closes it	シェイプの内側で穴の頂点をクリックします。最初の頂点をもう一度クリックするかEnterで閉じます
+No vertex picked	頂点が選択されていません
+Vertex (world, m)	頂点（ワールド、m）
+Middle of the picked vertices (world, m)	選択した頂点の中心（ワールド、m）
+Type a place to move the picked vertices there	座標を入力すると、選択した頂点をそこへ移動します
+Edit this spline's .sli: its cross-section in 2D and 3D, faces, textures and their mapping, lanes and height profiles	このスプラインの .sli を編集：断面を2Dと3Dで、面、テクスチャとそのマッピング、車線、高さプロファイル
+Asphalt	アスファルト
+Concrete	コンクリート
+Cobblestones	石畳
+Dirt	土
+Grass	草
+Gravel	砂利
+Deep snow	深い雪
+Snowfall	降雪
+Could not find the file	ファイルが見つかりません
+A new spline	新しいスプライン
+Could not read the file	ファイルを読み込めません
+Not written	書き込まれていません
+Save the spline	スプラインを保存
+new spline	新しいスプライン
+Start a new spline: one face 3 m wide with a lane	新しいスプラインを開始：車線付きの幅3 mの面1つ
+Open…	開く…
+Open a .sli file	.sli ファイルを開く
+Selected road	選択した道路
+Open the spline selected on the map:	マップで選択したスプラインを開く：
+The other splines of this folder: pick one to open it	このフォルダーの他のスプライン：選んで開く
+Save the .sli (Ctrl+S). A spline of the OMSI 2 installation is saved into the content folder, at the same place	.sli を保存 (Ctrl+S)。OMSI 2 インストール内のスプラインは、同じ場所のコンテンツフォルダーに保存されます
+Save the .sli under another name	.sli を別名で保存
+Save, then lay this road on the map with the Roads tool	保存してから、道路ツールでこの道路をマップに配置
+Insert .sli…	.sli を挿入…
+Bring another spline's faces, textures and lanes in, beside this one on the right	別のスプラインの面、テクスチャ、車線を、このスプラインの右側に取り込む
+2D + 3D	2D + 3D
+The cross-section and the road in 3D side by side	断面と3Dの道路を並べて表示
+Only the cross-section	断面のみ
+Only the road in 3D	3Dの道路のみ
+The file's text, to read or edit by hand	ファイルのテキスト：読むことも手で編集することもできます
+Back to a window	ウィンドウに戻す
+Fill the screen	全画面表示
+Read the text as the spline (one step of the history)	テキストをスプラインとして読み込む (履歴の1ステップ)
+The text has no [texture], [profile] or [path]	テキストに [texture]、[profile]、[path] がありません
+Show the text as the spline is now	現在のスプラインをテキストで表示
+Changes not saved	変更が保存されていません
+This spline has changes that are not saved.	このスプラインには保存されていない変更があります。
+Save them, then go on	保存して続行
+Discard	破棄
+Drop the changes and go on	変更を破棄して続行
+Stay with this spline	このスプラインに留まる
+A click picks corners of the cross-section (1); in 3D a corner is the edge it draws along the road	クリックで断面の角を選択 (1)。3Dでは、角は道路に沿って描かれる辺です
+A click picks faces, the strips between two corners (2)	クリックで面、つまり2つの角の間のストリップを選択 (2)
+Move joined corners together	つながった角を一緒に動かす
+Snap to grid	グリッドにスナップ
+Dragged corners land on the grid, turns go in 5° steps, scales in 5% (Ctrl while dragging: the other way)	ドラッグした角はグリッドに、回転は5°刻み、拡大縮小は5%刻みで合わせます (ドラッグ中に Ctrl：逆の動作)
+The grid's step	グリッドの間隔
+Nothing selected: click a corner or a face, or draw a box	未選択：角か面をクリックするか、範囲をドラッグしてください
+corners	角
+lanes	車線
+heights	高さ
+no name in the file	ファイルに名前なし
+Strip	ストリップ
+The [profile] the selection is in, named by the comment the file has before it	選択が含まれる [profile]。ファイルでその前にあるコメントが名前になります
+Select every corner or face (Ctrl+A)	すべての角または面を選択 (Ctrl+A)
+Whole strips	ストリップ全体
+Grow the selection to the whole strips ([profile]) it touches (L)	選択をそれが触れているストリップ ([profile]) 全体に広げる (L)
+Select nothing (Esc)	選択を解除 (Esc)
+Across	横位置
+Where the selection's middle is, metres to the right of the spline's line: typed, the selection moves there	選択の中心の位置：スプラインの線から右へのメートル数。入力すると選択が移動します
+The selection's middle above the spline's line	スプラインの線に対する選択の中心の高さ
+The face's width across: its right corner moves, and with "push" the road to its right goes along	面の横幅：右側の角が動き、「押す」を使うと右隣の道路も一緒に動きます
+push	押す
+A wider face pushes everything to its right along, a narrower one pulls it in	面を広げると右側のものすべてが押され、狭めると引き寄せられます
+How much higher the face's second corner is than its first (a kerb's height, a slope)	面の2つ目の角が1つ目よりどれだけ高いか (縁石の高さ、斜面)
+Length · slope	長さ · 勾配
+The angle the buttons turn by	ボタンで回転させる角度
+Turn the selection anticlockwise about its middle	選択をその中心を軸に反時計回りに回転
+Turn the selection clockwise about its middle	選択をその中心を軸に時計回りに回転
+Scale the selection about its middle by these factors	選択をその中心を基準にこの倍率で拡大縮小
+A copy of the selection beside it, to its right (Ctrl+D). Lanes are added at the end, so maps keep theirs	選択の複製を右隣に作成 (Ctrl+D)。車線は末尾に追加されるので、マップの参照は変わりません
+Mirror the selection in place, about its middle (M)	選択をその中心を軸にその場でミラー (M)
+A mirrored copy on the other side of the spline's line: a footway on the left from the one on the right. Its lanes go the other way	スプラインの線の反対側にミラーした複製：右側の歩道から左側の歩道を作ります。車線の向きは逆になります
+Halve each selected face with a new corner in its middle (right-click a face to split it where you click)	選択した各面を中央の新しい角で二分割 (面を右クリックすると、クリックした位置で分割)
+Extend	延長
+A new face from the selected end corner of a strip, a metre on the way its last face goes	ストリップの選択した端の角から、最後の面の向きに1 m進む新しい面
+New face	新しい面
+A new strip of one face, 3 m wide, to the right of everything, with the texture chosen below	下で選んだテクスチャで、すべての右側に幅3 mの面1つの新しいストリップ
+Take the selection away (Del): a face cuts its strip, a corner joins the faces either side	選択を削除 (Del)：面はストリップを分断し、角は両側の面をつなぎます
+Faces UV mapping	面のUVマッピング
+Lay the texture evenly over the selected faces by their length, from its start over its width (a stretched mapping evened out)	テクスチャを選択した面の長さに合わせて、始点から幅方向に均等に敷く (伸びたマッピングを補正)
+The texture once across the selected faces, from 0 to 1	選択した面にテクスチャを0から1まで1回敷く
+Slide the texture to the left by the step	テクスチャをステップ分だけ左へずらす
+Slide the texture to the right by the step	テクスチャをステップ分だけ右へずらす
+The texture the other way round across the faces	面にテクスチャを逆向きに敷く
+U start	U 開始
+Where across the texture the faces begin (0 its left edge, 1 its right)	面がテクスチャのどこから始まるか (0は左端、1は右端)
+U scale	U スケール
+How much of the texture lies across the faces (1: once, 2: twice, negative: mirrored)	面にテクスチャがどれだけ入るか (1：1回、2：2回、負の値：反転)
+Keep U and V scale in step, so the texture keeps its proportions	U と V のスケールを連動させ、テクスチャの縦横比を保つ
+V scale	V スケール
+How many times the texture repeats per metre along the road (OMSI's fourth value of a [profilepnt])	道路に沿ってテクスチャが1メートルあたり何回繰り返されるか (OMSI の [profilepnt] の4番目の値)
+How far the arrows slide the texture	矢印でテクスチャをずらす量
+[scaleTexByLength]: the texture runs once over the whole spline, however long (sagging wires), instead of V scale times per metre. It is the texture's, for all its faces	[scaleTexByLength]：テクスチャは、長さにかかわらずスプライン全体に1回敷かれます (垂れ下がる電線など)。V スケール回/メートルではありません。テクスチャの設定で、そのすべての面に適用されます
+Texture properties	テクスチャのプロパティ
+No texture: add one in the strip below	テクスチャなし：下のストリップで追加してください
+The texture's file as the .sli names it: looked for in the spline's texture folder, then in Texture	.sli に書かれたテクスチャのファイル：スプラインの texture フォルダー、次に Texture で探します
+Change main texture…	メインテクスチャを変更…
+Another picture for this texture (all its faces): one from the spline's texture folder or any (copied there)	このテクスチャ (すべての面) の別の画像：スプラインの texture フォルダー内か任意の画像 (そこにコピーされます)
+Alpha mode	アルファモード
+No alpha	アルファなし
+See-through	透過
+[matl_alpha]: the picture's alpha cuts holes in the face (a fence) or lets it be seen through (glass); none: solid	[matl_alpha]：画像のアルファで面に穴を開ける (フェンス) か透かして見せる (ガラス)。なし：不透明
+[scaleTexByLength]: the texture runs once over the whole spline, however long, instead of per metre	[scaleTexByLength]：テクスチャは、長さにかかわらずスプライン全体に1回敷かれます。メートルあたりではありません
+In the texture's .cfg (for everything using this picture)	テクスチャの .cfg (この画像を使うすべてに適用)
+The picture is not found, so its .cfg cannot be set	画像が見つからないため、.cfg を設定できません
+Moisture	湿気
+[moisture]: the surface gets wet and dark in the rain	[moisture]：雨で表面が濡れて暗くなります
+Puddles	水たまり
+[puddles]: water stands on it in puddles in the rain	[puddles]：雨で水たまりができます
+Terrain mapping	地形マッピング
+[terrainmapping]: the texture is laid by the map's coordinates, as the ground is, not along the road	[terrainmapping]：テクスチャを道路に沿わず、地面と同じくマップの座標で敷きます
+with alpha	アルファ付き
+[terrainmapping_alpha]: terrain mapping with the picture's alpha blending into the ground	[terrainmapping_alpha]：画像のアルファが地面に溶け込む地形マッピング
+Not set (asphalt)	未設定 (アスファルト)
+[surface]: what the wheels roll on (their sound and grip; the scripts' Axle_SurfaceID)	[surface]：車輪が走る路面 (音とグリップ。スクリプトの Axle_SurfaceID)
+Written with the next save	次の保存時に書き込まれます
+Season pictures (folders beside the texture)	季節の画像 (テクスチャの隣のフォルダー)
+summer's	夏用
+Choose the picture OMSI shows in this season: it is copied into	この季節に OMSI が表示する画像を選択：コピー先
+PBR settings… (openOMSI only)	PBR 設定… (openOMSI のみ)
+Normal, roughness and shadow maps made from this spline's textures. Only openOMSI draws them; OMSI 2 ignores them	このスプラインのテクスチャから作った法線、ラフネス、シャドウのマップ。openOMSI のみが描画し、OMSI 2 は無視します
+Patchwork chain	パッチワークチェーン
+[patchwork_chain]: the picture is cut lengthwise into parts that follow each other along the road in a random order, as the chain's letters allow	[patchwork_chain]：画像は縦方向に分割され、チェーンの文字が許す範囲でランダムな順に道路に沿って並びます
+Part length	パーツの長さ
+About how many metres each part takes	各パーツがおおよそ何メートルか
+Chain	チェーン
+Letters: part i runs from letter i to letter i+1; parts meet where their letters match	文字：パーツ i は文字 i から文字 i+1 まで。文字が一致する所でパーツが接続されます
+Weights	重み
+One digit per part: how often it is drawn	パーツごとに1桁：選ばれやすさ
+Reversible	可逆
+One 0 or 1 per part: whether it may also be laid backwards	パーツごとに0か1：逆向きに敷いてもよいか
+OMSI leaves this chain out: it needs one weight and one 0/1 per part (one fewer than letters)	OMSI はこのチェーンを無視します：パーツごとに重み1つと0/1を1つ (文字より1つ少ない数) 必要です
+Lanes (paths)	車線 (パス)
+Show the lanes in the views	ビューに車線を表示
+Add lane	車線を追加
+A new lane, 3.5 m wide, on the middle of the selection (or the spline's line), standing on the faces there. It is added at the end, so the numbers maps know the others by stay	選択範囲 (またはスプラインの線) の中央に、その下の面の上に幅3.5 mの新しい車線。末尾に追加されるので、マップが参照する他の番号は変わりません
+No lanes: nothing drives or walks on this spline	車線なし：このスプラインを走行・歩行するものはありません
+Select the lane (its number is how maps and timetables know it)	車線を選択 (その番号でマップや時刻表が参照します)
+Who uses the lane: cars and buses, people, trains and trams	車線の利用者：車とバス、人、列車と路面電車
+The lane's middle, metres to the right of the spline's line	車線の中央：スプラインの線から右へのメートル数
+The lane's width	車線の幅
+↑ along the spline	↑ スプラインに沿って
+↓ against it	↓ 逆向き
+↕ both ways	↕ 両方向
+Which way the lane is driven or walked	車線を走行・歩行する向き
+Take the lane away (the lanes after it get numbers one lower: maps that use them may need checking)	車線を削除 (後ろの車線の番号が1つ減ります。それを使うマップは確認が必要かもしれません)
+How high the lane runs above the spline's line	スプラインの線から車線までの高さ
+Written as [path_2], with a sixth value some add-ons use	[path_2] として書き込み、一部のアドオンが使う6番目の値を付けます
+[path_2]'s sixth value	[path_2] の6番目の値
+Show the height profiles in the views (dashed, light blue)	ビューに高さプロファイルを表示 (破線、水色)
+From the faces	面から
+Make the height profiles anew from the top of the faces (walls left out): where vehicles drive and people walk. The ones there are replaced	面の上面 (壁を除く) から高さプロファイルを作り直す：車両が走り人が歩く場所。既存のものは置き換えられます
+A height profile under each selected face (or a flat one 3 m wide)	選択した各面の下に高さプロファイル (または幅3 mの平坦なもの)
+Select the height profile	高さプロファイルを選択
+Where it starts across	横方向の始点
+Where it ends across	横方向の終点
+Its height at the start	始点の高さ
+Its height at the end	終点の高さ
+Take it away	削除
+Half cant width	カント幅の半分
+[halfcantwidth]: half the width a cant (superelevation) is measured over; rails use the gauge's half	[halfcantwidth]：カント (片勾配) を測る幅の半分。レールは軌間の半分を使います
+Only in the editor	エディターのみ
+[onlyeditor]: the spline is not drawn in the game (an AI path under a road)	[onlyeditor]：スプラインはゲームで描画されません (道路の下の AI パスなど)
+[length] as the file gives it	ファイルにある [length] のまま
+Rail values ([rail_enh], [third_rail])	レールの値 ([rail_enh]、[third_rail])
+A value of the block, in the order the file writes them	ファイルが書く順序でのブロックの値
+Terrain hole outlines	地形の穴の輪郭
+[terrainholeprofile]: kept as they are (edit them in the Text view)	[terrainholeprofile]：そのまま保持されます (テキストビューで編集)
+Split the face here	ここで面を分割
+A new corner in the face where you clicked	クリックした位置の面に新しい角を追加
+Select the whole strip	ストリップ全体を選択
+Every face of this [profile] (double-click does it too)	この [profile] のすべての面 (ダブルクリックでも可)
+Give this texture to the selected faces	このテクスチャを選択した面に適用
+A copy beside it, to its right (Ctrl+D)	右隣に複製 (Ctrl+D)
+Mirror copy to the other side	反対側にミラー複製
+A mirrored copy on the other side of the spline's line	スプラインの線の反対側にミラーした複製
+Mirror in place	その場でミラー
+Mirror about the selection's middle (M)	選択の中心を軸にミラー (M)
+Take the selection away (Del)	選択を削除 (Del)
+Add a lane here	ここに車線を追加
+A new lane, 3.5 m wide, where you clicked, on the faces there	クリックした位置の面の上に幅3.5 mの新しい車線
+No textures: add one	テクスチャなし：追加してください
+TEXTURES	テクスチャ
+Add new	新規追加
+Add a texture: one of the pictures in the spline's texture folder, or any picture (copied there)	テクスチャを追加：スプラインの texture フォルダー内の画像か任意の画像 (そこにコピーされます)
+Move the texture one place to the left (its faces keep their picture)	テクスチャを1つ左へ移動 (面は画像を保持)
+Move the texture one place to the right (its faces keep their picture)	テクスチャを1つ右へ移動 (面は画像を保持)
+Take the texture away: its faces take the texture before it	テクスチャを削除：その面は1つ前のテクスチャになります
+Take the texture away	テクスチャを削除
+The picture is not found	画像が見つかりません
+Faces drawn with it:	これを使う面：
+Click: give it to the selected faces	クリック：選択した面に適用
+Click: show its properties. Double-click: select its faces	クリック：プロパティを表示。ダブルクリック：その面を選択
+The spline's texture folder has no pictures	スプラインの texture フォルダーに画像がありません
+In the spline's texture folder:	スプラインの texture フォルダー内：
+Other picture…	その他の画像…
+Any picture: it is copied into the spline's texture folder	任意の画像：スプラインの texture フォルダーにコピーされます
+Turning (Ctrl: free)	回転 (Ctrl：自由)
+Scaling (Ctrl: free)	拡大縮小 (Ctrl：自由)
+Pick corners of the cross-section (1). In 3D a corner is the edge it draws along the road	断面の角を選択 (1)。3Dでは、角は道路に沿って描かれる辺です
+Pick faces: the strip between two corners along the road (2)	面を選択：道路に沿った2つの角の間のストリップ (2)
+Move handles (W): drag an arrow to move along it, the circle to move freely	移動ハンドル (W)：矢印をドラッグでその方向に、円で自由に移動
+Turn handle (E): drag the ring to turn the selection about its middle (in 5° steps while snapping)	回転ハンドル (E)：リングをドラッグして選択を中心で回転 (スナップ中は5°刻み)
+Scale handles (R): drag a square to stretch along that axis, the circle for both	拡大縮小ハンドル (R)：四角をドラッグでその軸方向に伸縮、円で両方
+Show the whole cross-section (F)	断面全体を表示 (F)
+Which pictures of the textures to show: OMSI takes a season's from the Winter, WinterSnow and WinterSnowfall folders beside them	テクスチャのどの画像を表示するか：OMSI は季節の画像を隣の Winter、WinterSnow、WinterSnowfall フォルダーから取ります
+How long a stretch of the road the view shows (only the view)	ビューに表示する道路の長さ (表示のみ)
+Bend the stretch to this radius to see the cross-section in a curve: positive to the right, 0 straight (only the view)	この半径に曲げて、カーブでの断面を確認：右が正、0は直線 (表示のみ)
+Look along the road from its start	道路を始点から見る
+Two neighbouring arms are almost parallel: their kerbs are joined straight	隣り合う2本のアームがほぼ平行です：縁石は直線でつながります
+A junction needs at least two arms	交差点には少なくとも2本のアームが必要です
+Two arms are too close together: spread them out	2本のアームが近すぎます：間隔を広げてください
+The roadway's outline crosses itself: make the corners smaller or the arms longer	車道の輪郭が自己交差しています：角を小さくするかアームを長くしてください
+A road is too short to reach its arm: make the arm longer or the corner smaller	道路が短すぎてアームに届きません：アームを長くするか角を小さくしてください
+the junction's shape does not close	交差点の形状が閉じていません
+Open a map first	先にマップを開いてください
+Every arm needs a road type	各アームに道路タイプが必要です
+A junction made to measure where roads meet: its arms, rounded corners, zebra crossings and stop lines, with every lane joined	道路が出会う場所に合わせて作る交差点：アーム、丸めた角、横断歩道、停止線を備え、すべての車線をつなぎます
+1. Where	1. 場所
+Click the place in the view… (Esc: stop)	ビューで場所をクリック…（Esc：中止）
+Pick another place	別の場所を選ぶ
+Click the place on the map	マップ上で場所をクリック
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	道路が出会う場所をクリックします。近くの道路端は交差点のアームになり、そこを通り抜ける道路は2つに分割され、そこにあるopenMapperの交差点は引き継がれます（ここで作ったものは編集用に開きます）
+At the middle of the view	ビューの中心で
+Start at the point the view looks at, from the roads there	ビューが見ている地点から、そこにある道路で始めます
+Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	交差点を置く場所を選んでください。そこにある道路は自動で見つかります。次に各アームを設定して作成します。
+joined to roads on the map	マップの道路に接続
+with a new road	新しい道路付き
+Takes the place of the junction that is there now	現在そこにある交差点と置き換えます
+2. Arms	2. アーム
+Each road running out of the junction. Pick one to set it; it is marked orange in the view	交差点から延びる各道路です。選ぶと設定でき、ビューではオレンジで表示されます
+no road type	道路タイプなし
+· road on the map	· マップ上の道路
+· new road	· 新しい道路
+Pick this arm to set it	このアームを選んで設定
+Add an arm	アームを追加
+A new arm halfway round the widest gap, with a new road of its neighbour's type	最も広い隙間の中央に新しいアームを追加し、隣と同じタイプの新しい道路を付けます
+Spread the new arms evenly	新しいアームを均等に配置
+The arms with a new road spread evenly over the room the roads on the map leave	新しい道路付きのアームを、マップの道路が残す空間に均等に配置します
+3. The whole junction	3. 交差点全体
+How wide the zebra crossings are along the road	道路方向の横断歩道の幅
+All on	すべてオン
+A zebra crossing on every arm	すべてのアームに横断歩道
+All off	すべてオフ
+No zebra crossings	横断歩道なし
+Every corner	すべての角
+Set the kerb's radius of every corner at once	すべての角の縁石半径を一度に設定
+Take back the last change made in the creator	作成ツールでの最後の変更を元に戻す
+Do again what was taken back	元に戻した操作をやり直す
+4. Build	4. 作成
+Apply the changes	変更を適用
+Build the junction	交差点を作成
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road to go on from, the ground is brought to it. One step: Ctrl+Z takes it back	交差点を車線と歩道を含む1つのオブジェクトとしてマップに配置します：マップの道路はアームまで切り詰めるか延長され、道路のないアームには続きとなる20 mの道路が付き、地面は交差点に合わせられます。1ステップなので Ctrl+Z で元に戻せます
+Put right what is marked red first (every arm needs a road type)	先に赤く表示された箇所を直してください（各アームに道路タイプが必要です）
+Forget this junction without building it (the map stays as it is)	この交差点を作成せずに破棄します（マップはそのまま）
+In the view: yellow lines are the traffic's lanes, blue ones the footways, the dots the arms' ends.	ビューでは：黄色の線は車線、青い線は歩道、点はアームの端です。
+This arm goes; a road of the map it joined stays as it is	このアームは削除されます。接続していたマップの道路はそのまま残ります
+The way the arm leaves the junction, in degrees clockwise from north	アームが交差点から出ていく方向（北から時計回りの度数）
+Turning an arm joined to a road bends the road's end onto it with a short piece	道路に接続したアームを回すと、道路の端が短い区間で曲がってつながります
+Drag or type the direction	ドラッグまたは入力で方向を指定
+Turn it 15° anticlockwise	反時計回りに15°回転
+Turn it 15° clockwise	時計回りに15°回転
+Corner to arm	角：アーム
+The kerb's radius round the corner between this arm and the next one clockwise	このアームと時計回りで次のアームの間の角の縁石半径
+Bigger: a wider, smoother turn and longer arms; 0: a sharp corner	大きく：より広く滑らかな曲がりで、アームが長くなります。0：鋭い角
+From the junction's centre to the arm's end, where its road joins	交差点の中心から、道路がつながるアームの端まで
+Shortest	最短
+As short as its corners, crossing and stop line allow	角、横断歩道、停止線が許す限り短く
+It is never shorter than its corners and markings need	角と道路標示に必要な長さより短くはなりません
+Markings	道路標示
+Zebra crossing	横断歩道
+A zebra crossing over this arm, with a footway over it joining the corners' footways	このアームを横切る横断歩道。角の歩道同士をつなぐ歩道付き
+A stop line across the lanes coming in	進入車線を横切る停止線
+footways	歩道
+kerb	縁石
+Joined to the road on the map: its lanes and widths are that road's, so they line up. Another road type: build the junction, then change the road's type.	マップの道路に接続：車線と幅はその道路のものなので揃います。別の道路タイプにするには、交差点を作成してから道路のタイプを変更してください。
+Road type (sets the lanes, widths and footways)	道路タイプ（車線、幅、歩道を決めます）
+Lanes in	流入車線
+Search road types	道路タイプを検索
+Words of the road type's name or folder	道路タイプの名前やフォルダーの単語
+No road type loaded so far fits: wait a moment, search, or make one	読み込み済みの道路タイプで合うものはまだありません：少し待つか、検索するか、作成してください
+Make a road type…	道路タイプを作成…
+Opens the road types window, where a road of any lanes and widths is made; it then shows in this list	道路タイプのウィンドウを開きます。任意の車線と幅の道路を作ると、この一覧に表示されます
+Built: one step, Ctrl+Z takes it back. Change it here and apply again, or close this window.	作成しました：1ステップ、Ctrl+Z で元に戻せます。ここで変更して再度適用するか、このウィンドウを閉じてください。
+Complex junction built	複合交差点を作成しました
+No road ends there: a new crossing of four arms to begin with	そこに道路端はありません：まずは4本のアームの新しい交差点から
+A road runs past there: it is cut in two, two arms. Add the others	そこを道路が通っています：2つに分割され、2本のアームになります。残りを追加してください
+road ends found: each is an arm	個の道路端が見つかりました：それぞれがアームになります
+Show only road types with so many lanes	この車線数の道路タイプだけを表示
+Change in the junction creator…	交差点作成ツールで変更…
+Opens this junction in the complex junction creator: its arms, corners, crossings and road types	この交差点を複合交差点作成ツールで開きます：アーム、角、横断歩道、道路タイプ
+Make it a complex junction…	複合交差点にする…
+Opens the complex junction creator on the roads of this automatic junction: corners, crossings and markings of your own	この自動交差点の道路で複合交差点作成ツールを開きます：独自の角、横断歩道、道路標示
+A slip lane needs a round corner: give the corner a radius	スリップレーンには丸い角が必要です：角に半径を設定してください
+The slip lane's corner is too small for its island: make the corner's radius bigger or the slip lane narrower	スリップレーンの角が交通島に対して小さすぎます：角の半径を大きくするか、スリップレーンを狭くしてください
+A way through crosses an island: bend it round, or move the island	通過経路が交通島を横切っています：迂回するように曲げるか、交通島を動かしてください
+a lane has no lane of the road to come from or go on in	車線に、接続元または接続先となる道路の車線がありません
+A junction keeps two arms at least	交差点には少なくとも2本のアームが必要です
+An arm keeps one lane at least	アームには少なくとも1本の車線が必要です
+An island keeps three corners at least: delete the island instead	交通島には少なくとも3つの角が必要です：代わりに交通島ごと削除してください
+Arms joined to roads on the map cannot be mirrored: mirror it before putting it on the map	マップ上の道路に接続されたアームは反転できません：マップに置く前に反転してください
+Crossroads	十字路
+Four arms at right angles	直角に交わる4本のアーム
+T junction	T字路
+A road ending at another that runs on	先へ続く別の道路に突き当たる道路
+Y junction	Y字路
+Three arms, two of them at a sharp angle	3本のアーム、うち2本は鋭角
+Five arms	5本のアーム
+Five arms at uneven angles	不均等な角度の5本のアーム
+Crossroads with turn lanes	右左折レーン付きの十字路
+Every arm widens to a lane of its own for turning across, with a splitter island	各アームが、対向車線を横切って曲がるための専用車線に広がり、分離島が付きます
+Crossroads with slip lanes	スリップレーン付きの十字路
+Every corner has a slip lane cut off by an island, with a crossing over it	各角に、交通島で区切られたスリップレーンがあり、その上に横断歩道が付きます
+not on the map yet	まだマップ上にありません
+Junction editor	交差点エディター
+Click where the roads meet: their ends become the junction's arms	道路が集まる場所をクリック：その端が交差点のアームになります
+Click where the junction goes: its arms join the roads they reach there	交差点を置く場所をクリック：アームが、そこに届く道路に接続されます
+Back to the editor (Esc)	エディターに戻る (Esc)
+arms joined to roads there; the others get a new road	本のアームが道路に接続済み。残りは新しい道路になります
+A new junction: put it on the map again to join it to the roads there	新しい交差点：そこの道路に接続するには、もう一度マップに置いてください
+Start again from a template, with the road type of the arm picked (Ctrl+Z takes it back)	テンプレートからやり直す（選択中のアームの道路タイプを使用。Ctrl+Z で元に戻せます）
+From the map…	マップから…
+Click on the map where roads meet: their ends become the arms, a road running past is cut in two, a junction there is taken over (one made here opens to be changed)	道路が集まるマップ上の場所をクリック：その端がアームになり、通り過ぎる道路は2つに分割され、そこにある交差点は置き換えられます（ここで作ったものは編集用に開きます）
+Move on the map…	マップ上で移動…
+Put on the map…	マップに置く…
+Click on the map where the junction goes: each arm joins the road whose free end it reaches there (taking its direction and type), the others get a new road. Nothing is built until you build it	交差点を置くマップ上の場所をクリック：各アームは、自由端が届く道路に接続され（その向きとタイプを引き継ぎます）、残りは新しい道路になります。作成を実行するまで何も作られません
+Apply on the map	マップに適用
+Build on the map	マップに作成
+Puts the junction on the map as one object with its lanes and footways: the roads on the map are cut back or carried on to its arms, arms with no road get a 20 m road, the ground is brought to it. One step: Ctrl+Z on the map takes it back	交差点を車線と歩道を持つ1つのオブジェクトとしてマップに置きます：マップ上の道路はアームまで短縮または延長され、道路のないアームには20 mの道路が付き、地面が合わせられます。1ステップ：マップ上の Ctrl+Z で元に戻せます
+Put it on the map first	先にマップに置いてください
+Put right what the line at the bottom marks red first (every arm needs a road type)	先に下の行で赤く示された箇所を直してください（各アームに道路タイプが必要です）
+Undo in the editor (Ctrl+Z)	エディターで元に戻す (Ctrl+Z)
+Redo in the editor (Ctrl+Y)	エディターでやり直し (Ctrl+Y)
+Pick and drag (V): handles reshape, islands and crossings move	選択とドラッグ (V)：ハンドルで形を変え、交通島と横断歩道を動かします
+Draw a raised island with a kerb, corner by corner (I)	縁石付きの高い交通島を角ごとに描く (I)
+Draw a painted island: hatching on the road (H)	ペイントの交通島を描く：道路上のゼブラ模様 (H)
+Draw a zebra crossing anywhere, from footway or island to footway or island (C)	歩道または交通島から歩道または交通島まで、どこにでも横断歩道を描く (C)
+Draw a way through from a lane coming in to a lane going out (L)	流入する車線から流出する車線へ通過経路を描く (L)
+Delete what is picked (Del): a way through is taken away, a corner goes back to round	選択したものを削除 (Del)：通過経路は取り除かれ、角は丸い角に戻ります
+Duplicate what is picked (Ctrl+D): islands, crossings, lanes, arms	選択したものを複製 (Ctrl+D)：交通島、横断歩道、車線、アーム
+Mirror (M): the islands and crossings picked about their middle; with nothing of them picked, the whole junction east to west	反転 (M)：選択した交通島と横断歩道をその中心で反転。何も選択していなければ交差点全体を東西に反転
+The plan and the junction in 3D side by side	平面図と3Dの交差点を並べて表示
+Only the plan	平面図のみ
+Only the junction in 3D	3Dの交差点のみ
+Show the traffic's ways through	車両の通過経路を表示
+Show the footways' paths	歩行者の経路を表示
+Snap: points to a quarter metre, directions to whole degrees (Alt while dragging: the other way)	スナップ：点は0.25 m単位、向きは整数の度単位（ドラッグ中の Alt：逆の動作）
+put it on the map to build it	作成するにはマップに置いてください
+Built: one step on the map, Ctrl+Z there takes it back. Change it here and apply again, or close this window.	作成しました：マップ上で1ステップ、そこで Ctrl+Z を押すと元に戻せます。ここで変更して再度適用するか、このウィンドウを閉じてください。
+No road ends there: every arm gets a new road	そこに道路の端はありません：各アームは新しい道路になります
+Picked	選択中
+things picked: Del deletes them, Ctrl+D duplicates, M mirrors	個を選択中：Del で削除、Ctrl+D で複製、M で反転
+The junction	交差点
+ · road	 · 道路
+A new arm halfway round the widest gap, of its neighbour's road type	最も広い隙間の中央に、隣のアームと同じ道路タイプで新しいアームを追加
+Spread evenly	等間隔に配置
+The arms not joined to roads on the map spread evenly over the room the others leave	マップ上の道路に接続されていないアームを、他のアームが残した空きに等間隔で配置します
+Turn it	回転
+Turn the arms not joined to roads on the map round the centre	マップ上の道路に接続されていないアームを中心の周りで回転します
+Set the kerb's radius of every round corner at once	すべての丸い角の縁石の半径を一度に設定
+How wide the zebra crossings are along the road (each arm may have its own)	道路方向の横断歩道の幅（アームごとに個別に設定できます）
+No zebra crossings over the arms	アームに横断歩道なし
+Keeps left	左側通行
+Which side traffic keeps: the kerb's lane turns toward the kerb. A junction on the map takes the map's	車両が通行する側：縁石側の車線は縁石の方へ曲がります。マップ上の交差点はマップの設定に従います
+All ways through as the arrows give	すべての通過経路を矢印どおりに
+Forget the ways taken away, added and bent by hand	手作業で取り除いた、追加した、曲げた通過経路を破棄
+Another arm like this one, halfway into the wider gap beside it (Ctrl+D)	隣の広い方の隙間の中央に、これと同じアームをもう1つ追加 (Ctrl+D)
+Way out	向き
+Drag or type; or drag the arm's end in the plan	ドラッグまたは入力。または平面図でアームの端をドラッグ
+Off the centre	中心からのずれ
+The arm's middle line this far right of the centre (looking out): roads that do not meet at one point	アームの中心線を中心から（外向きに見て）この分だけ右へ：1点で交わらない道路用
+From the centre to the arm's end, where its road joins. It is never shorter than its corners, markings and lanes need	中心から、道路が接続するアームの端まで。角、路面表示、車線に必要な長さより短くはなりません
+Zebra	横断歩道
+A zebra crossing over this arm, joining the footways either side (drag it along the arm in the plan)	このアームを横切り、両側の歩道をつなぐ横断歩道（平面図でアームに沿ってドラッグ）
+A stop line across the lanes coming in; the ways through begin at it	流入する車線を横切る停止線：通過経路はここから始まります
+The road	道路
+Lanes at the stop line	停止線での車線
+Pick this lane to set it	設定するにはこの車線を選択
+Turn lane across	右左折（対向横断）車線
+A lane more coming in, by the middle, for turning across the traffic; the road widens to it over the taper	対向車線を横切って曲がるための流入車線を中央側にもう1本追加：道路はすり付け区間でそこまで広がります
+Turn lane by the kerb	縁石側の右左折車線
+A lane more coming in, by the kerb, for turning toward it	縁石側へ曲がるための流入車線を縁石側にもう1本追加
+Lanes as the road's	道路と同じ車線
+Forget the lanes laid out here: the road's own run straight through	ここで設定した車線を破棄：道路本来の車線がそのまま通ります
+Held for	維持区間
+As given	設定どおり
+How far the lanes keep the stop line's layout past it (a turn lane's length)	停止線の先で、車線が停止線での配置をどこまで保つか（右左折車線の長さ）
+Over how long the roadway turns from the stop line's lanes into the road's	停止線での車線から道路の車線へ、車道が移り変わる長さ
+Joined to the road on the map: its type is that road's, so they line up. Another road type: build the junction, then change the road's type.	マップ上の道路に接続済み：タイプはその道路のものなので、揃います。別の道路タイプにするには、交差点を作成してから道路のタイプを変更してください。
+Road type	道路タイプ
+Goes	向き
+In	流入
+Traffic on it comes into the junction	この車線の交通は交差点に入ります
+Traffic on it leaves the junction	この車線の交通は交差点から出ます
+Its middle, right of the arm's middle line looking out (or drag it in the plan)	その中心は、外向きに見てアームの中心線の右側（または平面図でドラッグ）
+How wide it is (or drag its edge's handle in the plan)	その幅（または平面図でその端のハンドルをドラッグ）
+Arrows: the ways traffic may go from it	矢印：この車線から進める方向
+Back the way it came (a U-turn)	来た方向へ戻る（Uターン）
+Turn left	左折
+Turn right	右折
+As it lies	位置による
+Given by where it lies: by the kerb it turns left, by the middle right, between straight on	位置で決まります：縁石側は左折、中央側は右折、その間は直進
+Given by where it lies: by the kerb it turns right, by the middle left, between straight on	位置で決まります：縁石側は右折、中央側は左折、その間は直進
+Lane on its left	左隣の車線
+A lane like it on its left (looking out along the arm); the lanes further left move over	その左に同じ車線を追加（アームに沿って外向きに見て）。さらに左の車線は1つずつずれます
+Lane on its right	右隣の車線
+A lane like it on its right (looking out along the arm); the lanes further right move over	その右に同じ車線を追加（アームに沿って外向きに見て）。さらに右の車線は1つずつずれます
+This lane goes; the roadway narrows to the others	この車線を取り除きます：車道は残りの車線に合わせて狭くなります
+The arm's settings	アームの設定
+Pick the arm this lane belongs to	この車線が属するアームを選択
+Corner between arms	アーム間の角
+Round	円弧
+An arc of one radius (drag its diamond in the plan)	半径が一定の円弧（平面図でひし形をドラッグ）
+Free	自由形
+A curve drawn freely: drag where it leaves each kerb and its two handles in the plan	自由に描く曲線：平面図で、各縁石から離れる点と2つのハンドルをドラッグ
+Leaves this arm at	このアームから離れる位置
+How far out from the centre the kerb leaves this arm's line	縁石がこのアームの線から離れる、中心からの距離
+Meets the next at	次のアームに合流する位置
+How far out from the centre the kerb meets the next arm's line	縁石が次のアームの線に合流する、中心からの距離
+Pull	引き
+How far the curve runs on along this arm's kerb before it bends	曲がる前に、曲線がこのアームの縁石に沿ってどこまで続くか
+How far it comes in along the next arm's kerb	次のアームの縁石に沿ってどこまで入ってくるか
+Slip lane	スリップレーン
+With an island	交通島あり
+Turning traffic takes a lane of its own round the corner, cut off from the junction by an island, with a zebra crossing over it	曲がる車両は、交差点から交通島で区切られた専用車線で角を回り、その上に横断歩道が付きます
+How wide the slip lane is	スリップレーンの幅
+The roads'	道路と同じ
+How wide the footway round this corner is; 0: none	この角の歩道の幅。0：歩道なし
+crossing and stop line	横断歩道と停止線
+A zebra crossing over this arm	このアームを横切る横断歩道
+At	位置
+By the corners	角の近く
+Its near edge this far out from the centre (or drag it in the plan)	その手前の端が中心からこの距離（または平面図でドラッグ）
+The junction's	交差点と同じ
+How wide it is along the road	道路方向の幅
+After the crossing	横断歩道の先
+This far out from the centre (or drag it in the plan); the ways through begin at it	中心からこの距離（または平面図でドラッグ）：通過経路はここから始まります
+Island	交通島
+Raised	高い
+Raised with a kerb round it, paved like the footways; walkers may cross over it	周りに縁石があり、歩道と同じ舗装：歩行者が渡れます
+Only painted on the road: an outline and hatching	道路への塗装のみ：輪郭とゼブラ模様
+Rounded	丸め
+Its corners rounded this much	角をこの分だけ丸める
+Corner	角
+East of the centre	中心の東
+North of the centre	中心の北
+drag them in the plan; Del removes the picked ones	平面図でドラッグ。Del で選択した角を削除
+Its ends join the footway or island they lie on (within 3 m): drag them in the plan.	その端は、上にある歩道または交通島（3 m以内）に接続されます：平面図でドラッグしてください。
+Way through	通過経路
+This way is taken away. Draw it again with the Connect tool, or delete nothing.	この経路は取り除かれています。「経路」ツールでもう一度描いてください。
+Given by the lane's arrows	車線の矢印どおり
+Added by hand	手動で追加
+Runs round the slip lane, along its kerb	スリップレーンに沿って、その縁石沿いを通ります
+How far it runs on straight from the stop line before it turns	曲がる前に、停止線からどこまで直進するか
+How far it comes in straight to the lane out	流出する車線にどこまで直進して入るか
+As drawn by itself	単独で描いた形のまま
+Forget the bend: the smooth turn again	曲がりを破棄：なめらかなカーブに戻します
+Drag its two handles in the plan to bend it (round an island, say)	平面図で2つのハンドルをドラッグして曲げます（交通島を避けるなど）
+No traffic goes this way (Del)	この経路は通行しません (Del)
+Click the island's corners; click the first again, double-click or press Enter to close it. Backspace: the last corner back, Esc: stop	交通島の角をクリック。最初の角をもう一度クリック、ダブルクリック、または Enter で閉じます。Backspace：直前の角を戻す、Esc：中止
+Drag from one footway or island across the road to the other: a zebra crossing	歩道または交通島から道路を横切って反対側へドラッグ：横断歩道
+Drag from a lane coming in (at its stop line) to a lane going out: a new way through	流入する車線（停止線の位置）から流出する車線へドラッグ：新しい通過経路
+road	道路
+back	戻る
+way out	向き
+length	長さ
+off the centre	中心からのずれ
+lanes hold for	維持区間
+taper	すり付け
+across	横方向
+radius	半径
+pull	引き
+crossing at	横断歩道位置
+stop line at	停止線位置
+moved by	移動量
+Show the whole junction (F)	交差点全体を表示 (F)
+Drag (or right drag): turn the view, middle drag: pan, wheel: zoom	ドラッグ（または右ドラッグ）：視点を回転、中ボタンドラッグ：移動、ホイール：ズーム
+Span wire	横断吊り線
+A .sco across the road: its origin in the road's middle, y along the road; put instead of masts, one for all the wires over the road	道路を横切る .sco：原点は道路の中央、y は道路に沿う方向。支柱の代わりに置き、道路上のすべての架線に対して1つ
+No wire spline: nothing of the wire is shown on the map (openOMSI still runs on trolley.txt)	架線スプラインなし：架線自体はマップに表示されません（openOMSI は引き続き trolley.txt で走行します）
+No mast and no span wire: nothing holds the wire	支柱も横断吊り線もなし：架線を支えるものがありません
+No frog: nothing is hung where the wire branches	分岐金具なし：架線が分岐する場所に何も吊られません
+No insulator: nothing is hung where two sections meet	絶縁器なし：2つのセクションの継ぎ目に何も吊られません
+No crossing piece: nothing is hung where two wires cross	クロッシング金具なし：架線が交差する場所に何も吊られません
+Your own models (made in Blender or anywhere, put into the content folder) show the wire on the map. Choose a file for each part; a part left empty is not put.	マップ上の架線は、独自のモデル（Blender などで作成してコンテンツフォルダに置いたもの）で表示されます。各部品のファイルを選んでください。空のままの部品は置かれません。
+The set's files	キットのファイル
+Not in the set yet	キットにまだありません
+Parts left empty are simply not put on the map	空の部品はマップに置かれないだけです
+Where supports stand	支持物の立つ場所
+How your mast stands: how far from the wire it holds, and which way its model's arm reaches	支柱の立ち方：架線からどれだけ離れて支えるか、モデルのアームがどちらへ伸びるか
+A span wire stands in the road's middle: masts are not put	横断吊り線は道路の中央に立ちます：支柱は置かれません
+none: not put	なし：置かない
+chosen	選択済み
+not there	見つかりません
+choose…	選択…
+Leave this part out of the set	この部品をキットから外す
+search the catalogue	カタログを検索
+The content's spline types: type part of a name or a folder	コンテンツのスプラインタイプ：名前またはフォルダの一部を入力
+The content's objects: type part of a name or a folder	コンテンツのオブジェクト：名前またはフォルダの一部を入力
+Close the catalogue	カタログを閉じる
+The catalogue is still being read…	カタログを読み込み中…
+Reading the models… the grey posts stand where they will be	モデルを読み込み中… 灰色の柱は実際に立つ位置にあります
+Save, then lay everything this set laid on the map again with its files as they now are (its wire spline, supports and pieces), in one undo step	保存してから、このキットで敷設したものをすべて、現在のファイル（架線スプライン、支持物、部品）で敷き直します（元に戻すは1回分）
+no wire spline	架線スプラインなし
+the wire spline is no pair of wires	架線スプラインが2本の架線ではありません
+masts	支柱
+span wires	横断吊り線
+nothing holds it	支えるものがありません
+The selection	選択範囲
+What can be done to what is selected	選択範囲に対してできること
+Beside the map	マップの隣
+Nothing here	ここには何もありません
+How high above the point the camera's eye is	この点からカメラの視点までの高さ
+Words of its name or folder; empty: the same kind as this one	名前またはフォルダーの語句。空欄：これと同じ種類
+More: type more of its name	さらに絞り込む：名前をもっと入力
+Copy the file's path	ファイルのパスをコピー
+Its path in the content folder, as the map's files name it	コンテンツフォルダー内のパス（マップのファイルでの呼び名）
+Hide	非表示
+Lock	ロック
+Show what is hidden	非表示を解除
+Unlock all	すべてロック解除
+Same type on this tile	このタイルの同じタイプ
+Same type on the map	マップ上の同じタイプ
+Along the nearest road	最寄りの道路に沿わせる
+Reset rotation	回転をリセット
+Reset scale	拡大縮小をリセット
+Put on the nearest road	最寄りの道路に載せる
+Level the ground under it	下の地面を整地
+Open its folder	フォルダーを開く
+The whole road	道路全体
+Join with the piece before	前の部分と結合
+Straighten	直線化
+Make a junction here	ここに交差点を作成
+Bus bay here	ここにバスベイ
+Copy its profile	プロファイルをコピー
+Same east	東を揃える
+Same north	北を揃える
+Save as preset…	プリセットとして保存…
+Measure from here	ここから計測
+Turn round this point	この点を中心に回転
+East, north, height	東・北・高さ
+Tile and place on it	タイルとその上の位置
+Add a tile here	ここにタイルを追加
+Tile properties	タイルのプロパティ
+Export as OBJ…	OBJでエクスポート…
+Remove the tile	タイルを削除
+Double-click	ダブルクリック
+The selection to the clipboard	選択範囲をクリップボードへ
+The selection to the clipboard, taken off the map	選択範囲をクリップボードへ（マップからは取り除かれます）
+What was copied, put where the click was	コピーした内容をクリックした位置に配置
+A copy of the selection beside it	選択範囲のコピーをそのすぐ隣に作成
+The selection taken off the map (Undo brings it back)	選択範囲をマップから取り除きます（「元に戻す」で復元）
+Everything on the map	マップ上のすべて
+The view moves to the selection	ビューを選択範囲へ移動
+Keep these together: a click on one selects all of them	これらをまとめます：1つをクリックすると全部が選択されます
+They are single things again	再びそれぞれ単独のものになります
+Left out of the view and of clicks until shown again or the map is closed; the map files are not changed	再表示するかマップを閉じるまで、ビューとクリックの対象から外れます。マップのファイルは変更されません
+Clicks and boxes in the view pass it by, so it cannot be moved by mistake; until unlocked or the map is closed	ビュー内のクリックや範囲選択が素通りするので、誤って動かすことがありません。ロック解除するかマップを閉じるまで有効
+Everything hidden from this menu is drawn again and selected	このメニューで非表示にしたものをすべて再表示し、選択します
+Everything locked from this menu can be clicked again and is selected	このメニューでロックしたものをすべてクリック可能に戻し、選択します
+Every one of this type on the tile it stands on	これが置かれているタイル上の同じタイプをすべて
+This object takes this one's place, where it stands, turned so	このオブジェクトがこれの位置に、同じ向きで置き換わります
+The selected roads become this type	選択した道路がこのタイプになります
+Facing north and standing upright, as it was made	作成時のとおり、北向きで垂直に立ちます
+Back to the object it was a scaled copy of	拡大縮小コピーの元になったオブジェクトに戻します
+It becomes part of the nearest road's objects and follows the road from then on	最寄りの道路のオブジェクトの一部になり、以後は道路に追従します
+The paths of a crossing or junction object, its blocking and its traffic light program, edited on the map	交差点オブジェクトの経路、ブロック、信号機プログラムをマップ上で編集
+Its file shown in the file manager	ファイルマネージャーでそのファイルを表示
+Two pieces where the click was, still joined	クリックした位置で2つに分割（接続は維持）
+One piece again with the one before it, where the two make one curve	前の部分と合わせて1つの曲線になる場合に、再び1つの部分にします
+A straight line between its two ends; a road joined to it keeps its own shape	両端を結ぶ直線にします。つながった道路は元の形を保ちます
+A flat polygon object inside the selected splines (a square, a car park)	選択したスプラインの内側に平らな多角形オブジェクト（広場、駐車場など）
+Where roads meet or cross within 25 m of the click, a junction is made, as Auto-Junction makes them	クリックから25 m以内で道路が合流・交差する所に、自動交差点と同様に交差点を作成
+A bus bay on the side of the road that was clicked, with the bay settings of the Roads tool	クリックした側の道路にバスベイを作成（道路ツールのベイ設定を使用）
+Edit this spline's .sli: its cross-section, textures and paths	このスプラインの.sliを編集：断面、テクスチャ、経路
+Remember its road type: Road type then offers it for other roads, and the Roads tool draws with it	道路タイプを記憶：「道路タイプ」で他の道路にも選べるようになり、道路ツールもこれで描画します
+Each moved east or west to the east of the one in the properties (a column)	各々をプロパティにあるものの東座標へ東西に移動（縦の列）
+Each moved north or south to the north of the one in the properties (a row)	各々をプロパティにあるものの北座標へ南北に移動（横の行）
+The selection kept to be placed again, here and in other maps	選択範囲を保存し、このマップでも他のマップでも再び配置できます
+The selection written as a 3D model (OBJ, glTF, FBX and more)	選択範囲を3Dモデルとして書き出し（OBJ、glTF、FBXなど）
+This object put where the click was	このオブジェクトをクリックした位置に配置
+The ground round the click made level at its height there, blending back 6 m further out	クリック周囲の地面をその地点の高さで整地し、さらに6 m外側へなだらかにつなげます
+The ruler starts here: the next click ends it	ここから計測開始：次のクリックで終了
+The camera turns round this point from now on, the eye staying where it is	今後カメラはこの点を中心に回転し、視点の位置は変わりません
+The camera looks at this point from this height above it	カメラはこの点の上空この高さから見下ろします
+The coordinates of the point clicked, to the clipboard	クリックした点の座標をクリップボードへ
+Click the corners of a flat polygon object on the map	マップ上で平らな多角形オブジェクトの角をクリック
+An empty tile where the click was, next to the map	クリックした位置、マップの隣に空のタイル
+The Tiles tool with this tile picked: its water, lamps and imagery on the right	このタイルを選んだ状態でタイルツールを開きます。水、照明、画像は右側
+The tile's ground, roads and objects written as an OBJ model	タイルの地面、道路、オブジェクトをOBJモデルとして書き出し
+The tile and everything on it taken off the map (Undo brings it back)	タイルとその上のすべてをマップから取り除きます（「元に戻す」で復元）
+Select more things like this one	これと似たものをさらに選択
+Another object in its place: search the catalogue	別のオブジェクトに置き換え：カタログを検索
+Align	整列
+Turn, lean and line up	回転、傾け、整列
+It hangs on another object	別のオブジェクトに吊り下がっています
+Not under a tree or a hanging object	木や吊り下げオブジェクトの下ではありません
+What it is: its type, file, place and size	内容：タイプ、ファイル、位置、サイズ
+Right-click on the road itself to cut it there	道路そのものを右クリックすると、その位置で切断します
+Nothing runs on into its start	始点につながるものはありません
+Another road type for the selected roads: search the catalogue	選択した道路を別の道路タイプに：カタログを検索
+Straighten it, even its slope, lay it on the ground	直線化、傾斜の均等化、地面への敷設
+It is straight already	すでに直線です
+Height and grade	高さと勾配
+Heights, gradients, cant and headings at its two ends	両端の高さ、勾配、カント、方位
+Rows of lamps, posts or trees along the road	道路沿いの街灯、ポール、木の列
+The models are not loaded yet	モデルはまだ読み込まれていません
+Right-click on the road where the bay is to be	ベイを置く位置で道路を右クリック
+Needs two or more roads in one chain	1本の連なりの道路が2本以上必要です
+What can be done to the selected roads	選択した道路に対してできること
+Only objects can be hidden	非表示にできるのはオブジェクトのみです
+Level the ground here	ここの地面を整地
+The ground round the click made level, this far out	クリック周囲の地面を、この範囲まで整地
+The tile the click was on	クリックしたタイル
+Right-click on the ground to paste there	地面を右クリックするとそこに貼り付け
+Select two or more things to group them	グループ化するには2つ以上選択してください
+It stands upright already	すでに垂直に立っています
+It is not turned	回転していません
+It is not scaled	拡大縮小されていません
+Needs three or more objects	オブジェクトが3つ以上必要です
+Needs two or more things	2つ以上必要です
+Needs two or more objects	オブジェクトが2つ以上必要です
+Place here	ここに配置
+The object chosen in the catalogue or one used lately, put where the click was	カタログで選んだオブジェクトまたは最近使ったものを、クリックした位置に配置
+Look at this point from above, or turn round it	この点を上から見る、または周りを回る
+Copy coordinates	座標をコピー
+Where the click was, to the clipboard	クリックした位置をクリップボードへ
+Hidden:	非表示：
+Locked:	ロック：
+Shown again:	再表示：
+Unlocked:	ロック解除：
+No roads meet or cross here	ここで合流・交差する道路はありません
+Profile copied: Road type offers it for other roads	プロファイルをコピーしました：「道路タイプ」で他の道路に選べます
+Coordinates copied	座標をコピーしました
+Tile added:	タイルを追加：
+Its ends are too close together	両端が近すぎます
+There is a tile here already	ここにはすでにタイルがあります
+Only a free object can go onto a road	道路に載せられるのは独立したオブジェクトのみです
+files missing on this install:	この環境に不足しているファイル：
+click to put it down; R or Ctrl+wheel turns it, Shift puts it freely, Esc ends	クリックで配置。R または Ctrl+ホイールで回転、Shift で自由配置、Esc で終了
+Place preset	プリセットを配置
+put down:	配置済み：
+the rest is off the map	残りはマップの外
+joined to roads:	道路と接続：
+Toolbox…	ツールボックス…
+Crossings	横断歩道
+Nature	自然
+Street furniture	ストリートファニチャー
+Select what to keep as a preset in the view first	先にビューでプリセットとして保存するものを選択してください
+Toolbox	ツールボックス
+Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	ビューで選択したものをプリセットとして保存：オブジェクト、リンクを含む道路、交差点、信号、経路
+Select what to keep in the view first	先にビューで保存するものを選択してください
+Take in presets shared as .ompreset files	.ompresetファイルとして共有されたプリセットをインポート
+openMapper preset	openMapperプリセット
+Presets taken in:	インポートしたプリセット：
+Read the presets folder again	プリセットフォルダを再読み込み
+Search by name, category or tag	名前・カテゴリ・タグで検索
+No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	プリセットはまだありません。ビューで対象（屋根付きの停留所、信号付きの交差点など）を選択し、プリセットとして保存してください。
+Shapes	形状
+Made by openMapper as objects of the map, to change after	openMapperがマップのオブジェクトとして作成します。後から変更できます
+Putting down	配置中
+Stop putting it down (Esc)	配置をやめる（Esc）
+Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	ビューをクリックして配置。R / Shift+R または Ctrl+ホイールで回転。道路の空いた端に近づくとそこに吸着します（Shift：自由に配置）
+Missing on this install:	この環境に不足：
+Leave out what uses them	それらを使うものは配置しない
+Otherwise they go into the map all the same, shown as markers, and appear once the files are installed	オフの場合もマップには配置され、マーカーとして表示されます。ファイルをインストールすると表示されます
+Tags:	タグ：
+objects:	オブジェクト：
+splines:	スプライン：
+Files missing on this install:	この環境に不足しているファイル：
+Click: put it down where you click. Drag onto the map: put it there. Right-click: more	クリック：クリックした場所に配置。マップへドラッグ：そこに配置。右クリック：その他
+Put down	配置
+Click in the view to put it down, as often as wanted	ビューをクリックして何度でも配置
+Not a favourite	お気に入りから削除
+Favourite	お気に入りに追加
+Favourites are listed first	お気に入りは先頭に表示されます
+Rename, category, tags…	名前・カテゴリ・タグ…
+Change its name, category, tags and description	名前、カテゴリ、タグ、説明を変更
+Update from the selection…	選択範囲で更新…
+What is selected in the view becomes this preset's content (its name and category stay)	ビューで選択したものがこのプリセットの内容になります（名前とカテゴリはそのまま）
+Select what it should hold in the view first	先にビューで含めるものを選択してください
+Save it as one .ompreset file to share	共有用に1つの.ompresetファイルとして保存
+Preset saved:	プリセットを保存しました：
+Move it to openMapper's bin	openMapperのごみ箱へ移動
+Update preset	プリセットを更新
+Save as preset	プリセットとして保存
+drawing…	描画中…
+Picture from the view	ビューから撮影
+Take the middle of the 3D view as the picture (frame the selection first: F looks at it)	3Dビューの中央を画像にします（先に選択範囲を画面に収めてください：Fで注視）
+Plan picture	平面図
+Draw the picture from above again, as a plan	上から平面図として画像を描き直す
+Bus stop with shelter	屋根付きバス停
+Category	カテゴリ
+Choose a category the toolbox has	ツールボックスにあるカテゴリを選択
+Tags	タグ
+tram, shelter, city	路面電車, 待合所, 市街地
+Words to find it by, separated by commas	検索に使う語句（カンマ区切り）
+Keep it in the toolbox, for every map	ツールボックスに保存し、すべてのマップで使用
+Give it a name first	先に名前を付けてください
+Preset updated	プリセットを更新しました
+Preset saved	プリセットを保存しました
+The preset could not be saved	プリセットを保存できませんでした
+Preset	プリセット
+Presets of one category are listed together	同じカテゴリのプリセットはまとめて表示されます
+Keep the changes	変更を保存
+Delete preset	プリセットを削除
+goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	はopenMapperのごみ箱（content/openMapper/bin/presets）へ移動され、そこから元に戻せます。
+Move the preset to the bin	プリセットをごみ箱へ移動
+Keep the preset	プリセットを残す
+N	北
+Painted paving	ペイントした舗装
+Verges and lawns	路肩と芝生
+Squares and car parks	広場と駐車場
+Pavements and footpaths	歩道と小道
+Carriageways	車道
+Rail and tram tracks	鉄道と路面電車の線路
+Tram and trolleybus wires	路面電車とトロリーバスの架線
+Bus lines' ways	系統の経路
+Stop names	停留所名
+Street names	通りの名前
+Legend	凡例
+Scale bar	縮尺バー
+North arrow	方位記号
+Title	タイトル
+Ground painted with asphalt, cobbles or gravel: the streets and yards some maps paint on the terrain instead of laying roads	アスファルト、石畳、砂利でペイントした地面：一部のマップが道路を敷かずに地形へペイントして描く通りや中庭
+Lakes and rivers: where the ground lies under a tile's water, and splines laid with a water texture	湖と川：タイルの水面より地面が低い場所と、水のテクスチャを使ったスプライン
+The grass strips of roads and objects (verges, central reservations, lawns)	道路やオブジェクトの草地帯（路肩、中央分離帯、芝生）
+Paved ground with no traffic lanes: squares, car parks, yards	車線のない舗装地：広場、駐車場、中庭
+Pavements, kerbs and footpaths, as the roads' and objects' profiles lay them	道路やオブジェクトのプロファイルどおりに敷かれた歩道、縁石、小道
+The carriageways at their real width, from the roads' profiles and the junction and street objects	実際の幅で描く車道：道路のプロファイルと、交差点や街路のオブジェクトから
+Each track's centre line, where its rail path runs	各線路の中心線（レールの経路が通る位置）
+Footprints of the houses: the roofs of the map's objects seen from above	家の輪郭：上から見たマップのオブジェクトの屋根
+Each tree as a crown of its size	各樹木をその大きさの樹冠で描きます
+Overhead wires: wire splines and openOMSI's trolleybus spans	架線：架線スプラインとopenOMSIのトロリーバス架線スパン
+Each line's way along the roads, in its own colour	道路に沿った各系統の経路を、それぞれの色で
+The edges of the map's tiles	マップのタイルの境界
+A dot at every bus stop	各停留所に点を1つ
+Each stop's name, once for the stops on both sides of a road	各停留所の名前（道路の両側にある停留所は1回だけ）
+The names street signs carry, written along their streets	道路標識に書かれた名前を、その通りに沿って表示
+The key of the lines' colours and the layers shown	系統の色と表示中のレイヤーの凡例
+A bar of a round length and the scale (1:N)	きりのよい長さのバーと縮尺（1:N）
+An arrow pointing north	北を指す矢印
+The map's name above the plan	平面図の上に表示するマップ名
+None (transparent)	なし（透明）
+Solid colour	単色
+Tile fill	タイルの塗りつぶし
+Fit to the area	範囲に合わせる
+Portrait	縦
+Landscape	横
+Sans serif	サンセリフ
+Serif	セリフ
+Condensed	コンデンス
+Monospace	等幅
+Detailed plan	詳細な平面図
+Clean schematic	すっきりした略図
+Transit map	路線図
+Blueprint	青写真
+Print-friendly	印刷向け
+Plan of the map	マップの平面図
+The map seen from above, as it is built: each road at its width with its pavements, the junctions and streets made of objects, houses, water, tracks, the lines and the stops. Saved as an SVG with a layer for each kind of thing, or as a PNG.	上から見たマップを、作られたとおりに描きます：歩道を含めた実際の幅の各道路、オブジェクトでできた交差点や街路、家、水、線路、系統、停留所。種類ごとにレイヤーを分けたSVG、またはPNGとして保存します。
+Area and page	範囲とページ
+Background	背景
+Line colours	系統の色
+Style	スタイル
+A style that comes with openMapper	openMapperに付属のスタイル
+A style you saved	保存したスタイル
+Start from a ready style: every setting below changes to it (the area stays)	既成のスタイルから始めます：下の設定がすべてそのスタイルの値に変わります（範囲はそのまま）
+Name of your style	スタイル名
+The name the style is saved under	スタイルを保存する名前
+Save style	スタイルを保存
+Keep these settings as a style of your own, offered in the list from now on (one of the same name is replaced)	この設定を自分のスタイルとして保存し、以後リストに表示します（同じ名前のスタイルは置き換えられます）
+Delete this style of yours from the list	この自分のスタイルをリストから削除
+Save SVG…	SVGを保存…
+Save the plan as an SVG drawing: each layer a group of its own to edit in Inkscape or Illustrator, at its size on paper	平面図をSVG図面として保存します：各レイヤーが個別のグループになり、InkscapeやIllustratorで編集できます。サイズは用紙上の実寸です
+Save PNG…	PNGを保存…
+Save the plan as a picture at the resolution beside	平面図を横の解像度で画像として保存
+Dots per inch of the PNG: 96 for a screen, 300 for print	PNGの1インチあたりのドット数：画面用なら96、印刷用なら300
+Page	ページ
+The page's size on paper and its scale; the PNG's longer side in pixels (at most 14000: a bigger page is made at a lower resolution)	用紙上のページサイズと縮尺、PNGの長辺のピクセル数（最大14000：それより大きいページは解像度を下げて作成）
+Whole map	マップ全体
+Every tile of the map	マップのすべてのタイル
+Pick no tile (the whole map is shown until you pick one)	タイルを選択しない（選ぶまではマップ全体を表示）
+Forget the rectangle (the whole map is shown until you draw one)	長方形を解除（描くまではマップ全体を表示）
+Paper	用紙
+The page's size: as big as the area at the scale, or a paper size the plan is fitted onto	ページのサイズ：縮尺どおりの範囲の大きさ、または平面図を収める用紙サイズ
+Orientation	向き
+Which way the paper lies; Automatic turns it to suit the area	用紙の向き。「自動」なら範囲に合わせて回転します
+Automatic (1:5000)	自動（1:5000）
+Fit to the paper	用紙に合わせる
+On: the area fills the paper (with Fit to the area: 1:5000). Off: the scale you give, the page centred on the area	オン：範囲が用紙いっぱいに広がります（「範囲に合わせる」なら1:5000）。オフ：指定した縮尺で、ページは範囲の中央に置かれます
+Common scales	よく使う縮尺
+Margin	余白
+The empty border round the plan	平面図の周りの空白
+The map's name	マップ名
+The words above the plan (the map's name when left empty)	平面図の上に表示する文字（空欄ならマップ名）
+No background: the plan on a transparent page, to lay over something else	背景なし：透明なページに平面図を描き、ほかのものに重ねられます
+The paper's colour all over, the tiles not marked	全体を用紙の色にし、タイルは区別しません
+The paper's colour, and the map's tiles filled with a colour of their own	用紙の色に加え、マップのタイルを専用の色で塗ります
+The paper's colour (also the halo round the words)	用紙の色（文字の周りの縁取りにも使います）
+The colour the tiles are filled with	タイルを塗る色
+The colour of the tiles' edges	タイルの境界線の色
+Only the map's tiles	マップのタイルのみ
+Fill the tiles the map has; where it has none stays paper	マップにあるタイルを塗ります。タイルのない場所は用紙のままです
+The whole rectangle	長方形全体
+Fill every tile of the rectangle round the map, the gaps too	マップを囲む長方形のすべてのタイルを、抜けている所も含めて塗ります
+Fill colour	塗りの色
+Edge colour	縁の色
+Edge width on paper (0: none)	用紙上の縁の太さ（0：なし）
+Line colour	線の色
+Line width on paper	用紙上の線の太さ
+Text colour	文字の色
+The legend's panel	凡例の背景
+Its words and edge	その文字と枠
+Edge width on paper	用紙上の縁の太さ
+The smallest a tree is drawn (bigger crowns at their size)	樹木を描く最小サイズ（それより大きい樹冠は実寸）
+The dot's size on paper	用紙上の点の大きさ
+Text size in points	文字サイズ（ポイント）
+One edge round all the carriageways	全車道に共通の輪郭
+On: the carriageways' edge is drawn under all of them, so pieces and junctions join without seams. Off: each piece has its own edge	オン：車道の輪郭をすべての車道の下に描くので、区間と交差点が継ぎ目なくつながります。オフ：区間ごとに輪郭を描きます
+A line's colour (taken in turn)	系統の色（順番に使用）
+Colour of line	この色の系統
+Default colours	既定の色
+Give the lines the twenty colours they start with	系統の色を最初の20色に戻します
+Font	フォント
+The typeface the SVG asks for (the preview and the PNG use the editor's own)	SVGで指定する書体（プレビューとPNGはエディター自身のフォントを使用）
+Stop names in bold	停留所名を太字に
+Write the stops' names in bold letters	停留所名を太字で書きます
+Leave out labels that overlap	重なるラベルを省く
+On: a name that would cover one already written (or a stop) is moved or left out. Off: every name is written	オン：すでに書かれた名前（や停留所）を覆う名前は、ずらすか省きます。オフ：すべての名前を書きます
+The plan as it will be saved	保存される状態の平面図
+The whole map: pick tiles or drag a rectangle to say what goes on the page	マップ全体：タイルを選ぶか長方形をドラッグして、ページに載せる部分を決めます
+Look closer at the page (scroll to move about)	ページを拡大して見る（スクロールで移動）
+Read the map again	マップを再読み込み
+Read the map again for its plan (after editing it with the window open)	平面図用にマップを読み直します（ウィンドウを開いたままマップを編集した後に）
+Reading the map's roads, objects and houses…	マップの道路、オブジェクト、家を読み込み中…
+Opening…	開いています…
+The whole map goes on the page. Choose Tiles or Rectangle to pick a part of it.	マップ全体がページに載ります。一部を選ぶには「タイル」か「長方形」を選んでください。
+Click tiles to add them to the plan or take them away.	タイルをクリックして平面図に追加したり外したりします。
+Drag a rectangle round what goes on the page.	ページに載せる部分を長方形でドラッグして囲みます。
+Click a tile to pick it or let it go	クリックでタイルを選択・解除
+Drag to draw the rectangle	ドラッグで長方形を描く
+The whole map	マップ全体
+Only the tiles you pick: click them on the Map area tab of the preview	選んだタイルだけ：プレビューの「マップ範囲」タブでクリックします
+A rectangle you draw: drag it out on the Map area tab of the preview	自分で描く長方形：プレビューの「マップ範囲」タブでドラッグします
+Tiles picked:	選択中のタイル：
+Drag a rectangle on the Map area tab	「マップ範囲」タブで長方形をドラッグ
+Plan scale	平面図の縮尺
+How many times smaller the plan is than the map (1:1000: a metre is a millimetre on paper; 1:5000: a fifth of one)	平面図がマップの何分の1か（1:1000なら1メートルが用紙上で1ミリメートル、1:5000ならその5分の1）
+Map area	マップ範囲
+Export UV layout	UV配置をエクスポート
+UV layout written; part of the shape lies outside the picture (Fit once lays it on it once)	UV配置を書き出しました。シェイプの一部が画像の外にあります（「1回分に合わせる」で画像上にちょうど1回分で収まります）
+UV layout written	UV配置を書き出しました
+Export UV grid	UVグリッドをエクスポート
+UV grid written	UVグリッドを書き出しました
+UV grid	UVグリッド
+No texture: the UV grid, whose named cells show how a texture would lie	テクスチャなし：UVグリッドの名前付きセルで、テクスチャがどう貼られるかを示します
+The UV grid's picture, pixels a side: cells A1 to H8, A1 to P16 from 2048	UVグリッド画像の一辺のピクセル数：セルはA1〜H8、2048以上ではA1〜P16
+UV layout	UV配置
+The size of the pictures exported, pixels a side	エクスポートする画像の一辺のピクセル数
+Over the grid	グリッドの上に
+The layout drawn over the UV grid, else on a clear ground	配置をUVグリッドの上に描画します。オフなら透明な背景に描画します
+Export UV layout…	UV配置をエクスポート…
+Export UV grid…	UVグリッドをエクスポート…
+The UV grid itself as a PNG picture	UVグリッドそのものをPNG画像で
+Choose the main texture first: a season's picture stands in for it	先にメインテクスチャを選んでください：季節の画像はその代わりになります
+Choose the season's picture	季節の画像を選択
+Season's picture set	季節の画像を設定しました
+Pick a road, two lines (kerbs, road edges) or the splines round an outline first	先に道路、2本の線（縁石、道路の端）、または輪郭を囲むスプラインを選択してください
+That spline has no width to make a shape of	そのスプラインには形を作る幅がありません
+The picked splines do not make one outline: they have to join end to end (or pick two lines)	選択したスプラインは1つの輪郭になりません：端と端がつながっている必要があります（または2本の線を選択）
+Export to o3d	o3dにエクスポート
+Exported to o3d	o3dにエクスポートしました
+Create shape from edges	端からシェイプを作成
+A shape between the picked roads and splines: one road, its whole width along it; two lines (kerbs, road edges), the space between them; splines joining round an outline, what they close	選択した道路とスプラインの間のシェイプ：道路1本ならその全幅に沿って、2本の線（縁石、道路の端）ならその間の空間、輪郭を囲んでつながるスプラインならそれが閉じる範囲
+Draw shape	シェイプを描く
+Mesh resolution (m)	メッシュ解像度（m）
+The shape's mesh as an .o3d, OMSI's own model format, its textures beside it	シェイプのメッシュを OMSI 独自のモデル形式 .o3d で、テクスチャをその隣に
+Shape selection	シェイプの選択
+A click picks a vertex	クリックで頂点を選択
+A click picks an edge (both its ends)	クリックで辺を選択（両端）
+A click picks a face: its own texture and mapping are given to it with Assign or a texture of the strip	クリックで面を選択：「割り当て」またはストリップのテクスチャで、その面だけのテクスチャとマッピングを与えます
+Whole mesh	メッシュ全体
+A click picks every vertex: the whole mesh moves together	クリックですべての頂点を選択：メッシュ全体が一緒に動きます
+The whole shape (pick faces for their own)	シェイプ全体（面ごとに設定するには面を選択）
+faces picked	面を選択中
+Give the picked faces this mapping and the texture picked in the strip below (or the main one)	選択した面にこのマッピングと、下のストリップで選んだテクスチャ（またはメインテクスチャ）を与える
+The picked faces back to the shape's own texture and mapping	選択した面をシェイプ自体のテクスチャとマッピングに戻す
+Move the texture left by an eighth	テクスチャを左へ1/8移動
+Move the texture right by an eighth	テクスチャを右へ1/8移動
+Move the texture up by an eighth	テクスチャを上へ1/8移動
+Move the texture down by an eighth	テクスチャを下へ1/8移動
+No presets	プリセットなし
+Load preset	プリセットを読み込む
+Use this texture mapping	このテクスチャマッピングを使う
+Texture mapping presets kept under a name, for every map	名前を付けて保存したテクスチャマッピングのプリセット（すべてのマップ共通）
+Preset name	プリセット名
+The name to keep the mapping under	マッピングを保存する名前
+Save preset	プリセットを保存
+Keep this texture mapping under that name (one of the same name is replaced)	このテクスチャマッピングをその名前で保存（同じ名前のものは置き換えられます）
+It gets wet and shines in the rain ([moisture] in the texture's .cfg)	雨で濡れて光ります（テクスチャの .cfg の [moisture]）
+Puddles stand on it in the rain ([puddles])	雨のとき水たまりができます（[puddles]）
+The game lays the texture by the world's place, as the ground's, not by the shape's own mapping ([terrainmapping])	ゲームはテクスチャをシェイプ自体のマッピングではなく、地面と同じく世界での位置に合わせて貼ります（[terrainmapping]）
+How the picture's transparency is drawn ([matl_alpha]): not at all, cut out where it is clear, or blended	画像の透明部分の描き方（[matl_alpha]）：なし、透明な部分を切り抜く、またはブレンド
+Surface mode	路面モード
+What it is made of for the wheels: their grip and sound ([surface] in the texture's .cfg)	車輪にとっての材質：グリップと音（テクスチャの .cfg の [surface]）
+No texture: the shape shows its look (below). Change main texture, or add one to the strip	テクスチャなし：シェイプは自身の見た目（下）で表示されます。メインテクスチャを変更するか、ストリップに追加してください
+Change main texture	メインテクスチャを変更
+Choose a picture or a texture for the whole shape (it is copied beside the object and added to the strip)	シェイプ全体の画像またはテクスチャを選択（オブジェクトの隣にコピーされ、ストリップに追加されます）
+Change winter texture	冬のテクスチャを変更
+The picture the texture shows in winter without snow (in the Winter folder beside it, as OMSI 2 looks for it)	雪のない冬にテクスチャが表示する画像（隣の Winter フォルダー内、OMSI 2 が探す場所）
+Change snow texture	雪のテクスチャを変更
+The picture the texture shows in winter under snow (the WinterSnow folder)	雪に覆われた冬にテクスチャが表示する画像（WinterSnow フォルダー）
+Change winter snowfall texture	降雪のテクスチャを変更
+The picture the texture shows while snow falls (the WinterSnowfall folder)	雪が降っている間にテクスチャが表示する画像（WinterSnowfall フォルダー）
+PBR settings	PBR 設定
+openOMSI's PBR maps of the object's textures (normal, roughness and metal), made from the pictures	画像から作る、オブジェクトのテクスチャ用 openOMSI の PBR マップ（法線、粗さ、金属）
+Without a texture	テクスチャなしのとき
+rainbow	虹色
+Rainbow bands along U: where the shape narrows or stretches they squeeze or fan out, so the mapping shows at a glance	U方向の虹色の帯：シェイプが狭まる所や伸びる所で帯が詰まったり広がったりするので、マッピングがひと目でわかります
+The shape's triangles drawn where they lie on the texture, as PNG or SVG: paint a texture over it in any image editor and add it back (Fit once first makes the shape cover the picture once)	シェイプの三角形をテクスチャ上の位置に描いた PNG または SVG：任意の画像エディターでその上にテクスチャを描き、追加し直してください（先に「1回分に合わせる」でシェイプが画像をちょうど1回分覆うようにします）
+Fit shape	シェイプを合わせる
+Click: give it to the picked faces	クリック：選択した面に与える
+Click: the whole shape wears it (the main texture)	クリック：シェイプ全体に使う（メインテクスチャ）
+Add a picture or a texture to the shape's textures (it is copied beside the object); the picked faces get it	画像またはテクスチャをシェイプのテクスチャに追加（オブジェクトの隣にコピーされます）。選択した面に適用されます
+Take the picked texture away: what wore it wears the main texture	選択したテクスチャを削除：それを使っていた所はメインテクスチャになります
+Give the junction a name first	先に交差点に名前を付けてください
+T junction on a main road	幹線道路のT字路
+The road running through goes first; the side road gives way	直進する道路が優先で、側道は譲る
+Crossroads with traffic lights	信号機付きの十字路
+Turn lanes on every arm and lights in two stages, opposite arms together	全アームに右左折レーン、信号機は2フェーズで対向アームが同時
+not saved	未保存
+No junction saved yet	保存済みの交差点はまだありません
+Open a junction saved before, to change it (every copy on the maps changes with it), or take one from the roads on the map	保存済みの交差点を開いて変更する（マップ上のすべてのコピーも一緒に変わります）、またはマップ上の道路から取り込む
+Save the junction as one object of its own in the content folder (Ctrl+S): its surfaces, every lane's and footway's path, its lights and the points roads join it at. It shows in the objects' catalogue and is placed like any object, as many times as you like; saved again, every copy changes	交差点を1つのオブジェクトとしてコンテンツフォルダに保存します（Ctrl+S）：表面、すべての車線と歩道の経路、信号機、道路が接続する点。オブジェクトのカタログに表示され、ほかのオブジェクトと同様に何度でも配置できます。再保存するとすべてのコピーが変わります
+Save it under another name: a junction of its own	別の名前で保存：独立した交差点
+Place on the map	マップに配置
+Save it, then place copies with the Objects tool: each clicks onto the road ends near it, turned to meet them	保存してから「オブジェクト」ツールでコピーを配置：それぞれ近くの道路端に向きを合わせて吸着します
+Click on the map to place the junction: it clicks onto the road ends near it	マップをクリックして交差点を配置：近くの道路端に吸着します
+Build into the roads	道路に組み込む
+One junction made for one place: the roads there are cut back or carried on to it	1か所専用の交差点：そこの道路は切り詰められるか、交差点まで延長されます
+Instead of a saved object: build this junction into the roads at one place on the map	保存済みオブジェクトの代わりに：マップ上の1か所で交差点を道路に組み込みます
+Junction saved	交差点を保存しました
+Save the junction	交差点を保存
+Its name (the object's file is named after it):	名前（オブジェクトのファイル名になります）：
+Letters, digits, spaces; it shows in the objects' catalogue	文字、数字、スペース。オブジェクトのカタログにこの名前で表示されます
+A junction of this name is saved already: saving replaces it, and every copy of it on the maps	この名前の交差点はすでに保存されています。保存すると、それとマップ上のすべてのコピーが置き換わります
+Save it under this name	この名前で保存
+Do not save	保存しない
+Could not read the junction	交差点を読み込めませんでした
+Change this junction (every copy)…	この交差点を変更（すべてのコピー）…
+Opens the saved junction in the junction editor: saved again, every copy of it on the maps changes	保存済みの交差点を交差点エディタで開きます。再保存すると、マップ上のすべてのコピーが変わります
+name it to save it	保存するには名前を付けてください
+The name it is saved under and shows by in the objects' catalogue	保存時の名前で、オブジェクトのカタログに表示されます
+Surfaces and kerbs	表面と縁石
+Roadway	車道
+The roadway's picture: any texture file (copied beside the junction when it is saved); none: the editor's junction asphalt	車道のテクスチャ：任意のファイル（保存時に交差点の隣へコピーされます）。なし：エディタの交差点用アスファルト
+Kerbs lowered at crossings	横断歩道部の縁石を下げる
+Where a zebra crossing meets the footway the kerb comes down nearly to the road, with a ramp either side, for prams and wheelchairs	横断歩道が歩道に接する所では、縁石が道路近くまで下がり、両側にスロープが付きます（ベビーカーや車椅子用）
+Trams turn too	路面電車も曲がる
+Tram tracks run from every arm with track into every other; off: only straight on	線路のある各アームから、ほかのすべてのアームへ線路が通ります。オフ：直進のみ
+as given	標準
+Back to the picture given	標準のテクスチャに戻す
+Who goes first	優先順位
+Nobody	なし
+No signs or lights: ways that cross block each other, who comes first goes first	標識も信号機もなし：交差する経路は互いに塞ぎ合い、先に来た方が先に進む
+The arms ticked below are the main road: their traffic goes first, the others give way; turning across gives way to traffic straight on	下でチェックしたアームが幹線道路：その交通が優先で、ほかは譲る。対向を横切って曲がる車は直進車に譲る
+A light for each arm's lanes in, green in the stages below; turning across gives way to traffic straight on. Signal heads placed near the junction take their light from it	各アームの進入レーンごとに信号機、下のフェーズで青。対向を横切って曲がる車は直進車に譲る。近くに置いた信号灯器はここから信号を受け取ります
+Main road:	幹線：
+This arm is part of the main road	このアームは幹線道路の一部
+Tick the arms of the main road	幹線道路のアームをチェック
+Stage	フェーズ
+This arm's lanes in have green in this stage	このアームの進入レーンはこのフェーズで青
+How long its green lasts	青の長さ
+Remove this stage	このフェーズを削除
+Another stage at the end of the cycle	サイクルの最後にフェーズを追加
+Opposite arms together	対向同時
+Back to the program given: arms facing each other green together, every other arm alone	標準のプログラムに戻す：向かい合うアームは同時に青、ほかは1つずつ
+How long the yellow shows after green	青の後に黄を表示する時間
+Red all round	全方向赤
+Between stages, red for everyone so the junction clears (its last second red and yellow for the next)	フェーズの間は全員赤にして交差点を空ける（最後の1秒は次のための赤と黄）
+An arm has green in no stage: its traffic never goes	どのフェーズでも青にならないアームがあります：その交通は進めません
+Climbs	勾配
+How the arm climbs going out from the centre (− falls): arms at different heights. Its end, where the road joins, is that much higher	アームが中心から外側へ上る量（−は下り）：高さの異なるアーム。道路が接続する端はその分高くなります
+A lane for all traffic	すべての交通用のレーン
+Buses	バス
+A bus lane: its surface red by the stop line	バスレーン：停止線の近くを赤く塗装
+Bicycles	自転車
+A cycle lane: its surface green; no car's way runs along it (OMSI has no cyclists)	自転車レーン：緑に塗装。車の経路は通らない（OMSIに自転車はありません）
+How high the kerb round this corner stands over the road; 0: level	この角の縁石が道路から立ち上がる高さ。0：同じ高さ
+A patch of another surface laid on the road: cobbles, a coloured box, a tram's track bed	道路上に敷く別の表面の区画：石畳、色付きゾーン、トラムの軌道床
+Its top's picture: any texture file (copied beside the junction when it is saved); none: the footways'	その上面のテクスチャ：任意のファイル（保存時に交差点の隣へコピーされます）。なし：歩道と同じ
+main road	幹線
+give way	譲る
+never green	青なし
+green in stage	フェーズで青
+Editing	編集
+Rotation fields, dragged	回転欄のドラッグ
+How many degrees an object's rotation changes for each pixel the mouse moves over its X, Y or Z field. Typing a number is always exact.	X・Y・Z 欄の上でマウスを 1 ピクセル動かすごとに、オブジェクトの回転が何度変わるか。入力した数値は常に正確です。
+The default	既定
+Edit in spline editor…	スプラインエディターで編集…
+Open this spline's .sli in the spline editor	このスプラインの .sli をスプラインエディターで開く
+Open the spline editor on a new spline: draw its cross-section, give it textures and lanes, save it, and build with it	新しいスプラインでスプラインエディターを開く：断面を描き、テクスチャと車線を付け、保存してそれで建設する
+Edit…	編集…
+Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	この道路タイプをスプラインエディターで開く：面、テクスチャ、車線、高さ（OMSI 2 インストールのスプラインはコンテンツフォルダーに保存されます）
+Draw roads of this type with the Roads tool	このタイプの道路を道路ツールで描く
+Pick a road type on the left, or start a new spline.	左で道路タイプを選ぶか、新しいスプラインを始めてください。
+The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	この道路タイプに最初に提案される交差点パーツ：インストールのもの、または openMapper が寸法に合わせて作るもの
+Off: roads of this type pass over others with no junction (a bridge, a motorway)	オフ：このタイプの道路は交差点なしで他の道路の上を通る（橋、高速道路）
+How large the kerb's curve is at this road type's junction corners	この道路タイプの交差点の角での縁石のカーブの大きさ
+Its junctions get traffic lights and their program when they are made	作成時に交差点へ信号機とそのプログラムを付ける
+Its junctions get a zebra crossing with its paths on each road coming in	交差点の各流入路に、経路付きの横断歩道を付ける
+Preview of the road type	道路タイプのプレビュー
+Pick a road type in the list below to see it here.	ここに表示するには、下のリストで道路タイプを選んでください。
+tracks	線路
+no lanes	車線なし
+Could not read the spline's file	スプラインのファイルを読み込めませんでした
+Drag to turn the road round	ドラッグで道路を回転
+Nothing drawn: a spline only the AI uses	何も見えません：AI 専用のスプライン
+Choose a spline of the content from a list with pictures (or a .sli file anywhere)	コンテンツのスプラインを画像付きのリストから選ぶ（または任意の場所の .sli ファイル）
+Search by name or folder	名前またはフォルダーで検索
+Letters of the spline's name or of its folder	スプラインの名前またはフォルダーの文字
+Clear the search	検索をクリア
+Every spline	すべてのスプライン
+Which splines to list: roads, tracks, footpaths, fences or every one	表示するスプライン：道路、線路、歩道、フェンス、またはすべて
+Mine	自分の
+Only the content folder's own splines: mods, imports and those made in the spline editor	コンテンツフォルダー独自のスプラインのみ：MOD、インポート、スプラインエディターで作ったもの
+Nothing found: try fewer letters, or every spline	見つかりません：文字を減らすか、すべてのスプラインを試してください
+Open a spline	スプラインを開く
+Pick a spline on the left to see it here.	ここに表示するには、左でスプラインを選んでください。
+Open the picked spline in the spline editor (a double click on it does the same)	選んだスプラインをスプラインエディターで開く（ダブルクリックでも同じ）
+From a file…	ファイルから…
+Choose a .sli file anywhere on the disk	ディスク上の任意の .sli ファイルを選ぶ
+Close without opening anything	何も開かずに閉じる
+Click: show it · double-click: open it · right-click: more	クリック：表示 · ダブルクリック：開く · 右クリック：その他
+Starred splines are listed first	お気に入りのスプラインが先頭に表示されます
+along	順方向
+against	逆方向
+both ways	両方向
+More of the bar's buttons: the window is too narrow for them	バーのほかのボタン：ウィンドウが狭くて表示できません
+Customize the bar: add, remove and order its buttons (or right-click the bar)	バーをカスタマイズ：ボタンの追加・削除・並べ替え（またはバーを右クリック）
+(empty: add commands to it in Customize)	（空：「カスタマイズ」でコマンドを追加してください）
+Remove from the bar	バーから削除
+Customize the bar…	バーをカスタマイズ…
+Names by the icons	アイコンの横に名前
+Reset the bar to default	バーを既定に戻す
+Standard	標準
+Customize the top bar	上部バーのカスタマイズ
+Commands	コマンド
+Adding to the group	グループに追加
+Adding to the bar, before its right end	バーの右端の手前に追加
+Switches on and off: shown pressed while on	オン・オフを切り替え：オンの間は押された状態で表示
+Already in the bar	すでにバーにあります
+Click + or double-click to add it	＋をクリックするかダブルクリックで追加
+The bar	バー
+Names by the icons (icon and text)	アイコンの横に名前（アイコンとテキスト）
+Drag the handles to change the order; right-click a command to put it in a group	ハンドルをドラッグして順番を変更、コマンドを右クリックでグループに入れます
+Separator	区切り線
+A line between buttons	ボタンの間の線
+A button that opens a menu of commands: choose it, then add commands to it	コマンドのメニューを開くボタン：選んでからコマンドを追加します
+Right end	右端
+What comes after it stands at the bar's right end	これより後ろはバーの右端に並びます
+Reset to default	既定に戻す
+The bar's buttons as openMapper first had them	openMapper の最初のバーのボタン
+Layout	レイアウト
+A new layout, starting from this one: switch between them by right-clicking the bar	これをもとにした新しいレイアウト：バーを右クリックして切り替えます
+Delete this layout	このレイアウトを削除
+Right end: what follows stands at the bar's right end	右端：これより後ろはバーの右端に並びます
+The bar is empty: add commands from the list on the left	バーは空です：左の一覧からコマンドを追加してください
+Drag to move it	ドラッグして移動
+no such command	そのようなコマンドはありません
+Its name is shown by its icon: click for the icon only	アイコンの横に名前を表示中：クリックでアイコンのみ
+Show its name by its icon	アイコンの横に名前を表示
+No groups yet: add one below	まだグループがありません：下から追加してください
+Into the group	グループへ
+The group's name, in its button's help	グループの名前（ボタンのヘルプに表示）
+Remove the group and its commands from the bar	グループとそのコマンドをバーから削除
+Commands chosen on the left go into this group: click to add to the bar instead	左で選んだコマンドはこのグループに入ります：クリックでバーへの追加に戻す
+Add the commands chosen on the left to this group	左で選んだコマンドをこのグループに追加
+Add here	ここへ追加
+Remove from the group	グループから削除
+Take it out of the group, onto the bar	グループから出してバーへ
+Empty: choose Add here, then commands on the left	空：「ここへ追加」を押してから左のコマンドを選んでください
+In the panels	パネル内
+Keyboard commands	キーボードコマンド
+Hide objects	オブジェクトを非表示
+Hide roads and splines	道路とスプラインを非表示
+Plant along a line	線に沿って植える
+Avenue	並木道
+Scrub on slopes	斜面の低木
+Wood	森
+Put the palette's items down	パレットの項目を配置
+Take items away; what goes is chosen below	項目を取り除く。何を取り除くかは下で選びます
+Paint with the mouse held down; Shift+wheel: size	マウスを押したまま描く。Shift+ホイール：サイズ
+Along a line	線に沿って
+Click out a line (an avenue, a hedge, a row of posts); Enter or a click on its last point sets the items out along it	クリックで線を引きます（並木道、生け垣、杭の列）。Enter または最後の点をクリックすると、線に沿って項目を配置します
+How far the items stand from one another: the less, the denser	項目同士の間隔：小さいほど密になります
+Falloff	減衰
+The outer part of the circle (the dashed ring shows where it starts) sows sparser and clears slower	円の外側（破線の輪がその始まりを示します）は、まばらに植え、ゆっくり消去します
+Flow	流量
+How fast the brush fills or clears while held: at 100 % it clears at once	押している間にブラシが埋める・消去する速さ：100 % で即座に消去します
+None kept yet	まだありません
+keeps the palette	パレットはそのまま
+in the palette	個がパレット内
+Brushes kept under a name: the palette and every setting	名前を付けて保存したブラシ：パレットとすべての設定
+Keep the brush as a preset…	ブラシをプリセットとして保存…
+Throw a preset away	プリセットを削除
+Name of the preset	プリセット名
+Keep (a preset of this name is replaced)	保存（同じ名前のプリセットは置き換えられます）
+Preset kept	プリセットを保存しました
+Only the palette	パレットのみ
+Trees and the palette	樹木とパレット
+Every object	すべてのオブジェクト
+Takes:	対象：
+Every object leaves start points, objects others hang on and objects with traffic paths (stops, car parks)	「すべてのオブジェクト」でも、開始地点、他のオブジェクトが取り付いているオブジェクト、交通経路を持つオブジェクト（停留所、駐車場）は残します
+How often it is picked against the others; 0: never	他と比べて選ばれる頻度。0：選ばれない
+Along the line	線に沿って
+From the line	線からの距離
+Rows this far from the line; 0: on the line itself	線からこの距離に列を置きます。0：線の上
+Sideways	横ずれ
+Each item shifted sideways at random up to this far	各項目を最大この距離までランダムに横へずらします
+Rows on both sides	両側に列
+A row either side of the line (else only on its right)	線の両側に1列ずつ（それ以外は右側のみ）
+Turned along the line	線の向きに合わせる
+Each item faces along the line, the row on the left the other way (R adds a turn); else as the turn below says	各項目は線の方向を向き、左側の列は逆向きになります（R で回転を加算）。それ以外は下の回転設定に従います
+How items stand	項目の置き方
+Turn ±	回転 ±
+Each item turned at random up to this far either way of the heading (R turns it); 180°: any way	各項目を向きから左右へ最大この角度までランダムに回転します（R で回転）。180°：任意の向き
+Each item a random size between these, in steps of 0.1: each size is a scaled copy of the object's file	各項目のサイズはこの範囲でランダム、0.1 刻み：各サイズはオブジェクトのファイルを拡大縮小したコピーです
+Lean	傾き
+Each item leant at random up to this far	各項目を最大この角度までランダムに傾けます
+Tilted with the slope	斜面に合わせて傾ける
+Items lean as the ground under them does (else they stand upright: trees grow upright)	項目は下の地面に合わせて傾きます（それ以外は垂直に立ちます。木は垂直に育ちます）
+Where items go	項目を置く場所
+Not on roads, nor within	道路上とその周囲を避ける
+Keeps off roads, rails and paths, and this far round them	道路、線路、小道とその周囲この距離までは置きません
+Not in water	水中を避ける
+Keeps off where a tile's water covers the ground	タイルの水が地面を覆う場所には置きません
+Not on objects, nor within	オブジェクト上とその周囲を避ける
+Keeps off the ground plan of other objects (houses, stops, fences) and this far round it	他のオブジェクト（建物、停留所、柵）の敷地とその周囲この距離までは置きません
+Not where the ground is steeper than this; 90°: anywhere	地面がこれより急な場所には置きません。90°：どこでも
+Only between heights	高さの範囲内のみ
+Only where the ground is between these heights (above the sea, as the map gives them)	地面がこの高さの間にある場所のみ（マップ上の海抜）
+Only on these ground textures:	次の地面テクスチャ上のみ：
+None ticked: on any ground. A texture shows where it is painted over half	チェックなし：どの地面でも可。テクスチャは半分以上塗られている場所で判定します
+The map has no ground textures	マップに地面テクスチャがありません
+not on this map (left out)	個はこのマップにありません（除外）
+Forget them	リストから外す
+Objects turned into ground:	地面に変換したオブジェクト：
+Turn into ground…	地面に変換…
+The Terrain tool's Objects to ground, on what is selected: the ground takes the shape of its top and is painted under it	選択中のものに地形ツールの「オブジェクトを地面に」を使用：地面がその上面の形になり、その下が塗られます
+Slope limit	傾斜制限
+Stamp	スタンプ
+Objects to ground	オブジェクトを地面に
+Choose a picture for the stamp first	先にスタンプ用の画像を選んでください
+Flatten to	平坦化の高さ
+Pick the objects first: click them in this mode (Shift adds more), or select them with the Select tool	先にオブジェクトを選んでください：このモードでクリック（Shiftで追加）するか、選択ツールで選択します
+Nothing to do: turn on shaping the ground or painting it	何もすることがありません：地面の整形か塗装をオンにしてください
+The picked objects have no top to take: no model, or no face that looks up	選んだオブジェクトには取れる上面がありません：モデルがないか、上向きの面がありません
+The objects are too large to turn into ground at once	オブジェクトが大きすぎて一度に地面に変換できません
+The objects' top covers no ground	オブジェクトの上面が地面に重なっていません
+Hill	丘
+Plateau	台地
+Crater	クレーター
+A round hill as wide as the brush, highest in the middle; a height below zero makes a hollow	ブラシ幅の丸い丘で、中央が最も高くなります。高さをマイナスにするとくぼみになります
+A level top over half the brush, its sides easing down to the ground: a terrace or a level yard on a slope. The top is the ground's height at the middle plus the stamp's height	ブラシの半分にわたる平らな上面で、縁は地面までなだらかに下がります：斜面上のテラスや平らな庭に。上面の高さは中央の地面の高さ＋スタンプの高さです
+A bowl dug as deep as the height, with a raised rim round it (a pond's hollow, a quarry)	高さの分だけ掘ったすり鉢と、その周りの盛り上がった縁（池のくぼみ、採石場）
+A grey picture pressed into the ground, as wide as the brush: white is the full height, black none. Turn it with the angle	ブラシ幅で地面に押し付けるグレー画像：白が最大の高さ、黒は変化なし。角度で回転します
+Drag the brush: ground steeper than the slope set settles to it, its top coming down as its foot fills up, as loose earth does. Hold longer for more	ブラシをドラッグ：設定した傾斜より急な地面がその傾斜まで崩れ、緩い土のように上部が下がって裾が埋まります。長く押すほど強く効きます
+Click to press a shape into the ground as wide as the brush: a hill, a plateau, a crater or a grey picture. Each click is one undo step	クリックでブラシ幅の形を地面に押し付けます：丘、台地、クレーター、グレー画像。クリック1回が元に戻す1回分です
+Turn objects into ground: click them (Shift adds more) or select them with the Select tool. The ground takes the shape of their top and is painted with a ground layer under them; the objects can go	オブジェクトを地面に変換：クリック（Shiftで追加）するか、選択ツールで選択します。地面がその上面の形になり、その下が地面レイヤーで塗られます。オブジェクトは削除できます
+Steepest slope	最大傾斜
+The steepest the ground under the brush may stand; steeper ground settles to this. 30° is loose earth, 45° firm ground, 15° a gentle bank	ブラシの下の地面が保てる最も急な傾斜。これより急な地面はこの傾斜まで崩れます。30°は緩い土、45°は固い地盤、15°はなだらかな土手
+Embankment sides	法面
+On: the bed is level across, and its sides go down (a fill) or up (a cutting) at the slope set until they meet the ground, however far that is. Off: the ground eases back over the brush's rim	オン：路床は横方向に水平で、法面は設定した傾斜で下（盛土）または上（切土）へ、どれだけ遠くても地面に届くまで延びます。オフ：ブラシの縁で地面がなだらかに戻ります
+The sides' slope: 33.7° is the usual 1 : 1.5 of a road's fill, 26.6° is 1 : 2	法面の傾斜：33.7°は道路盛土で一般的な1 : 1.5、26.6°は1 : 2
+Pick a height	高さを取得
+Click this, then the ground in the view: Flatten levels to the height there (Esc calls it off)	これをクリックしてから、ビュー内の地面をクリック：平坦化がそこの高さに揃えます（Escで取り消し）
+Click the ground whose height to take	高さを取得する地面をクリックしてください
+How high the stamp raises the ground at its fullest (below zero it digs). A plateau's top is this much over the ground at its middle; a crater is dug this deep	スタンプが地面を最も高く上げる量（マイナスで掘ります）。台地の上面は中央の地面よりこの分高く、クレーターはこの深さまで掘られます
+A grey picture (PNG, TIFF, BMP, JPEG): white is the full height, black none; a 16-bit one gives the smoothest ground	グレー画像（PNG, TIFF, BMP, JPEG）：白が最大の高さ、黒は変化なし。16-bitの画像が最も滑らかな地面になります
+The picture turned anticlockwise; the square it fills is drawn on the ground	画像の反時計回りの回転。画像が占める正方形が地面に描かれます
+The line over the ground shows the shape the next click leaves.	地面の上の線は、次のクリックで残る形を示します。
+A picture for the stamp	スタンプ用の画像
+Objects picked:	選んだオブジェクト：
+Shape the ground	地面を整形
+The ground under the objects takes the height of their top (the faces that look up), and round them eases back to its own height	オブジェクトの下の地面がその上面（上向きの面）の高さになり、周囲は元の高さへなだらかに戻ります
+Height offset	高さオフセット
+Added to the top's height: a little below zero keeps the surface of an object that stays showing over the ground	上面の高さに加算されます。少しマイナスにすると、残したオブジェクトの表面が地面の上に見えたままになります
+Blend width	なじませ幅
+How far round the objects the ground eases from their edge back to its own height (0: a step at the edge)	オブジェクトの縁から元の高さへ地面がなだらかに戻る範囲（0：縁で段差）
+Paint the ground	地面を塗る
+The ground under the objects is painted with the ground layer chosen	オブジェクトの下の地面を、選んだ地面レイヤーで塗ります
+Material	マテリアル
+One of the map's ground layers (the Paint tool adds more)	マップの地面レイヤーの1つ（ペイントツールで追加できます）
+Paint edge	塗りの縁
+How far out the paint fades round the objects' edge (0: a sharp edge)	オブジェクトの縁の外側で塗りがぼける範囲（0：くっきりした縁）
+Remove the objects afterwards	後でオブジェクトを削除
+On: the objects go once the ground has their shape. Off: they stay where they are (one standing on the ground keeps its height)	オン：地面がその形になったらオブジェクトを削除します。オフ：そのまま残ります（地面に立っているものは高さを保ちます）
+Turn into ground	地面に変換
+The picked objects become the ground, as set above. One undo step	選んだオブジェクトを上の設定で地面にします。元に戻す1回分
+A bend is too tight for the rows on its inner side: draw it wider or bring the rows closer	内側の列にはカーブがきつすぎます：もっと大きく描くか、列の間隔を詰めてください
+Add the spline types of the set first (pick one in the catalogue, then Add)	先にセットのスプラインタイプを追加してください（カタログでタイプを選び、「追加」）
+Splines laid side by side:	並べて敷いたスプライン：
+The set leaves the map: add tiles there first	セットがマップの外に出ます：先にタイルを追加してください
+Build splines side by side	スプラインを並べて作成
+Select the reference spline first, then the others	先に基準スプラインを選択し、次にほかのスプラインを選択してください
+Make parallel	平行にする
+No room between the reference and the farthest spline for those between	基準と最も遠いスプラインの間に、その間に入るスプラインを置く余地がありません
+The reference spline is not selected	基準スプラインが選択されていません
+Select the reference and at least one other road that is not linked to it	基準の道路と、それにリンクしていないほかの道路を1本以上選択してください
+A selected spline lies on the reference: move it to one side first	選択したスプラインが基準に重なっています：先に横へずらしてください
+A selected spline runs across the reference, not along it	選択したスプラインが基準に沿わず、横切っています
+A bend of the reference is too tight for a spline that far on its inner side	基準のカーブがきつすぎて、内側にそれほど離れたスプラインを置けません
+The spline would leave the map: add tiles there first	スプラインがマップの外に出ます：先にタイルを追加してください
+A set needs two rows or more	セットには2列以上が必要です
+The rows alone are wider than that	列だけでもそれより幅があります
+Multi-Spline Tool	マルチスプラインツール
+Draw several splines side by side at once (a pavement, the road, a tram track, a pavement): list the spline types from left to right with the gaps between them, then click where the set starts and where it goes. Every row is laid as an exact parallel of the line drawn, bends included, at the same heights; ends that land on a free road end are joined to it. One undo takes a whole set away	複数のスプラインを一度に並べて描きます（歩道、道路、路面電車の線路、歩道）：スプラインタイプを左から右へ、間の間隔とともに並べ、セットの始点と進む先をクリックします。各列は描いた線と正確に平行に、カーブも含めて同じ高さで敷かれます。道路の空いた端に着いた端はその道路につながります。元に戻す1回でセット全体が消えます
+Click where the set starts and where it goes; start on a road's free end to go on from it. Shift: straight on. Right-click or Esc stops	セットの始点と進む先をクリックします。道路の空いた端から始めるとその道路を延長します。Shift：直進。右クリックまたは Esc で終了
+Sets kept by name	名前を付けて保存したセット
+No sets kept yet	保存したセットはまだありません
+Kept sets…	保存したセット…
+Put a set kept before in place of the one shown	以前保存したセットを、表示中のセットの代わりに読み込みます
+The name the set is kept under	セットを保存する名前
+Keep this set under the name (one of that name is replaced)	このセットをこの名前で保存（同じ名前のセットは置き換えられます）
+Forget the set of this name	この名前で保存したセットを削除
+No content folder	コンテンツフォルダがありません
+Set kept:	セットを保存しました：
+Set forgotten:	セットを削除しました：
+The sets could not be written:	セットを書き込めませんでした：
+Splines from left to right across the way you draw:	描く方向に対して左から右へ並ぶスプライン：
+Free space between this row's edge and the edge of the row before it	この列の端と前の列の端との間の空き
+Distance from the centre line of the row before it to this one's	前の列の中心線からこの列の中心線までの距離
+Mirrored: its left and right swapped (a pavement's kerb turned to face the road)	ミラー：左右を入れ替えます（歩道の縁石を道路側に向けるなど）
+Runs against the way you draw (the other carriageway, the other track)	描く方向と逆向きに進みます（反対側の車道、もう一方の線路）
+One place to the left	1つ左へ
+One place to the right	1つ右へ
+Make it the type chosen in the catalogue	カタログで選択したタイプに変更
+Take this row out of the set	この列をセットから外す
+Add the chosen type	選択したタイプを追加
+Add the spline type chosen in the catalogue as a new row on the right of the set	カタログで選択したスプラインタイプを、セットの右端に新しい列として追加します
+Pick a spline type in the catalogue first	先にカタログでスプラインタイプを選んでください
+Each gap is the free space from one row's edge to the next one's	各間隔は、ある列の端から次の列の端までの空きです
+Each gap is the distance from one row's centre line to the next one's	各間隔は、ある列の中心線から次の列の中心線までの距離です
+Line drawn	描く線
+middle of the set	セットの中央
+row	列
+The line you draw with the mouse: the middle of the whole set or the centre line of one row	マウスで描く線：セット全体の中央、またはいずれかの列の中心線
+Same gap for all	すべて同じ間隔
+The gap to give every row	すべての列に設定する間隔
+Give every row this gap	すべての列にこの間隔を設定
+Total width	全幅
+How wide the whole set is to be: from outer edge to outer edge (gaps between edges), or from the first centre line to the last	セット全体の幅：外側の端から外側の端まで（端の間で間隔を測る場合）、または最初の中心線から最後の中心線まで
+Make the gaps equal so the set is this wide	セットがこの幅になるよう間隔を均等にする
+Width of the set:	セットの幅：
+The other selected roads and splines laid again as exact parallels of the one selected first (the reference), over the stretch they run beside it: hand-drawn pavements, tracks and carriageways lined up. Each keeps its type, its direction and its links	選択したほかの道路とスプラインを、最初に選択したもの（基準）と並んで走る区間で、基準と正確に平行になるよう敷き直します。手で描いた歩道、線路、車道がそろいます。タイプ、方向、リンクはそれぞれそのままです
+none (select a spline first)	なし（先にスプラインを選択）
+Reference:	基準：
+The spline selected first stays as it is; the others line up with it	最初に選択したスプラインはそのまま残り、ほかはそれに合わせてそろいます
+Keep distances	距離を保つ
+Each stays about as far from the reference as it is now, made exactly parallel	それぞれ基準から今とほぼ同じ距離のまま、正確に平行になります
+At steps	一定間隔
+On each side, one after another at the gap given from the reference and from each other	各側で、基準から、また互いに指定の間隔で順に並べます
+Equal gaps	均等間隔
+The farthest on each side stays where it is; those between are spread at equal gaps	各側で最も遠いものはそのまま、その間のものを均等な間隔で配置します
+The gap from the reference to the first on each side, and between the next ones	基準から各側の最初のものまでの間隔、およびその次以降の間の間隔
+Gaps are the free space between the splines' edges	間隔はスプラインの端と端の間の空きです
+Gaps are the distances between the splines' centre lines	間隔はスプラインの中心線間の距離です
+Take the reference's heights	基準の高さに合わせる
+Each lies at the reference's height beside it, its banking carried out to it; off, each keeps how far above or below the reference it lies	それぞれ隣にある基準の高さに置かれ、基準の横断勾配を引き継ぎます。オフの場合は、基準より高い・低い分をそのまま保ちます
+Show where they go	配置先を表示
+Draw the splines as they would be, in blue, before you make them so	適用する前に、スプラインを適用後の姿で青く表示します
+To line up:	そろえる対象：
+How far each will lie right of the reference (negative: left), the way the reference runs	それぞれが基準の右に置かれる距離（負の値：左）。基準の進む方向に対して
+Lay the other selected splines again beside the reference, as shown; one undo puts them back	選択したほかのスプラインを、表示どおり基準の横に敷き直します。元に戻す1回で元に戻ります
+Made parallel:	平行にしました：
+Gaps measured	間隔の測り方
+edge to edge	端から端
+centre to centre	中心線から中心線
+How big the PNG is: 1× as the page shows on a screen, 2× sharp on a big or high-resolution screen, 3× and more for print. Its size in pixels is written below	PNG の大きさ: 1× は画面で見たときのページ、2× は大きな画面や高解像度の画面でくっきり、3× 以上は印刷用。ピクセル単位の大きさは下に表示されます
+How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)	自動整列がオブジェクトを道路に引き寄せる距離 (オブジェクト自身の奥行きを超えた分。停留所、駐車場、交差点パーツはその半分以内)
+Look closer at the page (Ctrl + wheel over it too; scroll to move about)	ページを近くで見る (ページ上で Ctrl + ホイールでも可。スクロールで移動)
+Own:	任意:
+The angle step: what snapping comes to and what R turns by (pick one, or type your own under them)	角度の刻み: 向きが吸着する角度と R で回る角度 (一覧から選ぶか、一覧の下に任意の値を入力)
+The grid's step: how far apart the places objects and points snap to are (pick one, or type your own under them)	グリッドの刻み: オブジェクトや点が吸着する位置の間隔 (一覧から選ぶか、一覧の下に任意の値を入力)
+Type any value (or drag)	任意の値を入力 (またはドラッグ)
+Priority road	優先道路
+Give way	徐行・一時停止して譲る
+No sign	標識なし
+Overtaking ban	追い越し禁止
+This road has no lanes for cars	この道路には車用の車線がありません
+The road has that already	道路にはすでにあります
+Road pieces changed:	変更した道路区間:
+The arm has that sign already	この流入路にはすでにその標識があります
+Click a road where it comes into a junction made by openMapper, or drag a sign onto it	openMapperが作った交差点に入る所で道路をクリックするか、標識をドラッグしてください
+Traffic rules	交通ルール
+No overtaking	追い越し禁止
+Right of way	優先権
+Overtaking	追い越し
+Its traffic straight on and round the kerb goes first	直進と縁石側への曲がりが先に進みます
+Its traffic waits for the others	ほかの車を待ちます
+No rule: who comes first goes first	ルールなし: 先に来た車が先に進みます
+As the junction's main road gives it: the road through goes first, the others give way	交差点の主道路に従います: 通り抜ける道路が先、ほかは譲ります
+Junctions made before have no right of way written until they are made again	以前に作った交差点は作り直すまで優先権が書き込まれていません
+A click bans overtaking on the road's lanes for cars	クリックで道路の車用車線を追い越し禁止にします
+Eraser: a click takes the rule away	消しゴム: クリックでルールを外します
+The whole road (or Shift + click, double-click)	道路全体 (Shift + クリック、ダブルクリックでも)
+Lanes coloured by	車線の色分け
+Traffic density	交通密度
+whole road	道路全体
+No trucks	トラック禁止
+Traffic rules of a road type	道路タイプの交通ルール
+Traffic rules for it	この道路の交通ルール
+Traffic rules are given to road types of the content folder (made here, or saved there by the spline editor). Roads of the installation's types keep the rules set on each road.	交通ルールはコンテンツフォルダーの道路タイプ(ここで作成、またはスプラインエディターでそこに保存)に設定できます。インストールのタイプの道路は、各道路に設定されたルールのままです。
+Every lane	すべての車線
+Not set	未設定
+As every lane	すべての車線と同じ
+Put on the roads of this type built from now on (drawn, copied, cut, imported), on each lane by its path number: a mirrored road has them on the same lanes. Rules a road has already, set by hand or kept from the road it was cut from, stay.	今後建設するこのタイプの道路(描画、コピー、切断、インポート)に、各車線のパス番号ごとに付けられます。反転した道路でも同じ車線に付きます。道路にすでにあるルール(手動で設定したもの、切り出し元の道路から引き継いだもの)はそのまま残ります。
+Apply to all roads of this type	このタイプのすべての道路に適用
+Put these rules on every road of this type on the map, in one step: in place of their rules of the same kinds	マップ上のこのタイプのすべての道路に、これらのルールを1ステップで付けます(同じ種類の既存ルールを置き換え)
+Traffic rules set on road pieces:	交通ルールを設定した道路片:
+Lanes through the junction	交差点を通る車線
+Click a lane coming in (a dot), then a lane going out (a ring) to join them, or to take the way between them away. The lanes coming in get painted arrows to match.	流入車線(点)をクリックし、次に流出車線(輪)をクリックすると、両者をつなぐか、間の経路を取り除きます。流入車線にはそれに合わせた矢印が描かれます。
+Automatic: each lane leads on as the junction matches them	自動: 各車線は交差点の対応付けどおりに続きます
+Lanes coming in that lead nowhere:	どこにも続かない流入車線:
+Reset to automatic	自動に戻す
+Junction lanes leading nowhere	どこにも続かない交差点の車線
+The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper の交差点を通る車線が手動で選ばれていて、ある流入車線がどの流出車線にも続いていません。その車線の交通は交差点で止まってしまいます。交差点を選択し、「交差点を通る車線」でその車線を流出車線につなぐか、自動に戻してください。
+lane from the right	右からの車線
+no lane beside it: the car stays put	隣に車線がありません：車はそのまま動きません
+in the lane	車線上
+on the wrong side of the lane	車線の反対側
+from the lane	車線から
+facing against the traffic	交通の流れに逆向き
+to the lane	車線に対して
+at a lane's end	車線の端
+beside a lane closed to cars	車が通行止めの車線の隣
+car park	駐車スペース
+row of car parks	駐車スペースの列
+car parks stay empty	駐車スペースが空のまま
+not installed, in	未インストール、場所：
+Car parks openOMSI's cars cannot use	openOMSIの車が使えない駐車スペース
+openOMSI's cars park in a space and pull out of it again only when it lies 1.2 to 4.2 m right of the nearest lane (left where traffic keeps left), faces the way the lane goes (within 12°), lies at least 8 m after the lane's start and 4 m before its end, and the lane is open to cars. Each road piece is a lane of its own, so a space by the joint of two pieces is at a lane's end: move it a few metres along. A car in the lane stands in the traffic's way. A space with no lane beside it keeps its car for good, which is fine in a car park off the street. "Fix" turns a space to face the traffic, or moves it to the kerb.	openOMSIの車がスペースに駐車し、再び出庫するのは、そのスペースが最も近い車線の右1.2～4.2 m（左側通行では左）にあり、車線の進む向きを向き（12°以内）、車線の始点から8 m以上後ろ、終点から4 m以上手前にあり、車線が車に開放されているときだけです。道路の各ピースはそれぞれ別の車線なので、2つのピースの継ぎ目のそばのスペースは車線の端にあります：数メートルずらしてください。車線上の車は交通の邪魔になります。隣に車線がないスペースは車をずっと置いたままにしますが、通りから離れた駐車場ならそれで問題ありません。「修正」はスペースを交通の向きに回すか、縁石に寄せます。
+Parking lists	駐車リスト
+A car park takes a car from the map's parking list (parklist_p.txt, or parklist_p_n.txt for a car park whose first string is n). Without the list, or with an empty one, the car parks stay empty; a car the list names that is not installed is left out. Edit the list in Map > Traffic and AI, or "Fix" copies the list of OMSI 2's own maps (the cars that are installed).	駐車スペースはマップの駐車リスト（parklist_p.txt、または最初の文字列がnの駐車スペースではparklist_p_n.txt）から車を取ります。リストがないか空なら駐車スペースは空のままです。リストにあってもインストールされていない車は除かれます。リストはマップ > 交通とAIで編集するか、「修正」でOMSI 2付属マップのリスト（インストール済みの車）をコピーします。
+Parking list from OMSI 2's maps	OMSI 2のマップの駐車リスト
+Contour lines	等高線
+Show contour lines	等高線を表示
+Spacing by the zoom	ズームに合わせた間隔
+Colour by height	高さで色分け
+ground	地面
+Contour lines over the terrain (right-click: spacing)	地形の上の等高線（右クリック：間隔）
+thick every	太線は
+turning off	分岐側
+straight on	直進
+switch	ポイント
+New signal route	新しい信号ルート
+Pick it in the view	ビューで選択
+Ends at	終点
+the next signal	次の信号
+the signal	信号
+the track piece	線路部分
+Overlap	過走余裕
+Track pieces past the target signal the route keeps clear too	目標の信号を越えてルートが同じく空けておく線路部分
+Ways over the rails (the one chosen in orange):	レール上の経路（選んだものはオレンジ）：
+There may be more ways: pick a track piece to end at for another one.	ほかにも経路があるかもしれません：別の経路には終点の線路部分を選んでください。
+No rail runs beside the signal (within 6 m) in the way it faces.	信号の隣（6 m以内）に、信号の向く方向へ走るレールがありません。
+The target has no rail beside it.	目標の隣にレールがありません。
+No way within 5 km.	5 km以内に経路がありません。
+No rail leads there from the signal in the way it faces.	信号の向く方向から、そこへ通じるレールがありません。
+Pick the signal in the view.	ビューで信号を選んでください。
+Create route	ルートを作成
+No track there: click on a rail	そこに線路はありません：レールをクリックしてください
+Not a signal: click on one	信号ではありません：信号をクリックしてください
+signal	信号
+New route from a signal…	信号から新しいルート…
+Pick the signal, and the rails are searched from it for the ways to the next signal	信号を選ぶと、そこからレールをたどって次の信号までの経路を探します
+Make the junctions of a road type again	道路タイプの交差点を作り直す
+Rows of objects of a road type	道路タイプのオブジェクトの列
+its rows of objects changed: lay them on all roads of this type in the Road types window	オブジェクトの列が変わりました：道路タイプウィンドウでこのタイプのすべての道路に並べてください
+no car park object in the catalogue for its parking lanes	駐車車線用の駐車場オブジェクトがカタログにありません
+junctions on the map made from its old shape (Road types: Rebuild junctions of this type):	古い形から作られたマップ上の交差点（道路タイプ：このタイプの交差点を作り直す）：
+Bike lane	自転車レーン
+Parking lane	駐車車線
+Tram track	路面電車の軌道
+Asphalt grey	アスファルトグレー
+No line	線なし
+Solid line	実線
+Lanes of a kind	特別な車線
+Its own colour, a bike painted on it every 25 m and a broad line on its side towards the roadway. No path: cars keep off it (OMSI has no bikes).	独自の色、25 mごとに描かれた自転車、車道側の太い線。パスなし：車は入りません（OMSIに自転車はありません）。
+The roadway's asphalt and a thin line, no path. Its parked cars are a row of car parks the road type lays along it when its roads are built: save the spline into the content folder, the Road types window keeps the row.	車道のアスファルトと細い線、パスなし。駐車中の車は、道路タイプがその道路を作るときに沿って並べる駐車場の列です：スプラインをコンテンツフォルダーに保存すると、道路タイプウィンドウがその列を保持します。
+Grooved rails set into the asphalt and a rail path. On a car lane the two share it, each with a path of its own; on a lane of its own, cars may drive on it too.	アスファルトに埋め込まれた溝付きレールとレールパス。車の車線上では両者が共用し、それぞれ独自のパスを持ちます。専用の車線では車も走れます。
+Car lane	車の車線
+A lane of its own	専用の車線
+Lay the track on a car lane (cars and trams share it) or put in a lane of its own	軌道を車の車線に敷く（車と路面電車が共用）か、専用の車線を挿入する
+Goes in at	挿入位置
+Where across it goes in, metres right of the spline's line: what lies beyond moves out by its width	横方向のどこに挿入するか、スプラインの線から右へのメートル：その先にあるものは幅の分だけ外へずれます
+The lane lies right of that place	車線はその位置の右側
+The lane lies left of that place	車線はその位置の左側
+Roadway's edge	車道の端
+The edge of the roadway on that side, where its kerb starts	その側の車道の端、縁石が始まる所
+Selected corner	選択した頂点
+Where the selected corner stands across	選択した頂点が横方向に立つ位置
+Way	向き
+A bike painted on it	描かれた自転車
+Cars drive on it too	車も走る
+A car path along the track as well, the way the trams run	軌道に沿って車のパスも、路面電車と同じ向きに
+Put it in	挿入
+Put the lane into the cross-section (Ctrl+Z takes it back)	車線を横断面に挿入（Ctrl+Zで元に戻す）
+The spline's line	スプラインの線
+Left edge	左端
+Right edge	右端
+Lane	車線
+From there, to the right of the road type's way; negative: left	そこから、道路タイプの向きに対して右へ。負の値：左
+Free at each end	両端の空き
+Kept free at the start and the end of each road	各道路の始まりと終わりに空けておく
+Objects along its roads	道路に沿ったオブジェクト
+Rows of objects are given to road types of the content folder (made here, or saved there by the spline editor).	オブジェクトの列はコンテンツフォルダーの道路タイプに設定できます（ここで作成したもの、またはスプラインエディターでそこに保存したもの）。
+car parks of a parking lane	駐車車線の駐車場
+Use the object chosen in the catalogue for this row	この列にカタログで選んだオブジェクトを使う
+Take the row away (laying the rows on all roads again takes it off them)	列を削除（すべての道路に列を並べ直すと、そこから取り除かれます）
+Across the road type:	道路タイプの横方向：
+Add a row of	列を追加：
+A row of the object chosen in the catalogue, beside the right edge of the road type	カタログで選んだオブジェクトの列、道路タイプの右端のそば
+Pick an object (a tree, a lamp, a bollard) in the Objects tool's catalogue to add a row of it.	列を追加するには、オブジェクトツールのカタログでオブジェクト（木、街灯、ボラード）を選んでください。
+Laid along the roads of this type built from now on, on each side as the type has it: a mirrored road has them on its other side. Laid on all roads of this type, the rows the type laid before are replaced and rows put on by hand stay.	今後作るこのタイプの道路に沿って、タイプにあるとおり各側に並べられます：反転した道路では反対側になります。このタイプのすべての道路に並べると、タイプが以前に並べた列は置き換えられ、手で置いた列は残ります。
+Lay on all roads of this type	このタイプのすべての道路に並べる
+Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	これらの列をマップ上のこのタイプのすべての道路に沿って一度に並べる：そこにあるこのタイプの列の代わりに
+Rebuild junctions of this type	このタイプの交差点を作り直す
+After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	道路タイプを変更した後（幅、車線、縁石）：その道路が入るopenMapperの交差点を、今のタイプに合わせて一度に作り直す
+No junction of openMapper's has a road of this type	このタイプの道路が入るopenMapperの交差点はありません
+Traffic light conflicts	信号の競合
+A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	交差点の信号プログラムが、交わる流れを同時に通している、ある流れの青と交わる流れの青の間の時間が短すぎる、またはある流れを一度も通さない状態です。交差点を選んで信号計画を見るか、交差点エディタで開いてください。タイムラインに場所が示されます。
+The crossing's plate needs a content folder to be written into	横断歩道のプレートを書き込むコンテンツフォルダが必要です
+A crossing goes into a road, not a track or a path	横断歩道は道路に置きます。線路や小道には置けません
+Insert crossing	横断歩道を挿入
+Crossing put in: cars give way to people on it	横断歩道を挿入しました: 車はそこを渡る人に道を譲ります
+There is no room for a crossing here: too near the road's end or a junction	ここには横断歩道を置く余地がありません: 道路の端か交差点に近すぎます
+{a} and {b} go at the same time, {s} s a cycle	{a} と {b} が同時に進みます (1 周期に {s} 秒)
+{a} and {b} cross on one light	{a} と {b} が同じ信号で交わります
+Only {s} s from {a} to {b} (at least {n} s)	{a} から {b} まで {s} 秒しかありません (最低 {n} 秒)
+{a} is never green	{a} は一度も青になりません
+Two phases	2 現示
+Two phases and a turning phase	2 現示と右左折現示
+Three phases (T junction)	3 現示 (T 字路)
+Crossing on request	押しボタン式横断歩道
+Walk across road {}	道路 {} を渡る歩行者
+Main road, turning	幹線道路、右左折
+Side roads	従道路
+Pedestrians	歩行者
+Tick it, then press on a road: a short piece of the same road is cut in there with zebra bars, lowered kerbs and a footpath across joined to the footways on both sides. Cars give way to people on it. One undo takes it away; in its properties it can get lights or be taken out again	チェックを入れて道路を押すと、同じ道路の短い区間がそこに挿入されます。ゼブラ模様、切り下げた縁石、両側の歩道につながる横断路付きです。車はそこを渡る人に道を譲ります。元に戻す 1 回で消え、プロパティで信号を付けたり取り外したりできます
+With lights on request	押しボタン式信号付き
+Lights that stay green for the vehicles until somebody waiting at the crossing asks, with heads for the cars and for the people on both kerbs	横断歩道で待つ人が押すまで車両には青のままの信号。車用と、両側の縁石の歩行者用の灯器付き
+Signal plan	信号計画
+proposed	提案
+Green, stage	青、現示
+All red	全赤
+Remove the plan	計画を削除
+Take the crossing out	横断歩道を取り除く
+The piece goes and the road is joined across the gap again	区間が消え、道路はすき間をまたいで再びつながります
+They cross	交差する
+They merge	合流する
+The turn gives way	右左折車が譲る
+No conflicts: no two crossing streams are green at once	競合なし: 交わる流れが同時に青になることはありません
+Conflicts	競合
+A road with tracks gets no turning lane or island here	軌道のある道路にはここで右左折車線も交通島も付けられません
+Only a road with traffic both ways gets a turning lane	右左折車線が付くのは対面通行の道路だけです
+The road's lanes each way do not lie side by side	道路の上下線の車線が隣り合っていません
+This road has no raised median to end as an island	この道路には交通島として終わらせる一段高い中央分離帯がありません
+The road is too short before the junction for the turning lane	交差点手前の道路が右左折車線には短すぎます
+Right-turn lanes	右折車線
+Left-turn lanes	左折車線
+How long the road takes to widen for the lane	車線のために道路が広がっていく区間の長さ
+Storage	滞留長
+How long the lane runs at its full width, for the cars waiting to turn	曲がるのを待つ車のために、車線が全幅で続く長さ
+Usual lengths	標準の長さ
+Median ends as an island	中央分離帯を交通島で終える
+The median stops short of the junction with a rounded, kerbed nose	中央分離帯が交差点の手前で、縁石付きの丸い先端で終わります
+The road is cut back by the taper and storage, and the junction takes its place: wider, the lane marked, its arrows set by the lanes through the junction	道路はテーパーと滞留長の分だけ短くなり、その場所を交差点が占めます。幅が広がり、車線の区画線が引かれ、矢印は交差点を通る車線に合わせて描かれます
+Tool: Traffic rules	ツール：交通ルール
+Pick a sign on the left, then click a road or a junction's arm, or drag the sign onto it; Shift+click sets the whole road	左で標識を選び、道路または交差点のアームをクリックするか、標識をその上にドラッグします。Shift+クリックで道路全体に設定します
+km/h	km/h
+Density	密度
+End of the speed limit	速度制限の終わり
+End of the overtaking ban	追い越し禁止の終わり
+Density as the map's own	密度はマップのまま
+The AI drives no faster on the road's lanes for cars; the player's bus shows the limit	AIはこの道路の車用車線でこれより速く走りません。プレイヤーのバスに制限が表示されます
+The AI does not overtake on the road's lanes for cars	AIはこの道路の車用車線で追い越しをしません
+How much AI traffic the lanes get, times the map's own: 0 none, 2 twice as much	車線が受けるAI交通の量（マップの何倍か）：0 なし、2 2倍
+A click takes the rule off the road	クリックで道路からルールを外します
+Speed	速度
+Click a road to put the limit on its lanes for cars, or drag the sign onto it	道路をクリックして車用車線に制限を設定するか、標識をその上にドラッグします
+Click a road to set how much AI traffic its lanes get	道路をクリックして、その車線が受けるAI交通の量を設定します
+Main	優先
+Auto	自動
+Ban	禁止
+Own speed	任意の速度
+ km/h	 km/h
+Own factor	任意の係数
+Put on	適用先
+This piece	この区間
+Only the road piece clicked (between two of its points)	クリックした道路区間のみ（2つの点の間）
+Every piece of the road of that type, up to its junctions	その種類の道路のすべての区間（交差点まで）
+Shift+click or a double-click: the whole road	Shift+クリックまたはダブルクリック：道路全体
+In the view	ビュー
+speed	速度
+density	密度
+Signs on the lanes: speed limits and bans	車線上の標識：速度制限と禁止
+Beside the cursor: the rules of the road under it	カーソルの横：その下の道路のルール
+Rules by lane	車線ごとのルール
+Select roads with the Select tool (Shift+click adds more) to set a rule on one lane of them, copy a lane's rules to the others or keep them as a preset	選択ツールで道路を選択すると（Shift+クリックで追加）、その1本の車線にルールを設定したり、車線のルールをほかの車線にコピーしたり、プリセットとして保存したりできます
+More for traffic	交通のその他
+Rules of road types…	道路タイプのルール…
+A speed limit, a density and lanes for buses kept with a road type, for every road of it	道路タイプに保存される速度制限、密度、バス用車線（その種類のすべての道路に適用）
+Traffic lights and their phases…	信号機とそのフェーズ…
+The crossing editor: which way goes when, the conflicts of a plan, the lamps for pedestrians	交差点エディター：どの方向がいつ進むか、プランの競合、歩行者用灯器
+Lanes joined across a junction, turn lanes, signs and lights of a junction made to measure	交差点をまたぐ車線の接続、右左折車線、交差点の標識と信号をオーダーメイドで
+The map's vehicles and how many of them drive, by the hour	マップの車両と、時間帯ごとに走る台数
+Among the rest: lanes leading nowhere, lights in conflict, car parks the game cannot use	その他：行き止まりの車線、競合する信号、ゲームが使えない駐車場
+no speed limit	速度制限なし
+no overtaking	追い越し禁止
+priority	優先度
+trucks	トラック
+buses only	バス専用
+no cars	乗用車なし
+now	現在
+set by hand	手動で設定
+from the main road	優先道路から
+No lanes for cars	車用の車線なし
+Click	クリック
+Quick actions	クイック操作
+Ticked: on the top bar	チェック付き：上部バーに表示
+Close this crossing	この交差点を閉じる
+Save and close it	保存して閉じる
+Close it without saving	保存せずに閉じる
+Stop editing this object and go back to the list of the map's crossings (asked first when there are changes)	このオブジェクトの編集を終えて、マップの交差点一覧に戻る（変更があれば先に確認）
+The map's depot files are not in its folder but where the game finds them as well, in the buses' folders or the content's HOFs:	このマップの車庫ファイルはマップのフォルダーではなく、ゲームが同じく見つける場所、バスのフォルダーまたはコンテンツの HOFs にあります：
+Copy into the map to edit	編集するためにマップへコピー
+A copy of it goes into the map's folder (and the content's HOFs) when the map is saved; the bus's own file is not touched	マップの保存時にそのコピーがマップのフォルダー（とコンテンツの HOFs）に入ります。バス自体のファイルには触れません
+Signs of the roads' rules, a row on each piece	道路のルールの標識、各区間に一列
+Crossing editor: traffic lights…	交差点エディター：信号機…
+The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	交差点の信号の現示は交差点エディターの「信号機」ページで編集します：どの方向がいつ進むか、プランの競合、歩行者用の灯火。先に交差点を選択するか、そこの一覧から選んでください
+no arm of a junction made by openMapper here	ここには openMapper が作った交差点の流入路がありません
+The arm under the cursor:	カーソル下の流入路：
+automatic, from the main road	自動（主道路から）
+Point at a junction's arm: the tile of what it has now gets a tick	交差点の流入路を指すと、今の設定のタイルにチェックが付きます
+Reload automatically	自動再読み込み
+Keys of other programs	他のプログラムのキー
+On the map	マップ上
+Or choose what to do next:	または次にすることを選びます:
+Draw roads, tracks and paths	道路・線路・小道を描く
+Place buildings, trees, signs and other objects	建物・木・標識などのオブジェクトを置く
+Bus stops, start points, car parks and AI paths	バス停・開始地点・駐車場・AI経路
+Right of way, speed limits and other rules of the roads	優先・制限速度など道路の規則
+Raise, lower and smooth the ground	地面を上げる・下げる・ならす
+Paint the ground with textures	地面をテクスチャで塗る
+Grow the map; water and imagery of a tile	マップを広げる・タイルの水と航空写真
+Automation	自動化
+What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	作るときに openMapper が自動で行うこと。これから作るものだけに働き、既にあるものは変わりません
+Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	自動化: 作るときに openMapper が自動で行うこと（交差点、幅の移行、分岐器、地形に沿わせる、オブジェクトの整列）
+A global.cfg from anywhere on the disk	ディスク上の任意の場所の global.cfg
+First steps	はじめの一歩
+Make a new map or open one	新しいマップを作るか、開きます
+Draw the streets with Roads	「道路」で通りを描きます
+Place buildings and trees with Objects	「オブジェクト」で建物や木を置きます
+Add a start point and bus stops with Game logic	「ゲームロジック」で開始地点とバス停を加えます
+Drive it in openOMSI with Test drive	「テスト走行」で openOMSI で走らせます
+What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)	作成するものが地面に追従します：道路、経路、線路が地面の高さを取ります（オフ：始点から水平）
+Vertex snap: click a source vertex on the selected spline (Esc to cancel)	頂点スナップ: 選択したスプライン上のソース頂点をクリックします (キャンセルするには Esc)
+Edge snap: click a source edge on the selected spline (Esc to cancel)	エッジスナップ: 選択したスプライン上のソース辺をクリックします (キャンセルするには Esc)
+Parallel splines move with this one:	平行なスプラインはこれと一緒に動きます:
+Selected splines with both ends side by side (about 0.3 to 45 m), within about 3 m of height, running with it or back along it. The next piece of the same road is not one of them. Length, radius, the ends and a dragged ball change them together	両端が並んでいる選択中のスプライン（横約 0.3～45 m、高さの差は約 3 m 以内、同じ向きか逆向き）。同じ道路の次の区間は含みません。長さ、半径、両端、ドラッグした球がまとめて変わります
+Snap a vertex of this spline to another vertex	このスプラインの頂点を別の頂点にスナップ
+Snap an edge of this spline to another edge or road	このスプラインの辺を別の辺または道路にスナップ
+Free space between this row's edge and the edge of the row before it. Negative: the rows overlap	この列の端と前の列の端のあいだの空き。負の値: 列が重なる
+Distance from the centre line of the row before it to this one's. Negative: this row's centre is to the left	前の列の中心線からこの列までの距離。負の値: この列の中心が左にある
+Add spline types and the set is shown here in 3D	スプラインの種類を追加すると、セットがここに 3D で表示されます
+The set as it will be laid. Drag to turn it, the wheel zooms, a double-click fits it again. The yellow line is the line you draw; each number is a row	敷かれるときのセット。ドラッグで回転、ホイールでズーム、ダブルクリックで再び収まります。黄線は描く線、数字は各列です
+UV layout of the building	建物のUV配置
+Export the building	建物をエクスポート
+Files written:	書き出したファイル：
+the selected building is now a copy of its own to paint (Textures and looks puts the painted picture on)	選択した建物は塗装用の独自コピーになりました（テクスチャと外観で塗装した画像を載せます）
+The building could not be exported	建物をエクスポートできませんでした
+Select an object to change its textures	テクスチャを変えるオブジェクトを選択
+Look put on:	外観を適用：
+Look deleted; back to the original:	外観を削除；元に戻しました：
+The look could not be deleted	外観を削除できませんでした
+Export tiles	タイルをエクスポート
+This object has no openMapper source	このオブジェクトには openMapper のソースがありません
+painted	塗装
+Hide the selection	選択を非表示
+Hide everything else (isolate the selection)	ほかをすべて非表示（選択だけ残す）
+Show everything hidden	非表示のものをすべて表示
+Paste special: copies with an offset, turn and size step…	特殊貼り付け：オフセット、回転、サイズ段階のあるコピー…
+Hide everything else	ほかをすべて非表示
+Paste special…	特殊貼り付け…
+Randomize…	ランダムにばらす…
+Cordon to the selection	選択にコードン
+Cordon off: the whole map	コードン解除：地図全体
+Paths through this junction…	この交差点を通る経路…
+Textures and looks…	テクスチャと外観…
+Export the building (OBJ)…	建物をエクスポート (OBJ)…
+UV layout to paint…	塗装用のUV配置…
+Export as OBJ or .x…	OBJ または .x でエクスポート…
+Back as last saved	最後の保存状態に戻す
+Only the selection stays in sight, as Hammer's isolate; the map files are not changed	Hammer の isolate のように選択だけが見え、地図ファイルは変わりません
+Everything hidden is drawn again (and selected, when it is a handful)	非表示だったものが再び描かれます（少なければ選択されます）
+Copies of the selection with an offset, a turn and a size step, or along a road; one undo step	選択のコピーをオフセット、回転、サイズ段階、または道路沿いに。元に戻すは一回分
+Each selected object turned, tilted, grown and moved by its own random amount	選択した各オブジェクトを、それぞれランダムな量だけ回転、傾斜、拡大、移動します
+Outside a box round the selection nothing is drawn or picked; only the view, the map is saved whole	選択を囲む枠の外は描画も選択もされません。見た目だけで、地図は全体が保存されます
+The cordon box goes: everything is drawn again	コードンの枠が消え、すべてが再び描かれます
+Its looks (texture variants) side by side; one click puts one on, or change a picture of it	外観（テクスチャの種類）を並べます。クリックで一つ載せ、画像も差し替えられます
+The made building as a Wavefront OBJ with its textures (PNG)	作られた建物をテクスチャ (PNG) 付きの Wavefront OBJ として
+This building becomes a copy of its own with one texture; its UV layout (2048 px PNG) and that texture are written to paint on	この建物はテクスチャ一つの独自コピーになります。UV配置（2048 px の PNG）とそのテクスチャが塗装用に書き出されます
+The tile's ground, roads and objects written as an OBJ or DirectX .x model	タイルの地面、道路、オブジェクトを OBJ または DirectX .x モデルとして書き出します
+This tile alone read again from the saved map: its changes since go, the other tiles keep theirs (Undo brings them back)	このタイルだけを保存済みの地図から読み直します。それ以降の変更は消え、ほかのタイルは残ります（元に戻すで戻せます）
+No changes since it was saved	保存してから変更はありません
+Visibility	表示
+Hide it, hide everything else, lock it, cut the view down to it	それを非表示、ほかをすべて非表示、ロック、表示をそれだけに切る
+The view is cut down to the cordon; the status bar turns it off	表示はコードンまでに切られています。ステータスバーで解除します
+No road within 60 m to put the copies along	コピーを沿わせる道路が 60 m 以内にありません
+No copies to make	作るコピーがありません
+Paste special	特殊貼り付け
+Randomize	ランダムにばらす
+Cordon: click one corner on the map, then the other (or drag); Esc calls it off	コードン：地図上で一方の角をクリックし、次にもう一方（またはドラッグ）。Esc で中止
+The cordon box is too small	コードンの枠が小さすぎます
+Set	セット
+Stops placed:	置いた停留所：
+already there:	すでにあった：
+no road near:	近くに道路がない：
+off the map:	地図の外：
+trips:	便：
+found their way:	経路が見つかった：
+tours:	行路：
+departures:	出発：
+Stops from GTFS	GTFS からの停留所
+Import GTFS	GTFS をインポート
+Lines from GTFS	GTFS からの系統
+not given	未指定
+latitude / longitude	緯度 / 経度
+not supported: placed at the view	非対応：表示の中心に置かれます
+never classified	未分類のまま
+unclassified	未分類
+low vegetation	低い植生
+medium vegetation	中くらいの植生
+high vegetation	高い植生
+building	建物
+noise	ノイズ
+rail	レール
+road surface	路面
+bridge deck	橋の床版
+high noise	強いノイズ
+class	クラス
+the cloud cannot be placed on the map	点群を地図に置けません
+the cloud is empty	点群が空です
+the cloud lies outside the map's tiles	点群が地図のタイルの外にあります
+Import LiDAR	LiDAR をインポート
+Road type from LiDAR	LiDAR からの道路タイプ
+street lamps	街灯
+benches	ベンチ
+bins	ごみ箱
+hydrants	消火栓
+bollards	ボラード
+post boxes	郵便ポスト
+bicycle stands	駐輪台
+fields	畑
+grass	草地
+forest floor	林床
+sand	砂
+gravel	砂利
+Ground from LiDAR	LiDAR からの地形
+No asphalt texture was found in the installation's Texture folder: roads were left out	インストールの Texture フォルダーにアスファルトのテクスチャがありません。道路は省かれました
+No track spline in the catalogue: rails and tram tracks were left out	カタログに軌道スプラインがありません。レールと路面軌道は省かれました
+Map generator: objects	地図ジェネレーター：オブジェクト
+Map generator	地図ジェネレーター
+Ground layer for the map generator	地図ジェネレーター用の地面レイヤー
+Ground by land use	土地利用による地面
+roads	道路
+divided	分離帯あり
+made	生成
+water areas	水域
+crossings	横断
+fences and walls	柵と壁
+ground areas painted	塗った地面
+Vegetation	植生
+Street lamps, furniture and street trees	街灯、街路の備品、並木
+Plan ready	計画ができました
+Roads:	道路：
+lamps and furniture:	街灯と備品：
+fences and walls:	柵と壁：
+tracks:	線路：
+buildings made:	生成した建物：
+ground painted by land use	土地利用で地面を塗った
+streets	街路
+divided (two carriageways made one)	分離（二つの車道を一つにしたもの）
+lanes from tags	タグからの車線
+measured on LiDAR	LiDARで計測
+Slip roads merging:	合流する出口ランプ：
+[switch] but no path sets the points ([switchdir])	[switch] はあるが、ポイントを決めるパスがない（[switchdir]）
+[switchdir] on path	パス上の [switchdir]
+that is no track	線路ではないもの
+only one path sets the points: the train cannot be sent the other way	ポイントを決めるパスが一つだけ：列車を反対側へ送れない
+every [switchdir] is	すべての [switchdir] は
+the points never change	ポイントは決して変わらない
+the paths that set the points do not part at one point	ポイントを決めるパスが一点で分岐していない
+tracks go on, no switch sets which	線路は続くが、どれかを決めるポイントがない
+Tracks ending in the open	どこにもつながらず終わる線路
+Switch branches leading nowhere	どこにも続かないポイントの分岐
+Switches whose data cannot work	データが機能し得ないポイント
+Tracks parting without a switch	ポイントなしで分岐する線路
+A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	線路がここで終わり、他のどの線路にもつながっていません（端は 1.5 m 以内で合い、進行は 40° 以内で続かなければなりません）。地図の端からも車止めからも離れています。路面電車や列車が端から飛び出します。進むべき線路につなぐか、そこに車止めを置いてください。
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	ポイントオブジェクトの分岐がどの線路にも続いていません。そちらへ送った列車は端から飛び出します。分岐から線路を敷くか、別の線路から描いて openMapper にポイントを敷かせてください。
+A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	ポイントオブジェクトのファイルが正しくありません。パスがポイントを（[path] の後の [switchdir]）両方向へ列車を送れないように決めています。先端で分かれる線路が少なくとも二本必要で、それぞれ [switch] の位置の範囲内に自分の [switchdir] を持ちます。別のポイントを使うか、ファイルを直してください。
+Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	一本の線路の端から二本以上が続き、どちらへ行くかを決めるポイントオブジェクトがありません。路面電車も列車もどちらかへ送れません。線路ツールで線路から分岐を描くか（ポイントが敷かれます）、そこにポイントオブジェクトを置いて線路をつないでください。
+Tile back as saved	タイルを保存時の状態に戻す
+The tile has no saved file to go back to	このタイルには戻れる保存ファイルがありません
+Tile back as saved:	タイルを保存時の状態に戻す：
+Tools (the left bar)	ツール（左のバー）
+Toolbox of presets…	プリセットのツールボックス…
+Save the selection as a preset…	選択範囲をプリセットとして保存…
+Editors	エディター
+Paths through a junction object…	ジャンクションオブジェクトを通るパス…
+The top bar	上のバー
+From the real world	現実の世界から
+Real place: satellite, terrain, OSM…	実際の場所：衛星、地形、OSM…
+Import LiDAR…	LiDARを読み込む…
+This map	このマップ
+Check and fix	確認して直す
+Road types from LiDAR…	LiDARからの道路種別…
+Drive it	走行する
+Transit	公共交通
+Import GTFS (stops, lines, timetable)…	GTFSを読み込む（停留所、路線、時刻表）…
+On the road	道路上
+Draw custom shape	独自の形を描く
+Primitives and lamps	基本形状とランプ
+Export tiles as OBJ or DirectX .x…	タイルを OBJ または DirectX .x として書き出す…
+Click a tile, Shift+click to add more. Writes the ground and every object, road and row of objects on those tiles into one OBJ for Blender, or one DirectX .x (choose the type in the file dialog).	タイルをクリックし、Shift+クリックでさらに追加します。それらのタイル上の地面と、すべてのオブジェクト、道路、オブジェクトの列を、Blender 用の一つの OBJ、または一つの DirectX .x に書き出します（種類はファイルダイアログで選びます）。
+Spray brush: paint trees or any objects	スプレーブラシ：木や任意のオブジェクトを塗る
+Change the object's pictures or put on another look of it: one model, as many looks as you like, for one object or every one of its kind	オブジェクトの画像を変えるか、別の見た目を付ける：一つのモデルに好きなだけ見た目を、一つのオブジェクトまたは同種のすべてに
+Export OBJ…	OBJを書き出す…
+The building as a Wavefront OBJ with its textures (PNG)	建物をテクスチャ付きの Wavefront OBJ として（PNG）
+UV layout…	UV配置…
+The selected building becomes a copy of its own with one texture (its look baked in; the others of its kind stay as they are), and its UV layout is written as a 2048 px PNG with that texture beside it: paint it, then put it on in Textures and looks	選択した建物はテクスチャ一つの自身の複製になります（見た目は焼き込まれ、同種の他はそのまま）。UV配置は 2048 px の PNG として、そのテクスチャと並べて書き出されます。描いてから「テクスチャと見た目」で貼ってください
+Texture offset	テクスチャのずれ
+Where along its textures the spline starts: the markings, sleepers or kerb stones slide along it (OMSI counts it on along a linked road)	テクスチャに沿ってスプラインが始まる位置：標示、枕木、縁石がその方向へずれます（OMSI は連結した道路に沿って数え続けます）
+Spray it with the brush	ブラシで吹き付ける
+Paint it over the map with the mouse held down, scattered and turned at random (the Objects tool's spray brush)	マウスを押したままマップ上に塗り、ばらまきランダムに回転します（オブジェクトツールのスプレーブラシ）
+Add to the spray mix	スプレーの混合に加える
+Shift+click more assets in the grid to spray a mix	グリッドでさらにアセットを Shift+クリックすると、混ぜて吹き付けます
+Play the program: the drawing and the signal heads on the map show each second of it	プログラムを再生：図とマップ上の信号灯器が毎秒を示します
+Stop: the map shows the lights as the game runs them again	停止：マップは再びゲームが灯すとおりに信号を表示します
+Drag a ball of one of them: the matching balls of the others beside it come along, and splines lying side by side stay parallel	一つの球をドラッグ：隣の他の対応する球も一緒に動き、並んだスプラインは平行のままです
+Custom shape between them	それらの間の独自の形
+A custom shape filling the space between the selected splines (two kerbs, road edges), or what they close when they join round an outline. Its vertices, texture and Flip UV are then on the right	選択したスプラインの間を埋める独自の形（縁石二つ、道路の端）、または輪郭を囲んで閉じる範囲。頂点、テクスチャ、UV反転はその後右側に出ます
+Place the map on the Earth first (Real place: satellite, terrain, OSM…)	先にマップを地球上に置いてください（実際の場所：衛星、地形、OSM…）
+Real place: satellite, terrain, OSM	実際の場所：衛星、地形、OSM
+Take out single-pixel spikes and pits	1ピクセルの尖りと窪みを取り除く
+A point of the data far above or below all the points round it (a building, a bridge or a hole the satellite saw) takes their height	周囲のすべての点よりずっと高い、または低いデータの一点（衛星が見た建物、橋、穴）は、それらの高さを取ります
+Lay lakes and rivers flat at their banks (OpenStreetMap)	湖と川を岸の高さで平らに敷く（OpenStreetMap）
+The water areas of OpenStreetMap are fetched with the heights; the ground under each is laid flat at the height of its banks	OpenStreetMap の水域は高さとともに取得されます。それぞれの下の地面は岸の高さで平らに敷かれます
+Generate the map from OpenStreetMap (+ LiDAR)	OpenStreetMap からマップを生成（+ LiDAR）
+Precise placement	精密な配置
+Map point	マップの点
+The middle of what is selected in the view	ビューで選択されているものの中央
+lies at	の位置
+latitude, longitude (paste from a web map)	緯度、経度（ウェブ地図から貼り付け）
+Put it there	そこに置く
+The map moves so that this point lies at these coordinates; its turn and scale stay	この点がこの座標に来るようにマップが動きます。向きと縮尺はそのままです
+Keep as point 1	点1として残す
+Keep as point 2	点2として残す
+Fit turn and scale to the two points	二つの点に回転と縮尺を合わせる
+scale	縮尺
+The two points lie on one another	二つの点が重なっています
+Move the map by	マップを動かす量
+South	南
+West	西
+Metres on the ground to a metre of the map (1: true size)	地図の 1 m に対する地上のメートル（1：実寸）
+True size	実寸
+tiles show imagery made for an earlier placement.	タイルは以前の配置用に作られた画像を表示しています。
+Make it again	作り直す
+Bus	バス
+Trolleybus	トロリーバス
+Tram	路面電車
+Monday	月曜日
+Tuesday	火曜日
+Wednesday	水曜日
+Thursday	木曜日
+Friday	金曜日
+Saturday	土曜日
+Sunday	日曜日
+Reading the feed…	フィードを読み込み中…
+stops near the map	マップ近くの停留所
+routes through it	そこを通る路線
+Could not read the feed	フィードを読めませんでした
+A transit agency's GTFS timetable (a .zip): its stops put down at the roads of the map, its routes made lines with their trips, and its departures of a day the lines' tours. Build the roads first.	交通事業者の GTFS 時刻表（.zip）：停留所はマップの道路に置かれ、経路は運行付きの路線になり、一日の出発は路線の行路になります。先に道路を作ってください。
+The map does not lie on the Earth yet: place it in Real place (Map menu, I) first.	マップはまだ地球上にありません。先に実際の場所で置いてください（マップメニュー、I）。
+Open a GTFS zip…	GTFS の zip を開く…
+A folder…	フォルダー…
+A GTFS feed unpacked into a folder	フォルダーに展開した GTFS フィード
+Day	日
+The busiest weekday, every day	最も便の多い平日を、毎日
+The weekday of the feed with the most trips; its tours run every day	フィードで運行が最も多い平日。その行路は毎日走ります
+Weekdays, Saturday and Sunday	平日、土曜、日曜
+The busiest of each, each with its own tours (Sunday's on holidays too)	それぞれの最も便が多い日。それぞれ自分の行路を持ちます（日曜の行路は祝日にも）
+On a date	日付で
+No such day in the feed's calendar	フィードのカレンダーにその日はありません
+Place stops at the nearest road	最寄りの道路に停留所を置く
+Each stop at the kerb of the road beside it, on the side its buses go, as one placed by hand; a stop with no road within 25 m is left out. Off: each where the feed has it.	各停留所は隣の道路の縁石、バスが走る側に、手で置いたように置かれます。25 m 以内に道路がない停留所は省きます。オフ：フィードにある位置のままです。
+Leave out stops nearer the map's edge than	マップ端からこれより近い停留所は省く
+Make lines, trips and tours	系統・便・行路を作る
+A line for each route, a trip for each way it goes through the map's stops (the way found along the roads), and the day's departures put into tours	経路ごとに系統、マップの停留所を通る走り方ごとに便（道路沿いの経路は自動で見つかる）、その日の出発は行路に振り分ける
+Timetable from stop_times (exact)	stop_times からの時刻表（厳密）
+Each departure at the feed's own time, the times at the stops too	各出発はフィード自身の時刻、停留所の時刻も同様
+By headway (first to last, evenly)	運転間隔で（最初から最後まで均等）
+As many departures as the feed has, spread evenly from its first to its last	フィードと同じ数の出発を、最初から最後まで均等に配る
+Stop object	停留所オブジェクト
+none in the catalogue	カタログにない
+Stops on the map:	マップ上の停留所:
+off it	地図外
+None of the chosen routes' stops on that day lie on the map	その日の選んだ経路の停留所はどれもマップ上にない
+A real place? Map > Real place: find it, load the satellite and the terrain, then Generate the map from OpenStreetMap (+ LiDAR) builds its roads, buildings, trees, water and stops.	実在の場所ですか？マップ > 実在の場所: 見つけて衛星画像と地形を読み込み、「OpenStreetMap からマップを生成 (+ LiDAR)」が道路、建物、樹木、水域、停留所を作ります。
+The selection copied again and again, each copy a step on from the one before: the green ghosts show where they go	選択が何度もコピーされ、各コピーは前より一歩先。緑のゴーストが行き先を示す
+From one copy to the next: east, north and up	コピーから次のコピーへ: 東、北、上
+Each copy turned this much more than the one before, round its own middle	各コピーは前よりこれだけ多く、自身の中心を軸に回る
+Grow each	それぞれ拡大
+Each object copy this much bigger than the one before (scaled copies of its type are made, as the scale handles make them)	各オブジェクトのコピーは前よりこれだけ大きい（種類の拡縮コピーが、拡縮ハンドルと同じように作られる）
+The copies follow a road and turn as it does: the selected road (it is not copied), else the nearest one	コピーは道路に沿い、道路とともに曲がる。選択した道路（これはコピーしない）、なければ最も近い道路
+every 	毎 
+selected	選択中
+copies, one undo step	コピー、元に戻すは1回
+Make the copies	コピーを作る
+Select what is to be copied	コピーするものを選択してください
+Made:	作成:
+Each selected object turned, tilted, grown and moved by its own random amount, up to these (a wood, rocks, a car park that looks lived in)	選択した各オブジェクトを、それぞれのランダム量で回転・傾斜・拡大・移動する。上限はこの値（林、岩、人がいる駐車場）
+Tilt	傾き
+From the smaller to the larger, 1 being as it is (scaled copies of its type are made)	小さい方から大きい方へ。1 は現状のまま（種類の拡縮コピーが作られる）
+One undo step; again for another throw	元に戻すは1回。もう一度で別の乱数
+Select some objects	オブジェクトをいくつか選択
+Randomized:	ランダム化:
+Select what is to stay in sight first	先に表示したままにするものを選択
+shows it all again	ですべて再表示
+Choose an object in the catalogue first	先にカタログでオブジェクトを選んでください
+Copies of the selection with an offset, a turn and a size step, or along a road	選択のコピー。オフセット、回転、大きさの刻み、または道路沿い
+Random turns, tilts, sizes and places for the selected objects	選択したオブジェクトのランダムな回転、傾き、大きさ、位置
+Replace with the chosen asset	選んだアセットに置き換え
+The selected objects become the object chosen in the catalogue, where they stand and turned as they were	選択したオブジェクトは、カタログで選んだオブジェクトになる。位置と向きはそのまま
+Not drawn and not picked until shown again; the map files are not changed	再表示するまで描かれず、選べない。マップのファイルは変わらない
+Only the selection stays in sight (isolate it)	選択だけが見える（隔離）
+Everything hidden is drawn again	隠したものが再び描かれる
+Hidden things	非表示のもの
+Cordon	コードン
+A box on the map: outside it nothing is drawn or picked. Only the view; the map is saved whole	マップ上の枠。外は描かれず選べない。表示だけ。マップは全体が保存される
+Cordon on	コードンオン
+Draw a cordon box first	先にコードンの枠を描いてください
+Draw a cordon box	コードンの枠を描く
+Click two corners on the map, or drag from one to the other	マップ上で二つの角をクリックするか、一方から他方へドラッグ
+The box round what is selected, 10 m more each way	選択の周りの枠。各方向に 10 m 余分
+Clear the cordon	コードンを外す
+The whole map in sight again	マップ全体が再び見える
+Click to show them all again	クリックですべて再表示
+cordon	コードン
+The view is cut down to the cordon box. Click to see the whole map (right-click: more)	表示はコードンの枠に切られている。クリックでマップ全体（右クリック: その他）
+The cordon is off. Click to cut the view down to its box again (right-click: more)	コードンはオフ。クリックで表示を再び枠に切る（右クリック: その他）
+A point cloud (LAS, LAZ, XYZ) or an elevation GeoTIFF laid on the map as its ground	点群（LAS、LAZ、XYZ）または標高 GeoTIFF をマップの地面として敷く
+Road types…	道路タイプ…
+The roads whose type does not fit what the LiDAR measured	LiDAR の計測と合わないタイプの道路
+LiDAR point clouds or elevation rasters	LiDAR の点群または標高ラスタ
+Reading the files…	ファイルを読み込み中…
+By its coordinates on the map's place on the Earth	マップが地球上にある位置の座標による
+By its coordinates, moved by hand	座標によるが、手で動かした
+Its middle on the view's middle	その中央を表示の中央に
+Its coordinate system is not known: its middle goes on the view's middle	座標系が不明: 中央を表示の中央に置く
+The map is not placed on the Earth (Real place): its middle goes on the view's middle	マップが地球上にない（実在の場所）: 中央を表示の中央に置く
+The map has no tiles	マップにタイルがない
+no ground points fell on the map's tiles	地面点がマップのタイルに一つも落ちなかった
+Gathering the points…	点を集めている…
+The LiDAR import stopped	LiDAR の読み込みが止まった
+The LiDAR could not be imported	LiDAR を読み込めなかった
+The LiDAR surface could not be kept with the map	LiDAR の表面をマップと一緒に残せなかった
+The cloud covers none of the map's terrain	点群がマップの地形をまったく覆わない
+LiDAR laid on	LiDARを載せた
+cells of ground	地面セル
+Road types from LiDAR	LiDAR からの道路タイプ
+Choose files…	ファイルを選ぶ…
+Choose one or more files of one area. Classified clouds (ground = class 2) give the cleanest ground; LAZ is read as it is.	一つの地域のファイルを一つ以上選ぶ。分類済み点群（地面 = クラス 2）が最もきれいな地面になる。LAZ はそのまま読む。
+points/m²	点/m²
+Coordinates	座標
+No ground class: the lowest point of each cell is taken as the ground	地面クラスがない: 各セルの最も低い点を地面とする
+Classes	クラス
+Placement	配置
+By coordinates	座標で
+Move by	移動量
+east 	東 
+north 	北 
+Blend at the edges	端をなじませる
+Heights	高さ
+The map's (base taken off)	マップの（基準を引いた）
+The height the map's fetched terrain was lowered by (or an earlier LiDAR import's) is taken off, so the ground lies near 0 m	マップが取得した地形（または以前の LiDAR 読み込み）を下げた高さを引くので、地面は 0 m 付近になる
+Above the sea	海抜
+Raise by	上げる量
+Detail	詳細
+Ground points only (class 2)	地面点のみ（クラス 2）
+Roads and objects keep their heights: best done before building. The fine surface is kept with the map for the road types' fit.	道路とオブジェクトは高さを保つ。建設前に行うのがよい。細かい表面は道路タイプの適合のためマップと一緒に残る。
+Measured:	計測:
+Few kerbs found: the edges are read from the asphalt	縁石が少ない: 端はアスファルトから読む
+Recommended:	推奨:
+The road's type fits	道路タイプが合う
+▾ other fits	▾ 他の適合
+ · now	 · 現在
+The map has no LiDAR yet: Terrain tool > Import LiDAR…	マップにまだ LiDAR がありません: 地形ツール > LiDARを読み込む…
+Look at every road	すべての道路を見る
+Apply all	すべて適用
+Roads given another type:	別のタイプになった道路:
+Each road read across every 3 m: kerbs, the asphalt's width and the footways, compared with the road types of the catalogue	各道路を 3 m ごとに横断して読む: 縁石、アスファルトの幅、歩道をカタログの道路タイプと比べる
+Every road the LiDAR covers has a type that fits	LiDAR が覆う道路はどれも合うタイプがある
+Measured	計測
+Recommended	推奨
+Download OSM for the map's area	マップの範囲の OSM をダウンロード
+Find the map's place above first	先に上でマップの場所を見つけてください
+Open a file (.osm, .json)…	ファイルを開く (.osm, .json)…
+areas	領域
+the map's surface is used (heights of ground, buildings and trees)	マップの表面を使う（地面、建物、樹木の高さ）
+LiDAR: none for this map (Map → LiDAR… imports it); OSM alone is used	LiDAR: このマップにはない（マップ → LiDAR… で読み込む）。OSM だけを使う
+Reading the installation's models	インストールのモデルを読み込み中
+building models	建物モデル
+tree models	樹木モデル
+street furniture models	街路備品モデル
+ground textures	地面テクスチャ
+asphalt found	アスファルトあり
+no asphalt texture	アスファルトテクスチャなし
+A street lamp model was found	街灯モデルが見つかりました
+No street lamp model: openMapper's own lamp is made	街灯モデルがありません：openMapper 独自のランプを作ります
+What to make	作るもの
+Roads and junctions	道路と交差点
+Footpaths and cycleways	歩道と自転車道
+Zebra crossings at junctions	交差点の横断歩道
+Street lamps	街灯
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	すべての街路の縁石沿い、広い道路と分離された道路は両側。街路に OSM 自身の街灯があればそれに従います。インストールに街灯モデルがなければ、夜に灯る openMapper 独自のランプです
+Benches, bins, hydrants, bollards, post boxes	ベンチ、ごみ箱、消火栓、ボラード、郵便ポスト
+Where OSM has them, turned to the street; each with a fitting model of the installation	OSM にある場所に、道路へ向けて。それぞれインストールの合うモデルで
+Fences and walls	フェンスと壁
+Where OSM draws them, with the installation's fence and wall splines; cut where they would cross a road	OSM が描いた場所に、インストールのフェンスと壁のスプラインで。道路を横切る箇所は切断します
+Bus and tram stops	バスと路面電車の停留所
+Buildings from OSM footprints (with their parts)	OSM の外形からの建物（部分を含む）
+Make 3D buildings (heights, roof shapes)	3D の建物を作る（高さ、屋根形状）
+library models where they fit	合うところにライブラリのモデル
+0: every building made from its footprint. Higher: a model of the installation is put where its size fits the footprint this well	0：すべての建物を外形から作ります。高いほど、サイズが外形にこれだけ合う場所へインストールのモデルを置きます
+Woods, parks, tree rows, hedges	林、公園、並木、生垣
+trees a hectare in woods	林の1ヘクタールあたりの木
+Where LiDAR does not show the crowns themselves	LiDAR が樹冠そのものを示さない場所
+Trees along residential streets	住宅街沿いの木
+In the verge behind the sidewalk, where there is room before the houses	歩道の向こうの植え込みで、家の前に余裕がある場所
+Paint the ground by land use	土地利用で地面を塗る
+Grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways: with the installation's ground textures, each on its own layer	公園と芝生の草、林の林床、畑、砂、線路沿いの砂利。インストールの地面テクスチャで、それぞれ別レイヤーに
+The map has no LiDAR surface (Map → LiDAR…)	マップに LiDAR の地表がありません（マップ → LiDAR…）
+Left-hand traffic	左側通行
+Variation 	バリエーション 
+The same variation gives the same map every time; another one picks other models and turns	同じバリエーションは毎回同じマップになります。別の番号は別のモデルと向きを選びます
+Plan, then generate	計画してから生成
+Work out the plan	計画を立てる
+How it was read	読み取り方
+Generate (one undo step)	生成（元に戻す1ステップ）
+Import roads by hand instead (types per road class, bus lines)…	代わりに道路を手で取り込む（道路等級ごとの種類、バス路線）…
+Download failed:	ダウンロードに失敗しました:
+The plan could not be made (see the log)	計画を作れませんでした（ログを参照）
+LiDAR	LiDAR
+Load the terrain heights first (Real place): the roads follow the ground as it is when they are built.	先に地形の高さを読み込んでください（実在の場所）：道路は作られるときの地面に沿います。
+Objects only	オブジェクトのみ
+Splines	スプライン
+Roads and splines only	道路とスプラインのみ
+hidden	非表示
+Show all	すべて表示
+Selection sets	選択セット
+Save the selection as a set	選択をセットとして保存
+Kept until the map is closed: a click selects it again (Shift: adds it). Unlike a group, its things are picked one by one as before	マップを閉じるまで残ります。クリックで再び選択（Shift で追加）。グループと違い、中身はこれまでどおり一つずつ選ばれます
+Select something first	先に何かを選択してください
+Select it again (Shift: add it to the selection)	もう一度選択（Shift：選択に追加）
+Forget this set	このセットを忘れる
+Saved as	この名前で保存
+Hidden: click to show it	非表示：クリックで表示
+Partly hidden: click to hide all of it	一部非表示：クリックですべて非表示
+Click to hide it in the view (the map files are not changed)	クリックでビュー上だけ非表示（マップファイルは変わりません）
+Hide or show it	非表示または表示
+Hide or show all of them	すべて非表示または表示
+Replace the selection with the chosen asset	選択を選んだアセットに置き換える
+Custom shape: draw on the map	独自の形状：マップに描く
+Custom shape from the selected splines	選択したスプラインから独自の形状
+Generate the map from OpenStreetMap…	OpenStreetMap からマップを生成…
+Import GTFS…	GTFS を取り込む…
+Cordon on / off	範囲 オン / オフ
+Suggest types for all roads from LiDAR	LiDAR からすべての道路の種類を提案
+Original	オリジナル
+look:	ルック:
+Looks — click one to put it on	ルック — クリックで付ける
+Put on:	付ける先:
+all of this kind on the map	マップ上のこの種類すべて
+Every object on the map of the same file as the selected ones	選択したものと同じファイルの、マップ上のすべてのオブジェクト
+Select the objects to put the look on first	先にルックを付けるオブジェクトを選択してください
+This object has no textures to change.	このオブジェクトには変更できるテクスチャがありません。
+Before	前
+After	後
+Another picture…	別の画像…
+Put a picture of your own in its place (or drop one onto this window): it is made the original's size	その場所に自分の画像を置く（またはこのウィンドウに一つ落とす）：元の大きさにします
+Own picture off	自分の画像オフ
+Hue	色相
+Saturation	彩度
+Brightness	明るさ
+Contrast	コントラスト
+Laid over the picture, its light and dark kept: a white sign takes the colour, its black letters stay black	画像の上に重ね、明暗は保ちます。白い標識は色を受け、黒い文字は黒のままです
+left–right	左右
+up–down	上下
+As the original	元のまま
+New look:	新しいルック:
+The pictures as changed here saved as a look of their own (the original is not touched) and put on the objects chosen above	ここで変えた画像は独自のルックとして保存され（元は触れません）、上で選んだオブジェクトに付きます
+Save as new look	新しいルックとして保存
+A look of that name is there already	その名前のルックは既にあります
+Look saved:	ルックを保存しました:
+Every object wearing this look changes with it	このルックを付けたすべてのオブジェクトが一緒に変わります
+Save into	次へ保存
+Delete look	ルックを削除
+The objects wearing it go back to the original	それを付けたオブジェクトは元に戻ります
+Delete its files?	そのファイルを削除しますか？
+The original stays as it is: changes are saved as a look of its own.	元はそのままです。変更は独自のルックとして保存されます。
+Custom shapes	独自の形状
+A surface of your own (a square, a platform, a pavement, an island): click its outline on the map, or pick roads or kerbs first and make it between them. Its vertices, texture, Flip UV and Fit To Mesh are on the right once it is made	自分の面（広場、ホーム、歩道、島）：マップで輪郭をクリックするか、先に道路か縁石を選んでその間に作ります。できたら頂点、テクスチャ、Flip UV、Fit To Mesh は右側にあります
+Click the hole's vertices inside the shape, one after another round it	形状の内側で穴の頂点を、周りに沿って一つずつクリックします
+Click the shape's vertices on the ground or a road, one after another round it	地面か道路の上で形状の頂点を、周りに沿って一つずつクリックします
+The first vertex clicked again, or Enter, closes the outline. A right click, Esc or Backspace takes the last vertex back	最初の頂点をもう一度、または Enter で輪郭を閉じます。右クリック、Esc、Backspace で最後の頂点を戻します
+Vertices:	頂点:
+Close the outline (Enter)	輪郭を閉じる (Enter)
+Last vertex back (Esc)	最後の頂点を戻す (Esc)
+Stop drawing: no shape is made	描画をやめる：形状は作られません
+Then: drag its vertices, Ctrl+click on an edge adds one, Tab when done. Its texture, Flip UV and Fit To Mesh are in the properties on the right	その後：頂点をドラッグし、辺を Ctrl+クリックで一つ追加、終わったら Tab。テクスチャ、Flip UV、Fit To Mesh は右のプロパティにあります
+Flip U	Flip U
+Flip the texture left to right (mirror along U); again to put it back	テクスチャを左右に反転（U 方向の鏡映）。もう一度で元に戻します
+Flip V	Flip V
+Flip the texture top to bottom (mirror along V); again to put it back	テクスチャを上下に反転（V 方向の鏡映）。もう一度で元に戻します
+Place the map on the Earth first (Map > Real place)	先にマップを地球上に置いてください（マップ > 実在の場所）
+all	すべて
+Only the roads of the bus lines:	バス路線の道路のみ:
+No bus lines in the data (an older download, or none mapped here): download OSM again	データにバス路線がありません（古いダウンロード、またはここには登録されていません）: OSM をもう一度ダウンロードしてください
+The ring is wider than the roundabout: no room for its middle island	環道がラウンドアバウトより広く、中央島の場所がありません
+The arms are too close together round the ring: make it bigger or the corners smaller	環道の周りで流入路が近すぎます: 環道を大きくするか角を小さくしてください
+Roundabouts built as rings:	環道として作ったラウンドアバウト:
+By kind	種類で
+Only where buses run	バスが走る道路だけ
+The data has no bus lines: download OSM again (older downloads and files without relations hold none)	データにバス路線がありません: OSM をもう一度ダウンロードしてください（古いダウンロードやリレーションのないファイルには含まれません）
+every line	全路線
+lines	路線
+None ticked: every line	チェックなし: 全路線
+Motorways, trunk, primary and secondary roads	高速道路、幹線道路、主要道路と二次道路
+Tertiary	三次道路
+Tertiary and unclassified roads	三次道路と未分類道路
+Residential	住宅街
+Residential and living streets	住宅街の道路と生活道路
+Service	サービス道路
+Yards, car parks' ways in, depots	中庭、駐車場への進入路、車庫
+Railways and tram tracks	鉄道と路面電車の線路
+Laid as single splines, without switches or junctions: a start to finish by hand	分岐や交差なしの単独スプラインとして敷きます: 手で仕上げるための下地
+Connect these two paths	この二つの経路を接続
+Select one path, then the other with Shift+click	経路を一つ選び、Shift+クリックでもう一つ
+A new spline is laid between a free path of each, so those paths meet. The splines themselves are not linked. This is not J	それぞれの空いている経路の間に新しいスプラインが置かれ、経路がつながります。スプライン自体は接続されません。これは J ではありません
+These two have no path	この二つには経路がありません
+Move the node closer to the road to keep it connected	接続を維持するにはノードを道路に近づけてください
+Could not reconnect the junction	交差点を再接続できませんでした
+Move junction node	交差点のノードを移動
+Groups of short ramps simplified:	簡略化した短いランプのグループ数：
+Six arms	六差路
+Three roads crossing at 60°	3本の道路が60°で交差
+Eight arms	八差路
+Four roads crossing at 45°	4本の道路が45°で交差
+Staggered junction	食い違い交差点
+Two side streets offset by eight metres	脇道2本の位置が8メートルずれた交差点
+Drag a blue square to move a road node. Drag the circle to change direction.	青い四角をドラッグして道路のノードを移動します。円をドラッグすると方向が変わります。
+Cannot read the junction or its connected roads	交差点または接続道路を読み込めません
+Edit junction nodes…	交差点のノードを編集…
+Select tool · drag a blue node on the map or click to edit.	選択ツール · 地図上の青いノードをドラッグするか、クリックして編集します。
+Cannot find all attached roads	接続道路の一部が見つかりません
+Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	道路端の四角をドラッグすると、向きを変えずに接続位置を移動できます。回転するには円をドラッグします。

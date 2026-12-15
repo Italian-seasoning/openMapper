@@ -26,6 +26,8 @@ use crate::ui::{self, Action, UiState};
 
 #[path = "app_mesh.rs"]
 pub(crate) mod mesh;
+#[path = "app_shape.rs"]
+mod shape;
 pub use mesh::bring_picture;
 
 struct Gfx {
@@ -139,6 +141,7 @@ pub struct App {
     /// The Traffic and AI window.
     traffic: crate::ui_traffic::TrafficUi,
     pbr: crate::ui_pbr::PbrWindow,
+    retex: crate::ui_retexture::RetextureWindow,
     road_types: crate::ui_roads::RoadTypes,
     spline_ed: crate::ui_spline::SplineEditor,
     cj: crate::ui_cjunction::ComplexJunctions,
@@ -152,8 +155,12 @@ pub struct App {
     /// The Satellite and terrain window and the overlay on the ground.
     geo: crate::ui_geo::GeoUi,
     osm: crate::ui_osm::OsmUi,
+    gtfs: crate::ui_gtfs::GtfsUi,
+    mapgen: crate::ui_mapgen::MapgenUi,
     /// Map > GPS tracks to trace.
     trace: crate::ui_trace::TraceWindow,
+    /// The import dialog of models, pictures and drawings.
+    importer: crate::import3d::dialog::Importer,
     /// Map > Check in openOMSI.
     gamecheck: crate::gamecheck::GameCheck,
     /// Getting started.
@@ -265,6 +272,7 @@ impl App {
             tt: crate::ui_timetable::TimetableUi::new(),
             traffic: Default::default(),
             pbr: Default::default(),
+            retex: Default::default(),
             road_types: Default::default(),
             spline_ed: Default::default(),
             cj: Default::default(),
@@ -277,7 +285,10 @@ impl App {
             chrono: Default::default(),
             geo: Default::default(),
             osm: Default::default(),
+            gtfs: Default::default(),
+            mapgen: Default::default(),
             trace: Default::default(),
+            importer: Default::default(),
             gamecheck: Default::default(),
             guide: Default::default(),
             collab: Default::default(),
@@ -312,8 +323,20 @@ impl App {
                 app.ui.time_flows = true;
             }
         }
+        // OPENMAPPER_SPLINE=<file.sli>: the spline editor open on it (checks without a person
+        // at the screen)
+        if let Some(p) = std::env::var_os("OPENMAPPER_SPLINE") {
+            app.spline_ed.open_path(std::path::Path::new(&p));
+        }
+        // OPENMAPPER_SPLINE_LIST=1: the spline editor's list of splines (its Open…) open
+        if std::env::var_os("OPENMAPPER_SPLINE_LIST").is_some() {
+            app.spline_ed.show_picker(app.roots.as_ref());
+        }
         // OPENMAPPER_MULTIPLAYER: File > Multiplayer open at the start
         app.ed.apply_snap_settings(app.prefs.snap);
+        app.ui.quick = app.prefs.quick.clone();
+        // OPENMAPPER_QUICK=1: the top bar's Customize window open (checks without a person)
+        app.ui.quick_edit.open = std::env::var_os("OPENMAPPER_QUICK").is_some();
         app.ed.apply_plant_settings(&app.prefs.plant);
         app.collab.open = std::env::var_os("OPENMAPPER_MULTIPLAYER").is_some();
         // OPENMAPPER_HELP=1: Help > Controls open (checks of the keys without a person at the
@@ -347,12 +370,16 @@ impl App {
         self.maps_scan = Some(rx);
         self.ui.favourites = self.prefs.favourites.clone();
         self.ui.recent_assets = self.prefs.recent_assets.clone();
+        self.ui.road_look.roots = Some(roots.clone());
+        self.ui.multi_look.roots = Some(roots.clone());
         self.ui.rule_presets = self.prefs.rule_presets.clone();
         self.scan_textures(&roots);
         self.ed.content_dir = Some(roots.content.clone());
         self.ed.road_styles = crate::road_maker::Styles::load(&roots.content);
         self.ed.asphalt = crate::junction::asphalt_texture(&roots.omsi);
-        self.recover = crate::doc::autosave::pending(&roots.content);
+        // (a picture taken by a script, or a check of the spline editor, offers no autosave: it
+        // would cover the view, and is left for the person to answer next time)
+        self.recover = if std::env::var_os("OPENMAPPER_SHOT").is_some() || std::env::var_os("OPENMAPPER_SPLINE").is_some() { None } else { crate::doc::autosave::pending(&roots.content) };
         if let Some(g) = &mut self.gfx {
             g.renderer.roots = vec![roots.content.clone(), roots.omsi.clone()];
         }
@@ -401,6 +428,13 @@ impl App {
         self.gfx = Some(Gfx { window, gpu, renderer, egui_ctx, egui_state, egui_renderer });
         if let Some(p) = self.open_at_start.take() {
             self.open_map(&p);
+        }
+        // OPENMAPPER_TOOL=traffic: that tool on at the start, once the map is open (checks of
+        // its panel and its view without a person at the screen)
+        if let Ok(t) = std::env::var("OPENMAPPER_TOOL") {
+            if let Some(t) = Tool::ALL.into_iter().find(|x| format!("{x:?}").eq_ignore_ascii_case(t.trim())) {
+                self.ed.set_tool(t);
+            }
         }
         Ok(())
     }
@@ -632,7 +666,11 @@ impl ApplicationHandler for App {
                         if pressed && !over_ui {
                             self.fresh_hover();
                         }
-                        if pressed && !over_ui && self.crossing_pick_on_map() {
+                        if (!pressed && self.cj.finish_node(&mut self.ed, &self.cam, self.view, self.mouse.pos, self.roots.as_ref(), self.assets.as_mut()))
+                            || (pressed && !over_ui && !self.keys.alt && !self.crossing.open && self.cj.begin_node(&self.ed, &self.cam, self.view, self.mouse.pos))
+                        {
+                            // The handle owns this gesture, including release outside the map.
+                        } else if pressed && !over_ui && self.crossing_pick_on_map() {
                             // (an end of the crossing's paths, taken on the map: the drag
                             // moves it, and no tool of the map does anything with the click)
                         } else if pressed && !over_ui && self.ed.grab.is_some() {
@@ -672,6 +710,20 @@ impl ApplicationHandler for App {
                                         self.ed.hover_ray(assets, &self.lib, o, d);
                                     }
                                 }
+                            } else if self.ed.shape_editing() || self.ed.shape_drawing() {
+                                // (a custom shape's vertices: a press on a vertex, an edge or a
+                                // handle, a Ctrl+click putting a vertex in, or a vertex of an
+                                // outline being clicked out, is the editor's; else a box)
+                                let picks = on_gizmo || self.keys.ctrl || self.ed.shape_drawing() || self.ed.shape.as_ref().is_some_and(|s| s.hover.is_some());
+                                if picks {
+                                    self.mouse.left = true;
+                                    self.mouse.press = self.mouse.pos;
+                                    if let Some(assets) = self.assets.as_mut() {
+                                        self.ed.left_press(assets, &self.lib, self.keys.shift);
+                                    }
+                                } else {
+                                    self.ed.select_box = Some([self.mouse.pos, self.mouse.pos]);
+                                }
                             } else if self.ed.mesh.as_ref().map(|m| m.editing).unwrap_or(false) {
                                 // (the edit mode: a press picks or takes a handle; on nothing it
                                 // draws a box)
@@ -685,17 +737,22 @@ impl ApplicationHandler for App {
                                 } else {
                                     self.ed.select_box = Some([self.mouse.pos, self.mouse.pos]);
                                 }
+                            } else if self.ed.placing().is_some() && !on_gizmo {
+                                // (a preset from the toolbox goes down where its ghost is)
+                                if let Some(assets) = self.assets.as_mut() {
+                                    self.ed.left_press(assets, &self.lib, self.keys.shift);
+                                }
                             } else if on_gizmo {
                                 self.mouse.left = true;
                                 self.mouse.press = self.mouse.pos;
                                 if let Some(assets) = self.assets.as_mut() {
                                     self.ed.left_press(assets, &self.lib, self.keys.shift);
                                 }
-                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() && (self.keys.shift || self.keys.ctrl || self.fly_style()) {
+                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() && !self.ed.cordon_drawing() && (self.keys.shift || self.keys.ctrl || self.fly_style()) {
                                 // (Unity: a drag on nothing draws a selection box)
                                 // Shift / Ctrl + drag on empty ground: a selection box
                                 self.ed.select_box = Some([self.mouse.pos, self.mouse.pos]);
-                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() {
+                            } else if self.ed.tool == Tool::Select && self.ed.hover.is_none() && self.ed.ruler.is_none() && !self.ed.cordon_drawing() {
                                 // drag the map by its empty ground
                                 self.mouse.grab = true;
                                 self.mouse.grab_anchor = self.grab_point();
@@ -771,7 +828,7 @@ impl ApplicationHandler for App {
                                     self.cam.jump_to(c, d);
                                 }
                             } else if menu {
-                                self.ui.view_menu = Some(crate::ui_menu::ViewMenu { at: egui::pos2(self.mouse.pos.0, self.mouse.pos.1), ground: self.ed.cursor });
+                                self.ui.view_menu = Some(crate::ui_menu::ViewMenu { at: egui::pos2(self.mouse.pos.0, self.mouse.pos.1), ground: self.ed.cursor, hit: self.ed.hover });
                             }
                         }
                     }
@@ -866,7 +923,10 @@ impl ApplicationHandler for App {
                 let ext = p.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
                 // (a GPS track: to trace; a picture dropped with the Tiles tool on: the clicked
                 // tile's own picture)
-                if ["gpx", "kml", "geojson"].contains(&ext.as_str()) && self.ed.doc.is_some() {
+                if self.retex.open && ["png", "jpg", "jpeg", "bmp", "tga", "dds", "tif", "tiff", "webp"].contains(&ext.as_str()) {
+                    // (a picture dropped while the Textures window is open goes into it)
+                    self.retex.drop_file(p);
+                } else if ["gpx", "kml", "geojson"].contains(&ext.as_str()) && self.ed.doc.is_some() {
                     self.trace.add_file(&p);
                     self.trace.open = true;
                 } else if self.ed.tool != Tool::Tiles || !self.geo.drop_picture(&p, &mut self.ed) {
@@ -1096,6 +1156,8 @@ pub(crate) fn read_frame(gpu: &Gpu, tex: &wgpu::Texture) -> anyhow::Result<image
 // (App's methods, by what they do)
 mod actions;
 mod frame;
+mod terrain_hook;
+mod multi_check;
 mod input;
 
 #[cfg(test)]

@@ -2,6 +2,8 @@
 //! signal lenses) and the bind group of each material, made when first drawn.
 
 use super::*;
+use crate::assets::Slot;
+use std::path::Path;
 
 impl Renderer {
     /// A material's bind group (None while its texture loads).
@@ -11,7 +13,7 @@ impl Renderer {
         let readable = m.texture.as_ref().filter(|p| !assets.texture_failed(p)).cloned();
         let glow_path = m.glow.as_ref().filter(|g| !assets.texture_failed(&g.0)).map(|g| g.0.clone());
         // (the pictures are read before the mode is chosen: the picture itself decides it. A
-        // cut-out one — every texel clear or solid, only the antialiased outline between — is
+        // cut-out one (every texel clear or solid, only the antialiased outline between) is
         // what the parked buses and vans of the maps are painted on)
         if let Some(p) = &readable {
             if !self.textures.contains_key(p) {
@@ -69,7 +71,7 @@ impl Renderer {
                 None => 0.0,
             };
             let u = MatUniform { color, mode: [key.alpha as f32, has_tex, 1.0, glow_mode], pbr: flags };
-            let buf = device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: Some("material"), contents: bytemuck::bytes_of(&u), usage: wgpu::BufferUsages::UNIFORM });
+            let buf = crate::gpu::buffer_with(device, queue, "material", bytemuck::bytes_of(&u), wgpu::BufferUsages::UNIFORM);
             let albedo = t.map(|t| &t.albedo).unwrap_or(&self.white);
             let normal = t.and_then(|t| t.normal.as_ref()).unwrap_or(&self.flat_normal);
             let orm = t.and_then(|t| t.orm.as_ref()).unwrap_or(&self.default_orm);
@@ -87,23 +89,95 @@ impl Renderer {
                 ],
             });
             self.materials.insert(key.clone(), bg);
+            self.mat_src.insert(key.clone(), m.clone());
         }
         self.materials.get(&key)
     }
 
-    pub(super) fn model(&mut self, device: &wgpu::Device, key: &str, m: &ObjectModel) {
-        if self.models.contains_key(key) {
+    /// A picture read again (`Assets::replaced_textures`): put up in place of the old one, and
+    /// the materials showing it made again with it, in the same frame - the old ones are
+    /// drawn up to this one, the new ones from it.
+    pub(super) fn replace_texture(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, assets: &mut Assets, p: &Path) {
+        // (never put up: nothing shows the old one; still loading again: the next arrival)
+        if !self.textures.contains_key(p) || !matches!(assets.textures.get(p), Some(Slot::Ready(_) | Slot::Failed)) {
+            return;
+        }
+        let shown: Vec<MatKey> = self.mat_src.keys().filter(|k| k.texture.as_deref() == Some(p) || k.glow.as_ref().is_some_and(|g| g.0 == p)).cloned().collect();
+        let mats: Vec<Material> = shown.iter().filter_map(|k| self.mat_src.get(k).cloned()).collect();
+        let old: Vec<(MatKey, wgpu::BindGroup)> = shown.iter().filter_map(|k| self.materials.remove(k).map(|b| (k.clone(), b))).collect();
+        let held = (self.textures.remove(p), self.picture_alpha.remove(p));
+        let mut made = true;
+        for m in &mats {
+            made &= self.material(device, queue, assets, m).is_some();
+        }
+        if !made {
+            // (it could not be put up after all: the old one stays)
+            if let Some(t) = held.0 {
+                self.textures.insert(p.to_path_buf(), t);
+            }
+            if let Some(a) = held.1 {
+                self.picture_alpha.insert(p.to_path_buf(), a);
+            }
+            for (k, b) in old {
+                self.materials.entry(k).or_insert(b);
+            }
+            return;
+        }
+        // (a picture that is now cut out or faded where it was opaque is drawn under another key)
+        for k in shown {
+            if !self.materials.contains_key(&k) {
+                self.mat_src.remove(&k);
+            }
+        }
+        self.warm_pending = true;
+    }
+
+    /// Whether the GPU model under `key` was made of `m` (one made of an older read of its
+    /// files is made again).
+    pub(super) fn has_model(&self, key: &str, m: &Arc<ObjectModel>) -> bool {
+        self.models.get(key).is_some_and(|g| g.as_ref().is_some_and(|g| std::ptr::eq(g.src.as_ptr(), Arc::as_ptr(m))))
+    }
+
+    /// Whether a model read again may take the place of the one drawn under `key` now: every
+    /// material of its is put up. Else the old one is drawn on, and the missing materials are
+    /// put up at the end of the scene's making (`put_up_swaps`), the swap tried again then.
+    pub(super) fn swap_ready<'a>(&mut self, key: &str, mats: impl Iterator<Item = &'a Material>) -> bool {
+        if !self.models.get(key).is_some_and(|g| g.is_some()) {
+            // (nothing drawn under it yet: nothing to keep)
+            return true;
+        }
+        self.mats_ready(mats)
+    }
+
+    /// Whether every one of `mats` is put up; the missing ones are noted to be put up
+    /// (`put_up_swaps`).
+    pub(super) fn mats_ready<'a>(&mut self, mats: impl Iterator<Item = &'a Material>) -> bool {
+        let missing: Vec<Material> = mats.filter(|m| !self.materials.contains_key(&mat_key_with(m, effective_alpha(m, &self.picture_alpha)))).cloned().collect();
+        let ready = missing.is_empty();
+        self.swap_mats.extend(missing);
+        ready
+    }
+
+    pub(super) fn model(&mut self, device: &wgpu::Device, key: &str, m: &Arc<ObjectModel>) {
+        if self.has_model(key, m) || !self.swap_ready(key, m.parts.iter().filter(|p| p.lamp().is_none()).flat_map(|p| p.materials.iter())) {
             return;
         }
         // (a signal head's lenses wait for the crossing's program: dark until then)
-        let parts = m.parts.iter().filter(|p| p.lamp().is_none()).map(|p| (upload_mesh(device, &p.mesh), p.materials.clone())).collect::<Vec<_>>();
-        self.models.insert(key.to_string(), Some(GpuModel { parts, technical: m.technical || m.editor_parts }));
+        let parts = m.parts.iter().filter(|p| p.lamp().is_none()).map(|p| (upload_mesh(device, &self.queue, &p.mesh), p.materials.clone())).collect::<Vec<_>>();
+        // (in place of one made of an older read: the materials may be new)
+        if self.models.insert(key.to_string(), Some(GpuModel { parts, src: Arc::downgrade(m), technical: m.technical || m.editor_parts })).is_some() {
+            self.warm_pending = true;
+        }
     }
 
     /// The model as an object with these labels shows it: one with text textures gets a
     /// copy of its own per text, the text drawn into those slots, and one whose label picks a
     /// picture (`[matl_freetex]`) gets the picture it names. Returns the model's key.
-    pub(super) fn model_with_labels(&mut self, device: &wgpu::Device, key: &str, m: &ObjectModel, labels: &[String], assets: &Assets) -> String {
+    pub(super) fn model_with_labels(&mut self, device: &wgpu::Device, key: &str, m: &Arc<ObjectModel>, labels: &[String], assets: &Assets) -> String {
+        // (a `[matl_freetex]` name a script writes in `{init}`, as openOMSI and Omsi.exe take
+        // it: the block runs once for the placement, before the picture's name is read)
+        let after_init = (!m.parts.iter().all(|p| p.freetex.is_empty())).then(|| m.labels_after_init(labels));
+        let labels: &[String] = after_init.as_deref().unwrap_or(labels);
         if m.texts.is_empty() || m.parts.iter().all(|p| p.texts.is_empty()) {
             // (no text: a picture picked by a label is still a model of its own per picture)
             if m.parts.iter().all(|p| p.freetex.is_empty()) {
@@ -124,9 +198,9 @@ impl Renderer {
         } else {
             format!("{key}\u{1}{}\u{2}{}", shown.join("\u{1}"), picked.iter().map(|(n, _)| *n).collect::<Vec<_>>().join("\u{1}"))
         };
-        if !self.models.contains_key(&key) {
+        if !self.has_model(&key, m) {
             // (a signal head's lenses wait for the crossing's program: dark until then)
-            let parts = m
+            let parts: Vec<(&omsi_geometry::MeshData, Vec<Material>)> = m
                 .parts
                 .iter()
                 .filter(|p| p.lamp().is_none())
@@ -155,23 +229,54 @@ impl Renderer {
                             mat.texture = Some(path);
                         }
                     }
-                    (upload_mesh(device, &p.mesh), mats)
+                    (&p.mesh, mats)
                 })
                 .collect();
-            self.models.insert(key.clone(), Some(GpuModel { parts, technical: m.technical || m.editor_parts }));
+            if !self.swap_ready(&key, parts.iter().flat_map(|(_, mats)| mats.iter())) {
+                return key;
+            }
+            let parts = parts.into_iter().map(|(mesh, mats)| (upload_mesh(device, &self.queue, mesh), mats)).collect();
+            if self.models.insert(key.clone(), Some(GpuModel { parts, src: Arc::downgrade(m), technical: m.technical || m.editor_parts })).is_some() {
+                self.warm_pending = true;
+            }
         }
         key
+    }
+
+    /// The materials of models and roads read again that wait to take the old ones' place
+    /// (`swap_ready`) put up, and the scene made again to swap them in: at once if they could
+    /// all be put up, else once more pictures have come in.
+    pub(super) fn put_up_swaps(&mut self, device: &wgpu::Device, queue: &wgpu::Queue, assets: &mut Assets) {
+        if !self.swap_mats.is_empty() {
+            let mut seen = std::collections::HashSet::new();
+            let mats: Vec<Material> = std::mem::take(&mut self.swap_mats).into_iter().filter(|m| seen.insert(mat_key(m))).collect();
+            let mut all = true;
+            for m in &mats {
+                let up = self.material(device, queue, assets, m).is_some();
+                if super::trace::on() {
+                    log::info!("flicker trace: a swap waits for {:?} ({:?}): {}", m.texture, m.alpha, if up { "put up" } else { "its picture is loading" });
+                }
+                all &= up;
+            }
+            self.swap_wait = Some(if all { u64::MAX } else { assets.textures_arrived });
+        }
+        if let Some(seen) = self.swap_wait {
+            if seen == u64::MAX || assets.textures_arrived != seen {
+                self.swap_wait = None;
+                self.asset_epoch += 1;
+            }
+        }
     }
 
     /// One lens of a signal head as a model of its own, keyed by its place among the head's
     /// parts: the frame that lights it draws the instance, the head's body being drawn with the
     /// map's objects (its lens meshes have no text of their own, so the head's labels need not
     /// be laid over them).
-    pub(super) fn lens_model(&mut self, device: &wgpu::Device, key: &str, m: &ObjectModel, part: usize) -> String {
+    pub(super) fn lens_model(&mut self, device: &wgpu::Device, key: &str, m: &Arc<ObjectModel>, part: usize) -> String {
         let key = format!("{key}\u{3}{part}");
-        if !self.models.contains_key(&key) {
-            let parts = m.parts.get(part).map(|p| vec![(upload_mesh(device, &p.mesh), p.materials.clone())]).unwrap_or_default();
-            self.models.insert(key.clone(), Some(GpuModel { parts, technical: m.technical || m.editor_parts }));
+        if !self.has_model(&key, m) && self.swap_ready(&key, m.parts.get(part).into_iter().flat_map(|p| p.materials.iter())) {
+            let parts = m.parts.get(part).map(|p| vec![(upload_mesh(device, &self.queue, &p.mesh), p.materials.clone())]).unwrap_or_default();
+            self.models.insert(key.clone(), Some(GpuModel { parts, src: Arc::downgrade(m), technical: m.technical || m.editor_parts }));
             // (a lamp's own picture and glow are warmed before it is drawn)
             self.warm_pending = true;
         }
@@ -235,6 +340,6 @@ impl Renderer {
         let program = o.var_parent.and_then(|p| crate::selection::file_by_id(doc, p)).and_then(|f| assets.object(&f));
         let light = o.extra.first().and_then(|l| l.trim().parse().ok()).unwrap_or(0);
         let radius = (model.centre().length() + model.radius()) * scale;
-        Some(Head { key, model, program, light, mat, radius, sel: Sel::Object(k, o.id) })
+        Some(Head { key, model, program, light, parent: o.var_parent, mat, radius, sel: Sel::Object(k, o.id) })
     }
 }

@@ -130,14 +130,7 @@ fn object_grid(pose: crate::place::Pose, model: &crate::assets::ObjectModel, c: 
             // One-sided `.o3d` meshes use Direct3D clockwise front faces, so `(d - a) × (b - a)`
             // points out of the visible front side; only faces sloping upward (`nz > 0.3`) count,
             // excluding walls and undersides. Two-sided meshes are visible from both sides.
-            let n = (d - a).cross(b - a);
-            let len = n.length();
-            if len < 1e-6 {
-                continue;
-            }
-            let nz = n.z / len;
-            let up = if one_sided { nz > 0.3 } else { nz.abs() > 0.3 };
-            if !up {
+            if !looks_up(a, b, d, one_sided) {
                 continue;
             }
             let ti = grid.tris.len() as u32;
@@ -154,8 +147,39 @@ fn object_grid(pose: crate::place::Pose, model: &crate::assets::ObjectModel, c: 
     grid
 }
 
+/// Whether a face of a mesh looks up (`object_grid` says why the winding decides it).
+fn looks_up(a: DVec3, b: DVec3, d: DVec3, one_sided: bool) -> bool {
+    let n = (d - a).cross(b - a);
+    let len = n.length();
+    if len < 1e-6 {
+        return false;
+    }
+    let nz = n.z / len;
+    if one_sided { nz > 0.3 } else { nz.abs() > 0.3 }
+}
+
+/// Every face of a model placed at `pose` that looks up, in world space (its top: the faces
+/// the ground could take the place of).
+pub(crate) fn upward_faces(pose: crate::place::Pose, model: &crate::assets::ObjectModel) -> Vec<(DVec3, DVec3, DVec3)> {
+    let mut out = Vec::new();
+    for part in &model.parts {
+        let w: Vec<DVec3> = part.mesh.positions.iter().map(|v| pose.pos + pose.rot.transform_vector3(*v).as_dvec3()).collect();
+        for tri in part.mesh.indices.chunks_exact(3) {
+            let idx = [tri[0] as usize, tri[1] as usize, tri[2] as usize];
+            if idx.iter().any(|i| *i >= w.len()) {
+                continue;
+            }
+            let (a, b, d) = (w[idx[0]], w[idx[1]], w[idx[2]]);
+            if looks_up(a, b, d, part.mesh.one_sided) {
+                out.push((a, b, d));
+            }
+        }
+    }
+    out
+}
+
 /// Height of triangle `a b c` at `p`, when `p` lies in it.
-fn face_z(a: DVec3, b: DVec3, c: DVec3, p: DVec2) -> Option<f64> {
+pub(crate) fn face_z(a: DVec3, b: DVec3, c: DVec3, p: DVec2) -> Option<f64> {
     let (ab, ac, ap) = (b.truncate() - a.truncate(), c.truncate() - a.truncate(), p - a.truncate());
     let d = ab.x * ac.y - ab.y * ac.x;
     if d.abs() < 1e-8 {

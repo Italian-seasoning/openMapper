@@ -7,6 +7,10 @@ impl App {
 
     pub(super) fn frame(&mut self, el: &ActiveEventLoop) {
         self.poll_save();
+        let imported = self.importer.take_finished();
+        if !imported.is_empty() {
+            self.imported(imported);
+        }
         let now = Instant::now();
         let gap = (now - self.last).as_secs_f64();
         // (a frame that took far longer than a frame: the first ones build the map's picture
@@ -37,9 +41,9 @@ impl App {
         }
         // (what a running openOMSI writes into the content folder is not the catalogue's news)
         let game_runs = self.drive.is_running();
-        if !self.prefs.content_watch_off && self.hot.as_ref().map(|h| h.poll()).unwrap_or(false) && !game_runs {
-            log::info!("content files changed on disk: reading them again");
-            self.reload_content();
+        if let Some(changed) = self.hot.as_ref().and_then(|h| h.poll()).filter(|_| !self.prefs.content_watch_off && !game_runs) {
+            log::info!("content files changed on disk: reading {} of them again", changed.len());
+            self.reload_changed(Some(&changed));
             self.ed.toast(tr("Files changed on disk: the catalogue and models are updated", "Файлы на диске изменились: каталог и модели обновлены"));
         }
         // (the switches on offer, once the library is read)
@@ -51,9 +55,12 @@ impl App {
         self.poll_textures();
         // camera
         // (looking round: all the mouse moved since the last frame, turned at once)
+        // (whether the eye moved by itself this frame: looked round, flown, driven)
+        let mut free = false;
         if self.mouse.look_raw {
             let (dx, dy) = std::mem::take(&mut self.mouse.look_acc);
             if dx != 0.0 || dy != 0.0 {
+                free = true;
                 self.cam.look_pixels((dx.clamp(-400.0, 400.0) * 0.8) as f32, (dy.clamp(-400.0, 400.0) * 0.8) as f32);
                 self.mouse.right_moved += (dx.abs() + dy.abs()) as f32;
             }
@@ -76,20 +83,29 @@ impl App {
             // W A S D / Q E fly only while the right button is held (Q down, E up); the arrows move
             if self.mouse.right && (fwd != 0.0 || side != 0.0 || turn != 0.0) {
                 self.keys.fly_held += dt;
+                free = true;
                 self.cam.fly(fwd, side, turn, self.keys.shift, dt, self.keys.fly_held);
             } else {
                 self.keys.fly_held = 0.0;
             }
             if afwd != 0.0 || aside != 0.0 {
+                free = true;
                 self.cam.fly(afwd, aside, 0.0, self.keys.shift, dt, 0.0);
             }
         } else if keys_on && (fwd != 0.0 || side != 0.0 || turn != 0.0 || afwd != 0.0 || aside != 0.0) {
             // (map style: over the map, Q E turn)
+            free = true;
             self.cam.drive((fwd + afwd).clamp(-1.0, 1.0), (side + aside).clamp(-1.0, 1.0), turn, self.keys.shift, dt);
         }
         if let Some(doc) = &self.ed.doc {
             let h = doc.ground(self.cam.wanted_eye().truncate());
             self.cam.keep_above(h);
+            // (the pivot kept on what is seen when the eye moved by itself or the pivot lies
+            // under the ground: the handles, lines and the ruler are sized from it, #172)
+            let under = self.cam.target.z < doc.ground(self.cam.target.truncate()) - 2.0;
+            if !self.ui.view_2d && (free || under) {
+                self.cam.keep_pivot_on_view(|p| doc.ground(p));
+            }
         }
         if crate::render::profile::orbit() {
             self.cam.yaw += dt * 12.0;
@@ -114,6 +130,10 @@ impl App {
             let roads: Vec<&crate::library::Asset> = self.lib.assets.iter().filter(|a| a.category == crate::library::Category::Roads).collect();
             let pick = roads.iter().find(|a| a.rel.to_lowercase().contains("2spur") && a.lanes.1 > 0).or_else(|| roads.first());
             self.ed.road_type = pick.map(|a| a.rel.clone());
+        }
+        // the toolbox's pictures, drawn with the models' sizes
+        if let Some(a) = self.assets.as_mut() {
+            self.ui.groups.frame(a, &self.lib);
         }
         // the editor
         let t_ed = Instant::now();
@@ -170,6 +190,11 @@ impl App {
             self.ed.detach_lanes(assets, roots);
             self.ed.pick_ai_path_near(assets, at);
         }
+        // (the roads just built get their road type's traffic rules)
+        if let Some(assets) = self.assets.as_mut() {
+            let lib = &self.lib;
+            self.ed.rules_to_built(&mut |rel| crate::road_rules::paths_of(lib, assets, rel));
+        }
         // (an edit that kept every tile lets go of the copies it did not need at once, not with
         // the next edit: on a city that is a copy of the whole map held meanwhile)
         if let Some(doc) = self.ed.doc.as_ref() {
@@ -182,6 +207,8 @@ impl App {
             }
         }
         self.mesh_frame();
+        self.shape_frame();
+        self.terrain_hook();
 
         let Some(mut g) = self.gfx.take() else { return };
         g.renderer.profile.add("editor", crate::render::profile::ms(t_ed));
@@ -278,7 +305,7 @@ impl App {
         };
         // (the overview map stays out of the map's picture)
         let minimap_open = self.ui.minimap.open;
-        if self.snapshot {
+        if self.snapshot || self.ui.groups.wants_view() {
             self.ui.minimap.open = false;
         }
         let mut guide: Vec<crate::ui_guide::Go> = Vec::new();
@@ -317,18 +344,26 @@ impl App {
             }
             // (the pictures taken of the view are clean of them)
             if !self.snapshot {
+                if !self.crossing.open {
+                    self.cj.paint_nodes(&ctx, &self.ed, &self.cam, self.view, self.mouse.pos);
+                }
                 crate::ui_edit::paint_names(&ctx, &self.ed, &self.lib, &self.cam, self.view);
                 if let (Some(sel), Some(doc), Some(a)) = (self.ed.path_numbers.filter(|s| self.ed.selected == Some(*s)), self.ed.doc.as_ref(), self.assets.as_mut()) {
                     crate::ui_edit::paint_path_numbers(&ctx, &crate::lanes::of_one(doc, a, sel), &self.cam, self.view);
                 }
             }
+            crate::ui_contours::paint(&ctx, &self.ed, &self.cam, self.view);
+            self.signals.paint(&ctx, &self.cam, self.view);
             crate::ui_edit::paint_box(&ctx, &self.ed);
             crate::ui_edit::paint_ruler(&ctx, &self.ed, &self.cam, self.view);
             crate::ruler_area::paint(&ctx, &self.ed, &self.cam, self.view);
             crate::ui_edit::paint_cut(&ctx, &self.ed, &self.cam, self.view);
+            if let Some(a) = self.assets.as_mut() {
+                crate::ui_traffic_rules::paint(&ctx, &mut self.ed, a, &self.cam, self.view);
+            }
             crate::ui_vcs::paint(&ctx, &self.ui.vcs, &self.ed, &self.cam, self.view);
             crate::collab::presence::paint(&ctx, &self.collab, &self.ed, &self.cam, self.view);
-            crate::ui_menu::show(&ctx, &mut self.ui.view_menu, &mut self.ed, &self.lib, &mut actions);
+            crate::ui_menu::show(&ctx, &mut self.ui.view_menu, &mut crate::ctx_menu::Run { ed: &mut self.ed, lib: &self.lib, assets: self.assets.as_mut(), cam: Some(&mut self.cam), actions: &mut actions, clipboard: None }, &self.ui.recent_assets);
             crate::ui_edit::road_entry(&ctx, &mut self.ed, self.view, &mut actions);
             if self.ed.doc.is_some() {
                 if let Some(doc) = self.ed.doc.as_ref() {
@@ -338,9 +373,12 @@ impl App {
                 }
                 self.tt.window(&ctx, &mut self.ed, self.roots.as_ref(), &mut actions);
                 self.traffic.window(&ctx, &mut self.ed, self.roots.as_ref());
+                crate::ui_traffic_rules::drag_drop(&ctx, &mut self.ed, self.assets.as_mut(), &self.lib, self.view);
                 self.pbr.window(&ctx, self.roots.as_ref(), &mut actions);
-                self.road_types.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), &mut actions);
-                self.cj.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref().map(|r| &r.content), self.assets.as_mut(), &mut actions);
+                self.retex.window(&ctx, &self.ed, &mut actions);
+                let mut shelf = crate::ui_spline::pick::Shelf { lib: &self.lib, thumbs: &g.renderer.thumbs, wanted: &mut wanted_thumbs, favourites: &self.ui.favourites, recent: &self.ui.recent_assets, roots: self.roots.as_ref() };
+                self.road_types.window(&ctx, &mut self.ed, &mut shelf, &mut actions);
+                self.cj.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), self.cam.target.truncate(), &mut actions);
                 self.crossing.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), &mut actions);
                 self.sync_crossing_nearby();
                 let folder = self.map_folder();
@@ -349,11 +387,16 @@ impl App {
                 self.calendar.window(&ctx, &mut self.ed);
                 self.chrono.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), &mut actions);
                 self.signals.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), &mut actions);
-                self.trolley.window(&ctx, &mut self.ed, self.roots.as_ref(), self.assets.as_mut(), &mut actions);
-                self.geo.window(&ctx, &mut self.ed, &mut self.prefs);
+                self.trolley.window(&ctx, &mut self.ed, &self.lib, self.roots.as_ref(), self.assets.as_mut(), &mut actions);
+                self.mapgen.tick(&ctx, &self.lib, self.roots.as_ref(), self.assets.as_mut());
+                self.geo.window(&ctx, &mut self.ed, &mut self.prefs, &mut self.mapgen);
+                if std::mem::take(&mut self.mapgen.manual) {
+                    self.osm.open = true;
+                }
                 self.ui.views.follow(self.ed.doc.as_ref().map(|d| d.dir.as_path()));
                 self.ui.views.window(&ctx, &mut self.cam);
                 self.osm.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
+                self.gtfs.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 self.trace.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 // (within 12 m of a side with no tile beyond, or 2 m of a road's dead end: the
                 // game samples a lane's last point on the very edge of its road)
@@ -386,8 +429,11 @@ impl App {
                 _ => None,
             };
             self.spline_ed.window(&ctx, self.roots.as_ref(), selected_spline_rel.as_deref(), &mut actions);
+            let mut shelf = crate::ui_spline::pick::Shelf { lib: &self.lib, thumbs: &g.renderer.thumbs, wanted: &mut wanted_thumbs, favourites: &self.ui.favourites, recent: &self.ui.recent_assets, roots: self.roots.as_ref() };
+            self.spline_ed.picker_window(&ctx, &mut shelf, &mut actions);
             crate::ui_uv::window(&ctx, &mut self.ui.uv, &mut self.ui.uv_open, &mut self.ed, self.roots.as_ref());
             crate::ui_collab::window(&ctx, &mut self.collab, &mut self.ed);
+            self.importer.window(&ctx, self.roots.as_ref());
             crate::ui_newmap::dialog(&ctx, &mut self.ui.new_map, self.roots.as_ref(), &self.texture_files, &self.swatches, &mut wanted_swatches, &mut actions);
             ui::confirm_unsaved(&ctx, &mut self.ui, &mut actions);
             if let Some(m) = &self.recover {
@@ -400,7 +446,8 @@ impl App {
         match view {
             Some((rect, hovered)) => {
                 self.view = rect;
-                self.mouse.over_ui = !hovered || g.egui_ctx.egui_is_using_pointer();
+                // (a preset dragged out of the toolbox: the view follows the pointer under it)
+                self.mouse.over_ui = !hovered || (g.egui_ctx.egui_is_using_pointer() && !self.ui.groups.dragging() && self.ed.traffic_rules.dragging.is_none());
             }
             None => {
                 self.view = egui::Rect::NOTHING;
@@ -427,6 +474,17 @@ impl App {
                 self.ed.history.merge_since(mark, tr("Road along a GPS track", "Дорога по GPS-треку"));
                 self.ed.toast(format!("{} {n} · {} {j}", tr("Roads built:", "Дорог построено:"), tr("junctions:", "перекрёстков:")));
             }
+        }
+        self.gtfs.apply_pending(&mut self.ed, self.assets.as_mut(), self.roots.as_ref());
+        if let (Some(r), Some(assets), Some(roots)) = (self.mapgen.go.take(), self.assets.as_mut(), self.roots.as_ref()) {
+            let cat = self.mapgen.cat.take().unwrap_or_default();
+            // (the buildings no catalogue model fits are made first, on several threads)
+            let map = self.ed.doc.as_ref().and_then(|d| d.dir.file_name()).map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "Shared".into());
+            let made = if r.opt.make_buildings { crate::building_gen::Made::for_plan(roots, &map, &r.plan.buildings, r.opt.seed) } else { Default::default() };
+            let rep = crate::mapgen::lay(&mut self.ed, assets, roots, &self.lib, &r.plan, &r.opt, &cat, r.lidar.as_deref(), &mut |b| made.get(b));
+            let text = rep.text();
+            log::info!("map generator: {text} {:?}", rep.problems);
+            self.ed.toast(text);
         }
         if let (Some(b), Some(assets)) = (self.osm.build.take(), self.assets.as_mut()) {
             let mark = self.ed.history.mark();
@@ -484,6 +542,10 @@ impl App {
             self.prefs.snap = snap;
             self.prefs.save();
         }
+        if self.ui.quick != self.prefs.quick {
+            self.prefs.quick = self.ui.quick.clone();
+            self.prefs.save();
+        }
         let plant = self.ed.plant_settings(&self.prefs.plant);
         if plant != self.prefs.plant {
             self.prefs.plant = plant;
@@ -513,6 +575,8 @@ impl App {
                 let t_x = Instant::now();
                 let mut extras = self.ed.extras(&self.cam, assets);
                 self.tt.overlay(&self.ed, &self.cam, &mut extras);
+                self.cj.overlay(&self.cam, &mut extras);
+                extras.signal_preview = self.crossing.preview();
                 g.renderer.profile.add("extras", crate::render::profile::ms(t_x));
                 let t_geo = Instant::now();
                 self.geo.feed(&mut g.renderer.imagery, &g.gpu, &self.ed, super::camera_on_map(&self.cam));
@@ -522,6 +586,15 @@ impl App {
                     g.renderer.set_live(set.clone());
                     self.stream_set = Some((set, stamp));
                 }
+                // (the cordon: only the tiles it reaches are drawn; when it goes, those the
+                // streaming chose come back)
+                let cordon = &mut self.ed.hammer.cordon;
+                if cordon.active() || cordon.applied {
+                    let streamed = self.stream_set.as_ref().and_then(|s| s.0.as_ref());
+                    let live = if cordon.active() { Some(cordon.live_tiles(doc.tiles.keys().copied(), streamed)) } else { streamed.cloned() };
+                    g.renderer.set_live(live);
+                    cordon.applied = cordon.active();
+                }
                 g.renderer.sync(&g.gpu, doc, assets, &extras, &self.cam);
                 let ppp = full.pixels_per_point;
                 let (w, h) = (g.gpu.config.width as f32, g.gpu.config.height as f32);
@@ -530,6 +603,9 @@ impl App {
                 let y0 = (v.min.y * ppp).clamp(0.0, h - 1.0);
                 let vp = [x0, y0, (v.width() * ppp).min(w - x0).max(1.0), (v.height() * ppp).min(h - y0).max(1.0)];
                 g.renderer.draw(&g.gpu, &mut enc, &scene_view, &self.cam, &extras, vp);
+                if crate::render::trace::on() {
+                    log::info!("flicker trace: frame {} {:?}, solid {}, loading {}", self.frames, g.renderer.drawable(), extras.solid.len(), assets.pending);
+                }
                 if crate::render::profile::gpu() {
                     g.renderer.time_gpu(&g.gpu, &self.cam, &extras, vp);
                 }
@@ -665,6 +741,10 @@ impl App {
                         if let Ok(p) = std::env::var("OPENMAPPER_POCKET") {
                             self.demo_pocket(&p);
                         }
+                        // OPENMAPPER_MULTI: a set of splines drawn side by side (`multi_check`)
+                        if let Ok(m) = std::env::var("OPENMAPPER_MULTI") {
+                            self.demo_multi(&m);
+                        }
                         self.save();
                     } else if d == "RING" {
                         self.demo_ring();
@@ -677,6 +757,23 @@ impl App {
                             self.tt.demo(&mut self.ed, self.roots.as_ref());
                             self.save();
                         }
+                    }
+                }
+            }
+            // OPENMAPPER_RELOAD=<frame>[,<frame>…]: the content read again at those frames, as
+            // the hot reload and the import do; `map@<frame>`: the map opened again from disk, as
+            // Reload from disk does (what the view keeps drawing meanwhile: OPENMAPPER_FLICKER)
+            if let Ok(v) = std::env::var("OPENMAPPER_RELOAD") {
+                for f in v.split(',').map(str::trim) {
+                    let (map, at) = f.strip_prefix("map@").map_or((false, f), |a| (true, a));
+                    if at.parse::<u64>().ok() != Some(self.frames) {
+                        continue;
+                    }
+                    log::info!("reload check: {} at frame {}", if map { "the map opened again" } else { "the content read again" }, self.frames);
+                    if !map {
+                        self.reload_content();
+                    } else if let Some(dir) = self.ed.doc.as_ref().map(|d| d.dir.clone()) {
+                        self.open_map(&dir.join("global.cfg"));
                     }
                 }
             }
@@ -704,6 +801,14 @@ impl App {
                     Err(e) => self.ed.error(format!("{}: {e}", tr("Could not save the picture", "Не удалось сохранить картинку"))),
                 }
             }
+            // (the preset being saved takes its picture from the view)
+            if self.ui.groups.wants_view() {
+                let ppp = full.pixels_per_point;
+                let v = self.view;
+                let img = read_frame(&g.gpu, &frame.texture).unwrap_or_default();
+                self.ui.groups.take_view(img, [(v.min.x * ppp) as u32, (v.min.y * ppp) as u32, (v.width() * ppp) as u32, (v.height() * ppp) as u32]);
+                self.ui.minimap.open = minimap_open;
+            }
             if let Some((path, at)) = &self.shot {
                 // (a running imagery load is waited for: it ends by itself)
                 let ready = !self.geo.busy() && (self.frames >= *at && self.assets.as_ref().map(|a| a.pending == 0).unwrap_or(true) || self.frames >= at * 6);
@@ -722,6 +827,10 @@ impl App {
             }
             g.window.pre_present_notify();
             frame.present();
+            #[cfg(windows)]
+            if self.frames >= 3 {
+                g.gpu.startup_complete();
+            }
         }
         let title = match &self.ed.doc {
             Some(d) => format!("{}{} - openMapper", if d.is_dirty() { "• " } else { "" }, d.display_name()),

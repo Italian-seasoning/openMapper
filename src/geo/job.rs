@@ -36,6 +36,8 @@ pub enum Msg {
     Heights(TileKey, Vec<f32>),
     /// The height `relative` takes off, fixed now.
     Base(f32),
+    /// OpenStreetMap's water areas and their islands over the tiles (world), to lay flat.
+    Water(Vec<Vec<DVec2>>, Vec<Vec<DVec2>>),
     /// The zoom the imagery is made at, and its detail (m a pixel).
     Zoom(u8, f64),
     Error(TileKey, String),
@@ -128,7 +130,7 @@ fn run(spec: &Spec, tx: &Sender<Msg>, cancel: &AtomicBool, done: &AtomicUsize) -
                 (false, _) => 0.0,
                 (true, Some(b)) => b,
                 (true, None) => {
-                    let raw = elevation::sample_tile(&spec.geo, *anchor, spec.ts, cells, z, 0.0, &fetch, cancel)?;
+                    let raw = elevation::sample_tile(&spec.geo, *anchor, spec.ts, cells, z, 0.0, opts.despike, &fetch, cancel)?;
                     let b = (elevation::mean(&raw) * 100.0).round() / 100.0;
                     let _ = tx.send(Msg::Base(b));
                     b
@@ -147,6 +149,20 @@ fn run(spec: &Spec, tx: &Sender<Msg>, cancel: &AtomicBool, done: &AtomicUsize) -
         }
         _ => None,
     };
+    // (the water to lay flat, asked for once for all the tiles; without it the heights are
+    // loaded as they are)
+    if let Some((_, opts, _, _)) = &terrain {
+        if opts.flatten_water {
+            let keys: Vec<TileKey> = spec.tiles.iter().map(|t| t.0).collect();
+            match fetch::overpass(&crate::osm_water::query(crate::osm_map::bbox(&spec.geo, &keys, spec.ts))).and_then(|b| crate::osm_water::parse(&b)) {
+                Ok(w) => {
+                    let world = |rings: Vec<Vec<(f64, f64)>>| rings.into_iter().map(|r| r.into_iter().map(|(la, lo)| spec.geo.world(la, lo)).collect()).collect();
+                    let _ = tx.send(Msg::Water(world(w.areas), world(w.islands)));
+                }
+                Err(e) => log::warn!("water from OpenStreetMap: {e}"),
+            }
+        }
+    }
     let mut failed = 0;
     for &(k, cells) in &spec.tiles {
         if cancel.load(Ordering::Relaxed) {
@@ -174,7 +190,7 @@ fn run(spec: &Spec, tx: &Sender<Msg>, cancel: &AtomicBool, done: &AtomicUsize) -
             }
             if let Some((src, opts, z, base)) = &terrain {
                 let fetch = |z: u8, x: u32, y: u32| fetch::tile(src, &spec.prefs, z, x, y);
-                let raw = elevation::sample_tile(&spec.geo, k, spec.ts, cells, *z, opts.smooth as f64, &fetch, cancel)?;
+                let raw = elevation::sample_tile(&spec.geo, k, spec.ts, cells, *z, opts.smooth as f64, opts.despike, &fetch, cancel)?;
                 let _ = tx.send(Msg::Heights(k, raw.iter().map(|h| h - base + opts.offset).collect()));
             }
             Ok(())

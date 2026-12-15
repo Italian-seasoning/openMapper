@@ -1,8 +1,236 @@
 # Changelog
 
 Releases are tagged `v<version>`; the downloads are on the
-[Releases](https://github.com/openOMSI-org/openMapper/releases) page, each with the notes of its
+[Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
+
+## Unreleased
+
+## 0.3.14 - 2026-12-13
+
+### Added
+- Select a junction to drag its numbered blue nodes directly on the map. Click a node to open
+  the junction editor. Drag a square to move the connection or a circle to change its heading.
+  New templates cover staggered junctions and junctions with six or eight arms.
+- OpenStreetMap generation uses mapped signals and pedestrian crossings, including zebra
+  markings between junctions.
+- Join two selected paths with a new spline while keeping the original splines independent.
+
+### Fixed
+- Windows now starts graphics drivers one at a time, trying DirectX 12 first in automatic
+  mode. If the editor exits before drawing its first frames, reopen it to try another
+  graphics backend. A successful fallback is remembered for subsequent starts (#178).
+- To reduce overlapping roads, the OSM generator can simplify dense groups of short ramps
+  into one junction and adjust approaches near the map boundary.
+- **A corner's mitre is no longer cut short at 4**: the skew openMapper puts on two splines that
+  meet is the tangent of half the turn, and it stopped at 4 - a joint of about 152°. Turning a
+  road past that angle left the two profiles unmited, so one side stuck out. It now goes on to
+  32, the slant the game itself draws (`omsi_geometry::skewed_point`), which is a cut just short
+  of 88°, and stops there.
+- **A spline's skew is no longer limited to ±4**, and no longer rewritten just by being shown: the
+  field clamps what it displays to its range, so opening the panel on a spline whose skew lay
+  beyond it - a white line on a diagonal crossing, which real maps carry up to 70 - saved the
+  clamped value back as an edit. Omsi.exe's own field takes any slant, so the range is gone.
+  (The game draws a slant of more than 32 as 32, and so does the editor.)
+- **A placement's rotation is no longer limited or normalised just by being shown**: the panel
+  held the three angles between -360° and 720° and wrapped the heading into 0..360°, and the
+  field clamps what it displays - so selecting an object whose bank was 930° (the Hong Kong bus
+  stop flags) or whose heading was 706° saved the clamped value back as an edit, turning it. Any
+  angle is now kept as the map wrote it and as it is typed, as Omsi.exe keeps it; the game
+  itself wraps a heading when it draws it.
+- **Pictures a sign's script names in `{init}`** (`[matl_freetex]`): the editor runs the object's
+  `{init}` block on the map's labels before it reads the picture's name, as openOMSI and
+  Omsi.exe do. The Hong Kong bus stops build the path there
+  (`"..\..\CDLX\KMB\texture\" (L.$.BusStopName) $+ (S.$.BusStopName)`), so their `NT\...`
+  pictures were left bare in the editor although the game drew them. A `{frame}` block
+  cannot do this: the picture is chosen when the object is placed.
+
+## 0.3.12 - 2026-12-10
+
+### Added
+- **Map generator: junctions of standard shapes.** A junction of three or more roads is laid as one of a set of standard shapes instead of a plate to wherever the roads end: arms set straight through, square to each other or on 15° steps (each turned as little as it can be), corners rounded for the roads' class (6, 8 or 10 m), the roads bent gently onto the arms. The main road (by its OSM class or width) goes first and the side roads get give-way lines; main roads get a turning pocket for turning across traffic or refuge islands with the zebra crossing through them, and wide roads at traffic lights slip lanes round an island. Where a shape does not fit, the plate is laid as before.
+- **Map generator: roundabouts of standard sizes**, built as one object (11 to 90 m, one to three lanes): a middle island of grass, a cobbled band round it that lorries and buses may drive over on compact ones, splitter islands at the arms, give-way lines, zebra crossings a car's length out, broken lines between the ring's lanes, and paths round the ring with right of way for the traffic on it. Small ones are mini roundabouts whose middle and islands can be driven over, and OSM's `highway=mini_roundabout` nodes become them. The MCP `complex_junction` tool takes a `ring`.
+- **Parallel splines controlled as one**: the multi-spline tool previews the rows (offsets, mirrors, gaps) before the set is built; parallel edits follow the selected splines that lie side by side; a selected spline snaps vertex to vertex and edge to edge like an object.
+
+### Fixed
+- **Handles, lines and the ruler drawn huge** after flying near the ground or on maps whose ground lies high (#172): the camera's pivot is kept on the ground in view, and everything drawn to a size on the screen is sized from it.
+- **Zebra crossings of the map generator** are put on junctions whose roads end right at the junction's node.
+- **Footways round corners of divided roads** at complex junctions keep their texture.
+
+## 0.3.11 - 2026-12-08
+
+This release includes the changes listed under [0.3.9 and 0.3.10](https://github.com/turbo-devv/openMapper/blob/v0.3.11/CHANGELOG.md#0310---2026-12-08), which had no published downloads.
+
+### Fixed
+- **Hong Kong Chinese**: use local terms for width and bus stops in the help text.
+- **Dependencies**: update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649, RUSTSEC-2026-0650, and RUSTSEC-2026-0659.
+
+## 0.3.10 - 2026-12-08
+
+### Added
+- **Map generator: zebra crossings at junctions** from OSM's `highway=crossing` nodes and the footways that cross a road there.
+- **Map generator: street lamps and street furniture.** Lamps along every street on the sidewalk by the kerb (both sides of wide and divided streets, out of step), OSM's own lamps where a street has them; trees along residential streets in the verge behind the sidewalk where there is room; benches, bins, hydrants, bollards, post boxes and bicycle stands where OSM has them, each turned to its street. The installation's models of each kind are found by name and size; without a lamp model, openMapper's own lamp (it lights up at night) is used.
+- **Map generator: the ground painted by land use**: grass in parks and lawns, forest floor in woods, fields, sand, gravel by railways and on industrial yards, with the installation's ground textures, each kind on a layer of its own.
+- **Map generator: building parts** (`building:part`): towers, domes and wings made each with its own height, `min_height` and roof, as blosm makes them; a building its parts cover is made of its parts.
+- The generator window is grouped by what a mapper thinks of (Roads, Street, Buildings, Nature, Terrain), each option with a short explanation, and the plan is shown as a table. The MCP `generate` tool takes the new switches.
+- **Rail lines in the map check**: tracks that end in the open (not at the map's edge or a buffer stop), switch branches that lead nowhere, switches with broken switch data in their `.sco`, and tracks that part with no switch. Each finding flies there with a click.
+- **Precise placement on the Earth** (Satellite and terrain): pin a point of the map to a pasted "lat, lon", move the placement by metres north and east, set its scale, or fit its turn and scale to two points. Imagery and OpenStreetMap follow; tiles whose picture no longer fits are made again with one button.
+- **Clean heights on terrain import**: single-pixel spikes and pits removed (on by default), and OpenStreetMap's water laid flat at the level of its banks (an option).
+- **Back as last saved for one tile** (the tile panel, or right-click the ground > Tile): one tile restored from the saved map as one undo step.
+- **Playing a light program** in the crossing editor: Play, Pause and a cursor dragged along the timeline; the drawing's paths and the linked signal heads on the map show each second.
+- **Texture offset** of a road or spline in its properties, with undo.
+- **Terrain tiles exported as DirectX `.x`** as well as OBJ.
+
+### Fixed
+- **Releases**: both macOS packages are built on one runner, and a release is published with the packages that were made even when one platform's runner never comes (0.3.9 was held back by an Apple silicon runner that was never assigned).
+
+## 0.3.9 - 2026-12-08
+
+### Fixed
+- **Junctions on bridges**: the plate is laid at the height its roads are driven on, as wide as their roadway and with its asphalt, not at the underside of a bridge deck with the underside's texture.
+- **Mirrored one-way roads** keep their direction of travel through a junction.
+- **Joints of two roads** (a bend, or a narrow road meeting a wide one): every vehicle lane continues through, with no blinkers.
+- **Footways at junctions** follow the kerbs instead of cutting straight across the corners, and run along both sides of a two-road joint.
+
+## 0.3.8 - 2026-12-07
+
+### Added
+- **Map generator (OSM + LiDAR)** (Map menu): rebuilt from scratch. One window: download OpenStreetMap for the map's area (one request) or open an `.osm` / `.json` file; the map's LiDAR surface is used when it has one. A plan is worked out in the background (with progress and Cancel) and shown before anything is put down, then laid as one undo step. OSM is read the way a mapper reads it: two one-way carriageways side by side are one divided road with a median (also where side streets join only one of them, and motorways drawn as two ways), lanes and widths from the tags or measured by the scan, building heights from tags, else LiDAR, else their use, each building made from its footprint, trees where the scan sees crowns (sized to them) and sown in woods, parks and rows from OSM, water dug, stops put at the kerb. The old window stays as "From OpenStreetMap, by hand…".
+- **3D buildings made from OpenStreetMap** (map generator), like Blender's blosm addon: every building is made from its footprint, courtyards kept, walls from `min_height` to the eaves and a roof of its `roof:shape` (flat with a parapet, gabled, hipped and pyramidal on any outline by a straight skeleton, half-hipped on any convex outline, skillion, gambrel, saltbox, round, mansard, dome, onion), with `roof:height`, `roof:direction`, `roof:orientation`, `building:levels`, `building:colour` and `roof:colour`. The buildings come **untextured**, for you to texture: each has one small texture of plain colours (walls, roof) laid on its packed UV layout, every wall and roof plane an upright island of its own in real metres. Each building is an openMapper object named by a hash of what it is made of (made once, the same every time, several threads at a time), its own collision mesh, and it opens in the mesh editor and in Textures and looks. The right-click menu exports it as OBJ, or its UV layout (2048 px PNG) to paint and put back on through Textures and looks. Library models are used in place of made buildings only if "Use library models where they fit" is raised above 0 (off by default).
+- **Textures and looks**: one model, as many looks as you like. Select an object and press "Textures and looks…" (its properties, or the Assets panel's right-click): the window shows the object's looks (the original and its texture variants) side by side, and one click puts a look on the selected objects or on every object of their kind on the map (one undo step). Each of its pictures can be changed with a live before / after: another picture put in (picked, or dropped onto the window; made the original's size), hue, saturation, brightness, contrast, a colour laid over it with its light and dark kept, mirrored. "Save as new look" writes a texture variant (a copy of the `.sco` in `Variants\<name>\` beside the original, whose `[model]` points back at the original's model, and a `texture` folder with only the changed pictures, as DDS); "Save into" changes a look for every object wearing it, "Delete look" puts its objects back on the original. The original's files are never touched, and a look opens again with its sliders where they were.
+- **Spray brush from the Assets panel**: right-click an object (or its details) and "Spray it with the brush" or "Add to the spray mix": the Objects tool's brush, renamed the spray brush, paints it (or a mix) over the map, scattered and turned at random.
+- **Import GTFS** (Map menu, command search): a transit agency's GTFS feed (`.zip` or folder) put onto a map placed on the Earth in one window. Tick the vehicles and routes, pick the day (the busiest weekday by default; or weekdays, Saturday and Sunday; or a date), and Import: the stops go down at the kerb of the nearest road on the side their buses go, each route becomes a line with a trip for each way through the map's stops (the way found along the roads, the feed's stop times kept), and the day's departures become tours, exactly as the feed has them or evenly by headway. One undo step, and a report of the stops placed, those left out (no road near, off the map), and the lines, trips and tours made.
+- **LiDAR import** (Terrain panel, Map menu, command search): LAS, LAZ, XYZ / TXT / CSV and GeoTIFF elevation rasters laid on the map as its ground, as Train Sim World's editor does. The ground points (class 2, or the lowest point of each cell) are placed by the cloud's coordinates (UTM zones in WGS84, ETRS89 and NAD83, read from the GeoTIFF keys, the well-known text or a `.prj`) on the map's place on the Earth, or put on the view's middle; the ground is replaced or blended in at the edges, holes under buildings filled, in one undo step.
+- **Road types from LiDAR**: the fine surface the import keeps with the map (`openMapper/lidar_surface.bin`) is read across a road every 3 m: kerbs, the asphalt's width, footways. A road's properties show what was measured and the catalogue's road type that fits best, applied with a click; "Road types from LiDAR" lists every road whose type does not fit, with Apply per road or Apply all.
+- **Hammer (Source 2) tools**, each in a menu, the right-click menu, the command search (`Ctrl+K`) and, where Hammer has one, on its key:
+  - **Hiding**: `H` hides the selection, roads included (they could not be hidden before), `Shift+H` hides everything else, `Ctrl+H` shows it all again (`Cmd+Shift+H` on a Mac). The status bar counts what is hidden; a click shows it.
+  - **Visgroups in the Objects list**: an eye on every folder, kind and thing, an All / Objects / Splines filter beside the search, and the number hidden with Show all.
+  - **Selection sets** in the Objects list: the selection kept under a name for the session and selected again with a click.
+  - **Paste special** (`Ctrl+Shift+V`): N copies with an offset, a turn and a size step a copy, or along a road; ghosts show where they go; one undo step.
+  - **Randomize**: random turns, tilts, sizes and places within ranges for the selected objects; one undo step.
+  - **Replace with the chosen asset**: the selected objects become the catalogue's object where they stand; a scaled copy keeps its size (right-click > Replace with does too now).
+  - **Cordon**: a box on the map (drawn, or round the selection) outside which nothing is drawn or picked; View > Cordon and the status bar. Only the view.
+  - A "Hammer users" table in the features list.
+- **Map generator: tidier streets and junctions**: every piece of one street gets the same road type (lanes, median, footways), so a street no longer changes width or puts a junction with stop lines where OSM only split its way; a street split into two one-way halves round an island just before a junction is one divided street there, so two divided roads crossing make a plain cross of four arms (not six arms side by side); street corners are rounded off at least 5 m; a joint of two roads gets no stop lines; parking aisles, driveways, platforms, roads under construction, loose service stubs and scraps of sidewalk lying loose in the grass are left out.
+- **Map generator: rails and tram tracks** from OpenStreetMap are laid with the catalogue's track splines (a tram track by its name), cut to the map's tiles.
+
+### Changed
+- `Ctrl+A` no longer takes what is hidden, locked or outside the cordon. "Show what is hidden" selects what it shows only when it is a handful.
+- **The map generator lives in the Real place window** (was Satellite and terrain): find the place, load the satellite and the terrain, then "Generate the map from OpenStreetMap (+ LiDAR)" in the same window. The separate map generator and "From OpenStreetMap" menu items are gone; the hand-made OSM import (road types per class, bus lines) opens from a small button in that section.
+- **Menus sorted by what you are doing**: Map is "From the real world", "This map", "Check and fix", "Drive it", each with a small heading; a new **Transit** menu holds lines and timetable, GTFS import, depot files, traffic, signal routes and trolleybus wire. Edit keeps undo and history, the clipboard, selection and search; the presets moved to Tools (with the editors under their own heading); "Crossing editor" is now "Paths through a junction object", which is what it edits.
+
+## 0.3.7 - 2026-12-06
+
+### Changed
+- **Several splines bent together by their balls**: with two to sixteen splines selected (a road and its pavements, two tracks), each shows its balls. Dragging a ball of one brings the matching ball of every other spline beside it along: it keeps its place beside the dragged one and turns as it turned, so splines lying side by side stay parallel, round a bend as arcs round one centre. The far ends stay. One undo step for all, and they stay selected.
+- **Custom shapes are in sight**: the Objects tool shows a "Custom shapes" block above the catalogue (no longer folded away with the primitives), the command search and menus have "Custom shape: draw on the map" and "Custom shape from the selected splines", and several selected splines have "Custom shape between them" in their properties.
+- **Drawing a custom shape's outline has its own panel**: what the clicks do, how many vertices there are, and buttons to close the outline, take the last vertex back or cancel.
+
+### Added
+- **Flip UV** for custom shapes: "Flip U" and "Flip V" in the shape's texture mapping, in place of the toggles called Mirror.
+
+## 0.3.6 - 2026-12-06
+
+### Fixed
+- **The catalogue emptied itself and the editor ran at a frame a second** (#168): any file that changed in the installation's Sceneryobjects, Splines or Texture folders (a texture, a `.cfg`) began a new reading of every object and spline. The catalogue was emptied first, so only a few folders showed for many minutes on a big installation, and a reading still under way went on beside the new one, slowing the whole editor. Now only the objects and splines that changed are read again; a full reading keeps the catalogue as it was until it is done, and stops the one before it.
+- **"Buffer with 'material' label is invalid" (or 'overlay')**: when the graphics card ran out of memory, openMapper closed with this error in place of going on without the part it could not make. It now goes on, as it does for textures.
+
+## 0.3.5 - 2026-12-06
+
+openMapper 0.3.5 is about traffic: a tool for the rules of the road, junctions that tell the AI
+who goes first, turning lanes, signal plans and crossings, and road types that bring their own
+rules, rows of objects, bike lanes and tram tracks.
+
+### Added
+- **Traffic rules tool** (key `8`, its own tab in the toolbar). Signs in four tabs, clicked to arm or dragged onto the map:
+  - **Right of way** on the arms of openMapper's junctions: priority road, give way, no sign or automatic. The junction is made again with `[rule] priority` on its paths, as the stock maps have it, and a sign set by hand stays when the junction is made again. The tile of what the arm under the cursor has now gets a tick, and each arm's sign is captioned on the map ("Main", "Auto · Give way").
+  - **Speed limit** (20 to 120 km/h or your own), **overtaking ban** and **traffic density** (×0 to ×3 or your own), on a road piece with a click or on the whole road with `Shift`+click, a double-click or the switch. An end sign takes them away.
+  - While the tool is on, lanes are coloured by speed or density with a legend, and every road piece shows one row of signs, one per rule, out to several kilometres. They are gathered in the background, so the view does not stall while models load. The road under the cursor gets a card of each lane's rules.
+  - The tab also holds the selected roads' rules by lane, and links to the road types' rules, the crossing editor's traffic lights, the complex junctions, Traffic and AI and the map check. Each click is one undo step.
+- **Road types bring their own rules and rows** (Road types window, content folder types): a speed limit, a density and who may drive (all, no trucks, no cars, buses only), and rows of trees, lamps or any object along the road. Both go on every road of the type when it is built, and "Apply to all roads of this type" puts them on the roads already on the map.
+- **Bike lanes, parking lanes and tram tracks in the spline editor** ("Lanes of a kind"): a bike lane with its colour, symbols and line; a parking lane that gets a row of car parks; a tram track of grooved rails with a rail path, shared with cars or on its own.
+- **Turning lanes through openMapper's junctions**: click a lane coming in, then a lane going out, to join them or take the way between them away. Arrows are painted to match, and the choice stays when the junction is made again.
+- **Left-turn lanes before a junction** (right-turn on left-hand maps): the road widens over a taper, the turning lane branches off with its hatched wedge, lines and arrows, or a raised median ends as an island.
+- **Signal plan assistant**: a junction with lights proposes a plan (two phases, a protected turn, a T junction or a crossing on request) with pedestrian phases and heads. A conflict matrix and a check flag conflicting greens and too-short clearances, also on the crossing editor's timeline and in the map check.
+- **Insert crossing** (Roads tool): click a road to cut in a zebra crossing with lowered kerbs and a footpath joined to both footways, optionally with lights on request.
+- **New route from a signal** (Map > Signal routes): pick a signal and the rails are searched to the next signals, with the switches each way takes, an overlap, the next and distant signals and a speed limit.
+- **Contour lines** (View menu or the status bar): height lines over the terrain in 2D and 3D, every fifth labelled, with the ground coloured by height if wanted.
+- **The map check finds car parks the AI cannot use**, judged as the game does (too far from the lane, facing the wrong way, askew, at a lane's end…), with a "Fix" that turns or moves them, and names a missing parking list or a car that is not installed.
+- **No overtaking** (`[rule] overtaking_prohib`) among the path rules, in the rules on many roads at once and in chrono scenarios.
+- **Rebuild junctions of this type** (Road types window): after a road type changed, the junctions its roads come into are made again for its new shape in one undo step.
+- **Quick actions in the Tools menu**: tick the Tools commands on or off the top bar, or open its customizing.
+- **Crossing editor**: a button closes the crossing being edited and goes back to the map's list of crossings (asking first when there are changes).
+
+### Changed
+- **Junctions made by openMapper tell the AI who goes first**: the main road's ways get priority and the side roads give way, as their stop lines showed. Junctions with lights are as before; older junctions get it when they are made again (Map > Make the junctions again).
+- **Your own steps in the status bar**: the Angle and Grid steps take any value typed under their lists, kept for the next start.
+- **Auto-Align's reach** is set beside it in the status bar (25 m as before, 5 to 100 m, or your own).
+- **Plan of the map**: the PNG's "dpi" field is a Size slider with the size in pixels; the page zooms up to 64× (Ctrl + wheel too), sharp where it is in view.
+- **The left panel scrolls** in every tool, and the settings above the Objects and Logic catalogues take at most half of it, so the list stays in view in a short window.
+- **The traffic lights button opens the crossing editor's Traffic lights page**, where a crossing's phases are edited.
+
+### Fixed
+- **Depot files of stock maps were said to be missing**: OMSI 2's own maps keep their `.hof` files in the buses' folders, not the map's. The depot window now lists them and copies one into the map to edit, leaving the bus's file as it is.
+- **Grass for footways at Auto-Junctions**: pictures of one name from different packs overwrote each other, so a junction's footways could take another pack's grass. A taken name now gets one of its own (`str_side1_2.bmp`). Make an affected junction again to fix it.
+- **A second openMapper wiped the first one's autosave**: each openMapper now keeps its own autosave folder with a lock, clears only its own, and offers back only the changes of one that ended without saving.
+
+## 0.3.4 - 2026-12-05
+
+### Added
+- **Quick Actions: the top bar is yours to set** (the "+" at its end, or a right-click on it): any command of the command search can be a button, with its icon, and its name and key in the tooltip; switches show pressed while on. Separators, groups that open a menu, buttons pushed to the right end, and named layouts kept in the settings; commands are found by menu or by search and dragged into order. The default layout is the bar as it was. New commands among them: the Move / Rotate / Scale handles, Spline editor…, Hide objects, Hide roads and splines.
+- **Scatter brush** (Objects tool, in place of the plant brush): sows trees and any objects from a palette, each with a weight. Falloff (the brush's edge sows sparser and clears slower) and flow; a third way to paint, along a clicked line, in rows on it or either side, with a preview of where each item goes. Each item turned, sized between two factors, leant, and tilted with the slope or kept upright, at random. It keeps off roads, water and other objects' ground plans if asked, and to slopes, heights and ground textures that are set. The eraser takes only the palette's objects, trees too, or every object but start points, objects others hang on and objects with traffic paths. Whole brushes are saved as presets (three to start with); every stroke is one undo step.
+- **Terrain**: a **slope limit** brush (ground steeper than the angle set settles to it, the earth moved from the top to the foot); **stamps** (a hill, a plateau, a crater or a grey picture pressed in with a click, with a live cross-section under the cursor); **embankment sides** for Ramp and Along a spline (sides at a set slope down to the ground or up to it, 1 : 1.5 by default); **Pick a height** for Flatten; and **Objects to ground** (also in the right-click menu, "Turn into ground…"): the ground takes the shape of the objects' tops and is painted with a chosen layer, the objects removed or kept. Each is one undo step.
+- **Multi-Spline** (Roads tool): several spline types laid side by side in one go, as rows set left to right with their gaps, each row flipped or run back if wanted, the drawn line in the middle or on one row; sets saved by name. Each stretch lays every row as a true parallel (arcs keep their centre, the rows' joints at one height, cant carried over), its ends join free road ends, and the preview is green or red. **Make parallel** in the properties of several splines moves them beside the first selected one, at set steps or equal gaps, with a preview.
+
+### Changed
+- **Road types: the spline editor in place of the road maker.** The Road types window lists every spline of the content (folders, search, kind, "Mine", favourites, recently used) with its catalogue picture, and shows the one picked large: a 3D stretch with its textures that turns by dragging, and its cross-section with lanes, width and textures. New spline and Edit… open the spline editor, and Build with it makes it the road type; the junction settings stay. The spline editor's Open… uses the same list, and the Roads panel shows a small preview of its road type with New spline / Edit…. The road maker form and its painted markings are gone; roads made with it are plain `.sli` files and still list, build and edit like any spline.
+
+### Fixed
+- **A custom shape flickered while it was dragged**: it was drawn as a flat coloured patch while moving and lost its textures for about two seconds after it was let go. It now keeps its own look all the way.
+- **Every object vanished for a moment when the content was read again** (a changed file, Reload from disk, an import, a preset saved, a season): the old models and pictures were dropped before the new ones were read. They now stay on screen until their replacement is ready, and a changed file reads only that file again.
+- **Bus bays with grass for footways**: a bay's road types were written into one shared folder with the road's pictures copied beside them, a picture already there kept. Packs name different pictures alike, so a bay's footway could take another pack's picture of the same name: grass in place of the pavement. Each pack's bays now get a folder of their own (`Splines\openMapper\<pack>`) with their own pictures. Bays laid before keep the old types: lay them again to get the right footway.
+- **Ground over a bay on the left of the road**: the bay's asphalt was written after the road's profiles and the ground was cut for it apart from the road; it now joins the road's profiles across as the road's own do.
+- **Turning an object by dragging its rotation fields was very slow** (#166): since 0.3.0 the X, Y and Z fields turned 0.01° for each pixel. They turn 0.05° a pixel again, and Settings > General > Editing offers 0.01, 0.05, 0.1, 0.5 and 1°.
+- **A complex junction between two road packs showed one pack's footway on both**: pictures of the same name were copied beside the junction once, so the second pack's footways took the first's (grass in place of paving). Each picture now goes with the junction under a name of its own.
+- **Bus bays on long roads**: on a road of more than 64 linked pieces the bay showed green but was never laid ("could not be cut"). And undoing a bay laid with Auto-Terrain left the ground it had changed in the tiles beside the road's own; it now goes back too.
+- **Paint widened the left panel** (#167): opening Paint (or pressing 6) after narrowing the left panel made it wider again, and it could not be narrowed while Paint was open. The brush's sliders and buttons now fit the width the panel is set to.
+
+## 0.3.3 - 2026-12-05
+
+### Fixed
+- **openMapper stopped when the complex junction window opened** with an arm that traffic only leaves by (a one-way street out, or every lane set to "out"): it looked for the arrows of a lane coming in where there was none. Such an arm now simply has no arrows.
+- **Ground showing through a bus bay's footway**: the footway laid along the bay's new kerb now aligns the ground to itself as the road it was taken from does.
+
+## 0.3.2 - 2026-12-05
+
+### Added
+- **Custom shapes** (Objects tool > New custom shape), as the Custom Shapes tool of OMSI editors: **Create shape from edges** (one road's width, the space between two kerbs or edges, or an outline of splines) or **Draw shape**, clicking its vertices on the ground or a road as a lake's shore, with holes and relief vertices inside. Vertices, edges, faces or the whole mesh are picked and moved with handles or typed in. Without a texture it shows rainbow bands (the hue going round along U), so the mapping and its stretch show at a glance; a Blender-like UV grid is the other look, and the UV layout is exported to paint a texture over. The shape's textures lie numbered along the bottom of the view and are given to the picked faces; Faces UV mapping assigns, moves, scales (with a lock), turns, mirrors and fits them, with mapping presets saved by name; the texture's moisture, puddles, terrain mapping, surface, alpha mode, winter and snow pictures and PBR are set in the panel. **Fit To Mesh** lays the shape on what is under it while it is dragged: roads and splines with their height, grade and cant, objects, else the ground. Mesh resolution, Export to o3d; saved as an object OMSI 2 loads, and edited again from openMapper.
+- **Import dialog with a live preview**: a model, picture or drawing brought in shows as it will come out, with its unit and scale, up axis and front, origin, meshes per piece / one / per material, normals, flipped or double-sided faces, UV set, vertex colours, transparency, textures copied or written as PNG or DXT DDS at power-of-two sizes, collision, folder and name; the options are remembered per kind of file, and large models load on threads of their own with progress. New formats: **.stl** (binary and ASCII), **.ply**, **pictures** (.png .jpg .bmp .tga .dds) as a sign, a decal or a standee sized in metres, and **.svg** drawings, flat or extruded, with their holes. OBJ textures are found in more places, and glTF strips, fans, mirrored nodes, double-sided materials and several UV sets come in right.
+- **Presets and a toolbox** (Edit > Save as preset…, Edit > Toolbox…): the selected objects, roads with their links, rows of objects and start points are kept as a preset with a name, a category, tags and a picture, in `<content>/openMapper/presets`, and shared as one `.ompreset` file. The toolbox lists them by category with pictures, search, favourites and the recently used; a preset is clicked or dragged onto the map, its ghost following the cursor (R or Ctrl+wheel turn it), its roads' free ends caught by road ends nearby, each placing one undo step. What the install lacks is listed. The saved groups become presets of the category Groups.
+
+### Changed
+- **Spline editor rebuilt**: a road's cross-section is edited as one mesh, in 2D and 3D. Corners and faces are picked by click, box and Shift, moved, turned and scaled with handles or numbers, duplicated, mirrored, split, extended and deleted; corners where strips meet move as one, lanes and height profiles with them. Textures are added, swapped and given to faces from the strip at the bottom, their mapping (assign, fit, shift, mirror, U and V scale) and the texture's moisture, puddles, terrain mapping, surface and season pictures set in the panel. The `.sli` is kept whole: comments and unknown blocks stay, an untouched file is written back byte for byte. Every edit is undone with Ctrl+Z.
+- **Complex junctions in an editor of their own**: a window with the junction from above and in 3D, like the spline editor. Arms are dragged to turn and lengthen them, corners pulled by their radius or as free curves, lanes moved and widened; turn lanes with arrows, bus lanes and cycle lanes, splitter islands, slip lanes behind an island, arms off the centre and at grades of their own, islands, zebra crossings and patches of another surface drawn anywhere, kerbs lowered at crossings, tram tracks through, and the ways from lane to lane taken away, added and bent. Who goes first: nobody, a main road with the side roads giving way, or traffic lights green in stages, written as OMSI 2 reads them. A junction is **saved under a name as one object** (Sceneryobjects\\openMapper\\Junctions) with its mesh, paths and lights: it shows in the objects' catalogue and is placed like any object, as many times as wanted, snapping onto road ends; saved again, every copy changes, and a copy's properties open it in the editor. Building a junction into the roads at one place stays as the second way. The old drawing board and its custom junctions are gone (junctions made with it still load).
+- **Bus bay tool rebuilt** (Roads tool): the bay is shown where it would go, on the side of the road the cursor is on, and laid with a click. The kerb always moves out, never into the roadway; the road before and after keeps its type; the bay's asphalt repeats at the road's own scale; the footway bends out round it with its walkers' path, and the bus lane leaves and rejoins the outer lane. Stop length, depth and tapers are set in the panel; markings and a bus stop only when ticked. One undo removes the whole bay.
+- **Trolleybus wire made plain, with previews**: the wire set (formerly the kit) names your own model for each part, now also a span wire across the road and a crossing piece beside the wire spline, mast, frog and section insulator, each picked from the catalogue (those named like the part first), from the map or from disk; the window says which parts are missing and what is then not shown. The previews draw the set's very models on a straight, a bend, a frog, a crossing and a junction, and in the pictures of the picker. Roads are clicked to lay the wire, the result shown before the click; supports stand closer on bends; a set changed later, or its wire spline swapped for a higher or lower one, lays the map's wire again in one undo step.
+- **The right-click menu made for what was clicked**: an object, a road, several things, the ground and its tile, and the space beside the map each get their own entries, with icons, keys, hints and why an entry is greyed out. New among them: select the same type on the tile or the map, replace from a searched list, align and reset rotation or scale, put on the nearest road, hide or lock, straighten, join, retype a road, its heights and rows, a junction or a bus bay where the click was, copy a road's profile, line up several things, Save as preset…, level the ground round a point, turn the camera round it, copy coordinates, add a tile, a tile's properties, export and removal.
+- **The plan of the map redrawn** (File > Export a plan of the map): drawn as the map is built, every road at its width with its pavements and verges, curves cut every degree, junctions, squares, paving, house footprints, trees, water, tracks, overhead wires, stops, street names and the lines in colour. A window with a live preview offers styles (detailed, clean schematic, transit map, blueprint, print-friendly, and one's own), each layer on or off with its colours, widths and text sizes, the background (none, a colour, or the tiles filled: only the map's or the whole rectangle, now optional), the area, paper, scale, legend, scale bar, north arrow and title. Saved as an SVG with a layer for each kind of thing, for Inkscape or Illustrator, or as a PNG.
+
+### Fixed
+- **Automatic junctions with slanted asphalt**: the plate's texture ran along whichever arm came last in its order, often the side road of a T, so it lay slanted across the main road. It now runs along the main road through the junction, chosen from the junction's shape, and its asphalt keeps each road type's own scale.
+- **Roundabouts joined crookedly**: the ring is laid at the height its roads meet it, every road comes in along the ring's radius, square to it, rising or falling to its height, and entries too close to leave a piece of ring between them are moved apart instead of cutting the ring away.
+- **A road crossing another exactly where two of its pieces join** now gets its junction.
+- **Ground layers cut off at the bottom** (#165): with many ground textures the Paint tool's list ran past the bottom of the window and the last layers could not be reached. Past eight layers the list now scrolls in a box of its own, the layer chosen (or just added, moved or removed) is brought into view, and the whole Paint panel scrolls when the window is too short for it.
+
+## 0.3.1 - 2026-12-04
+
+### Changed
+- **Branches made plain** (File > History and branches…): the window says which branch you are on, and picking another in "Switch branch" goes there at once. "+ New branch" asks for a name and the version to start from, and switches to it unless told not to. "Merge into …" lists the other branches with how many versions each has that yours does not. Renaming, deleting (asked once more) and sending a branch as a proposal are under "More", and the (i) beside the branch explains what branches are for. A version's "New branch from here" starts a branch at that version.
+- **openMapper has a website**: [turbo-devv.github.io/openMapper](https://turbo-devv.github.io/openMapper/), with the downloads of the latest release, the documentation and this changelog. The project now lives at [turbo-devv/openMapper](https://github.com/turbo-devv/openMapper); the editor looks for updates there, and the About window and every link point there.
+
+### Fixed
+- **Saving on Windows failed with "Access is denied (os error 5)"** (#163): the copy kept to roll a save back was flushed to the drive through a read-only handle, which Windows refuses. It is now written and flushed through a handle of its own, so maps whose files are read-only save too.
+- **Traffic lights whose script runs its own lamps** (#164): OMSI 2 reads a crossing's light number from a signal head's first text, and openMapper wrote that number over it. A head whose script names its first text for something else (Moskur's lights: `Green_time`, the seconds of their countdown) is no longer taken for a light of the crossing: its texts are kept as typed, nothing is linked or overwritten when it is placed, and the map check no longer says its light is not one of the crossing's. It can still be linked by hand with "Link to an object".
 
 ## 0.3.0 - 2026-12-03
 
@@ -287,7 +515,7 @@ URGENT UPDATE: IMPORTANT FIXES
 - **Faster on big maps**: the overview map's roads are drawn once into a picture instead of being laid out again in every frame, the scene's materials are no longer collected anew in every frame, and which picture a tile shows is looked up on the disk once a second rather than every frame (a map of 66,000 splines went from about 10 to 45 frames a second).
 
 ### Fixed
-- **Start-up on old GL drivers** ([#48](https://github.com/openOMSI-org/openMapper/issues/48)): a driver without surface view formats (such as a GeForce GTX 550 Ti on driver 391.35) no longer ends start-up with "Downlevel flags SURFACE_VIEW_FORMATS are required"; the frame is made sRGB itself and the interface draws into it.
+- **Start-up on old GL drivers** ([#48](https://github.com/turbo-devv/openMapper/issues/48)): a driver without surface view formats (such as a GeForce GTX 550 Ti on driver 391.35) no longer ends start-up with "Downlevel flags SURFACE_VIEW_FORMATS are required"; the frame is made sRGB itself and the interface draws into it.
 
 ## 0.1.15 - 2026-10-27
 
@@ -317,20 +545,20 @@ URGENT UPDATE: IMPORTANT FIXES
 - **Bus pocket settings**: the bay's own width (a road type made in the road maker is written again with that pocket lane), the taper into and out of the bay set separately (or kept alike), as a ratio or as a length in metres, and a bay always gets a taper at both ends: near a road's end or a junction it slides along the road to where there is room, and where there is none nothing is changed (no step in the road).
 - **Complex junction editor, rebuilt**: Auto-Align (a piece goes on in line with the piece it starts from, tangent arcs in two clicks, lines in steps of 15°), Auto-Adapt (a road of another width keeps the edge on the side it bends to, with a taper), Auto-Junction (arms are found from the roads' free ends), a Curve tool for complex turns (a smooth path through any number of points), a Preview of the junction with the roads running out of its arms and the AI's lanes, zoom (wheel, pinch, buttons, F to fit), undo and redo, drag handles at a piece's ends, numbers for the picked piece, mirror, turn, reverse and copy.
 
-- **Controls as in OMSI 2's editor** ([#44](https://github.com/openOMSI-org/openMapper/issues/44)): a new submenu in the View menu next to Camera, then called "Advanced users", off by default. With it on, the middle button turns the view, the right button held and moved up and down zooms, a right click on the ground goes there (Shift + right click opens the menu), the arrows move the camera and the wheel zooms. The scheme is put together from what players report of the original editor, so tell us what differs.
+- **Controls as in OMSI 2's editor** ([#44](https://github.com/turbo-devv/openMapper/issues/44)): a new submenu in the View menu next to Camera, then called "Advanced users", off by default. With it on, the middle button turns the view, the right button held and moved up and down zooms, a right click on the ground goes there (Shift + right click opens the menu), the arrows move the camera and the wheel zooms. The scheme is put together from what players report of the original editor, so tell us what differs.
 
 ### Changed
-- **Junction plates keep the road's texture format** ([#41](https://github.com/openOMSI-org/openMapper/issues/41)): the asphalt made for a plate is written in the format of the road's own texture (bmp, dds, tga, jpg) as `<name>_junction.<ext>`, with its seasonal pictures made the same way and its .cfg and .surf files copied alongside.
-- **Equal junctions share one object** ([#43](https://github.com/openOMSI-org/openMapper/issues/43)): plates that come out the same (shape, lanes, textures) are one object file and one model, named by their contents, instead of a copy for every junction.
+- **Junction plates keep the road's texture format** ([#41](https://github.com/turbo-devv/openMapper/issues/41)): the asphalt made for a plate is written in the format of the road's own texture (bmp, dds, tga, jpg) as `<name>_junction.<ext>`, with its seasonal pictures made the same way and its .cfg and .surf files copied alongside.
+- **Equal junctions share one object** ([#43](https://github.com/turbo-devv/openMapper/issues/43)): plates that come out the same (shape, lanes, textures) are one object file and one model, named by their contents, instead of a copy for every junction.
 
 ### Fixed
-- **Start-up hangs leave a trace** ([#40](https://github.com/openOMSI-org/openMapper/issues/40)): the program logs the stage it is at, writes to the log when the window does not answer for ten seconds (`logs/openmapper.log` in openOMSI's data folder), and lists the installation's maps on a thread of its own.
+- **Start-up hangs leave a trace** ([#40](https://github.com/turbo-devv/openMapper/issues/40)): the program logs the stage it is at, writes to the log when the window does not answer for ten seconds (`logs/openmapper.log` in openOMSI's data folder), and lists the installation's maps on a thread of its own.
 
 ## 0.1.12 - 2026-10-26
 
 ### Fixed
-- **A junction's roadway is as high as the roads' surface** ([#39](https://github.com/openOMSI-org/openMapper/issues/39)): road types drawn above the line they are laid along (the road maker's own sit 10 cm over it) got a junction whose asphalt lay that much under the roads and the kerbs; the plate's roadway now takes the height of the roads' surface.
-- **No crash on exit on Wayland** ([#37](https://github.com/openOMSI-org/openMapper/issues/37)): the program ends right after saving instead of tearing its threads down in order, which crashed in libwayland-client on some Linux systems.
+- **A junction's roadway is as high as the roads' surface** ([#39](https://github.com/turbo-devv/openMapper/issues/39)): road types drawn above the line they are laid along (the road maker's own sit 10 cm over it) got a junction whose asphalt lay that much under the roads and the kerbs; the plate's roadway now takes the height of the roads' surface.
+- **No crash on exit on Wayland** ([#37](https://github.com/turbo-devv/openMapper/issues/37)): the program ends right after saving instead of tearing its threads down in order, which crashed in libwayland-client on some Linux systems.
 
 ## 0.1.11 - 2026-10-26
 
@@ -357,13 +585,13 @@ URGENT UPDATE: IMPORTANT FIXES
 ## 0.1.8 - 2026-10-25
 
 ### Fixed
-- **A cable, a fence or a footpath no longer joins a junction** ([#24](https://github.com/openOMSI-org/openMapper/issues/24)): drawn near a junction plate or a road end, splines nothing drives on took them for roads and became arms of the junction or snapped to its places. Only roads join now, and holding Ctrl while drawing joins nothing, not even a road (no arm, no junction made where it crosses another road).
+- **A cable, a fence or a footpath no longer joins a junction** ([#24](https://github.com/turbo-devv/openMapper/issues/24)): drawn near a junction plate or a road end, splines nothing drives on took them for roads and became arms of the junction or snapped to its places. Only roads join now, and holding Ctrl while drawing joins nothing, not even a road (no arm, no junction made where it crosses another road).
 
 ### Changed
-- **How many tiles are loaded at once is a choice** ([#29](https://github.com/openOMSI-org/openMapper/issues/29)): View > Tiles loaded at once: 9, 25, 49, 100 (as before) or 225 tiles round the camera, the others hidden until a click on the empty zone, for big or very detailed maps that were too heavy.
+- **How many tiles are loaded at once is a choice** ([#29](https://github.com/turbo-devv/openMapper/issues/29)): View > Tiles loaded at once: 9, 25, 49, 100 (as before) or 225 tiles round the camera, the others hidden until a click on the empty zone, for big or very detailed maps that were too heavy.
 
 ### Added
-- **Roads of different width are joined by a taper** ([#30](https://github.com/openOMSI-org/openMapper/issues/30)): where a road is drawn on from the end of one of another width (a 4-lane into a 6-lane), or two such roads meet at a node, a plate that narrows or widens at 1:10 is laid between them, with its lanes joined, as for a junction of two roads. Roads of one width are joined as before. Auto-Adapt in the bottom bar (on by default) turns it off.
+- **Roads of different width are joined by a taper** ([#30](https://github.com/turbo-devv/openMapper/issues/30)): where a road is drawn on from the end of one of another width (a 4-lane into a 6-lane), or two such roads meet at a node, a plate that narrows or widens at 1:10 is laid between them, with its lanes joined, as for a junction of two roads. Roads of one width are joined as before. Auto-Adapt in the bottom bar (on by default) turns it off.
 - **Compulsory stops, request stops and termini**: a bus stop has a kind (Game logic > Bus stops while placing, and in the stop's properties). A compulsory stop always has people waiting and every bus stops; a request stop only serves a bus when somebody gets on or off; a terminus has everybody get off. Each trip says how its buses serve every stop (Lines > a trip > How the stops are served: always, when wanted, drive through, when early: OMSI 2's own `[profile_otherstopping]`), by default from the stop's kind.
 - **How many people wait, get off and where**: a stop's properties hold the most and the fewest people waiting, how many get off (the weight among the stops ahead), the length of the stop and the side of its platform, as OMSI 2 and openOMSI read them from the stop's texts.
 - **Split a pair of stops, and no stop names twice**: the two stops across a road keep one name (renaming one renames the other) until "Split" gives one a name of its own; stops put down by hand get a name no other stop far from them has; a stop whose name another far stop has says so with a button to make it different; the map check lists stops sharing a name with one click to fix.
@@ -375,9 +603,9 @@ URGENT UPDATE: IMPORTANT FIXES
 ## 0.1.7 - 2026-10-25
 
 ### Fixed
-- **Signs and gantries take the picture the map names** ([#28](https://github.com/openOMSI-org/openMapper/pull/28)): an object whose material is declared `[matl_freetex]` ships no picture on purpose, the map's label for the object names one; openMapper ignored the tag and drew a blank board. Now the Hong Kong gantries, light boxes and bus huts show their pictures, each placement its own, and the map check no longer calls such a slot's missing picture missing.
-- **A sign panel or road marking is no longer eaten by the road it stands on** ([#26](https://github.com/openOMSI-org/openMapper/pull/26)): a picture with no transparency at all is drawn solid, so it keeps its whole face instead of being cut in bands. A sign whose picture the content does not ship stays bare, as in the game, instead of taking a same-named picture from another folder.
-- **Fences and guard rails no longer flicker** ([#27](https://github.com/openOMSI-org/openMapper/pull/27)): splines are drawn from the side their faces face, as OMSI draws them, so the two faces a couple of centimetres apart stop fighting in the depth buffer (`OPENMAPPER_NO_CULL=1` draws both sides again, for a comparison).
+- **Signs and gantries take the picture the map names** ([#28](https://github.com/turbo-devv/openMapper/pull/28)): an object whose material is declared `[matl_freetex]` ships no picture on purpose, the map's label for the object names one; openMapper ignored the tag and drew a blank board. Now the Hong Kong gantries, light boxes and bus huts show their pictures, each placement its own, and the map check no longer calls such a slot's missing picture missing.
+- **A sign panel or road marking is no longer eaten by the road it stands on** ([#26](https://github.com/turbo-devv/openMapper/pull/26)): a picture with no transparency at all is drawn solid, so it keeps its whole face instead of being cut in bands. A sign whose picture the content does not ship stays bare, as in the game, instead of taking a same-named picture from another folder.
+- **Fences and guard rails no longer flicker** ([#27](https://github.com/turbo-devv/openMapper/pull/27)): splines are drawn from the side their faces face, as OMSI draws them, so the two faces a couple of centimetres apart stop fighting in the depth buffer (`OPENMAPPER_NO_CULL=1` draws both sides again, for a comparison).
 - **Junction plates came out a dull dark grey** beside the roads they join: they were laid with the installation's dark junction asphalt. They are made of the asphalt of the roads that meet there again (the widest road's, cut so no patch comes along in rows), the installation's only where those roads have none. Use Map > Make the junctions again for junctions made before.
 
 ## 0.1.6 - 2026-10-25
@@ -389,9 +617,9 @@ URGENT UPDATE: IMPORTANT FIXES
 - **Quicker names over stops and start points**: looking up an object in the catalogue no longer allocates, and the map picture's file is checked once a second instead of every frame.
 
 ### Fixed
-- **Objects were drawn from both sides** ([#20](https://github.com/openOMSI-org/openMapper/issues/20)): text on OMSI's helpers and signs (stop signs, numbers) showed through mirrored, and windows modelled once per side showed twice. The back of a face shows nothing now, as in the game.
-- **A long object name or path broke the properties panel** ([#21](https://github.com/openOMSI-org/openMapper/issues/21)): a name without spaces made the panel wider than its range, its rows were cut off and the view shifted on a click. Long names and paths wrap anywhere, long names on buttons are shortened.
-- **Junction plates are written with both sides** ([#23](https://github.com/openOMSI-org/openMapper/issues/23)): a game that culls back faces by another rule than the one tested no longer leaves a gap where the plate should be. Use Edit > Make the junctions again for junctions made before.
+- **Objects were drawn from both sides** ([#20](https://github.com/turbo-devv/openMapper/issues/20)): text on OMSI's helpers and signs (stop signs, numbers) showed through mirrored, and windows modelled once per side showed twice. The back of a face shows nothing now, as in the game.
+- **A long object name or path broke the properties panel** ([#21](https://github.com/turbo-devv/openMapper/issues/21)): a name without spaces made the panel wider than its range, its rows were cut off and the view shifted on a click. Long names and paths wrap anywhere, long names on buttons are shortened.
+- **Junction plates are written with both sides** ([#23](https://github.com/turbo-devv/openMapper/issues/23)): a game that culls back faces by another rule than the one tested no longer leaves a gap where the plate should be. Use Edit > Make the junctions again for junctions made before.
 
 ## 0.1.5 - 2026-10-24
 
@@ -416,21 +644,21 @@ URGENT UPDATE: IMPORTANT FIXES
 
 ### Changed
 - A window nobody touches redraws about 20 times a second instead of every frame.
-- New editor installations start with Medium graphics ([#15](https://github.com/openOMSI-org/openMapper/issues/15)).
-- Both ZIP dependencies and TLS updated; ZIP 9 compatibility fixed ([#14](https://github.com/openOMSI-org/openMapper/pull/14)).
+- New editor installations start with Medium graphics ([#15](https://github.com/turbo-devv/openMapper/issues/15)).
+- Both ZIP dependencies and TLS updated; ZIP 9 compatibility fixed ([#14](https://github.com/turbo-devv/openMapper/pull/14)).
 
 ### Fixed
-- **The editor starts on native Wayland**: an 8-bit window format is picked first ([#19](https://github.com/openOMSI-org/openMapper/pull/19)).
-- **A save that cannot finish rolls the map files back** instead of leaving them half written ([#13](https://github.com/openOMSI-org/openMapper/pull/13)).
+- **The editor starts on native Wayland**: an 8-bit window format is picked first ([#19](https://github.com/turbo-devv/openMapper/pull/19)).
+- **A save that cannot finish rolls the map files back** instead of leaving them half written ([#13](https://github.com/turbo-devv/openMapper/pull/13)).
 - **The Map editor camera** looks and flies like a 3D editor's: the right button held looks round (the cursor held and hidden), W A S D fly with Q down and E up, the wheel sets the speed meanwhile and otherwise zooms to the cursor, the middle button pans.
 - **Unity-style camera was jerky** with the right button: the cursor is held and hidden while it looks round, the turn comes from the mouse's own motion applied once per frame (no more jumps at the screen's edge), and lifting the eye over the ground is shown at once instead of easing while the view turns.
-- **A road can leave a junction** ([#18](https://github.com/openOMSI-org/openMapper/issues/18)): clicking on a junction's plate (anywhere on it, its corners and the open side too) starts a new road from its middle, as another arm of it. The road ends at the plate's edge and a loose road end at it no longer takes the click.
-- **Out of graphics memory** ([#16](https://github.com/openOMSI-org/openMapper/issues/16)): a tile of plain ground now costs the graphics card only its terrain (the paint masks and the ground cut are made only for tiles that have paint or roads, and one shared blank is used otherwise), so a map of thousands of tiles fits. If the graphics memory still runs out, the editor lets go of what it can build again and goes on instead of closing; blocks are no longer set aside beyond what is used.
+- **A road can leave a junction** ([#18](https://github.com/turbo-devv/openMapper/issues/18)): clicking on a junction's plate (anywhere on it, its corners and the open side too) starts a new road from its middle, as another arm of it. The road ends at the plate's edge and a loose road end at it no longer takes the click.
+- **Out of graphics memory** ([#16](https://github.com/turbo-devv/openMapper/issues/16)): a tile of plain ground now costs the graphics card only its terrain (the paint masks and the ground cut are made only for tiles that have paint or roads, and one shared blank is used otherwise), so a map of thousands of tiles fits. If the graphics memory still runs out, the editor lets go of what it can build again and goes on instead of closing; blocks are no longer set aside beyond what is used.
 
 ## 0.1.3 - 2026-10-24
 
 ### Changed
-- **Selection no longer covers what is selected** ([#11](https://github.com/openOMSI-org/openMapper/issues/11)): a selected road or object is not painted orange any more. A road shows a thin outline along its two edges, an object a small ball; the road, kerb or object stays visible under it.
+- **Selection no longer covers what is selected** ([#11](https://github.com/turbo-devv/openMapper/issues/11)): a selected road or object is not painted orange any more. A road shows a thin outline along its two edges, an object a small ball; the road, kerb or object stays visible under it.
 - **Grips are balls sized by the road**: the points that reshape a selected spline are small shaded balls, as big as the spline is wide (a kerb's small, a street's larger) and never smaller than a few pixels however far the camera is. They are picked by the ray through the ball, with room beyond its edge, so a click near the edge works.
 - The licence is GNU AGPL v3 only (`AGPL-3.0-only`), as openOMSI's; the earlier MIT notice stays for the versions distributed under it.
 - Dependencies updated: `rfd` 0.17, `base64` 0.23, `tiny-skia` 0.12, `serde_json`, and the GitHub Actions of the release setup.
@@ -465,12 +693,12 @@ URGENT UPDATE: IMPORTANT FIXES
 - The Objects tool shows the points where roads and junction pieces can be joined (free road ends and the helper points of pieces on the map); a junction piece lines up with another piece's point as well as with a road end.
 
 ### Fixed
-- Google imagery: when Google refuses with "not available for your account and region" (accounts billed in the European Economic Area get no Google satellite tiles) the message now says so and what to do ([#7](https://github.com/openOMSI-org/openMapper/issues/7)).
+- Google imagery: when Google refuses with "not available for your account and region" (accounts billed in the European Economic Area get no Google satellite tiles) the message now says so and what to do ([#7](https://github.com/turbo-devv/openMapper/issues/7)).
 - An object put on a road stays on it, turned along the road when Auto-Align is on, at the road's own height, instead of being pushed to the roadside or sunk in the ground under a raised road.
 
 ## 0.1.0 - 2026-10-23
 
-The first release: a map editor for [openOMSI](https://openomsi.org/) that opens, edits and saves
+The first release: a map editor for [openOMSI](https://github.com/turbo-devv/openOMSI-fork) that opens, edits and saves
 OMSI 2 maps. Builds for Windows, macOS and Linux, each for x64 and ARM64. It needs an installed
 OMSI 2; the original folder is never written to, maps and imported assets go into openOMSI's
 content folder.
