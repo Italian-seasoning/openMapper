@@ -539,6 +539,8 @@ mod tests {
         let content = std::env::temp_dir().join(format!("openmapper-test-autosave-two-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&content);
         let mut doc = Document {
+            _publisher_mounts: std::sync::Arc::new(Default::default()),
+            _publisher_protected_source: false,
             global: Default::default(),
             tiles: Default::default(),
             order: Vec::new(),
