@@ -545,7 +545,17 @@ fn encrypted_global_cfg_cannot_be_saved_as_plain_map_or_autosave() {
     omsi_cfg::vfs::unmount_sealed(&mount);
     omsi_cfg::remove_content_root(&mount);
     omsi_cfg::remove_content_root(&roots.content);
-    std::fs::remove_dir_all(&roots.content).unwrap();
+    // A Windows reader can briefly hold the sealed fixture after unmount.
+    // Retry only sharing violations and still fail if the handle stays open.
+    for attempt in 0..=10 {
+        match std::fs::remove_dir_all(&roots.content) {
+            Ok(()) => break,
+            Err(e) if cfg!(windows) && e.raw_os_error() == Some(32) && attempt < 10 => {
+                std::thread::sleep(std::time::Duration::from_millis(20 * (attempt + 1)));
+            }
+            Err(e) => panic!("failed to remove protected fixture: {e}"),
+        }
+    }
 }
 
 /// A map whose NextIDCode is behind the roads it already has still gets a fresh IDCode:
