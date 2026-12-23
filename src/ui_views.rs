@@ -100,7 +100,7 @@ impl Views {
         }
         let mut open = self.open;
         let mut changed = false;
-        egui::Window::new(icons::labelled(Icon::Bookmark, tr("Saved views", "Сохранённые виды"))).id(egui::Id::new("saved views")).open(&mut open).default_pos([360.0, 140.0]).resizable(false).show(ctx, |ui| {
+        egui::Window::new(icons::labelled(Icon::Bookmark, tr("Saved views", "Сохранённые виды"))).id(egui::Id::new("saved views")).open(&mut open).default_pos([360.0, 140.0]).resizable(true).show(ctx, |ui| {
             ui.label(RichText::new(tr("Places of the map to come back to: Ctrl+1…9 goes to the first nine, Ctrl+Shift+1…9 keeps the view there", "Места карты, к которым удобно возвращаться: Ctrl+1…9 ведёт к первым девяти, Ctrl+Shift+1…9 запоминает вид туда")).small().color(pal().text_dim));
             if ui.button(icons::labelled(Icon::Add, tr("Keep this view", "Запомнить этот вид"))).clicked() {
                 let n = self.list.len();

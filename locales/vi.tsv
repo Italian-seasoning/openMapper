@@ -6023,3 +6023,26 @@ Edit junction nodes…	Chỉnh sửa các nút giao lộ…
 Select tool · drag a blue node on the map or click to edit.	Công cụ chọn · Kéo nút xanh lam trên bản đồ hoặc nhấp để chỉnh sửa.
 Cannot find all attached roads	Không tìm thấy đủ các đường kết nối
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Kéo ô vuông ở cuối đường để di chuyển điểm nối mà không xoay. Kéo hình tròn để xoay.
+Select the splines whose lanes are to become the object's AI paths	Chọn các spline có làn sẽ thành đường AI của đối tượng
+The object needs a content folder to be written into	Đối tượng cần một thư mục nội dung để ghi vào
+The selected splines have no AI paths (their road types have no [path])	Các spline đã chọn không có đường AI (loại đường của chúng không có [path])
+The AI paths object could not be written	Không ghi được đối tượng đường AI
+AI paths object	Đối tượng đường AI
+AI paths object made, paths:	Đã tạo đối tượng đường AI, số đường:
+splines without lanes:	spline không có làn:
+. The splines are kept: delete them if the object takes their place	. Các spline vẫn được giữ: hãy xóa chúng nếu đối tượng thay thế chúng
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	Không tìm thấy openOMSI: hãy cài bằng trình khởi chạy của nó, hoặc đặt openomsi.exe cạnh openMapper
+The OMSI 2 folder is not set	Chưa đặt thư mục OMSI 2
+AI paths object from the splines	Đối tượng đường AI từ các spline
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Các làn của spline đã chọn (spline AI vô hình hoặc cả con đường) trở thành các [path] của một đối tượng riêng, một khối AI, được lưu thành .sco độc lập và mở trong trình sửa giao lộ
+openOMSI ended right after the start	openOMSI đóng ngay sau khi khởi động
+openOMSI ended with an error	openOMSI đóng kèm lỗi
+Its output	Đầu ra của nó
+Map generator: roads	Trình tạo bản đồ: đường
+no height picture in the answer	không có ảnh độ cao trong phản hồi
+The height server sent no heights for this place	Máy chủ độ cao không gửi độ cao cho nơi này
+terrain heights	độ cao địa hình
+The pictures are loaded, the terrain heights are not:	Đã tải ảnh, chưa tải được độ cao địa hình:
+junctions	giao lộ
+roundabouts	bùng binh
+Design check:	Kiểm tra thiết kế:

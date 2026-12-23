@@ -18,11 +18,10 @@ sources ──► Evidence ──► interpret ──► Plan ──► preview 
 | --- | --- |
 | `mod.rs` | `Options`, `Evidence`, `Plan`, `Progress`; `interpret(&Evidence, &Options, &Catalogue, &Progress) -> Plan` (pure, threaded); `lay(&mut Editor, &mut Assets, &Plan) -> Report` |
 | `osm.rs` | One Overpass query for everything the generator uses (highways, railways, buildings, landuse / natural / leisure, single trees and tree rows, water, PT stops), multipolygon relations assembled into rings; `.osm` XML and Overpass JSON files read the same way; answers cached on disk by bbox |
-| `roads.rs` | OSM ways → `street_model::Network` with the smart readings below, then each street's cross-section (lanes, widths, median, sidewalks) and its spline type |
+| `roads.rs` | OSM ways and points → the input of the road network designer (`crates/roadnet`, see [roadnet.md](roadnet.md)), which plans the whole network at once: topology, streets, cross-sections and styles, junction and roundabout layouts, fitted axes, bridge heights, lamps, street trees, furniture. The plan is checked before anything is laid |
 | `buildings.rs` | footprints → `BuildingPlan` (height, roof, use, catalogue model or a made one) |
 | `green.rs` | woods, parks, scrub, grass, rows, single trees and LiDAR canopy → `TreePlan`s |
-| `junctions.rs` | where zebra crossings go |
-| `furniture.rs` | street lamps along the streets, trees along residential streets, benches / bins / hydrants / bollards / post boxes / bicycle stands from OSM points |
+| `furniture.rs` | the design's lamps, street trees and furniture given the installation's models; fences and walls |
 | `ground.rs` | land use → the ground painted (grass, forest floor, fields, sand, gravel) |
 | `catalogue.rs` | what the installation offers, read once from the `Library`: road types with their widths and lanes, buildings with their sizes, trees with their heights |
 | `ui_mapgen.rs` (in `src/`) | the window: sources, what to make, preview, Generate |
@@ -59,7 +58,20 @@ Made models are kept in the content folder and shared by identical footprints.
 
 ## Junctions and road markings
 
-The generator tries the standard angles first. If the approaches cannot fit, it tries the
+Generated maps are laid by `Editor::build_design` (`src/editor/design_build.rs`) exactly as
+the road network designer planned them: each junction's arms (heading, offset, reach,
+corners, crosswalks, stop lines, turn pockets, refuges, slip lanes) are decided first, and
+every street is fitted as straights and arcs from one arm's end to the other's, so roads
+are never cut back, bent or snapped afterwards. Roundabouts are made at the designed size.
+Streets on bridges stand 6.5 m up per level with their approaches ramping up at 5 %;
+tunnels run 7 m below the ground per level and ramp down the same way (the ground is not
+opened over them, but their junctions and links stay whole). Two arms within about 30° of
+each other part as a narrow Y fork. Each distinct cross-section becomes its own road type, named after
+its style (three or more looks per region and class, chosen by the street's name). Painted
+roads are cut into pieces a whole number of dash periods long, so the dashes run on across
+the joints (they restart only where a straight meets an arc).
+
+In the editor, the junction tools work as follows: the generator tries the standard angles first. If the approaches cannot fit, it tries the
 mapped headings and layouts with minimum gaps of 45°, 35° and 25°. Each road can meet the
 junction at its own offset. In the junction editor, select an arm and drag the square on
 its end to move the connection while keeping its heading. Drag the circle to rotate it.
@@ -78,13 +90,13 @@ crossings and `crossing:markings=no` suppress nearby inferred markings.
 
 ## Street furniture and street trees
 
-* **Street lamps** along every street of class 0 and 1 on the sidewalk 0.6 m behind the kerb,
-  every 32–36 m; both sides of a divided or wide (≥ 12 m) street, out of step, else on the right.
-  None within a junction's corner; a street that has OSM's own `highway=street_lamp` nodes gets
-  those instead. The installation's lamp model (by its name and size), else openMapper's own
-  lamp (`crate::signal_maker::street_lamp`: it glows and lights the ground at night).
-* **Trees along residential streets**, every 13 m in the verge 1.5 m behind the sidewalk, where
-  there are 3 m to the nearest building and no other road.
+* **Street lamps** 0.6 m behind the kerb in even steps (25–35 m by class), clear of junctions,
+  zebras and path mouths; both sides of a divided or wide (≥ 12 m) street, out of step, or a row
+  on a wide grass median; OSM's own `highway=street_lamp` nodes replace them where mapped. The
+  arm is turned over the road whatever axis the lamp model has it on (read from its bounds).
+  The installation's lamp model, else openMapper's own lamp (`crate::signal_maker::street_lamp`).
+* **Street trees** only in grass verges (≥ 1.5 m) and grass medians, in even steps between the
+  lamps, clear of junctions, zebras and driveways.
 * **Benches, bins, hydrants, bollards, post boxes, bicycle stands** where OSM has them, each turned
   to the street it stands by, with a model of the installation of that kind.
 * **Fences and walls** where OSM draws them (`barrier=fence|railing|wall|retaining_wall`), with the

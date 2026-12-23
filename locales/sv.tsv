@@ -6023,3 +6023,26 @@ Edit junction nodes…	Redigera korsningsnoder…
 Select tool · drag a blue node on the map or click to edit.	Markeringsverktyg · Dra en blå nod på kartan eller klicka för att redigera.
 Cannot find all attached roads	Hittar inte alla anslutna vägar
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Dra fyrkanten vid vägens slut för att flytta anslutningen utan att vrida den. Dra cirkeln för att vrida.
+Select the splines whose lanes are to become the object's AI paths	Markera splinesen vars körfält ska bli objektets AI-vägar
+The object needs a content folder to be written into	Objektet behöver en innehållsmapp att skrivas till
+The selected splines have no AI paths (their road types have no [path])	De markerade splinesen har inga AI-vägar (deras vägtyper har ingen [path])
+The AI paths object could not be written	AI-vägobjektet kunde inte skrivas
+AI paths object	AI-vägobjekt
+AI paths object made, paths:	AI-vägobjekt skapat, vägar:
+splines without lanes:	splines utan körfält:
+. The splines are kept: delete them if the object takes their place	. Splinesen finns kvar: ta bort dem om objektet ersätter dem
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI hittades inte: installera det med dess startprogram eller lägg openomsi.exe bredvid openMapper
+The OMSI 2 folder is not set	OMSI 2-mappen är inte vald
+AI paths object from the splines	AI-vägobjekt från splinesen
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Körfälten i de markerade splinesen (osynliga AI-splines eller hela vägar) blir [path] i ett eget objekt, en AI-kub, sparat som en fristående .sco och öppnat i korsningsredigeraren
+openOMSI ended right after the start	openOMSI avslutades direkt efter starten
+openOMSI ended with an error	openOMSI avslutades med ett fel
+Its output	Dess utdata
+Map generator: roads	Kartgenerator: vägar
+no height picture in the answer	ingen höjdbild i svaret
+The height server sent no heights for this place	Höjdservern skickade inga höjder för den här platsen
+terrain heights	terränghöjder
+The pictures are loaded, the terrain heights are not:	Bilderna är inlästa, terränghöjderna inte:
+junctions	korsningar
+roundabouts	cirkulationsplatser
+Design check:	Designkontroll:

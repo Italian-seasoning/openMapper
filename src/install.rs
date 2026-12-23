@@ -416,7 +416,10 @@ pub fn omsi2_exe(root: &Path) -> Option<PathBuf> {
 /// openOMSI's launcher names and the program beside it, the macOS app), the newest build -
 /// an old app left in /Applications must not win over the current one.
 pub fn find_game() -> Option<PathBuf> {
-    let names: &[&str] = if cfg!(windows) { &["openomsi.exe", "omsi.exe"] } else { &["openomsi", "omsi"] };
+    // (only today's name, as openOMSI's launcher takes it: on Windows `omsi.exe` is also
+    // OMSI 2's own program, whatever its case, and a launcher or openMapper kept in the OMSI 2
+    // folder had a test drive start that instead of openOMSI, #184)
+    let names: &[&str] = if cfg!(windows) { &["openomsi.exe"] } else { &["openomsi"] };
     let mut dirs: Vec<PathBuf> = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
@@ -443,7 +446,7 @@ pub fn find_game() -> Option<PathBuf> {
     }
     let mut found: Vec<(std::time::SystemTime, PathBuf)> = cands
         .into_iter()
-        .filter(|p| p.is_file() && p.file_stem().map(|s| s.to_string_lossy() != "openmapper").unwrap_or(false))
+        .filter(|p| p.is_file() && p.file_stem().map(|s| s.to_string_lossy().eq_ignore_ascii_case("openomsi")).unwrap_or(false))
         .filter_map(|p| Some((std::fs::metadata(&p).ok()?.modified().ok()?, p)))
         .collect();
     found.sort_by(|a, b| b.0.cmp(&a.0));

@@ -6,6 +6,30 @@ version from this file.
 
 ## Unreleased
 
+## 0.3.15 - 2026-12-19
+
+### Added
+- **AI paths object from splines** (#185): select splines (invisible AI splines or whole roads)
+  and choose "AI paths object from the splines" (right-click > Shape, or the command search).
+  Every lane of their road types becomes a `[path]` of one object of its own, an AI cube,
+  saved as a standalone `.sco` in the content folder and opened in the crossing editor. Paths
+  follow their lanes exactly (arcs keep the lane's own radius, long lanes are cut into pieces
+  of at most 25 m so their heights follow the road). The splines are kept.
+- The map generator plans its whole road network first (the new `crates/roadnet` designer):
+  junctions, roundabouts, bridges and tunnels are laid out before any street, and each street
+  is fitted between its junctions, so generated roads no longer run into each other or need
+  to be cut back. Lamps, street trees and furniture follow the design.
+
+### Fixed
+- **Test drive**: a click on Start that ended in nothing now says why (#184). openOMSI's own
+  output goes to `~/.openomsi/openmapper-drive.log`, and a game that ends straight after the
+  start shows an error with its last lines. On Windows the test drive no longer takes OMSI 2's
+  own `Omsi.exe` for openOMSI, and a missing openOMSI or OMSI 2 folder is reported.
+- **Terrain heights with the satellite imagery** (#186): a height tile that once came back empty
+  is no longer remembered as "no data", which left every later load of the place silently flat.
+  Pictures and heights are fetched and retried separately: when the height server does not
+  answer, the pictures still finish and the status says the heights were not loaded.
+
 ## 0.3.14 - 2026-12-13
 
 ### Added

@@ -6,6 +6,7 @@
 // (no console window behind the editor on Windows; one it is started from is used)
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+mod ai_cube;
 mod app;
 mod assets;
 mod autopaint;

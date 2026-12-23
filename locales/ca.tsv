@@ -6023,3 +6023,26 @@ Edit junction nodes…	Edita els nodes de la cruïlla…
 Select tool · drag a blue node on the map or click to edit.	Eina de selecció · Arrossega un node blau al mapa o fes-hi clic per editar-lo.
 Cannot find all attached roads	No s’han trobat totes les carreteres connectades
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Arrossega el quadrat de l’extrem de la carretera per moure la connexió sense girar-la. Arrossega el cercle per girar-la.
+Select the splines whose lanes are to become the object's AI paths	Seleccioneu els splines els carrils dels quals seran els camins d'IA de l'objecte
+The object needs a content folder to be written into	L'objecte necessita una carpeta de contingut on escriure's
+The selected splines have no AI paths (their road types have no [path])	Els splines seleccionats no tenen camins d'IA (els seus tipus de via no tenen [path])
+The AI paths object could not be written	No s'ha pogut escriure l'objecte de camins d'IA
+AI paths object	Objecte de camins d'IA
+AI paths object made, paths:	Objecte de camins d'IA creat, camins:
+splines without lanes:	splines sense carrils:
+. The splines are kept: delete them if the object takes their place	. Els splines es mantenen: elimineu-los si l'objecte els substitueix
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	No s'ha trobat openOMSI: instal·leu-lo amb el seu llançador o poseu openomsi.exe al costat d'openMapper
+The OMSI 2 folder is not set	La carpeta d'OMSI 2 no està definida
+AI paths object from the splines	Objecte de camins d'IA a partir dels splines
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Els carrils dels splines seleccionats (splines d'IA invisibles o carreteres senceres) esdevenen els [path] d'un objecte propi, un cub d'IA, desat com a .sco independent i obert a l'editor d'encreuaments
+openOMSI ended right after the start	openOMSI s'ha tancat just després d'iniciar-se
+openOMSI ended with an error	openOMSI s'ha tancat amb un error
+Its output	La seva sortida
+Map generator: roads	Generador de mapes: carreteres
+no height picture in the answer	no hi ha cap imatge d'altures a la resposta
+The height server sent no heights for this place	El servidor d'altures no ha enviat altures per a aquest lloc
+terrain heights	altures del terreny
+The pictures are loaded, the terrain heights are not:	Les imatges s'han carregat, les altures del terreny no:
+junctions	cruïlles
+roundabouts	rotondes
+Design check:	Comprovació del disseny:

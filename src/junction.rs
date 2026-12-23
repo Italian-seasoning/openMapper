@@ -2094,6 +2094,12 @@ pub fn reach(doc: &Document, assets: &mut Assets, centre: DVec3, arms: &[Arm]) -
 
 /// The same with lights, crossings and ways chosen by hand as `opts` says.
 pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Option<&Path>, centre: DVec3, arms: &[Arm], opts: &Options) -> anyhow::Result<i64> {
+    make_with_surface(doc, assets, content, asphalt, centre, arms, opts, None)
+}
+
+/// Keep the footprint in world coordinates while the mesh is still available.
+/// This avoids loading each freshly written object to clip pedestrian paths.
+pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Option<&Path>, centre: DVec3, arms: &[Arm], opts: &Options, surface: Option<&mut Vec<[DVec2; 3]>>) -> anyhow::Result<i64> {
     let (_, lanes) = arm_ends(doc, assets, arms).ok_or_else(|| anyhow::anyhow!("a road of the junction is not loaded"))?;
     let geo: Vec<ArmGeo> = arms.iter().map(|a| arm_geometry(doc, assets, a)).collect::<Option<_>>().ok_or_else(|| anyhow::anyhow!("a road of the junction is not loaded"))?;
     // (from here on, what goes in the file: in the object's frame, its centre the origin)
@@ -2326,6 +2332,12 @@ pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphal
             t.tile.objects.push(MapObject { file: file.to_string(), id: oid, pos: [p.x - org.x, p.y - org.y, z], rot: [g.out, 0.0, 0.0], flag, extra, var_parent: Some(id), ..Default::default() });
             t.touch_content();
         }
+    }
+    if let Some(surface) = surface {
+        surface.extend(mesh.tris.iter().map(|(tri, _)| tri.map(|i| {
+            let [x, y, _] = mesh.verts[i].0;
+            centre.truncate() + roads::turn_cw(DVec2::new(x, y), plate.turn)
+        })));
     }
     Ok(id)
 }

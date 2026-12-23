@@ -6019,3 +6019,26 @@ Edit junction nodes…	编辑路口节点…
 Select tool · drag a blue node on the map or click to edit.	选择工具 · 在地图上拖动蓝色节点，或点击进行编辑。
 Cannot find all attached roads	未能找到所有相连的道路
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	拖动道路末端的方块可在保持方向的同时移动连接点。拖动圆圈可旋转。
+Select the splines whose lanes are to become the object's AI paths	选择其车道将成为对象 AI 路径的样条
+The object needs a content folder to be written into	对象需要一个内容文件夹来写入
+The selected splines have no AI paths (their road types have no [path])	所选样条没有 AI 路径（其道路类型没有 [path]）
+The AI paths object could not be written	无法写入 AI 路径对象
+AI paths object	AI 路径对象
+AI paths object made, paths:	已创建 AI 路径对象，路径数：
+splines without lanes:	没有车道的样条：
+. The splines are kept: delete them if the object takes their place	。样条仍保留：如果对象取代它们，请删除
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	未找到 openOMSI：请用其启动器安装，或把 openomsi.exe 放在 openMapper 旁边
+The OMSI 2 folder is not set	未设置 OMSI 2 文件夹
+AI paths object from the splines	由样条生成 AI 路径对象
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	所选样条（隐形 AI 样条或整条道路）的车道成为一个独立对象（AI 方块）的 [path]，保存为独立的 .sco，并在路口编辑器中打开
+openOMSI ended right after the start	openOMSI 启动后立即退出
+openOMSI ended with an error	openOMSI 因错误退出
+Its output	其输出
+Map generator: roads	地图生成器：道路
+no height picture in the answer	响应中没有高度图
+The height server sent no heights for this place	高度服务器没有发送此地点的高度
+terrain heights	地形高度
+The pictures are loaded, the terrain heights are not:	图片已加载，地形高度未加载：
+junctions	路口
+roundabouts	环岛
+Design check:	设计检查：

@@ -378,7 +378,7 @@ fn the_window_fits_a_small_screen() {
                 w.window(&ctx, &mut ed, &lib, None, None, &mut actions);
             });
         }
-        let at = ctx.memory(|m| m.area_rect(egui::Id::new("crossing paths window"))).expect("the window is there");
+        let at = ctx.memory(|m| m.area_rect(egui::Id::new(("crossing paths window", beside)))).expect("the window is there");
         assert!(screen.contains_rect(at), "beside the map {beside}: {at:?} is not within {screen:?}");
     }
 }

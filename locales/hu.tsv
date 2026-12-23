@@ -6023,3 +6023,26 @@ Edit junction nodes…	Kereszteződési pontok szerkesztése…
 Select tool · drag a blue node on the map or click to edit.	Kijelölőeszköz · Húzd a kék pontot a térképen vagy kattints rá a szerkesztéshez.
 Cannot find all attached roads	Nem található az összes csatlakozó út
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Az út végén lévő négyzetet húzva elfordítás nélkül mozgathatod a csatlakozást. A forgatáshoz húzd a kört.
+Select the splines whose lanes are to become the object's AI paths	Jelöld ki azokat a spline-okat, amelyek sávjai az objektum MI-útvonalai lesznek
+The object needs a content folder to be written into	Az objektumnak tartalommappa kell, ahová íródik
+The selected splines have no AI paths (their road types have no [path])	A kijelölt spline-oknak nincs MI-útvonaluk (útípusaikban nincs [path])
+The AI paths object could not be written	Az MI-útvonal objektumot nem sikerült kiírni
+AI paths object	MI-útvonal objektum
+AI paths object made, paths:	MI-útvonal objektum elkészült, útvonalak:
+splines without lanes:	sáv nélküli spline-ok:
+. The splines are kept: delete them if the object takes their place	. A spline-ok megmaradnak: töröld őket, ha az objektum helyettesíti őket
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	Az openOMSI nem található: telepítsd az indítójával, vagy tedd az openomsi.exe-t az openMapper mellé
+The OMSI 2 folder is not set	Az OMSI 2 mappa nincs beállítva
+AI paths object from the splines	MI-útvonal objektum a spline-okból
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	A kijelölt spline-ok (láthatatlan MI-spline-ok vagy teljes utak) sávjai egy saját objektum, egy MI-kocka [path]-jai lesznek, önálló .sco-ként mentve és a kereszteződés-szerkesztőben megnyitva
+openOMSI ended right after the start	Az openOMSI rögtön az indítás után leállt
+openOMSI ended with an error	Az openOMSI hibával leállt
+Its output	A kimenete
+Map generator: roads	Térképgenerátor: utak
+no height picture in the answer	a válaszban nincs magasságkép
+The height server sent no heights for this place	A magasságszerver nem küldött magasságot erre a helyre
+terrain heights	terepmagasságok
+The pictures are loaded, the terrain heights are not:	A képek betöltődtek, a terepmagasságok nem:
+junctions	kereszteződések
+roundabouts	körforgalmak
+Design check:	Terv ellenőrzése:

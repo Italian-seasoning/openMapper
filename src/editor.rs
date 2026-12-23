@@ -1992,6 +1992,9 @@ pub mod menu_ops;
 pub mod hammer;
 
 mod streets;
+mod design_build;
+mod design_paths;
+pub use design_build::DesignLooks;
 mod street_rings;
 pub use streets::*;
 

@@ -188,6 +188,14 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
         Do::LayOnGround => ed.lay_selected_on_ground(),
         Do::CompleteTo => ed.complete_to(),
         Do::PolygonFromSplines => r.actions.push(Action::Mesh(crate::ui_mesh::MeshAction::PolygonFromSplines)),
+        Do::AiPathsObject => {
+            if let Some(a) = r.assets.as_deref_mut() {
+                // (made and selected: the crossing editor opens on it, its paths to edit)
+                if ed.ai_paths_object(a).is_some() {
+                    r.actions.push(Action::CrossingPaths);
+                }
+            }
+        }
         Do::JunctionHere => {
             if let (Some(a), Some(g)) = (r.assets.as_deref_mut(), at) {
                 let (_, made) = ed.auto_junctions_on_map(a, Some((g.truncate(), 25.0)));

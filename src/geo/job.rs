@@ -163,50 +163,57 @@ fn run(spec: &Spec, tx: &Sender<Msg>, cancel: &AtomicBool, done: &AtomicUsize) -
             }
         }
     }
+    // (the picture and the heights of a tile are fetched and tried again each on its own: a
+    // height server that does not answer neither costs the pictures nor hides among them -
+    // the pictures came and the heights silently did not, #186)
     let mut failed = 0;
-    for &(k, cells) in &spec.tiles {
-        if cancel.load(Ordering::Relaxed) {
-            return Err(tr("Cancelled", "Отменено").into());
-        }
-        let one = || -> Result<(), String> {
-            if let Some((src, z, size)) = &img {
-                let fetch = |z: u8, x: u32, y: u32| fetch::tile(src, &spec.prefs, z, x, y);
-                let (pic, coarser) = if src.kind == super::sources::Kind::OsmMap {
-                    (crate::osm_map::build(&spec.geo, k, spec.ts, *size, drawn.as_ref().ok_or("no data")?, cancel)?, false)
-                } else {
-                    imagery::build(&spec.geo, k, spec.ts, *z, *size, &fetch, cancel)?
-                };
-                let kept = src.kind != super::sources::Kind::Google;
-                let path = super::imagery_path(&spec.dir, k);
-                let memory = if kept {
-                    imagery::save_jpeg(&pic, &path)?;
-                    None
-                } else {
-                    // (an older file of this tile must not stand for it)
-                    let _ = std::fs::remove_file(&path);
-                    Some(image::DynamicImage::ImageRgb8(pic).to_rgba8())
-                };
-                let _ = tx.send(Msg::Image(k, ImageryMeta { source: src.name.clone(), zoom: *z, stamp: spec.geo.stamp(), coarser, kept }, memory));
-            }
-            if let Some((src, opts, z, base)) = &terrain {
-                let fetch = |z: u8, x: u32, y: u32| fetch::tile(src, &spec.prefs, z, x, y);
-                let raw = elevation::sample_tile(&spec.geo, k, spec.ts, cells, *z, opts.smooth as f64, opts.despike, &fetch, cancel)?;
-                let _ = tx.send(Msg::Heights(k, raw.iter().map(|h| h - base + opts.offset).collect()));
-            }
-            Ok(())
-        };
-        // (a tile that fails is tried again before it is given up: a dropped connection or a
-        // busy server is not the end of that tile)
-        let mut result = one();
+    let mut heights_failed = 0;
+    let mut heights_off: Option<String> = None;
+    let retried = |what: &dyn Fn() -> Result<(), String>, k: TileKey| -> Result<(), String> {
+        let mut result = what();
         for attempt in 1..=2 {
             if result.is_ok() || cancel.load(Ordering::Relaxed) {
                 break;
             }
             log::info!("tile {k:?}: {:?}, trying again ({attempt})", result.as_ref().err());
             std::thread::sleep(std::time::Duration::from_millis(800 * attempt));
-            result = one();
+            result = what();
         }
-        match result {
+        result
+    };
+    for &(k, cells) in &spec.tiles {
+        if cancel.load(Ordering::Relaxed) {
+            return Err(tr("Cancelled", "Отменено").into());
+        }
+        let picture = || -> Result<(), String> {
+            let Some((src, z, size)) = &img else { return Ok(()) };
+            let fetch = |z: u8, x: u32, y: u32| fetch::tile(src, &spec.prefs, z, x, y);
+            let (pic, coarser) = if src.kind == super::sources::Kind::OsmMap {
+                (crate::osm_map::build(&spec.geo, k, spec.ts, *size, drawn.as_ref().ok_or("no data")?, cancel)?, false)
+            } else {
+                imagery::build(&spec.geo, k, spec.ts, *z, *size, &fetch, cancel)?
+            };
+            let kept = src.kind != super::sources::Kind::Google;
+            let path = super::imagery_path(&spec.dir, k);
+            let memory = if kept {
+                imagery::save_jpeg(&pic, &path)?;
+                None
+            } else {
+                // (an older file of this tile must not stand for it)
+                let _ = std::fs::remove_file(&path);
+                Some(image::DynamicImage::ImageRgb8(pic).to_rgba8())
+            };
+            let _ = tx.send(Msg::Image(k, ImageryMeta { source: src.name.clone(), zoom: *z, stamp: spec.geo.stamp(), coarser, kept }, memory));
+            Ok(())
+        };
+        let heights = || -> Result<(), String> {
+            let Some((src, opts, z, base)) = &terrain else { return Ok(()) };
+            let fetch = |z: u8, x: u32, y: u32| fetch::tile(src, &spec.prefs, z, x, y);
+            let raw = elevation::sample_tile(&spec.geo, k, spec.ts, cells, *z, opts.smooth as f64, opts.despike, &fetch, cancel)?;
+            let _ = tx.send(Msg::Heights(k, raw.iter().map(|h| h - base + opts.offset).collect()));
+            Ok(())
+        };
+        match retried(&picture, k) {
             Ok(()) => failed = 0,
             Err(e) => {
                 if cancel.load(Ordering::Relaxed) {
@@ -220,7 +227,30 @@ fn run(spec: &Spec, tx: &Sender<Msg>, cancel: &AtomicBool, done: &AtomicUsize) -
                 }
             }
         }
+        if heights_off.is_none() {
+            match retried(&heights, k) {
+                Ok(()) => heights_failed = 0,
+                Err(e) => {
+                    if cancel.load(Ordering::Relaxed) {
+                        return Err(e);
+                    }
+                    let e = format!("{}: {e}", tr("terrain heights", "высоты рельефа"));
+                    let _ = tx.send(Msg::Error(k, e.clone()));
+                    heights_failed += 1;
+                    // (the height server does not answer: the pictures go on without them)
+                    if heights_failed >= 3 {
+                        if img.is_none() {
+                            return Err(e);
+                        }
+                        heights_off = Some(e);
+                    }
+                }
+            }
+        }
         done.fetch_add(1, Ordering::Relaxed);
+    }
+    if let Some(e) = heights_off {
+        return Err(format!("{} {e}", tr("The pictures are loaded, the terrain heights are not:", "Снимки загружены, высоты рельефа нет:")));
     }
     Ok(())
 }

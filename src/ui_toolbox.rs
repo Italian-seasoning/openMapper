@@ -614,7 +614,7 @@ impl Toolbox {
         let mut done = false;
         let mut view = false;
         let title = if f.update.is_some() { tr("Update preset", "Обновить пресет") } else { tr("Save as preset", "Сохранить как пресет") };
-        egui::Window::new(icons::labelled(Icon::Inventory, title)).id(egui::Id::new("save preset")).open(&mut open).collapsible(false).resizable(false).default_pos([420.0, 140.0]).show(ctx, |ui| {
+        egui::Window::new(icons::labelled(Icon::Inventory, title)).id(egui::Id::new("save preset")).open(&mut open).collapsible(false).resizable(true).default_pos([420.0, 140.0]).show(ctx, |ui| {
             ui.horizontal(|ui| {
                 let side = 128.0;
                 let (r, _) = ui.allocate_exact_size(Vec2::splat(side), Sense::hover());
@@ -718,7 +718,7 @@ impl Toolbox {
         let Some(f) = self.edit.as_mut() else { return };
         let mut open = true;
         let mut done = false;
-        egui::Window::new(icons::labelled(Icon::Edit, tr("Preset", "Пресет"))).id(egui::Id::new("edit preset")).open(&mut open).collapsible(false).resizable(false).default_pos([420.0, 160.0]).show(ctx, |ui| {
+        egui::Window::new(icons::labelled(Icon::Edit, tr("Preset", "Пресет"))).id(egui::Id::new("edit preset")).open(&mut open).collapsible(false).resizable(true).default_pos([420.0, 160.0]).show(ctx, |ui| {
             egui::Grid::new("preset edit").num_columns(2).spacing(Vec2::new(8.0, 6.0)).show(ui, |ui| {
                 ui.label(tr("Name", "Название"));
                 ui.add(egui::TextEdit::singleline(&mut f.meta.name).desired_width(220.0));
@@ -759,7 +759,7 @@ impl Toolbox {
     fn delete_window(&mut self, ctx: &egui::Context, ed: &mut Editor) {
         let Some((dir, name)) = self.delete.clone() else { return };
         let mut answer = None;
-        egui::Window::new(icons::labelled(Icon::Delete, tr("Delete preset", "Удалить пресет"))).id(egui::Id::new("delete preset")).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
+        egui::Window::new(icons::labelled(Icon::Delete, tr("Delete preset", "Удалить пресет"))).id(egui::Id::new("delete preset")).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
             ui.label(format!("«{name}» {}", tr("goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.", "переместится в корзину openMapper (content/openMapper/bin/presets), откуда его можно вернуть.")));
             ui.horizontal(|ui| {
                 if ui.button(icons::labelled(Icon::Delete, tr("Delete", "Удалить"))).on_hover_text(tr("Move the preset to the bin", "Переместить пресет в корзину")).clicked() {

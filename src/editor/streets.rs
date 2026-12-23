@@ -4,6 +4,91 @@
 use super::*;
 use crate::street_model::union_root;
 
+// Lookup only nearby triangles, including the actual kerb and corner
+// geometry. Path nodes clipped away must not generate a second plate.
+#[derive(Clone, Debug, Default)]
+pub(crate) struct PlateCover {
+    cells: std::collections::HashMap<(i32, i32), Vec<[DVec2; 3]>>,
+    margin: f64,
+}
+
+impl PlateCover {
+    fn cell(p: DVec2) -> (i32, i32) {
+        ((p.x / 8.).floor() as i32, (p.y / 8.).floor() as i32)
+    }
+
+    pub(crate) fn new(tris: &[[DVec2; 3]], margin: f64) -> Self {
+        let mut result = Self { cells: Default::default(), margin };
+        for &[a,b,c] in tris {
+            if (b-a).perp_dot(c-a).abs() < 1e-7 { continue; }
+            let pad = DVec2::splat(margin);
+            let lo = Self::cell(a.min(b).min(c) - pad);
+            let hi = Self::cell(a.max(b).max(c) + pad);
+            for x in lo.0..=hi.0 {
+                for y in lo.1..=hi.1 {
+                    result.cells.entry((x,y)).or_default().push([a,b,c]);
+                }
+            }
+        }
+        result
+    }
+
+    pub(crate) fn contains(&self, q: DVec2) -> bool {
+        self.cells.get(&Self::cell(q)).is_some_and(|tris| tris.iter().any(|&[a,b,c]| {
+            let edges = [(a,b),(b,c),(c,a)];
+            let signs = edges.map(|(u,v)| (v-u).perp_dot(q-u));
+            signs.iter().all(|&s| s >= 0.) || signs.iter().all(|&s| s <= 0.)
+                || edges.iter().any(|&(u,v)| roads::dist_to_segment(q,u,v) < self.margin)
+        }))
+    }
+}
+
+// Probe the interior too. Both ends may be off-map or separated by a missing
+// tile. Keep the original analytic arc between consecutive boundary cuts.
+pub(super) fn map_runs(segs: &[Seg], inside: impl Fn(DVec2) -> bool) -> Vec<Vec<Seg>> {
+    clipped_runs(segs, 8., inside)
+}
+
+pub(super) fn clipped_runs(segs: &[Seg], step: f64, inside: impl Fn(DVec2) -> bool) -> Vec<Vec<Seg>> {
+    let mut runs: Vec<Vec<Seg>> = Vec::new();
+    for g in segs {
+        let steps = (g.length / step).ceil().max(1.) as usize;
+        let mut on = inside(g.start);
+        let mut from = 0.;
+        for i in 1..=steps {
+            let end = g.length * i as f64 / steps as f64;
+            let next = inside(g.point(end));
+            let mut to = end;
+            if on != next {
+                let mut lo = g.length * (i - 1) as f64 / steps as f64;
+                let mut hi = end;
+                for _ in 0..24 {
+                    let mid = (lo + hi) * 0.5;
+                    if inside(g.point(mid)) == on { lo = mid } else { hi = mid }
+                }
+                if next { from = hi + 0.1 } else { to = lo - 0.1 }
+            }
+            if on && (!next || i == steps) && to > from {
+                let piece = if from == 0. && next { *g } else { g.piece(from, to) };
+                match runs.last_mut() {
+                    Some(r) if r.last().unwrap().end().distance(piece.start) < 0.05 => r.push(piece),
+                    _ => runs.push(vec![piece]),
+                }
+            }
+            on = next;
+        }
+    }
+    runs
+}
+
+#[test]
+fn clip_through_two_separate_tiles() {
+    let g = Seg { start: DVec2::ZERO, heading: 0., length: 100., radius: 0. };
+    let runs = map_runs(&[g], |p| (10.0..40.).contains(&p.y) || (60.0..90.).contains(&p.y));
+    assert_eq!(runs.len(), 2);
+    for r in runs { assert!((r[0].length - 29.8).abs() < 0.001); }
+}
+
 /// Whether `p` lies within 12 m of a place an author's junction was found at (see `aj_keep`).
 /// A one-way road's traffic at one of its ends: `Some(true)` going away from the end into the
 /// road (out of a junction there), `Some(false)` coming to it; `None` both ways or no lanes.
@@ -111,6 +196,12 @@ pub struct MergePlan {
     pub approach: f64,
 }
 
+fn close_forks(net: &crate::street_model::Network, i: usize, length: f64) -> bool {
+    let s = &net.streets[i];
+    s.oneway && !s.ring && length < 32. && s.ends.iter().all(|&n| net.degree(n) >= 3)
+        && s.ends.iter().any(|&n| net.merges.iter().any(|m| m.node == n))
+}
+
 /// The merges of the model as they can be laid with these types (one that has no room is
 /// left out: an ordinary junction is made there).
 pub fn merge_plans(net: &crate::street_model::Network, typ: &[Option<(String, f64)>], assets: &mut Assets) -> Vec<MergePlan> {
@@ -118,6 +209,9 @@ pub fn merge_plans(net: &crate::street_model::Network, typ: &[Option<(String, f6
     let mut out: Vec<MergePlan> = Vec::new();
     let mut taken: std::collections::HashSet<(usize, bool)> = Default::default();
     for m in &net.merges {
+        // Two nearby forks share the short connector. A long merge plate
+        // would consume the space needed for the other junction.
+        if [m.main_in, m.main_out].iter().any(|&i| close_forks(net, i, len(i))) { continue; }
         let beside = if m.diverge { m.main_out } else { m.main_in };
         let (Some(main_t), Some(ramp_t), Some(_), Some(_)) = (&typ[beside], &typ[m.ramp], &typ[m.main_in], &typ[m.main_out]) else { continue };
         let (Some(me), Some(re)) = (assets.spline(&main_t.0).and_then(|x| crate::pocket::extent(&x)), assets.spline(&ramp_t.0).and_then(|x| crate::pocket::extent(&x))) else { continue };
@@ -190,7 +284,11 @@ pub(super) fn slip_axis(axis: &[DVec2], class: u8, ends: [Option<(DVec2, f64, f6
         return None;
     }
     let link = |p: DVec2, hp: f64, q: DVec2, hq: f64| -> Option<Vec<Seg>> {
-        roads::biarc(p, hp, q, hq).filter(|s| s.iter().all(|g| g.radius == 0.0 || g.radius.abs() > 15.0)).or_else(|| crate::ed_author::chain_through(&[p, q], Some(hp), Some(hq)).ok())
+        // If the forced parallel approach needs a tight reverse bend,
+        // keep the original approach and build a junction instead.
+        let gentle = |s: &Vec<Seg>| s.iter().all(|g| g.radius == 0. || g.radius.abs() >= 18.);
+        roads::biarc(p, hp, q, hq).filter(gentle)
+            .or_else(|| crate::ed_author::chain_through(&[p, q], Some(hp), Some(hq)).ok().filter(gentle))
     };
     if let Some((p, h, _)) = ends[0] {
         let first = segs[0];
@@ -208,6 +306,8 @@ pub(super) fn slip_axis(axis: &[DVec2], class: u8, ends: [Option<(DVec2, f64, f6
 /// What `build_streets` made.
 #[derive(Clone, Debug, Default, serde::Serialize)]
 pub struct StreetReport {
+    #[serde(skip)]
+    pub(crate) cover: PlateCover,
     pub loops_merged: usize,
     /// Roundabouts laid as rings.
     pub rings: usize,
@@ -247,6 +347,10 @@ impl Editor {
 
     /// As `plate_from_ends`, with what is asked for over the road styles' defaults.
     pub fn plate_from_ends_with(&mut self, assets: &mut Assets, ends: &[(TileKey, i64, bool)], ask: &PlateAsk) -> Result<bool, String> {
+        self.plate_collect(assets, ends, ask, None)
+    }
+
+    fn plate_collect(&mut self, assets: &mut Assets, ends: &[(TileKey, i64, bool)], ask: &PlateAsk, surface: Option<&mut Vec<[DVec2; 3]>>) -> Result<bool, String> {
         let (Some(content), asphalt) = (self.content_dir.clone(), self.asphalt.clone()) else { return Err("no content folder".into()) };
         let styles = self.road_styles.clone();
         let (follow, adapt) = (self.follow_ground, self.auto_adapt);
@@ -384,7 +488,7 @@ impl Editor {
             // (by the arms as given: the heading out of the junction along each)
             opts.crossings = c.iter().filter_map(|&i| info.get(i)).map(|e| roads::heading_of(e.3.truncate() - centre.truncate())).collect();
         }
-        match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
+        match crate::junction::make_with_surface(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts, surface) {
             Ok(_) => {
                 if follow {
                     let e = arm_ends_world(doc, &arms);
@@ -402,7 +506,7 @@ impl Editor {
     /// the roads' class wants, the right of way, lights and crossings as asked, the roads cut
     /// back and bent onto the arms, one object written. Nothing is changed when it does not
     /// fit (a road too short, a shape that does not close): the reason comes back.
-    pub fn template_junction(&mut self, assets: &mut Assets, roots: &crate::install::Roots, ends: &[(TileKey, i64, bool)], ask: &PlateAsk, centre: DVec2) -> Result<(), String> {
+    pub fn template_junction(&mut self, assets: &mut Assets, roots: &crate::install::Roots, ends: &[(TileKey, i64, bool)], ask: &PlateAsk, centre: DVec2, pavement: &mut Vec<[DVec2; 3]>, compact_drive: bool) -> Result<(), String> {
         use crate::cjunction::{template, Control};
         let (asphalt, follow) = (self.asphalt.clone(), self.follow_ground);
         let Some(doc) = self.doc.as_ref() else { return Err("no map".into()) };
@@ -423,7 +527,8 @@ impl Editor {
         }
         let headings: Vec<f64> = d.junction.arms.iter().map(|a| a.heading).collect();
         let widths: Vec<f64> = d.junction.arms.iter().map(|a| a.profile.roadway_width()).collect();
-        let set = template::regular(&headings, &widths);
+        // Preserve surveyed tangents before trying a regularised layout.
+        let set = headings.clone();
         for ((a, h), q) in d.junction.arms.iter_mut().zip(&set).zip(&through) {
             // (turned round its road's point out along it: the road meets it there in line)
             a.heading = *h;
@@ -502,14 +607,14 @@ impl Editor {
         let mut last = Err(String::from("no shape tried"));
         let rich = kits.iter().any(|k| *k != template::ArmKit::Plain);
         let any_slip = slips.iter().any(|x| *x);
-        let mut kinds = vec![(rich, any_slip), (rich, false), (false, false)];
+        let mut kinds = if compact_drive || n >= 5 || !lights { vec![(false, false)] } else { vec![(rich, any_slip), (rich, false), (false, false)] };
         kinds.dedup();
         let tries: Vec<(bool, bool, f64)> = kinds.into_iter().flat_map(|(k, s)| [1.0, 0.6, 0.35].map(|f| (k, s, f))).collect();
         // Keep the original link order through every trial. A failed fit can
         // shorten tapers, so each candidate starts from the same draft.
         let original = d;
         let mut layouts = vec![original.clone()];
-        let mut alternatives = vec![headings.clone()];
+        let mut alternatives = vec![template::regular(&headings, &widths)];
         for gap in [45.0, 35.0, 25.0] {
             if let Some(h) = template::spread(&headings, gap) {
                 if !alternatives.contains(&h) {
@@ -537,6 +642,7 @@ impl Editor {
             trials.extend([1.0, 0.55, 0.25].map(|f| (i, false, false, f)));
         }
         for (layout, use_kits, use_slips, f) in trials {
+            if compact_drive && layout != 0 { break; }
             let mut d = layouts[layout].clone();
             for (i, (a, r)) in d.junction.arms.iter_mut().zip(&base).enumerate() {
                 let r = if layout == 0 { *r } else {
@@ -544,13 +650,23 @@ impl Editor {
                     template::corner_radius(a.profile.roadway_width() / 2.0, other.profile.roadway_width() / 2.0)
                 };
                 let slip = use_slips && slips[i];
-                a.corner = if slip { (r * 2.0).max(15.0) * f.max(0.6) } else { r * f };
+                a.corner = if compact_drive { (3.5 * f).max(2.0) } else if slip { (r * 2.0).max(15.0) * f.max(0.6) } else { r * f };
+                // The inside kerb of a shallow fork needs a long fillet:
+                // the rear axle cuts inside the lane through the turn.
+                let next = &layouts[layout].junction.arms[(i + 1) % n];
+                let gap = roads::norm_deg(next.heading - a.heading);
+                let wide_single = |arm: &crate::cjunction::Arm| arm.profile.roadway_width() >= 5.
+                    && arm.profile.cars(crate::cjunction::Way::In).count() + arm.profile.cars(crate::cjunction::Way::Out).count() == 1;
+                if !slip && (120.0..=160.0).contains(&gap) && (wide_single(a) || wide_single(next)) {
+                    a.corner = a.corner.max(24. * f.sqrt());
+                }
                 a.slip = slip.then_some(4.0);
                 template::arm_kit(a, if use_kits { kits[i] } else { template::ArmKit::Plain }, false, left_hand);
             }
             let fitted = self.fit_shrinking(&mut d);
             match fitted {
                 Ok((cuts, plan)) => {
+                    if compact_drive && cuts.iter().any(|&cut| cut > 16.) { continue; }
                     let doc = self.doc.as_mut().unwrap();
                     // (each road cut back first as far as its bend onto the arm needs)
                     for (l, c) in d.links.iter_mut().zip(&cuts) {
@@ -559,7 +675,9 @@ impl Editor {
                             *l = Some(crate::cjunction::map::Link::End { key, id, at_end });
                         }
                     }
-                    return crate::cjunction::map::put(doc, roots, &mut d, &plan, asphalt.as_deref(), follow).map(|_| ());
+                    crate::cjunction::map::put(doc, roots, &mut d, &plan, asphalt.as_deref(), follow)?;
+                    pavement.extend(d.junction.triangles(&plan).into_iter().map(|t| t.p.map(|v| d.centre + v.truncate())));
+                    return Ok(());
                 }
                 Err(e) => last = Err(e),
             }
@@ -806,7 +924,7 @@ impl Editor {
                 axis[0] = net.nodes[s.ends[0]];
                 axis[n - 1] = net.nodes[s.ends[1]];
             }
-            let mut segs = crate::street_model::fit_g1(&axis, s.class);
+            let mut segs = crate::street_model::fit_road(&axis, s.class, half);
             // (a slip road's end at a merge: brought alongside the main road, edge to edge)
             let ends_to = [slip.get(&(si, false)).copied(), slip.get(&(si, true)).copied()];
             if ends_to.iter().any(|e| e.is_some()) {
@@ -824,44 +942,7 @@ impl Editor {
                 }
             };
             let Some(doc) = self.doc.as_ref() else { break };
-            let mut kept: Vec<Seg> = Vec::new();
-            let (mut cut0, mut cut1) = (false, false);
-            for (i, g) in segs.iter().enumerate() {
-                let (a, b) = (inside(doc, g.start), inside(doc, g.end()));
-                match (a, b) {
-                    (true, true) => kept.push(*g),
-                    (true, false) | (false, true) => {
-                        // halve to the edge
-                        let (mut lo, mut hi) = if a { (0.0, g.length) } else { (g.length, 0.0) };
-                        for _ in 0..30 {
-                            let m = (lo + hi) * 0.5;
-                            if inside(doc, g.point(m)) { lo = m } else { hi = m }
-                        }
-                        let back = if a { (lo - 0.3).max(0.0) } else { (lo + 0.3).min(g.length) };
-                        let piece = if a { g.piece(0.0, back) } else { g.piece(back, g.length) };
-                        if piece.length > 0.5 {
-                            kept.push(piece);
-                        }
-                        if a { cut1 = true } else { cut0 = i == 0 || cut0 || true }
-                    }
-                    _ => {
-                        if kept.is_empty() { cut0 = true } else { cut1 = true }
-                    }
-                }
-            }
-            if kept.len() < 1 {
-                continue;
-            }
-            // (a street leaving the map and coming back is two roads, never one linked across
-            // the gap)
-            let mut runs: Vec<Vec<Seg>> = Vec::new();
-            for g in kept {
-                match runs.last_mut() {
-                    Some(r) if (r.last().unwrap().end() - g.start).length() < 0.05 => r.push(g),
-                    _ => runs.push(vec![g]),
-                }
-            }
-            let _ = (cut0, cut1);
+            let runs = map_runs(&segs, |p| inside(doc, p));
             for run in runs {
                 let Some(doc) = self.doc.as_ref() else { break };
                 // (where the design takes the road off the ground, it is laid at the designed
@@ -1017,6 +1098,7 @@ impl Editor {
                 rep.skipped.push(format!("merge at ({:.1}, {:.1}) laid as a junction", net.nodes[p.m.node].x, net.nodes[p.m.node].y));
             }
         }
+        let mut pavement = Vec::new();
         for (ends, backs, n) in merge_jobs {
             let Some(doc) = self.doc.as_ref() else { break };
             let ends: Vec<(TileKey, i64, bool)> = ends.iter().filter_map(|e| relocate_end(doc, *e, end_pos.get(e).copied())).collect();
@@ -1025,7 +1107,7 @@ impl Editor {
                 continue;
             }
             let ask = PlateAsk { backs: Some(backs), ..Default::default() };
-            match self.plate_from_ends_with(assets, &ends, &ask) {
+            match self.plate_collect(assets, &ends, &ask, Some(&mut pavement)) {
                 Ok(true) => {
                     rep.merges += 1;
                     rep.merge_at.push([net.nodes[n].x, net.nodes[n].y]);
@@ -1046,7 +1128,24 @@ impl Editor {
             // (and only while the junction made of them stays compact: a plate grows with the
             // distance between the nodes it joins)
             // (never a roundabout's ring: made one junction, its pieces would be one plate)
-            if a != b && !s.ring && deg(a) >= 3 && deg(b) >= 3 && *len < (2.0 * (half + 9.0)).min(20.0) {
+            // Two separate driveways along the same street don't need a
+            // shared plate. Keep the through segment (and its bus stops).
+            let driveway_node = |n: usize| {
+                let Some(ends) = at_node.get(&n) else { return false };
+                let mut headings = ends.iter().filter(|e| end_info.get(e).is_some_and(|v| v.0 < 2))
+                    .filter_map(|e| end_pos.get(e).map(|&(_,h)| roads::dir(h) * if e.2 { -1. } else { 1. }));
+                let (Some(u),Some(v),None) = (headings.next(), headings.next(), headings.next()) else { return false };
+                u.dot(v) < -0.97
+            };
+            if s.class < 2 && *len > 3. && driveway_node(a) && driveway_node(b) { continue; }
+            // Short yard links often connect two parallel streets. Keep
+            // them when their two kerbs and a connecting piece fit.
+            let room = if s.class >= 2 {
+                let reach = |n: usize| at_node.get(&n).into_iter().flatten()
+                    .filter_map(|e| end_info.get(e).map(|v| v.1)).fold(*half, f64::max);
+                (reach(a) + reach(b) + 3.).min(20.)
+            } else { (2. * (half + 9.)).min(20.) };
+            if a != b && !s.ring && deg(a) >= 3 && deg(b) >= 3 && (*len < room || close_forks(net, *si, *len)) {
                 let (ra, rb) = (union_root(&mut root, a), union_root(&mut root, b));
                 root[ra] = rb;
                 gone.extend(made.iter().copied());
@@ -1167,6 +1266,16 @@ impl Editor {
         }
         // (a junction made of several nodes has lights when any of them asks for them)
         let lit: std::collections::HashSet<usize> = types.lights.iter().map(|&l| union_root(&mut root, l)).collect();
+        // Leave clearance for the whole cluster when a driveway shares
+        // a short link with a multi-arm junction.
+        let complex: std::collections::HashSet<_> = nodes.iter().filter(|(_,v)| v.len()>=4).map(|(n,_)| *n).collect();
+        let mut reserved = std::collections::HashSet::new();
+        for (si,_,len,_) in &laid {
+            if *len > 24. { continue; }
+            let [a,b] = net.streets[*si].ends.map(|n| union_root(&mut root,n));
+            if complex.contains(&a) {reserved.insert(b);}
+            if complex.contains(&b) {reserved.insert(a);}
+        }
         for (n, ends) in nodes {
             // (a street with both its ends in one junction lies inside it: taken out)
             let mut ends = ends;
@@ -1190,51 +1299,83 @@ impl Editor {
             let class_of = |e: &(TileKey, i64, bool)| end_info.get(e).map(|x| x.0).unwrap_or(1);
             let road: Vec<(TileKey, i64, bool)> = ends.iter().filter(|e| class_of(e) < 2).copied().collect();
             let drives: Vec<(TileKey, i64, bool)> = ends.iter().filter(|e| class_of(e) >= 2).copied().collect();
-            if road.len() >= 2 && !drives.is_empty() {
-                let edge = road.iter().filter_map(|e| end_info.get(e).map(|x| x.1)).fold(0.0, f64::max);
-                if let Some(doc) = self.doc.as_mut() {
-                    for e in &drives {
-                        let Some(e2) = relocate_end(doc, *e, end_pos.get(e).copied()) else { continue };
-                        let back = (edge + 0.2).min(chain_length(doc, e2.0, e2.1, e2.2) * 0.8);
-                        if back > 0.3 {
-                            doc.trim(e2.0, e2.1, e2.2, back);
+            // Only bypass a junction with a continuous, constant-width
+            // through street. Two staggered ends need a plate, not a long
+            // S-bend replacing part of the neighbouring roads.
+            let outward = |e: &(TileKey, i64, bool)| {
+                end_pos.get(e).map(|&(p, h)| (p, roads::dir(h) * if e.2 { -1. } else { 1. }))
+            };
+            let width = |e: &(TileKey, i64, bool)| end_info.get(e).map_or(0., |v| v.1);
+            let mut best = None;
+            if ends.len() >= 3 && (road.is_empty() || road.len() == 2) && !drives.is_empty() {
+                for (i,a) in ends.iter().enumerate() {
+                    for b in &ends[i+1..] {
+                        if !road.is_empty() && (class_of(a) >= 2 || class_of(b) >= 2) { continue; }
+                        let (Some((p,u)), Some((q,v))) = (outward(a), outward(b)) else { continue };
+                        let dot = u.dot(v);
+                        if dot > -0.97 || p.distance(q) > 0.5 || (width(a)-width(b)).abs() >= 0.25 { continue; }
+                        let dir = (u-v).normalize_or_zero();
+                        let mut trims = Vec::new();
+                        for e in &ends {
+                            if e == a || e == b { continue; }
+                            let Some((origin, axis)) = outward(e) else { break };
+                            let sine = dir.perp_dot(axis).abs();
+                            if sine < 0.6 || origin.distance(p) > 0.5 { break; }
+                            // The outside corner, not just the drive centre,
+                            // must reach the far edge of the sidewalk.
+                            let back = (width(a).max(width(b)) + width(e)*dir.dot(axis).abs()) / sine;
+                            trims.push((*e, back));
                         }
+                        if trims.len()+2 == ends.len() && best.as_ref().is_none_or(|(d,_,_)| dot < *d) {
+                            best = Some((dot, vec![*a,*b], trims));
+                        }
+                    }
+                }
+            }
+            if let Some((_, through, trims)) = best {
+                // Join a driveway across the sidewalk with a rounded mouth.
+                // Keep the kerb cut fallback for tightly spaced driveways.
+                if let Some(roots) = types.templates.as_ref().filter(|_| ends.len() == 3 && !reserved.contains(&n)) {
+                    let doc = self.doc.as_ref().unwrap();
+                    let located: Vec<_> = ends.iter().filter_map(|e| relocate_end(doc, *e, end_pos.get(e).copied())).collect();
+                    if located.len() == 3 && located.iter().all(|&(k,id,end)| chain_length(doc,k,id,end) >= 11. && chain_length(doc,k,id,end) > 2. * width(&through[0]) + 3.) {
+                        let on: Vec<_> = ends.iter().enumerate().filter_map(|(i,e)| marked_ends.contains(e).then_some(i)).collect();
+                        let ask = PlateAsk {
+                            priority: Some(ends.iter().map(|e| through.contains(e)).collect()),
+                            crossings: (!on.is_empty()).then_some(on),
+                            lights: lit.contains(&n).then_some(true),
+                            ..Default::default()
+                        };
+                        let lengths: Vec<_> = located.iter().map(|&(k,id,end)| chain_length(doc,k,id,end)).collect();
+                        let tight = lengths.iter().any(|&l| l < 16.);
+                        let square = outward(&through[0]).zip(outward(&trims[0].0)).is_some_and(|((_,u),(_,v))| u.dot(v).abs()<0.18);
+                        let built = if tight && !square { false } else if tight {
+                            let backs: Vec<_> = ends.iter().zip(&lengths).map(|(e,l)| {
+                                let other = if through.contains(e) { trims[0].0 } else { through[0] };
+                                (width(&other) + 1.8).min(l * 0.48)
+                            }).collect();
+                            let compact = PlateAsk { backs: Some(backs), ..ask.clone() };
+                            self.plate_collect(assets, &located, &compact, Some(&mut pavement)) == Ok(true)
+                        } else {
+                            self.template_junction(assets, roots, &located, &ask, net.nodes[n], &mut pavement, true).is_ok()
+                        };
+                        if built {
+                            rep.plates += 1;
+                            rep.templates += usize::from(!tight);
+                            rep.lit += usize::from(ask.lights == Some(true));
+                            continue;
+                        }
+                    }
+                }
+                if let Some(doc) = self.doc.as_mut() {
+                    for (e, distance) in trims {
+                        let Some((k,id,end)) = relocate_end(doc, e, end_pos.get(&e).copied()) else { continue };
+                        let back = distance.min(chain_length(doc,k,id,end) - 0.55);
+                        if back > 0.5 { doc.trim(k,id,end,back); }
                         rep.drives += 1;
                     }
                 }
-                ends = road;
-            } else if ends.len() >= 3 && road.is_empty() {
-                // (yard roads only: one going on nearly straight through, the others ending at
-                // its edge, as a drive meets it; a plate only where none goes straight on)
-                let out = |e: &(TileKey, i64, bool)| end_pos.get(e).map(|(_, h)| if e.2 { roads::norm_deg(h + 180.0) } else { *h });
-                let mut best: Option<(usize, usize, f64)> = None;
-                for a in 0..ends.len() {
-                    for b in a + 1..ends.len() {
-                        let (Some(ha), Some(hb)) = (out(&ends[a]), out(&ends[b])) else { continue };
-                        let off = (180.0 - (roads::norm_deg(ha - hb + 180.0) - 180.0).abs()).abs();
-                        if off < 30.0 && best.map_or(true, |x| off < x.2) {
-                            best = Some((a, b, off));
-                        }
-                    }
-                }
-                if let Some((a, b, _)) = best {
-                    let through = vec![ends[a], ends[b]];
-                    let edge = through.iter().filter_map(|e| end_info.get(e).map(|x| x.1)).fold(0.0, f64::max);
-                    if let Some(doc) = self.doc.as_mut() {
-                        for (i, e) in ends.iter().enumerate() {
-                            if i == a || i == b {
-                                continue;
-                            }
-                            let Some(e2) = relocate_end(doc, *e, end_pos.get(e).copied()) else { continue };
-                            let back = (edge + 0.2).min(chain_length(doc, e2.0, e2.1, e2.2) * 0.8);
-                            if back > 0.3 {
-                                doc.trim(e2.0, e2.1, e2.2, back);
-                            }
-                            rep.drives += 1;
-                        }
-                    }
-                    ends = through;
-                }
+                ends = through;
             }
             let Some(doc) = self.doc.as_ref() else { break };
             let marked: Vec<_> = ends.iter().filter(|e| marked_ends.contains(*e))
@@ -1278,7 +1419,7 @@ impl Editor {
                         Err(e) => rep.not_templates.push(format!("mini roundabout ({:.0}, {:.0}): {e}", net.nodes[n].x, net.nodes[n].y)),
                     }
                 }
-                match self.template_junction(assets, roots, &ends, &ask, net.nodes[n]) {
+                match self.template_junction(assets, roots, &ends, &ask, net.nodes[n], &mut pavement, false) {
                     Ok(()) => {
                         rep.plates += 1;
                         rep.templates += 1;
@@ -1290,7 +1431,7 @@ impl Editor {
                     Err(e) => rep.not_templates.push(format!("({:.0}, {:.0}): {e}", net.nodes[n].x, net.nodes[n].y)),
                 }
             }
-            match self.plate_from_ends_with(assets, &ends, &ask) {
+            match self.plate_collect(assets, &ends, &ask, Some(&mut pavement)) {
                 Ok(true) => if ends.len() >= 3 {
                     rep.plates += 1;
                     if ask.lights == Some(true) {
@@ -1365,9 +1506,37 @@ impl Editor {
                 Err(e) => rep.skipped.push(format!("roundabout at ({:.0}, {:.0}): {e}", ring.centre.x, ring.centre.y)),
             }
         }
+        rep.cover = PlateCover::new(&pavement, 0.25);
         // the paths: the path network's pieces, plates where three or more meet, joints where two do
         if let Some(pm) = assets.spline(&types.path) {
             let half = pm.half_width as f64;
+            // The final splines may have moved since the path network was
+            // planned. A path junction needs its whole mouth clear of them.
+            let mut ribbons = Vec::new();
+            if let Some(doc) = &self.doc {
+                for (&k, tile) in &doc.tiles {
+                    for sp in &tile.tile.splines {
+                        if sp.deleted || !sp.file.contains("MN2018") { continue; }
+                        let Some(model) = assets.spline(&sp.file) else { continue };
+                        let curve = omsi_geometry::SplineCurve::from_map(sp, tile_origin(k));
+                        let n = (sp.length / 4.).ceil().max(1.) as usize;
+                        let edge = |i: usize| {
+                            let t = sp.length * i as f64 / n as f64;
+                            let q = curve.point_at(t).truncate();
+                            let offset = roads::right(curve.heading_at(t)) * model.half_width as f64;
+                            [q-offset, q+offset]
+                        };
+                        let mut prev = edge(0);
+                        for i in 1..=n {
+                            let next = edge(i);
+                            ribbons.extend([[prev[0],prev[1],next[0]], [prev[1],next[1],next[0]]]);
+                            prev = next;
+                        }
+                    }
+                }
+            }
+            ribbons.extend_from_slice(&pavement);
+            let mouths = PlateCover::new(&ribbons, half);
             let mut at_pnode: std::collections::HashMap<usize, Vec<(TileKey, i64, bool)>> = Default::default();
             for (p, ab) in &net.path_edges {
                 // (across a car park or a paved yard people walk anywhere: no path laid there)
@@ -1379,26 +1548,27 @@ impl Editor {
                 }
                 let segs = crate::street_model::fit_g1(p, 3);
                 let Some(doc) = self.doc.as_ref() else { break };
-                if segs.is_empty() || segs.iter().any(|g| !inside(doc, g.start) || !inside(doc, g.end())) {
-                    continue;
-                }
-                let pieces = roads::split(&segs, 50.0);
-                let (q0, q1) = (pieces[0].start, pieces.last().unwrap().end());
-                let (z0, z1) = (doc.ground(q0), doc.ground(q1));
-                let start = Anchor { pos: DVec3::new(q0.x, q0.y, z0), heading: pieces[0].heading, ..Default::default() };
-                if let Some(made) = self.lay_road(assets, &types.path, &pieces, z0, z1, start, None, half) {
-                    rep.paths += 1;
-                    if let (Some(f), Some(l)) = (made.first(), made.last()) {
-                        at_pnode.entry(ab[0]).or_default().push((f.0, f.1, false));
-                        at_pnode.entry(ab[1]).or_default().push((l.0, l.1, true));
-                        end_pos.insert((f.0, f.1, false), (q0, pieces[0].heading));
-                        end_pos.insert((l.0, l.1, true), (q1, pieces.last().unwrap().end_heading()));
+                for segs in clipped_runs(&segs, 0.75, |q| inside(doc, q) && !rep.cover.contains(q)) {
+                    let Some(doc) = self.doc.as_ref() else { break };
+                    let pieces = roads::split(&segs, 50.0);
+                    let (q0, q1) = (pieces[0].start, pieces.last().unwrap().end());
+                    let (z0, z1) = (doc.ground(q0), doc.ground(q1));
+                    let start = Anchor { pos: DVec3::new(q0.x, q0.y, z0), heading: pieces[0].heading, ..Default::default() };
+                    if let Some(made) = self.lay_road(assets, &types.path, &pieces, z0, z1, start, None, half) {
+                        rep.paths += 1;
+                        if let (Some(f), Some(l)) = (made.first(), made.last()) {
+                            if q0.distance(p[0]) < 0.05 { at_pnode.entry(ab[0]).or_default().push((f.0, f.1, false)); }
+                            if q1.distance(*p.last().unwrap()) < 0.05 { at_pnode.entry(ab[1]).or_default().push((l.0, l.1, true)); }
+                            end_pos.insert((f.0, f.1, false), (q0, pieces[0].heading));
+                            end_pos.insert((l.0, l.1, true), (q1, pieces.last().unwrap().end_heading()));
+                        }
                     }
                 }
             }
             let mut pn: Vec<(usize, Vec<(TileKey, i64, bool)>)> = at_pnode.into_iter().filter(|(_, v)| v.len() >= 2).collect();
             pn.sort_by_key(|(n, _)| *n);
             for (n, ends) in pn {
+                if mouths.contains(net.path_nodes[n]) { continue; }
                 let Some(doc) = self.doc.as_ref() else { break };
                 let ends: Vec<(TileKey, i64, bool)> = ends.iter().filter_map(|e| relocate_end(doc, *e, end_pos.get(e).copied())).fold(Vec::new(), |mut v, e| { if !v.contains(&e) { v.push(e) } v });
                 if ends.len() < 2 {
@@ -1463,7 +1633,7 @@ impl Editor {
 }
 
 /// The same road profile, with longitudinal white bars across each carriageway.
-fn zebra_lines(spec: &crate::road_maker::RoadSpec) -> Vec<crate::road_maker::Marking> {
+pub(super) fn zebra_lines(spec: &crate::road_maker::RoadSpec) -> Vec<crate::road_maker::Marking> {
     let half = spec.roadway_width() * 0.5;
     let mid = spec.median_width() * 0.5;
     let mut lines = Vec::new();
@@ -1485,7 +1655,7 @@ fn zebra_lines(spec: &crate::road_maker::RoadSpec) -> Vec<crate::road_maker::Mar
 
 /// Locate crossings by distance along the fitted road. Cut at both paint edges,
 /// retaining the original curves and any joints inside the crossing.
-fn crossing_pieces(pieces: &[Seg], points: &[DVec2], tolerance: f64) -> (Vec<Seg>, Vec<usize>) {
+pub(super) fn crossing_pieces(pieces: &[Seg], points: &[DVec2], tolerance: f64) -> (Vec<Seg>, Vec<usize>) {
     let length = roads::total_length(pieces);
     let mut centres = Vec::<f64>::new();
     for &p in points {
@@ -1539,4 +1709,15 @@ fn zebra_spans_a_joint_on_a_curve_without_changing_the_road() {
     assert!((out[1].length + out[2].length - 3.5).abs() < 1e-6);
     assert!(out.last().unwrap().end().distance(arc.end()) < 1e-6);
     assert!(out.windows(2).all(|w| w[0].end().distance(w[1].start) < 1e-6));
+}
+
+#[test]
+fn path_crossing_a_plate_keeps_both_outside_runs() {
+    let [a,b,c,d] = [(-6.,-3.),(6.,-3.),(6.,3.),(-6.,3.)].map(|(x,y)| DVec2::new(x,y));
+    let cover = PlateCover::new(&[[a,b,c],[a,d,c]], 1.);
+    let path = Seg { start: DVec2::new(0.,-12.), heading: 0., length: 24., radius: 0. };
+    let runs = clipped_runs(&[path], 0.75, |p| !cover.contains(p));
+    assert_eq!(runs.len(), 2);
+    assert!((runs[0][0].end().y + 4.1).abs() < 0.01);
+    assert!((runs[1][0].start.y - 4.1).abs() < 0.01);
 }

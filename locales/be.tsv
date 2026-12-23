@@ -6023,3 +6023,26 @@ Edit junction nodes…	Рэдагаваць вузлы скрыжавання…
 Select tool · drag a blue node on the map or click to edit.	Інструмент выбару · Перацягніце сіні вузел на карце або націсніце для рэдагавання.
 Cannot find all attached roads	Не ўдалося знайсці ўсе далучаныя дарогі
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Перацягніце квадрат на канцы дарогі, каб зрушыць злучэнне без павароту. Для павароту перацягніце круг.
+Select the splines whose lanes are to become the object's AI paths	Вылучыце сплайны, палосы якіх стануць шляхамі ШІ аб'екта
+The object needs a content folder to be written into	Для аб'екта патрэбна папка кантэнту
+The selected splines have no AI paths (their road types have no [path])	У вылучаных сплайнаў няма шляхоў ШІ (у іх тыпах дарог няма [path])
+The AI paths object could not be written	Не ўдалося запісаць аб'ект шляхоў ШІ
+AI paths object	Аб'ект шляхоў ШІ
+AI paths object made, paths:	Аб'ект шляхоў ШІ зроблены, шляхоў:
+splines without lanes:	сплайнаў без палос:
+. The splines are kept: delete them if the object takes their place	. Сплайны засталіся: выдаліце іх, калі аб'ект іх замяняе
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI не знойдзены: усталюйце яго праз лаўнчар або пакладзіце openomsi.exe побач з openMapper
+The OMSI 2 folder is not set	Папка OMSI 2 не выбрана
+AI paths object from the splines	Аб'ект шляхоў ШІ са сплайнаў
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Палосы вылучаных сплайнаў (нябачных сплайнаў ШІ або цэлых дарог) становяцца шляхамі [path] асобнага аб'екта (куба ШІ), захоўваюцца як самастойны .sco і адкрываюцца ў рэдактары скрыжаванняў
+openOMSI ended right after the start	openOMSI завяршыўся адразу пасля запуску
+openOMSI ended with an error	openOMSI завяршыўся з памылкай
+Its output	Яго вывад
+Map generator: roads	Генератар карт: дарогі
+no height picture in the answer	у адказе няма карцінкі вышынь
+The height server sent no heights for this place	Сервер вышынь не даслаў вышынь для гэтага месца
+terrain heights	вышыні рэльефу
+The pictures are loaded, the terrain heights are not:	Здымкі загружаны, вышыні рэльефу — не:
+junctions	скрыжаванні
+roundabouts	кальцы
+Design check:	Праверка праекта:

@@ -111,12 +111,22 @@ pub fn tile(src: &Source, prefs: &GeoPrefs, z: u8, x: u32, y: u32) -> Result<Til
     let expiry = dir.join(format!("{y}.until"));
     // (Google's tiles may be kept only as long as their answer says)
     let fresh = src.kind != Kind::Google || std::fs::read_to_string(&expiry).ok().and_then(|s| s.trim().parse::<u64>().ok()).map(|t| t > now_secs()).unwrap_or(false);
+    // (heights cover the whole Earth: a height tile that is not there is a failed answer, not
+    // the sea. One kept as missing made every later load of the place silently flat, and a
+    // kept file that is no picture - a proxy's page - was read as 0 m, #186)
+    let terrain = src.kind == Kind::Terrarium;
     if fresh {
         if let Ok(b) = std::fs::read(&data) {
-            return Ok(Tile::Data(std::sync::Arc::new(b)));
+            if !terrain || is_picture(&b) {
+                return Ok(Tile::Data(std::sync::Arc::new(b)));
+            }
+            let _ = std::fs::remove_file(&data);
         }
         if none.is_file() {
-            return Ok(Tile::Missing);
+            if !terrain {
+                return Ok(Tile::Missing);
+            }
+            let _ = std::fs::remove_file(&none);
         }
     }
     let key = prefs.key(&src.name);
@@ -141,6 +151,9 @@ pub fn tile(src: &Source, prefs: &GeoPrefs, z: u8, x: u32, y: u32) -> Result<Til
     if src.kind == Kind::Google {
         keep(&expiry, (now_secs() + max_age.unwrap_or(3600)).to_string().as_bytes());
     }
+    if terrain && !(status == 200 && is_picture(&body)) {
+        return Err(format!("{}: {} (HTTP {status}, {} B)", src.name, tr("no height picture in the answer", "в ответе нет картинки высот"), body.len()));
+    }
     match status {
         200 if !body.is_empty() && !(src.kind != Kind::Terrarium && is_placeholder(&body)) => {
             keep(&data, &body);
@@ -154,6 +167,12 @@ pub fn tile(src: &Source, prefs: &GeoPrefs, z: u8, x: u32, y: u32) -> Result<Til
         429 => Err(format!("{}: {}", src.name, tr("too many requests, try again later", "слишком много запросов, попробуйте позже"))),
         _ => Err(format!("{}: HTTP {status}", src.name)),
     }
+}
+
+/// The bytes are a picture (a height source of one's own may send WebP; a proxy's page is
+/// none).
+fn is_picture(b: &[u8]) -> bool {
+    !b.is_empty() && image::guess_format(b).is_ok()
 }
 
 /// GET a URL: (status, body, the answer's max-age). A dropped connection, a timeout or a busy

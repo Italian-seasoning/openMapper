@@ -6021,3 +6021,26 @@ Edit junction nodes…	Modifier les nœuds du carrefour…
 Select tool · drag a blue node on the map or click to edit.	Outil de sélection · Faites glisser un nœud bleu sur la carte ou cliquez dessus pour le modifier.
 Cannot find all attached roads	Certaines routes raccordées sont introuvables
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Faites glisser le carré en bout de route pour déplacer le raccord sans le tourner. Faites glisser le cercle pour le faire pivoter.
+Select the splines whose lanes are to become the object's AI paths	Sélectionnez les splines dont les voies deviendront les chemins IA de l'objet
+The object needs a content folder to be written into	L'objet a besoin d'un dossier de contenu où être écrit
+The selected splines have no AI paths (their road types have no [path])	Les splines sélectionnées n'ont pas de chemins IA (leurs types de route n'ont pas de [path])
+The AI paths object could not be written	L'objet de chemins IA n'a pas pu être écrit
+AI paths object	Objet de chemins IA
+AI paths object made, paths:	Objet de chemins IA créé, chemins :
+splines without lanes:	splines sans voies :
+. The splines are kept: delete them if the object takes their place	. Les splines sont conservées : supprimez-les si l'objet les remplace
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI introuvable : installez-le avec son lanceur ou placez openomsi.exe à côté d'openMapper
+The OMSI 2 folder is not set	Le dossier OMSI 2 n'est pas défini
+AI paths object from the splines	Objet de chemins IA à partir des splines
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Les voies des splines sélectionnées (splines IA invisibles ou routes entières) deviennent les [path] d'un objet à part, un cube IA, enregistré comme .sco autonome et ouvert dans l'éditeur de carrefours
+openOMSI ended right after the start	openOMSI s'est arrêté juste après le démarrage
+openOMSI ended with an error	openOMSI s'est arrêté avec une erreur
+Its output	Sa sortie
+Map generator: roads	Générateur de carte : routes
+no height picture in the answer	pas d'image d'altitudes dans la réponse
+The height server sent no heights for this place	Le serveur d'altitudes n'a envoyé aucune altitude pour ce lieu
+terrain heights	altitudes du terrain
+The pictures are loaded, the terrain heights are not:	Les images sont chargées, les altitudes du terrain non :
+junctions	carrefours
+roundabouts	ronds-points
+Design check:	Vérification du tracé :

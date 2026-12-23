@@ -64,7 +64,7 @@ impl HammerUi {
         let mut open = true;
         let mut go = false;
         let n_sel = ed.selection().len();
-        egui::Window::new(icons::heading(Icon::Duplicate, tr("Paste special", "Особая вставка"))).id(egui::Id::new("hammer paste special")).open(&mut open).resizable(false).collapsible(false).default_width(300.0).show(ctx, |ui| {
+        egui::Window::new(icons::heading(Icon::Duplicate, tr("Paste special", "Особая вставка"))).id(egui::Id::new("hammer paste special")).open(&mut open).resizable(true).collapsible(false).default_width(300.0).show(ctx, |ui| {
             ui.label(RichText::new(tr("The selection copied again and again, each copy a step on from the one before: the green ghosts show where they go", "Выделенное копируется снова и снова, каждая копия на шаг дальше предыдущей: зелёные призраки показывают, куда они встанут")).small().color(pal().text_dim));
             ui.add_space(4.0);
             egui::Grid::new("hammer array").num_columns(2).spacing(Vec2::new(8.0, 5.0)).show(ui, |ui| {
@@ -124,7 +124,7 @@ impl HammerUi {
         let mut open = true;
         let mut go = false;
         let objects = ed.selection().iter().filter(|s| matches!(s, crate::doc::Sel::Object(..))).count();
-        egui::Window::new(icons::heading(Icon::Shuffle, tr("Randomize", "Случайный разброс"))).id(egui::Id::new("hammer randomize")).open(&mut open).resizable(false).collapsible(false).default_width(280.0).show(ctx, |ui| {
+        egui::Window::new(icons::heading(Icon::Shuffle, tr("Randomize", "Случайный разброс"))).id(egui::Id::new("hammer randomize")).open(&mut open).resizable(true).collapsible(false).default_width(280.0).show(ctx, |ui| {
             ui.label(RichText::new(tr("Each selected object turned, tilted, grown and moved by its own random amount, up to these (a wood, rocks, a car park that looks lived in)", "Каждый выбранный объект поворачивается, наклоняется, растёт и сдвигается на своё случайное значение, до этих пределов (лес, камни, обжитая стоянка)")).small().color(pal().text_dim));
             ui.add_space(4.0);
             let r = &mut self.random;

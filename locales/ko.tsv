@@ -6023,3 +6023,26 @@ Edit junction nodes…	교차로 노드 편집…
 Select tool · drag a blue node on the map or click to edit.	선택 도구 · 지도에서 파란 노드를 드래그하거나 클릭하여 편집하세요.
 Cannot find all attached roads	연결된 도로를 모두 찾을 수 없습니다
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	도로 끝의 사각형을 드래그하면 방향을 유지한 채 연결 지점을 이동할 수 있습니다. 회전하려면 원을 드래그하세요.
+Select the splines whose lanes are to become the object's AI paths	차선을 오브젝트의 AI 경로로 만들 스플라인을 선택하세요
+The object needs a content folder to be written into	오브젝트를 기록할 콘텐츠 폴더가 필요합니다
+The selected splines have no AI paths (their road types have no [path])	선택한 스플라인에 AI 경로가 없습니다(도로 유형에 [path]가 없음)
+The AI paths object could not be written	AI 경로 오브젝트를 기록할 수 없습니다
+AI paths object	AI 경로 오브젝트
+AI paths object made, paths:	AI 경로 오브젝트를 만들었습니다. 경로:
+splines without lanes:	차선이 없는 스플라인:
+. The splines are kept: delete them if the object takes their place	. 스플라인은 그대로 있습니다. 오브젝트로 대체한다면 삭제하세요
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI를 찾을 수 없습니다. 런처로 설치하거나 openomsi.exe를 openMapper 옆에 두세요
+The OMSI 2 folder is not set	OMSI 2 폴더가 설정되지 않았습니다
+AI paths object from the splines	스플라인에서 AI 경로 오브젝트
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	선택한 스플라인(보이지 않는 AI 스플라인 또는 도로 전체)의 차선이 별도 오브젝트(AI 큐브)의 [path]가 되어 독립 .sco로 저장되고 교차로 편집기에서 열립니다
+openOMSI ended right after the start	openOMSI가 시작 직후 종료되었습니다
+openOMSI ended with an error	openOMSI가 오류로 종료되었습니다
+Its output	출력
+Map generator: roads	맵 생성기: 도로
+no height picture in the answer	응답에 높이 이미지가 없습니다
+The height server sent no heights for this place	높이 서버가 이 장소의 높이를 보내지 않았습니다
+terrain heights	지형 높이
+The pictures are loaded, the terrain heights are not:	이미지는 불러왔지만 지형 높이는 불러오지 못했습니다:
+junctions	교차로
+roundabouts	회전교차로
+Design check:	설계 검사:

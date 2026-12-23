@@ -6023,3 +6023,26 @@ Edit junction nodes…	Edit simpul persimpangan…
 Select tool · drag a blue node on the map or click to edit.	Alat seleksi · Seret simpul biru di peta atau klik untuk mengedit.
 Cannot find all attached roads	Tidak semua jalan yang terhubung ditemukan
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Seret kotak di ujung jalan untuk menggeser sambungan tanpa memutarnya. Seret lingkaran untuk memutar.
+Select the splines whose lanes are to become the object's AI paths	Pilih spline yang lajurnya akan menjadi jalur AI objek
+The object needs a content folder to be written into	Objek memerlukan folder konten untuk ditulis
+The selected splines have no AI paths (their road types have no [path])	Spline yang dipilih tidak punya jalur AI (tipe jalannya tidak punya [path])
+The AI paths object could not be written	Objek jalur AI tidak dapat ditulis
+AI paths object	Objek jalur AI
+AI paths object made, paths:	Objek jalur AI dibuat, jalur:
+splines without lanes:	spline tanpa lajur:
+. The splines are kept: delete them if the object takes their place	. Spline tetap ada: hapus jika objek menggantikannya
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI tidak ditemukan: pasang dengan peluncurnya, atau taruh openomsi.exe di samping openMapper
+The OMSI 2 folder is not set	Folder OMSI 2 belum diatur
+AI paths object from the splines	Objek jalur AI dari spline
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Lajur spline yang dipilih (spline AI tak terlihat atau jalan utuh) menjadi [path] dari satu objek tersendiri, kubus AI, disimpan sebagai .sco mandiri dan dibuka di editor persimpangan
+openOMSI ended right after the start	openOMSI berhenti tepat setelah dimulai
+openOMSI ended with an error	openOMSI berhenti dengan galat
+Its output	Keluarannya
+Map generator: roads	Generator peta: jalan
+no height picture in the answer	tidak ada gambar ketinggian dalam jawaban
+The height server sent no heights for this place	Server ketinggian tidak mengirim ketinggian untuk tempat ini
+terrain heights	ketinggian medan
+The pictures are loaded, the terrain heights are not:	Gambar sudah dimuat, ketinggian medan belum:
+junctions	persimpangan
+roundabouts	bundaran
+Design check:	Pemeriksaan desain:

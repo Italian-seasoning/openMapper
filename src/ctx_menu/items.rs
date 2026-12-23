@@ -143,6 +143,8 @@ pub enum Do {
     LayOnGround,
     CompleteTo,
     PolygonFromSplines,
+    /// The selected splines' lanes as one object of AI paths (an AI cube).
+    AiPathsObject,
     JunctionHere,
     BayHere,
     SplineEditor(String),
@@ -211,6 +213,7 @@ impl Do {
             Do::LayOnGround => Icon::Ground,
             Do::CompleteTo => Icon::Complete,
             Do::PolygonFromSplines => Icon::Line,
+            Do::AiPathsObject => Icon::Route,
             Do::JunctionHere => Icon::Junction,
             Do::BayHere => Icon::Bus,
             Do::SplineEditor(_) => Icon::Profile,
@@ -283,6 +286,7 @@ impl Do {
             Do::LayOnGround => tr("Lay on the ground", "Положить на землю").into(),
             Do::CompleteTo => tr("Complete to", "Достроить до").into(),
             Do::PolygonFromSplines => tr("From the selected splines", "По выделенным сплайнам").into(),
+            Do::AiPathsObject => tr("AI paths object from the splines", "Объект путей ИИ из сплайнов").into(),
             Do::JunctionHere => tr("Make a junction here", "Сделать перекрёсток здесь").into(),
             Do::BayHere => tr("Bus bay here", "Автобусный карман здесь").into(),
             Do::SplineEditor(_) => tr("Spline editor…", "Редактор сплайнов…").into(),
@@ -388,6 +392,7 @@ impl Do {
             Do::LayOnGround => crate::ui_edit::lay_help(),
             Do::CompleteTo => crate::complete::help(),
             Do::PolygonFromSplines => tr("A flat polygon object inside the selected splines (a square, a car park)", "Плоский многоугольник внутри выделенных сплайнов (площадь, парковка)"),
+            Do::AiPathsObject => tr("The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor", "Полосы выделенных сплайнов (невидимых сплайнов ИИ или целых дорог) становятся путями [path] отдельного объекта (куба ИИ), сохраняются как самостоятельный .sco и открываются в редакторе перекрёстков"),
             Do::JunctionHere => tr("Where roads meet or cross within 25 m of the click, a junction is made, as Auto-Junction makes them", "Где дороги встречаются или пересекаются в 25 м от клика, делается перекрёсток, как это делает авто-перекрёсток"),
             Do::BayHere => tr("A bus bay on the side of the road that was clicked, with the bay settings of the Roads tool", "Автобусный карман с той стороны дороги, где был клик, с настройками кармана инструмента «Дороги»"),
             Do::SplineEditor(_) => tr("Edit this spline's .sli: its cross-section, textures and paths", "Править .sli этого сплайна: сечение, текстуры и пути"),
@@ -628,7 +633,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 tr("Shape", "Форма"),
                 Icon::Straighten,
                 tr("Straighten it, even its slope, lay it on the ground", "Выпрямить, выровнять уклон, положить на землю"),
-                vec![on(Do::Straighten, unless(!f.straight, tr("It is straight already", "Он уже прямой"))), ok(Do::EvenSlope), ok(Do::LayOnGround), ok(Do::CompleteTo), ok(Do::PolygonFromSplines)],
+                vec![on(Do::Straighten, unless(!f.straight, tr("It is straight already", "Он уже прямой"))), ok(Do::EvenSlope), ok(Do::LayOnGround), ok(Do::CompleteTo), ok(Do::PolygonFromSplines), ok(Do::AiPathsObject)],
             ));
             v.push(Item::Sub(tr("Height and grade", "Высота и уклон"), Icon::Slope, tr("Heights, gradients, cant and headings at its two ends", "Высоты, уклоны, вираж и направления на двух концах"), vec![Item::Panel(Panel::Ends(k, id))]));
             v.push(Item::Sub(tr("Objects along it", "Объекты вдоль неё"), Icon::Fence, tr("Rows of lamps, posts or trees along the road", "Ряды фонарей, столбов или деревьев вдоль дороги"), vec![Item::Panel(Panel::Rows)]));
@@ -660,7 +665,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 v.push(ok(Do::ToGround));
             }
             if f.splines > 0 {
-                let mut roads = vec![ok(Do::Reverse), ok(Do::LayOnGround), on(Do::EvenSlope, unless(f.splines > 1, tr("Needs two or more roads in one chain", "Нужны две или больше дорог одной цепочкой"))), ok(Do::CompleteTo), ok(Do::PolygonFromSplines)];
+                let mut roads = vec![ok(Do::Reverse), ok(Do::LayOnGround), on(Do::EvenSlope, unless(f.splines > 1, tr("Needs two or more roads in one chain", "Нужны две или больше дорог одной цепочкой"))), ok(Do::CompleteTo), ok(Do::PolygonFromSplines), ok(Do::AiPathsObject)];
                 roads.push(Item::Sub(tr("Road type", "Тип дороги"), Icon::Swap, tr("Another road type for the selected roads: search the catalogue", "Другой тип для выделенных дорог: поиск по каталогу"), vec![Item::Panel(Panel::Retype)]));
                 v.push(Item::Sub(tr("Roads", "Дороги"), Icon::Road, tr("What can be done to the selected roads", "Что можно сделать с выделенными дорогами"), roads));
             }

@@ -466,7 +466,7 @@ fn lay(doc: &mut Document, file: &str, segs: &[Seg], z0: f64, z1: f64) -> Option
 }
 
 /// Link spline `a`'s end (or start) to `b`.
-fn link(doc: &mut Document, a: (TileKey, i64), at_end: bool, b: i64) {
+pub(crate) fn link(doc: &mut Document, a: (TileKey, i64), at_end: bool, b: i64) {
     if let Some(t) = doc.tiles.get_mut(&a.0) {
         if let Some(s) = t.tile.splines.iter_mut().find(|s| s.id == a.1) {
             if at_end { s.next_id = b } else { s.prev_id = b }

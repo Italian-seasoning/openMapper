@@ -4129,7 +4129,7 @@ dependencies = [
 
 [[package]]
 name = "openmapper"
-version = "0.3.14"
+version = "0.3.15"
 dependencies = [
  "ab_glyph",
  "anyhow",
@@ -4169,6 +4169,7 @@ dependencies = [
  "oopc",
  "openmapper-collab",
  "openmapper-mesh",
+ "openmapper-roadnet",
  "pollster 1.0.3",
  "rfd 0.18.0",
  "ring",
@@ -4209,6 +4210,16 @@ dependencies = [
  "serde",
  "serde_json",
  "zip",
+]
+
+[[package]]
+name = "openmapper-roadnet"
+version = "0.1.0"
+dependencies = [
+ "glam",
+ "roxmltree",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

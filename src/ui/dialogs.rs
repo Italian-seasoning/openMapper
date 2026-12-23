@@ -11,8 +11,8 @@ pub(super) fn texture_picker(ctx: &egui::Context, st: &mut UiState, files: &[Str
         Some((_, false)) => tr("Change the layer's texture", "Сменить текстуру слоя"),
         Some((_, true)) => tr("Change the layer's detail texture", "Сменить детальную текстуру слоя"),
     };
-    egui::Window::new(title).id(egui::Id::new("texture picker")).open(&mut open).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
-        ui.set_width(470.0);
+    egui::Window::new(title).id(egui::Id::new("texture picker")).open(&mut open).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
+        ui.set_min_width(470.0);
         ui.horizontal(|ui| {
             ui.label(tr("Search", "Поиск"));
             ui.add(egui::TextEdit::singleline(search).desired_width(f32::INFINITY));
@@ -313,8 +313,8 @@ pub fn confirm_unsaved(ctx: &egui::Context, st: &mut UiState, actions: &mut Vec<
     }
     let mut decided: Option<bool> = None;
     let mut save = false;
-    egui::Window::new(icons::labelled(Icon::Save, tr("Unsaved changes", "Несохранённые изменения"))).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
-        ui.set_width(330.0);
+    egui::Window::new(icons::labelled(Icon::Save, tr("Unsaved changes", "Несохранённые изменения"))).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
+        ui.set_min_width(330.0);
         ui.horizontal(|ui| {
             ui.label(Icon::Info.text(28.0).color(pal().accent));
             ui.label(tr("The map has changes that are not saved. Save them first?", "На карте есть несохранённые изменения. Сохранить их?"));

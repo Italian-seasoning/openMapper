@@ -15,14 +15,30 @@ pub enum Ground {
     Forest,
     Sand,
     Gravel,
+    Paving,
 }
 
 impl Ground {
     /// In the order they are painted (a later one over an earlier one).
-    pub const ALL: [Ground; 5] = [Ground::Field, Ground::Gravel, Ground::Grass, Ground::Forest, Ground::Sand];
+    pub const ALL: [Ground; 6] = [Ground::Field, Ground::Gravel, Ground::Grass, Ground::Forest, Ground::Sand, Ground::Paving];
 
     /// What an OSM area's tags make its ground.
     pub fn of(tag: &dyn Fn(&str) -> String) -> Option<Ground> {
+        // These are polygons, including plazas and separately mapped sidewalks.
+        if matches!(tag("area:highway").as_str(), "pedestrian" | "footway" | "sidewalk")
+            || matches!(tag("highway").as_str(), "pedestrian" | "footway") {
+            // (a plaza up on a deck, a roof or a bridge, or under one, is not the ground's)
+            if !on_ground(tag) {
+                return None;
+            }
+            return match tag("surface").as_str() {
+                "sand" => Some(Ground::Sand),
+                "gravel" | "fine_gravel" | "compacted" => Some(Ground::Gravel),
+                "grass" => Some(Ground::Grass),
+                "dirt" | "earth" | "ground" | "unpaved" => None,
+                _ => Some(Ground::Paving),
+            };
+        }
         let (landuse, natural, leisure) = (tag("landuse"), tag("natural"), tag("leisure"));
         Some(match (landuse.as_str(), natural.as_str(), leisure.as_str()) {
             ("forest", ..) | (_, "wood", _) | (_, "scrub", _) => Ground::Forest,
@@ -41,6 +57,7 @@ impl Ground {
             Ground::Grass => &["grass", "gras", "wiese", "rasen", "lawn", "meadow"],
             Ground::Forest => &["waldboden", "forest", "wald", "laub", "moos", "moss", "leaves", "nadel"],
             Ground::Sand => &["sand", "strand", "beach"],
+            Ground::Paving => &["gehweg", "pavement", "sidewalk", "pflaster", "footpath", "bstein", "trottoir", "бетон"],
             Ground::Gravel => &["schotter", "kies", "gravel", "splitt", "ballast"],
         }
     }
@@ -51,9 +68,27 @@ impl Ground {
             Ground::Grass => tr("grass", "трава"),
             Ground::Forest => tr("forest floor", "лесная подстилка"),
             Ground::Sand => tr("sand", "песок"),
+            Ground::Paving => tr("Footpaths", "Тротуары"),
             Ground::Gravel => tr("gravel", "щебень"),
         }
     }
+}
+
+/// Does an area lie on the ground (not on a bridge, a roof or an upper level, not indoors or
+/// in a tunnel)?
+fn on_ground(tag: &dyn Fn(&str) -> String) -> bool {
+    // (every level it is on off the ground's: "0;1" has a part on it)
+    let level_up = |k: &str| {
+        let v: Vec<f64> = tag(k).split(';').filter_map(|v| v.trim().parse::<f64>().ok()).collect();
+        !v.is_empty() && v.iter().all(|l| l.abs() >= 0.5)
+    };
+    !(matches!(tag("bridge").as_str(), "yes" | "viaduct")
+        || matches!(tag("tunnel").as_str(), "yes" | "building_passage")
+        || matches!(tag("covered").as_str(), "yes" | "arcade")
+        || tag("indoor") == "yes"
+        || matches!(tag("location").as_str(), "roof" | "rooftop" | "underground" | "indoor")
+        || level_up("layer")
+        || level_up("level"))
 }
 
 /// An area of one ground (world rings).
@@ -105,10 +140,17 @@ mod tests {
     #[test]
     fn grounds_from_tags() {
         let t = |k: &'static str, v: &'static str| move |q: &str| if q == k { v.to_string() } else { String::new() };
+        assert_eq!(Ground::of(&t("area:highway", "footway")), Some(Ground::Paving));
+        assert_eq!(Ground::of(&t("highway", "pedestrian")), Some(Ground::Paving));
         assert_eq!(Ground::of(&t("landuse", "forest")), Some(Ground::Forest));
         assert_eq!(Ground::of(&t("leisure", "park")), Some(Ground::Grass));
         assert_eq!(Ground::of(&t("landuse", "farmland")), Some(Ground::Field));
         assert_eq!(Ground::of(&t("landuse", "railway")), Some(Ground::Gravel));
         assert_eq!(Ground::of(&t("landuse", "residential")), None);
+        // (a plaza on a roof or a deck is not painted on the ground)
+        let roof = |q: &str| match q { "highway" => "pedestrian".to_string(), "area" => "yes".to_string(), "level" => "1".to_string(), _ => String::new() };
+        assert_eq!(Ground::of(&roof), None);
+        let bridge = |q: &str| match q { "highway" => "footway".to_string(), "bridge" => "yes".to_string(), _ => String::new() };
+        assert_eq!(Ground::of(&bridge), None);
     }
 }

@@ -288,3 +288,48 @@ fn source_urls_and_zooms() {
     assert!(mapbox.tile_url(3, 1, 2, p.key(&mapbox.name), None).ends_with("/3/1/2@2x.jpg90?access_token=pk.abc"));
     assert_eq!(mapbox.slug(), "mapbox-satellite");
 }
+
+/// Imagery and heights of one tile in one job, as "Load for all tiles" with "Also load
+/// terrain heights" asks (#186). Online: `cargo test live_imagery_with_heights -- --ignored`.
+#[test]
+#[ignore]
+fn live_imagery_with_heights() {
+    let prefs = GeoPrefs::default();
+    let all = prefs.all();
+    let terr = all.iter().find(|s| s.name == sources::TERRARIUM).cloned().expect("terrarium");
+    let img: Vec<_> = all.iter().filter(|s| !s.is_terrain() && prefs.usable(s)).cloned().collect();
+    let dir = std::env::temp_dir().join(format!("om-geo-live-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    // (Innsbruck: hills, so the heights are anything but flat)
+    let a = Anchor::new([0, 0], 47.2692, 11.4041);
+    let spec = job::Spec { dir, geo: Georef::local(&a, 300.0), ts: 300.0, tiles: vec![((0, 0), 60)], imagery: Some((img, 0, 1024)), terrain: Some((terr, TerrainOpts::default(), (0, 0))), prefs };
+    let j = job::start(spec);
+    let (mut images, mut heights, mut errors) = (0, None, Vec::new());
+    loop {
+        match j.rx.recv_timeout(std::time::Duration::from_secs(120)).expect("job answers") {
+            job::Msg::Image(..) => images += 1,
+            job::Msg::Heights(_, h) => heights = Some(h),
+            job::Msg::Error(_, e) => errors.push(e),
+            job::Msg::Done(e) => {
+                assert!(e.is_none(), "{e:?} {errors:?}");
+                break;
+            }
+            _ => {}
+        }
+    }
+    assert_eq!(images, 1, "{errors:?}");
+    let h = heights.expect("heights loaded with the imagery");
+    let (lo, hi) = h.iter().fold((f32::MAX, f32::MIN), |(a, b), x| (a.min(*x), b.max(*x)));
+    assert!(hi - lo > 5.0, "relief {lo}..{hi}");
+}
+
+/// Height tiles that came with nothing are an error, not ground silently laid at 0 m (#186).
+#[test]
+fn missing_height_tiles_are_an_error() {
+    let cancel = AtomicBool::new(false);
+    let none = |_: u8, _: u32, _: u32| -> Result<Tile, String> { Ok(Tile::Missing) };
+    let (lo, hi) = (DVec2::new(0.5, 0.5), DVec2::new(0.5001, 0.5001));
+    assert!(imagery::Mosaic::fetch(14, lo, hi, true, &none, &cancel).is_err());
+    // (pictures may lack a tile: grey there)
+    assert!(imagery::Mosaic::fetch(14, lo, hi, false, &none, &cancel).is_ok());
+}

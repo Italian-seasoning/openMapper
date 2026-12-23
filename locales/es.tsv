@@ -6023,3 +6023,26 @@ Edit junction nodes…	Editar nodos del cruce…
 Select tool · drag a blue node on the map or click to edit.	Herramienta de selección · Arrastra un nodo azul en el mapa o haz clic para editarlo.
 Cannot find all attached roads	No se encuentran todas las carreteras conectadas
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Arrastra el cuadrado del extremo de la carretera para mover la conexión sin girarla. Arrastra el círculo para girarla.
+Select the splines whose lanes are to become the object's AI paths	Selecciona los splines cuyos carriles serán las rutas de IA del objeto
+The object needs a content folder to be written into	El objeto necesita una carpeta de contenido donde escribirse
+The selected splines have no AI paths (their road types have no [path])	Los splines seleccionados no tienen rutas de IA (sus tipos de vía no tienen [path])
+The AI paths object could not be written	No se pudo escribir el objeto de rutas de IA
+AI paths object	Objeto de rutas de IA
+AI paths object made, paths:	Objeto de rutas de IA creado, rutas:
+splines without lanes:	splines sin carriles:
+. The splines are kept: delete them if the object takes their place	. Los splines se conservan: bórralos si el objeto los sustituye
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	No se encontró openOMSI: instálalo con su lanzador o pon openomsi.exe junto a openMapper
+The OMSI 2 folder is not set	La carpeta de OMSI 2 no está definida
+AI paths object from the splines	Objeto de rutas de IA desde los splines
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Los carriles de los splines seleccionados (splines de IA invisibles o carreteras enteras) se convierten en los [path] de un objeto propio, un cubo de IA, guardado como .sco independiente y abierto en el editor de cruces
+openOMSI ended right after the start	openOMSI se cerró justo después de iniciarse
+openOMSI ended with an error	openOMSI se cerró con un error
+Its output	Su salida
+Map generator: roads	Generador de mapas: carreteras
+no height picture in the answer	no hay imagen de alturas en la respuesta
+The height server sent no heights for this place	El servidor de alturas no envió alturas para este lugar
+terrain heights	alturas del terreno
+The pictures are loaded, the terrain heights are not:	Las imágenes están cargadas, las alturas del terreno no:
+junctions	cruces
+roundabouts	rotondas
+Design check:	Comprobación del diseño:

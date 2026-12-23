@@ -268,7 +268,7 @@ fn logo(ctx: &egui::Context) -> egui::TextureHandle {
 
 pub(super) fn about(ctx: &egui::Context, st: &mut UiState) {
     let mut open = st.about_open;
-    egui::Window::new(icons::labelled(Icon::Info, tr("About openMapper", "О программе"))).open(&mut open).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
+    egui::Window::new(icons::labelled(Icon::Info, tr("About openMapper", "О программе"))).open(&mut open).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
         ui.label(RichText::new(format!("openMapper {}", env!("CARGO_PKG_VERSION"))).strong());
         ui.label(tr("A simple map editor for openOMSI.", "Простой редактор карт для openOMSI."));
         ui.hyperlink_to("turbo-devv.github.io/openMapper", "https://turbo-devv.github.io/openMapper/");

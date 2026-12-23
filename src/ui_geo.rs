@@ -902,6 +902,7 @@ impl GeoUi {
                 for (k, h) in std::mem::take(&mut self.heights) {
                     let Some(t) = doc.tiles.get(&k) else { continue };
                     if t.terrain.heights.len() != h.len() {
+                        log::warn!("tile {k:?}: {} heights loaded for {} samples, left as it was", h.len(), t.terrain.heights.len());
                         continue;
                     }
                     ed.history.touch_tile(doc, k);
@@ -1431,10 +1432,10 @@ impl GeoUi {
             .open(&mut open)
             .default_pos([300.0, 70.0])
             .default_size([640.0, 760.0])
-            .min_width(520.0)
+            .min_width(380.0)
             .resizable(true)
             .show(ctx, |ui| {
-                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| self.contents(ui, ed, prefs, mapgen));
+                egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| self.contents(ui, ed, prefs, mapgen));
             });
         self.open = open;
     }
@@ -1967,7 +1968,7 @@ impl GeoUi {
         let Some((keys, terrain)) = self.confirm.clone() else { return };
         let own = keys.iter().filter(|k| self.file.tile(**k).own.is_some()).count();
         let mut answer = None;
-        egui::Window::new(icons::labelled(Icon::Image, tr("Your own pictures", "Ваши картинки"))).id(egui::Id::new("geo confirm")).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| {
+        egui::Window::new(icons::labelled(Icon::Image, tr("Your own pictures", "Ваши картинки"))).id(egui::Id::new("geo confirm")).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| {
             ui.label(format!("{own} {}", tr("of these tiles have your own pictures. Replace them with satellite imagery?", "из этих тайлов с вашими картинками. Заменить их спутниковыми снимками?")));
             ui.horizontal(|ui| {
                 if ui.button(icons::labelled(Icon::Swap, tr("Replace them", "Заменить"))).clicked() {

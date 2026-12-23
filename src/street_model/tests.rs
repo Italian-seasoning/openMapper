@@ -34,7 +34,7 @@ fn two_one_way_ways_make_one_divided_street_and_sidewalks_are_absorbed() {
     let ways = vec![
         way(1, &[("highway", "secondary"), ("oneway", "yes"), ("name", "A")], &[(0.0, 0.0), (200.0, 0.0)], &[1, 2]),
         way(2, &[("highway", "secondary"), ("oneway", "yes"), ("name", "A")], &[(200.0, 12.0), (0.0, 12.0)], &[3, 4]),
-        way(3, &[("highway", "footway")], &[(0.0, 22.0), (200.0, 22.0)], &[5, 6]),
+        way(3, &[("highway", "footway")], &[(0.0, 17.5), (200.0, 17.5)], &[5, 6]),
         way(4, &[("highway", "footway")], &[(100.0, -40.0), (100.0, 60.0)], &[7, 8]),
     ];
     let net = network(&ways);
@@ -317,4 +317,29 @@ fn a_street_split_short_before_a_junction_is_one_divided_arm() {
     let split: Vec<&Street> = net.streets.iter().filter(|s| s.name == "M" && s.median > 0.0).collect();
     assert!(!split.is_empty(), "{:?}", net.streets.iter().map(|s| (&s.name, s.oneway, s.median, s.ends)).collect::<Vec<_>>());
     assert!(net.streets.iter().filter(|s| s.name == "M").all(|s| !s.oneway), "no one-way half left: {:?}", net.streets.iter().map(|s| (&s.name, s.oneway, s.median)).collect::<Vec<_>>());
+}
+
+#[test]
+fn a_grass_verge_separates_a_footway_from_the_kerb() {
+    let ways = vec![
+        way(1, &[("highway", "residential"), ("oneway", "yes")], &[(0., 0.), (120., 0.)], &[1, 2]),
+        way(2, &[("highway", "footway")], &[(0., 8.), (120., 8.)], &[3, 4]),
+    ];
+    let net = network(&ways);
+    assert!(net.sidewalks.is_empty());
+    assert_eq!(net.paths.len(), 1);
+    assert!(net.streets[0].walk(0) <= 1.8);
+}
+
+#[test]
+fn yard_turns_keep_the_inside_kerb_moving_forward() {
+    let axis = [(0.,0.), (12.87,45.58), (34.28,40.44), (36.83,41.21),
+        (45.67,70.83), (44.35,77.13), (35.29,80.92), (10.78,88.46), (-12.43,94.71)]
+        .map(|(x,y)| DVec2::new(x,y));
+    let pieces = fit_road(&axis, 2, 3.7);
+    assert!(pieces.iter().all(|g| g.radius == 0. || g.radius.abs() > 3.7));
+    assert!(pieces[0].start.distance(axis[0]) < 0.01);
+    assert!(pieces.last().unwrap().end().distance(axis[8]) < 0.01);
+    assert!(max_gap(&pieces) < 0.01 && max_break(&pieces) < 0.02);
+    assert!(pieces.iter().any(|g| g.end().distance(axis[2]) < 10.));
 }

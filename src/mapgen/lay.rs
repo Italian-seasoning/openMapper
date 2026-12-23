@@ -37,36 +37,31 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
         let doc = ed.doc.as_mut().unwrap();
         rep.water = crate::osm_water::apply(doc, &mut ed.history, &areas, &islands, 1.5);
     }
-    // 3. roads and junctions: each street's own type made with the road maker from its cross-section
+    let mut cover = crate::editor::PlateCover::default();
+    // 3. roads and junctions: the design laid as it is (each street's type made from its
+    // cross-section, every street from one junction arm's end to the other's)
     if let Some(r) = &plan.roads {
         let path = lib.assets.iter().find(|a| a.category == Category::Paths).map(|a| a.rel.clone()).unwrap_or_default();
         match (&cat.asphalt, &cat.paving) {
             (Some(asph), pave) => {
-                let pave = pave.clone().unwrap_or_else(|| asph.clone());
-                let types = crate::editor::StreetTypes {
-                    road: Default::default(),
-                    path,
-                    choices: Vec::new(),
-                    make: Some((asph.clone(), pave)),
-                    apron: None,
-                    paved: Vec::new(),
-                    heights: None,
-                    lights: plan.junctions.lights.clone(),
-                    unmarked: r.unmarked.clone(),
-                    approaches: plan.junctions.approaches.clone(),
-                    midblock: plan.junctions.midblock.clone(),
-                    crossings: plan.junctions.crossings.clone(),
-                    templates: opt.junction_templates.then(|| roots.clone()),
-                    minis: plan.junctions.minis.clone(),
+                let looks = crate::editor::DesignLooks {
+                    asphalt: asph.clone(),
+                    paving: pave.clone().unwrap_or_else(|| asph.clone()),
+                    grass: crate::cjunction::template::grass(&roots.omsi),
+                    sett: crate::cjunction::template::cobbles(&roots.omsi),
+                    gravel: None,
+                    concrete: None,
+                    path: if opt.paths { path } else { String::new() },
                 };
-                let sr = ed.build_streets(assets, &r.net, &types);
-                rep.roads = sr.pieces;
-                rep.junctions = sr.plates;
-                rep.templates = sr.templates;
-                for w in sr.not_templates.iter().take(40) {
-                    log::info!("junction not of a standard shape at {w}");
+                let dr = ed.build_design(assets, roots, &r.design, &looks);
+                cover = dr.cover;
+                rep.roads = dr.pieces;
+                rep.junctions = dr.junctions;
+                rep.templates = dr.rings;
+                for w in dr.problems.iter().skip(20).take(200) {
+                    log::info!("road design: {w}");
                 }
-                rep.problems.extend(sr.skipped.into_iter().take(20));
+                rep.problems.extend(dr.problems.into_iter().take(20));
             }
             _ => rep.problems.push(tr("No asphalt texture was found in the installation's Texture folder: roads were left out", "В папке Texture установки не найдена текстура асфальта: дороги не построены").into()),
         }
@@ -98,7 +93,16 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
         }
         ed.history.touch_global(doc);
     }
+    // (what the design paves: roadways with their sidewalks, junctions, paths; a building that
+    // stands on it is left out, see `Pavement::under`)
+    let pavement = plan.roads.as_ref().map(Pavement::of);
+    let mut off_road = 0;
     for b in &plan.buildings {
+        if pavement.as_ref().is_some_and(|k| k.under(&b.outline, b.usage, b.min_height >= 2.0)) {
+            off_road += 1;
+            log::info!("building {} left out: it stands on the road design", b.osm_id);
+            continue;
+        }
         let (rel, at, heading) = match &b.model {
             Some(p) => (p.rel.clone(), p.at, p.heading),
             None => match made(b) {
@@ -114,7 +118,14 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
             rep.buildings += 1;
         }
     }
+    if off_road > 0 {
+        log::info!("{off_road} buildings left out: they stood on a roadway, a sidewalk, a junction or a path");
+    }
+    let paving: Vec<_> = plan.ground.iter().filter(|g| g.kind == super::ground::Ground::Paving)
+        .map(|g| (g, g.bbox())).collect();
     for t in &plan.trees {
+        if paving.iter().any(|(g, (lo, hi))| t.at.cmpge(*lo).all() && t.at.cmple(*hi).all() && g.contains(t.at)) { continue; }
+        if cover.contains(t.at) { continue; }
         if put(ed, roots, &t.rel, t.at, t.heading, t.scale) {
             rep.trees += 1;
         }
@@ -122,6 +133,8 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
     // street lamps and furniture: the installation's model of each kind (a lamp made by
     // openMapper where it has none: it glows and lights the ground at night)
     let made_lamp = (!plan.props.is_empty() && !cat.props.iter().any(|(k, _)| *k == super::furniture::Prop::Lamp)).then(|| made_street_lamp(roots)).flatten();
+    let mut lamps: Vec<DVec2> = Vec::new();
+    let mut arms: std::collections::HashMap<String, f64> = Default::default();
     for (i, p) in plan.props.iter().enumerate() {
         let models: Vec<&String> = cat.props.iter().filter(|(k, _)| *k == p.kind).map(|(_, r)| r).collect();
         let rel = match (p.kind, models.as_slice()) {
@@ -134,7 +147,20 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
             (_, []) => continue,
             (_, many) => many[(super::buildings::chance(i as i64, opt.seed, 51) * many.len() as f64) as usize % many.len()].clone(),
         };
-        if put(ed, roots, &rel, p.at, p.heading, 1.0) {
+        // (the design faces each prop toward its street; a model's front, a lamp's arm, is on
+        // −y unless the model shows otherwise: a lamp's arm is where its bounds reach out to)
+        let front = if p.kind == super::furniture::Prop::Lamp { *arms.entry(rel.clone()).or_insert_with(|| lamp_arm(assets, &rel)) } else { 180.0 };
+        let (at, heading) = (p.at, crate::roads::norm_deg(p.heading - front));
+        if cover.contains(at) && p.kind != super::furniture::Prop::Lamp {
+            continue;
+        }
+        if p.kind == super::furniture::Prop::Lamp {
+            if plan.buildings.iter().any(|b| super::buildings::inside(&b.outline, at)) || plan.water.iter().any(|w| super::buildings::inside(&w.outer, at)) {
+                continue;
+            }
+            lamps.push(at);
+        }
+        if put(ed, roots, &rel, at, heading, 1.0) {
             rep.props += 1;
         }
     }
@@ -178,6 +204,99 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
     }
     ed.history.merge_since(mark, tr("Map generator", "Генератор карты"));
     rep
+}
+
+/// What the design paves, as a building may not stand on it: `roadway` the carriageways kerb
+/// to kerb and the junctions' outlines, `paved` that and the sidewalks and paths.
+struct Pavement {
+    roadway: openmapper_roadnet::props::Keepout,
+    paved: openmapper_roadnet::props::Keepout,
+}
+
+impl Pavement {
+    fn of(r: &super::roads::RoadPlan) -> Pavement {
+        use openmapper_roadnet as rn;
+        let d = &r.design;
+        let mut roadway = rn::props::Keepout::new();
+        for st in &d.streets {
+            if d.net.streets.get(st.street).is_some_and(|s| s.tunnel) {
+                continue;
+            }
+            let pts = rn::geom::chain_points(&st.segs, 2.0);
+            if pts.len() >= 2 {
+                roadway.add(rn::geom::band(&pts, st.section.kerb_offset(0), st.section.kerb_offset(1)));
+            }
+        }
+        for o in r.plates() {
+            roadway.add(o);
+        }
+        Pavement { roadway, paved: r.keepout() }
+    }
+
+    /// Whether a building's footprint stands on it: a small one (a booth, a shed, a kiosk)
+    /// on a roadway at all or mostly on a sidewalk; a middling one with a quarter of it on a
+    /// roadway; a house or a block of flats with half of it there. A large one is kept whatever: a block whose front the design's street reaches
+    /// into is a street made too wide (or a passage through the block), not a stray building.
+    fn under(&self, outline: &[DVec2], usage: super::buildings::Use, raised: bool) -> bool {
+        if outline.len() < 3 {
+            return false;
+        }
+        let (lo, hi) = outline.iter().fold((DVec2::splat(f64::MAX), DVec2::splat(f64::MIN)), |(a, b), p| (a.min(*p), b.max(*p)));
+        let area = super::buildings::area(outline).abs();
+        // (about 400 samples over it, at least 0.5 m apart)
+        let step = ((hi - lo).x * (hi - lo).y / 400.0).sqrt().max(0.5);
+        let (mut road, mut paved, mut n) = (0usize, 0usize, 0usize);
+        let mut y = lo.y + step * 0.5;
+        while y < hi.y {
+            let mut x = lo.x + step * 0.5;
+            while x < hi.x {
+                let p = DVec2::new(x, y);
+                if super::buildings::inside(outline, p) {
+                    n += 1;
+                    if self.roadway.blocked(p, 0.0) {
+                        road += 1;
+                    }
+                    if self.paved.blocked(p, 0.0) {
+                        paved += 1;
+                    }
+                }
+                x += step;
+            }
+            y += step;
+        }
+        if n == 0 {
+            return false;
+        }
+        let (road, paved) = (area * road as f64 / n as f64, area * paved as f64 / n as f64);
+        // (a piece of a terrace or a block of flats leaves a gap in the street's front: it goes
+        // only when it stands mostly in the street)
+        let home = matches!(usage, super::buildings::Use::House | super::buildings::Use::Apartments | super::buildings::Use::Public | super::buildings::Use::Church);
+        // (a roof on posts over a car park's bays or a petrol station's pumps stands over
+        // pavement by its nature: only one mostly over a street goes)
+        if raised {
+            return road >= area * 0.5;
+        }
+        if home {
+            area < 400.0 && road >= area * 0.5
+        } else if area < 150.0 {
+            road >= 0.5 || paved >= area * 0.25
+        } else {
+            area < 400.0 && road >= area * 0.25
+        }
+    }
+}
+
+/// Which way a street lamp's arm reaches in its model (heading in the model's frame: 0 +y,
+/// 90 +x): the side its bounds reach out furthest to from the pole, in steps of 90°; −y
+/// (180) when the model shows no arm.
+fn lamp_arm(assets: &mut Assets, rel: &str) -> f64 {
+    let Some(m) = assets.object_wait(rel, 5_000) else { return 180.0 };
+    let (lo, hi) = (m.lo, m.hi);
+    let reach = [(hi.y, 0.0), (hi.x, 90.0), (-lo.y, 180.0), (-lo.x, 270.0)];
+    let (far, h) = reach.iter().copied().fold((f32::MIN, 180.0), |a, b| if b.0 > a.0 { b } else { a });
+    let near = reach.iter().map(|r| r.0).fold(f32::MAX, f32::min);
+    // (a pole with no arm to speak of: as made)
+    if far - near.max(0.0) < 0.5 { 180.0 } else { h }
 }
 
 /// One object put on the map where its tile is (none: left out). Whether it was put. A scale

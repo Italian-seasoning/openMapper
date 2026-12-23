@@ -55,7 +55,7 @@ pub fn role(w: &RawWay) -> Option<Role> {
     let class = match base {
         "motorway" | "trunk" | "primary" | "secondary" => Some(0),
         "tertiary" | "unclassified" | "residential" | "living_street" => Some(1),
-        "service" => Some(2),
+        "service" | "track" => Some(2),
         _ => None,
     };
     if let Some(c) = class {
@@ -216,8 +216,22 @@ pub fn smooth(points: &[DVec2]) -> Vec<DVec2> {
 /// where its legs are short) or as widely as its legs allow (a bend); a vertex whose legs are too
 /// short for a 3 m curve is dropped rather than left a sharp corner.
 pub fn fit(points: &[DVec2], class: u8) -> Vec<Seg> {
-    let mut p = smooth(points);
-    let rmin = min_radius(class);
+    let p = if class == 3 { simplify(points, 0.45) } else { smooth(points) };
+    round_axis(p, class, 0.)
+}
+
+fn round_axis(mut p: Vec<DVec2>, class: u8, clearance: f64) -> Vec<Seg> {
+    let rmin = if class == 3 { 1.6 } else { min_radius(class) };
+    // Reserve tangent length only for actual competing bends. A lone
+    // corner can use both legs almost in full, even on short streets.
+    let room_at = |p: &[DVec2], i: usize| {
+        let leg = |j: usize| {
+            let length = p[i].distance(p[j]);
+            if j == 0 || j + 1 == p.len() { (length - 0.55).max(0.) }
+            else { length * 0.5 }
+        };
+        leg(i-1).min(leg(i+1))
+    };
     loop {
         let mut worst = None;
         for i in 1..p.len().saturating_sub(1) {
@@ -225,8 +239,8 @@ pub fn fit(points: &[DVec2], class: u8) -> Vec<Seg> {
             if t < 0.2f64.to_radians() {
                 continue;
             }
-            let room = 0.5 * (p[i] - p[i - 1]).length().min((p[i + 1] - p[i]).length());
-            if room / (t * 0.5).tan() < 3.0 {
+            let room = room_at(&p, i);
+            if room / (t * 0.5).tan() < rmin.min(3.0).max(clearance) {
                 worst = Some(i);
                 break;
             }
@@ -242,37 +256,36 @@ pub fn fit(points: &[DVec2], class: u8) -> Vec<Seg> {
     if p.len() < 2 {
         return out;
     }
+    // roads::straight and arc_to_any reject pieces under half a metre.
+    // Such a gap between two tangent arcs tears the swept surface.
+    let line = |start: DVec2, end: DVec2| {
+        let delta = end - start;
+        (delta.length() > 1e-6).then(|| Seg { start, heading: roads::heading_of(delta), length: delta.length(), radius: 0. })
+    };
     let mut from = p[0];
     for i in 1..p.len() - 1 {
         let (a, v, b) = (p[i - 1], p[i], p[i + 1]);
         let (h_in, h_out) = (roads::heading_of(v - a), roads::heading_of(b - v));
         let t = (roads::norm_deg(h_out - h_in + 180.0) - 180.0).abs().to_radians();
         if t < 0.2f64.to_radians() {
-            out.extend(roads::straight(from, v));
+            out.extend(line(from, v));
             from = v;
             continue;
         }
-        let room = (0.5 * (v - a).length().min((b - v).length())).min((v - from).length());
+        let room = room_at(&p, i).min((v - from).length());
         let r_room = room / (t * 0.5).tan();
         // a corner takes the class's radius (less only where its legs are short); a bend is drawn
         // out as widely as its legs allow
-        let r = if t > 25f64.to_radians() { r_room.min(rmin) } else { r_room };
+        let r = if t > 25f64.to_radians() { r_room.min(rmin.max(clearance)) } else { r_room };
         let d = r * (t * 0.5).tan();
         let t1 = v + roads::dir(h_in) * -d;
         let t2 = v + roads::dir(h_out) * d;
-        match roads::arc_to_any(t1, h_in, t2) {
-            Some(s) if d > 0.05 => {
-                out.extend(roads::straight(from, t1));
-                out.push(s);
-                from = t2;
-            }
-            _ => {
-                out.extend(roads::straight(from, v));
-                from = v;
-            }
-        }
+        out.extend(line(from, t1));
+        let turn = roads::norm_deg(h_out - h_in + 180.) - 180.;
+        out.push(Seg { start: t1, heading: h_in, length: r * t, radius: r.copysign(turn) });
+        from = t2;
     }
-    out.extend(roads::straight(from, *p.last().unwrap()));
+    out.extend(line(from, *p.last().unwrap()));
     out
 }
 
@@ -296,6 +309,83 @@ pub fn fit_g1(points: &[DVec2], class: u8) -> Vec<Seg> {
         Ok(c) if !c.is_empty() => c,
         _ => s,
     }
+}
+
+/// Two long parallel legs sharing a short return cannot be rounded
+/// independently. Fit their common semicircle before simplification can
+/// collapse the loop to a straight line between its two entrances.
+fn yard_return(points: &[DVec2], half: f64) -> Option<Vec<Seg>> {
+    let (&start, &end) = (points.first()?, points.last()?);
+    let span = start.distance(end);
+    if points.len() < 4 || span < 2. * half + 0.2 || span > 24. { return None; }
+    let mid = (start + end) * 0.5;
+    let across = (end - start) / span;
+    let mut axis = across.perp();
+    if (points[1] - start).dot(axis) < 0. { axis = -axis; }
+    let radius = span * 0.5;
+    let reach = points.iter().map(|p| (*p - mid).dot(axis)).fold(0., f64::max);
+    if reach < span * 2.5 { return None; }
+    let length = reach - radius;
+    let heading = roads::heading_of(axis);
+    let turn = Seg {
+        start: start + axis * length,
+        heading,
+        radius: radius.copysign(across.dot(roads::right(heading))),
+        length: std::f64::consts::PI * radius,
+    };
+    // Both legs must follow the surveyed route in order.
+    let mut returning = false;
+    for &p in points {
+        let offset = (p - mid).dot(across);
+        let along = (p - mid).dot(axis);
+        let error = if along > length {
+            (offset.hypot(along - length) - radius).abs()
+        } else {
+            (offset.abs() - radius).abs()
+        };
+        if error > 2.0 || along < -0.1 || (returning && offset < -0.1) { return None; }
+        returning |= offset > 0.1;
+    }
+    Some(vec![
+        Seg {start, heading, length, radius: 0.},
+        turn,
+        Seg {start: turn.end(), heading: turn.end_heading(), length, radius: 0.},
+    ])
+}
+
+/// The inside edge of a swept road reverses when its radius falls below
+/// the offset. Refit those bends from the original corners, leaving enough
+/// room for both kerbs. Never move the end nodes.
+pub(crate) fn fit_road(points: &[DVec2], class: u8, half: f64) -> Vec<Seg> {
+    if class == 2 {
+        if let Some(segs) = yard_return(points, half) { return segs; }
+    }
+    let first = fit_g1(points, class);
+    let clearance = half + 0.5;
+    if first.iter().all(|g| g.radius == 0. || g.radius.abs() >= clearance) {
+        return first;
+    }
+    // Simplify short zig-zags together. Dropping a single cramped vertex
+    // from a dense sequence can otherwise cut across an entire block.
+    let error = |pieces: &[Seg]| {
+        let mut line: Vec<_> = pieces.iter().flat_map(|g| {
+            let n = (g.length / 2.).ceil().max(1.) as usize;
+            (0..n).map(move |i| g.point(g.length * i as f64 / n as f64))
+        }).collect();
+        if let Some(g) = pieces.last() { line.push(g.end()); }
+        points.iter().map(|&p| polyline_dist(p, &line).0).fold(0., f64::max)
+    };
+    let mut best = None;
+    let mut limit = clearance.max(3.);
+    for tol in [0.5, 1., 1.75, 2.5, 3.5, 5.] {
+        let candidate = round_axis(simplify(points, tol), class, clearance);
+        let e = error(&candidate);
+        if e < limit && max_gap(&candidate) < 0.01 && max_break(&candidate) < 0.02 {
+            best = Some(candidate);
+            limit = e;
+        }
+    }
+    best.unwrap_or(first)
 }
 
 /// The largest step between one piece's end and the next one's start (m).
@@ -332,6 +422,22 @@ pub struct Street {
     /// A piece of a roundabout's ring that is not built as a ring (not round enough, or not all
     /// of it in the data): never made one junction with its neighbours.
     pub ring: bool,
+}
+
+impl Street {
+    /// Median is axis spacing. Match the raised strip actually built by road_spec.
+    pub fn kerb(&self) -> f64 {
+        let width = self.width.clamp(3., 24.);
+        (width + (self.median - width * 0.5).clamp(0., 10.)) * 0.5
+    }
+
+    pub fn walk(&self, side: usize) -> f64 {
+        self.sidewalk[side].unwrap_or_else(|| {
+            if self.class >= 2 || self.link { 0.3 }
+            else if self.width < 5. || self.lanes == Some((1, 0)) { 1.5 }
+            else { 2.25 }
+        }).clamp(0.3, 8.)
+    }
 }
 
 /// A roundabout OSM has (`junction=roundabout|circular`), round enough to be built as a ring
@@ -713,6 +819,12 @@ pub fn network(ways: &[RawWay]) -> Network {
 /// them): a divided road's two carriageways are paired piece by piece between the cuts, as
 /// they were between its cross streets, though those are not built.
 pub fn network_cut(ways: &[RawWay], cut: &HashSet<i64>) -> Network {
+    let mut net = road_network(ways, cut);
+    net.paths_from(ways);
+    net
+}
+
+pub(crate) fn road_network(ways: &[RawWay], cut: &HashSet<i64>) -> Network {
     let mut net = Network::default();
     // nodes merged within 1.5 m
     let mut node_of: HashMap<i64, usize> = HashMap::new();
@@ -1535,7 +1647,6 @@ pub fn network_cut(ways: &[RawWay], cut: &HashSet<i64>) -> Network {
     let joints: HashSet<usize> = cut_at.iter().chain(breaks.iter()).map(|&n| union_root(&mut root, n)).collect();
     join_divided_at(&mut net, &joints);
     net.merges = net.find_merges();
-    net.paths_from(ways);
     net
 }
 
@@ -1647,15 +1758,14 @@ impl Network {
     /// Half the width a street takes up from its axis, sidewalks included (its corridor).
     pub fn corridor(&self, si: usize) -> f64 {
         let s = &self.streets[si];
-        let walk = s.sidewalk[0].unwrap_or(0.0).max(s.sidewalk[1].unwrap_or(0.0)).max(match s.class { 2 => 0.0, _ => 2.25 });
-        s.width * 0.5 + s.median * 0.5 + walk
+        s.kerb() + s.walk(0).max(s.walk(1))
     }
 
     /// The footways read into the model: stretches running beside a street become that street's
     /// sidewalk; what is left is cut where it enters a street's corridor (ending at its edge, a
     /// crossing noted where a path goes right across a street); paths lying on a longer one are
     /// dropped; path ends near another path are joined to it.
-    fn paths_from(&mut self, ways: &[RawWay]) {
+    pub(crate) fn paths_from(&mut self, ways: &[RawWay]) {
         let mut pieces: Vec<Vec<DVec2>> = Vec::new();
         let mut walks: Vec<(i64, usize, usize, f64)> = Vec::new();
         let mut new_cross: Vec<(usize, DVec2)> = Vec::new();
@@ -1675,13 +1785,14 @@ impl Network {
                     if s.class > 1 {
                         continue;
                     }
-                    let half = s.width * 0.5 + s.median * 0.5;
+                    let half = s.kerb();
                     if beyond(*p, boxes[si], half + 12.0) {
                         continue;
                     }
                     let (d, k, side) = polyline_dist(*p, &s.axis);
-                    // (beside it: off the carriageway, within 12 m, and running along it)
-                    if d > half + 0.5 && d < half + 12.0 && k + 1 < s.axis.len() {
+                    // A parallel path across a grass verge is a separate path.
+                    let walk = s.walk((side > 0.0) as usize);
+                    if walk > 0.3 && d > half + 0.5 && d < half + walk + 1.0 && k + 1 < s.axis.len() {
                         if best.map_or(true, |b| d < b.3) {
                             best = Some((si, (side > 0.0) as usize, d, d));
                         }
@@ -1725,9 +1836,9 @@ impl Network {
             self.sidewalks.push((wid, si, side, off));
             let s = &mut self.streets[si];
             // (the line runs along the sidewalk's middle; the lawn strip between it and the kerb is
-            // not sidewalk: a third of the distance beyond the carriageway, 1.5–4 m)
-            let wdt = ((off - s.width * 0.5 - s.median * 0.5) * 0.66).clamp(1.5, 4.0);
-            s.sidewalk[side] = Some(s.sidewalk[side].map_or(wdt, |x: f64| x.max(wdt)));
+            // not sidewalk. Never override a tagged width.)
+            let wdt = ((off - s.kerb()) * 2.).clamp(1.5, if s.width < 5. { 1.8 } else { 3.0 });
+            s.sidewalk[side].get_or_insert(wdt);
         }
         for (is_crossing, samples, keep) in passes {
             if is_crossing {
@@ -1735,7 +1846,12 @@ impl Network {
             }
             // the rest, cut where it is inside a street's corridor
             let inside = |p: DVec2| -> Option<usize> {
-                (0..self.streets.len()).find(|&si| !beyond(p, boxes[si], self.corridor(si)) && polyline_dist(p, &self.streets[si].axis).0 < self.corridor(si))
+                (0..self.streets.len()).find(|&si| {
+                    if beyond(p, boxes[si], self.corridor(si)) { return false; }
+                    let s = &self.streets[si];
+                    let (d, _, side) = polyline_dist(p, &s.axis);
+                    d < s.kerb() + s.walk((side > 0.) as usize)
+                })
             };
             let mut cur: Vec<DVec2> = Vec::new();
             let mut last_in: Option<usize> = None;
@@ -1786,7 +1902,7 @@ impl Network {
                 kept.push(p);
             }
         }
-        // ends within 3 m of another path joined onto it
+        // Only connect gaps along the approach, never sideways to a parallel path.
         for i in 0..kept.len() {
             for end in [0usize, 1] {
                 let e = if end == 0 { kept[i][0] } else { *kept[i].last().unwrap() };
@@ -1796,10 +1912,14 @@ impl Network {
                         continue;
                     }
                     let (d, k, _) = polyline_dist(e, q);
-                    if d < 3.0 && d > 0.05 && best.map_or(true, |b| d < b.0) {
+                    if d < 2.5 && d > 0.05 && best.map_or(true, |b| d < b.0) {
                         let (a, b) = (q[k], q[k + 1]);
                         let t = ((e - a).dot(b - a) / (b - a).length_squared().max(1e-9)).clamp(0.0, 1.0);
-                        best = Some((d, a + (b - a) * t));
+                        let at = a + (b - a) * t;
+                        let prev = if end == 0 { kept[i][1] } else { kept[i][kept[i].len()-2] };
+                        if (e - prev).normalize_or_zero().dot((at - e).normalize_or_zero()) > 0.65 {
+                            best = Some((d, at));
+                        }
                     }
                 }
                 if let Some((_, at)) = best {
@@ -1902,13 +2022,12 @@ impl Network {
     /// are made one, so a path bends through such a point instead of being joined there at
     /// an angle.
     pub fn settle_paths(&mut self) {
-        let corr: Vec<f64> = (0..self.streets.len()).map(|si| self.corridor(si)).collect();
         // (the axes as they will be laid: the fit rounds corners off the OSM line)
         let laid: Vec<Vec<DVec2>> = self
             .streets
             .iter()
-            .map(|st| {
-                let segs = fit_g1(&st.axis, st.class);
+            .enumerate().map(|(si, st)| {
+                let segs = fit_road(&st.axis, st.class, self.corridor(si));
                 let mut v: Vec<DVec2> = segs.iter().flat_map(|g| { let n = (g.length.ceil() as usize).max(1); (0..n).map(move |i| g.point(g.length * i as f64 / n as f64)) }).collect();
                 if let Some(g) = segs.last() {
                     v.push(g.end());
@@ -1916,30 +2035,36 @@ impl Network {
                 if v.len() < 2 { st.axis.clone() } else { v }
             })
             .collect();
-        let street_at = |p: DVec2| -> Option<(f64, DVec2, f64)> {
+        let street_at = |p: DVec2| -> Option<(f64, DVec2, f64, f64)> {
             // (the nearest corridor edge: how far inside (+) or outside (-), the axis point)
-            let mut best: Option<(f64, DVec2, f64)> = None;
+            let mut best: Option<(f64, DVec2, f64, f64)> = None;
             for (si, ax) in laid.iter().enumerate() {
-                let (d, k, _) = polyline_dist(p, ax);
+                let (d, k, side) = polyline_dist(p, ax);
                 let (a, b) = (ax[k], ax[(k + 1).min(ax.len() - 1)]);
                 let t = ((p - a).dot(b - a) / (b - a).length_squared().max(1e-9)).clamp(0.0, 1.0);
                 let q = a + (b - a) * t;
-                let inside = corr[si] - d;
+                let st = &self.streets[si];
+                let width = st.walk((side > 0.) as usize);
+                let inside = st.kerb() + width - d;
                 if best.map_or(true, |x| inside > x.0) {
-                    best = Some((inside, q, d));
+                    // Meet the pedestrian lane in the middle of the walk.
+                    best = Some((inside, q, d, (width * 0.5).min(1.5)));
                 }
             }
             best
         };
         // (how far a path runs onto the sidewalk: the corridor is reckoned, the sidewalk the
         // road's type lays may be a little narrower, and a path stopping short shows a gap)
-        const ONTO: f64 = 1.5;
         let mut out: Vec<Vec<DVec2>> = Vec::new();
-        for (pts, _) in &self.path_edges {
+        let mut degrees = vec![0; self.path_nodes.len()];
+        for (_, ends) in &self.path_edges {
+            for &n in ends { degrees[n] += 1; }
+        }
+        for (pts, ends) in &self.path_edges {
             let mut r = resample(pts, 0.5);
             // cut back what lies inside a corridor, from either end
             for _ in 0..2 {
-                while r.len() >= 2 && street_at(r[r.len() - 1]).map(|x| x.0 > ONTO).unwrap_or(false) {
+                while r.len() >= 2 && street_at(r[r.len() - 1]).map(|x| x.0 > x.3).unwrap_or(false) {
                     r.pop();
                 }
                 r.reverse();
@@ -1948,12 +2073,13 @@ impl Network {
                 continue;
             }
             // carried on to a corridor's edge when it stops just short of it
-            for _ in 0..2 {
+            for &node in ends.iter().rev() {
                 let e = r[r.len() - 1];
-                if let Some((inside, q, d)) = street_at(e) {
-                    if inside < ONTO - 0.05 && inside > -4.0 && d > 1e-6 {
-                        let to = e + (q - e) / d * (-inside + ONTO);
-                        r.push(to);
+                if let Some((inside, q, d, onto)) = street_at(e) {
+                    let dir = (e - r[r.len()-2]).normalize_or_zero();
+                    let cosine = dir.dot((q - e).normalize_or_zero());
+                    if degrees[node] == 1 && inside < onto - 0.05 && inside > -4.0 && d > 1e-6 && cosine > 0.6 {
+                        r.push(e + dir * ((onto - inside) / cosine));
                     }
                 }
                 r.reverse();
@@ -2378,9 +2504,9 @@ pub fn road_spec(s: &Street, asphalt: &std::path::Path, paving: &std::path::Path
             (k, k)
         }
     };
-    let lane = (w / (fwd + back) as f64).clamp(2.5, 3.9) as f32;
-    let walk = |x: Option<f64>| -> f32 { if s.class < 2 { x.unwrap_or(3.0).clamp(1.5, 4.0) as f32 } else { x.map(|x| x.clamp(1.5, 3.0) as f32).unwrap_or(0.3) } };
-    let (fl, fr) = (walk(s.sidewalk[0]), walk(s.sidewalk[1]));
+    let max_lane = if fwd + back == 1 { 5.5 } else { 3.9 };
+    let lane = (w / (fwd + back) as f64).clamp(2.5, max_lane) as f32;
+    let (fl, fr) = (s.walk(0) as f32, s.walk(1) as f32);
     let mut spec = RoadSpec {
         name: String::new(),
         lanes_fwd: fwd,

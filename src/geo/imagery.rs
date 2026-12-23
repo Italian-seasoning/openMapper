@@ -90,6 +90,11 @@ impl Mosaic {
                 None => o.coarser = true,
             }
         };
+        // (a height tile with nothing in it would be 0 m: the ground silently flat, #186)
+        let no_heights = || -> Error { tr("The height server sent no heights for this place", "Сервер высот не прислал высот для этого места").into() };
+        if heights && first.is_none() {
+            return Err(no_heights());
+        }
         place(0, first);
         let next = Mutex::new(1usize);
         let err: Mutex<Option<Error>> = Mutex::new(None);
@@ -109,6 +114,7 @@ impl Mosaic {
                     // (a panic on an odd picture is that tile's failure, not the end of the job)
                     let got = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| one(z, x0 + ix, y0 + iy, heights, fetch))).unwrap_or_else(|_| Err("a tile could not be read".into()));
                     match got {
+                        Ok(None) if heights => *err.lock().unwrap_or_else(|e| e.into_inner()) = Some(no_heights()),
                         Ok(t) => place(i, t),
                         Err(e) => *err.lock().unwrap_or_else(|e| e.into_inner()) = Some(e),
                     }

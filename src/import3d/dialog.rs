@@ -121,7 +121,7 @@ impl Importer {
         let Some(content) = roots.map(|r| r.content.clone()) else { return };
         if let Some(w) = &self.writing {
             let (what, f) = w.progress.get();
-            egui::Window::new(icons::labelled(Icon::Import, tr("Importing", "Импорт"))).id(egui::Id::new("import progress")).collapsible(false).resizable(false).show(ctx, |ui| {
+            egui::Window::new(icons::labelled(Icon::Import, tr("Importing", "Импорт"))).id(egui::Id::new("import progress")).collapsible(false).resizable(true).show(ctx, |ui| {
                 ui.label(what);
                 ui.add(egui::ProgressBar::new(f).desired_width(320.0).show_percentage());
             });
@@ -135,7 +135,7 @@ impl Importer {
             .id(egui::Id::new("import dialog"))
             .open(&mut open)
             .default_size([880.0, 580.0])
-            .resizable(false)
+            .resizable(true)
             .collapsible(false)
             .show(ctx, |ui| {
                 action = dialog(ui, cur, &mut self.preview, self.queue.len(), &mut self.same_for_rest);

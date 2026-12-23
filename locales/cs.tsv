@@ -6023,3 +6023,26 @@ Edit junction nodes…	Upravit uzly křižovatky…
 Select tool · drag a blue node on the map or click to edit.	Nástroj výběru · Přetáhněte modrý uzel na mapě nebo ho kliknutím upravte.
 Cannot find all attached roads	Nelze najít všechny připojené silnice
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Přetažením čtverce na konci silnice posuňte napojení bez otáčení. Přetažením kruhu jej otočte.
+Select the splines whose lanes are to become the object's AI paths	Vyberte spliny, jejichž pruhy se stanou cestami AI objektu
+The object needs a content folder to be written into	Objekt potřebuje složku obsahu, do které se zapíše
+The selected splines have no AI paths (their road types have no [path])	Vybrané spliny nemají cesty AI (jejich typy silnic nemají [path])
+The AI paths object could not be written	Objekt cest AI se nepodařilo zapsat
+AI paths object	Objekt cest AI
+AI paths object made, paths:	Objekt cest AI vytvořen, cest:
+splines without lanes:	splinů bez pruhů:
+. The splines are kept: delete them if the object takes their place	. Spliny zůstávají: smažte je, pokud je objekt nahrazuje
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI nebylo nalezeno: nainstalujte ho jeho spouštěčem nebo dejte openomsi.exe vedle openMapperu
+The OMSI 2 folder is not set	Složka OMSI 2 není nastavena
+AI paths object from the splines	Objekt cest AI ze splinů
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Pruhy vybraných splinů (neviditelných splinů AI nebo celých silnic) se stanou cestami [path] vlastního objektu, kostky AI, uloženého jako samostatný .sco a otevřeného v editoru křižovatek
+openOMSI ended right after the start	openOMSI skončilo hned po spuštění
+openOMSI ended with an error	openOMSI skončilo s chybou
+Its output	Jeho výstup
+Map generator: roads	Generátor map: silnice
+no height picture in the answer	v odpovědi není obrázek výšek
+The height server sent no heights for this place	Server výšek neposlal pro toto místo žádné výšky
+terrain heights	výšky terénu
+The pictures are loaded, the terrain heights are not:	Snímky jsou načteny, výšky terénu ne:
+junctions	křižovatky
+roundabouts	kruhové objezdy
+Design check:	Kontrola návrhu:

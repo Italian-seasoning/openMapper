@@ -538,24 +538,15 @@ fn encrypted_global_cfg_cannot_be_saved_as_plain_map_or_autosave() {
     let map_dir = doc.dir.clone();
     assert!(save(&mut doc).is_err());
     assert!(!map_dir.exists());
-    let job = crate::doc::autosave::snapshot(&doc).prepare(&roots.content);
-    assert!(job.run().is_err());
-    assert!(!crate::doc::autosave::dir(&roots.content).exists());
+    let err = crate::doc::autosave::snapshot(&doc).write(&roots.content).unwrap_err();
+    assert_eq!(err.to_string(), "publisher-protected maps cannot be written to an autosave");
+    // Observing the directory must not call autosave::dir: it takes the session lock.
+    assert!(!roots.content.join("openMapper/autosaves").exists());
     drop(doc);
     omsi_cfg::vfs::unmount_sealed(&mount);
     omsi_cfg::remove_content_root(&mount);
     omsi_cfg::remove_content_root(&roots.content);
-    // A Windows reader can briefly hold the sealed fixture after unmount.
-    // Retry only sharing violations and still fail if the handle stays open.
-    for attempt in 0..=10 {
-        match std::fs::remove_dir_all(&roots.content) {
-            Ok(()) => break,
-            Err(e) if cfg!(windows) && e.raw_os_error() == Some(32) && attempt < 10 => {
-                std::thread::sleep(std::time::Duration::from_millis(20 * (attempt + 1)));
-            }
-            Err(e) => panic!("failed to remove protected fixture: {e}"),
-        }
-    }
+    std::fs::remove_dir_all(&roots.content).expect("protected fixture still in use");
 }
 
 /// A map whose NextIDCode is behind the roads it already has still gets a fresh IDCode:

@@ -6016,3 +6016,26 @@ Edit junction nodes…	編輯路口節點…
 Select tool · drag a blue node on the map or click to edit.	選取工具 · 在地圖上拖動藍色節點，或按一下進行編輯。
 Cannot find all attached roads	找不到所有相連的道路
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	拖動道路末端的方塊可在保持方向的同時移動連接點。拖動圓圈可旋轉。
+Select the splines whose lanes are to become the object's AI paths	選取其行車線將成為物件 AI 路徑的 spline
+The object needs a content folder to be written into	物件需要一個內容資料夾來寫入
+The selected splines have no AI paths (their road types have no [path])	所選 spline 沒有 AI 路徑（其道路類型沒有 [path]）
+The AI paths object could not be written	無法寫入 AI 路徑物件
+AI paths object	AI 路徑物件
+AI paths object made, paths:	已建立 AI 路徑物件，路徑數：
+splines without lanes:	沒有行車線的 spline：
+. The splines are kept: delete them if the object takes their place	。spline 仍保留：若物件取代它們，請刪除
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	找不到 openOMSI：請用其啟動器安裝，或將 openomsi.exe 放在 openMapper 旁邊
+The OMSI 2 folder is not set	尚未設定 OMSI 2 資料夾
+AI paths object from the splines	由 spline 建立 AI 路徑物件
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	所選 spline（隱形 AI spline 或整條道路）的行車線成為一個獨立物件（AI 方塊）的 [path]，儲存為獨立的 .sco，並在路口編輯器中開啟
+openOMSI ended right after the start	openOMSI 啟動後立即結束
+openOMSI ended with an error	openOMSI 因錯誤結束
+Its output	其輸出
+Map generator: roads	地圖產生器：道路
+no height picture in the answer	回應中沒有高度圖
+The height server sent no heights for this place	高度伺服器沒有傳送此地點的高度
+terrain heights	地形高度
+The pictures are loaded, the terrain heights are not:	圖片已載入，地形高度未載入：
+junctions	路口
+roundabouts	環島
+Design check:	設計檢查：

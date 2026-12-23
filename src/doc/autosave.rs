@@ -25,6 +25,7 @@ fn every() -> Duration {
 }
 
 const META: &str = "autosave.json";
+const PROTECTED_AUTOSAVE: &str = "publisher-protected maps cannot be written to an autosave";
 
 /// What an autosave is of.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -199,8 +200,10 @@ pub fn prepare(doc: &Document, content: &Path) -> Job {
 }
 
 impl Snapshot {
-    pub fn prepare(&self, content: &Path) -> Job {
-        prepare_from(&self.doc, &self.tiles, self.epoch, dir(content))
+    pub fn write(&self, content: &Path) -> anyhow::Result<()> {
+        // dir() takes a session-long lock. A refused autosave must not create it.
+        anyhow::ensure!(!self.doc._publisher_protected_source, PROTECTED_AUTOSAVE);
+        prepare_from(&self.doc, &self.tiles, self.epoch, dir(content)).run()
     }
 }
 
@@ -250,7 +253,7 @@ fn prepare_from(doc: &Document, known: &std::collections::HashSet<TileKey>, epoc
 impl Job {
     pub fn run(self) -> anyhow::Result<()> {
         if self.protected_source {
-            anyhow::bail!("publisher-protected maps cannot be written to an autosave");
+            anyhow::bail!(PROTECTED_AUTOSAVE);
         }
         let fresh_dir = new_beside(&self.target);
         let _ = std::fs::remove_dir_all(&fresh_dir);
@@ -436,7 +439,7 @@ impl Timer {
         let copied = t.elapsed().as_secs_f32() * 1000.0;
         let at = dir(content);
         let content = content.to_path_buf();
-        self.running = Some(std::thread::spawn(move || match snap.prepare(&content).run() {
+        self.running = Some(std::thread::spawn(move || match snap.write(&content) {
             Ok(()) => log::info!("autosave: {} ({copied:.0} ms to copy on the main thread, {:.0} ms in all)", at.display(), t.elapsed().as_secs_f32() * 1000.0),
             Err(e) => log::warn!("autosave: {e}"),
         }));
@@ -452,7 +455,7 @@ impl Timer {
 /// drop it.
 pub fn offer(ctx: &egui::Context, meta: &Meta) -> Option<bool> {
     let mut answer = None;
-    egui::Window::new(icons::labelled(Icon::Backup, tr("Unsaved changes found", "Найдены несохранённые изменения"))).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
+    egui::Window::new(icons::labelled(Icon::Backup, tr("Unsaved changes found", "Найдены несохранённые изменения"))).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
         ui.set_width(380.0);
         ui.label(format!(
             "{} «{}» ({}).",
@@ -564,7 +567,7 @@ mod tests {
         let lock_of_other = lock(&all.join(format!("test-{}.lock", std::process::id()))).expect("the other's lock");
         assert!(pending(&content).is_none(), "a running openMapper's autosave offered");
         // this one's own: never offered to itself; cleared, the other's stays
-        snapshot(&doc).prepare(&content).run().unwrap();
+        snapshot(&doc).write(&content).unwrap();
         let own = dir(&content);
         assert!(own.join(META).is_file());
         assert!(pending(&content).is_none());

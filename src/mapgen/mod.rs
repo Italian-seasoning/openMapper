@@ -8,8 +8,6 @@ pub mod catalogue;
 pub mod furniture;
 pub mod green;
 pub mod ground;
-mod compact;
-pub mod junctions;
 pub mod osm;
 pub mod roads;
 
@@ -84,8 +82,7 @@ impl Default for Options {
             main_roads: true,
             minor_roads: true,
             residential: true,
-            // (yards and car parks' ways in: seldom wanted on a bus map, and the messiest)
-            service_roads: false,
+            service_roads: true,
             bus_routes: false,
             bus_lines: Vec::new(),
             junction_templates: true,
@@ -174,8 +171,6 @@ pub struct Plan {
     pub trees: Vec<green::TreePlan>,
     pub water: Vec<WaterPlan>,
     pub stops: Vec<StopPlan>,
-    /// Junctions with traffic lights, and crossings.
-    pub junctions: junctions::JunctionPlan,
     /// Street lamps and furniture.
     pub props: Vec<furniture::PropPlan>,
     /// Fences and walls.
@@ -190,7 +185,7 @@ impl Plan {
     /// One line of what it holds.
     pub fn summary(&self) -> String {
         use crate::i18n::tr;
-        let (streets, divided) = self.roads.as_ref().map(|r| (r.net.streets.len(), r.net.streets.iter().filter(|s| s.median > 0.0).count())).unwrap_or((0, 0));
+        let (streets, divided) = self.roads.as_ref().map(|r| r.counts()).unwrap_or((0, 0));
         let made = self.buildings.iter().filter(|b| b.model.is_none()).count();
         let mut s = format!(
             "{streets} {} ({divided} {}), {} {} ({made} {}), {} {}, {} {}, {} {}",
@@ -206,8 +201,9 @@ impl Plan {
             self.stops.len(),
             tr("stops", "остановок"),
         );
-        if self.junctions.crossing_count() > 0 {
-            s += &format!(", {} {}", self.junctions.crossing_count(), tr("crossings", "переходов"));
+        let crossings = self.roads.as_ref().map(|r| r.crossings()).unwrap_or(0);
+        if crossings > 0 {
+            s += &format!(", {crossings} {}", tr("crossings", "переходов"));
         }
         for k in furniture::Prop::ALL {
             let n = self.props.iter().filter(|p| p.kind == k).count();
@@ -252,17 +248,14 @@ pub fn interpret(ev: &Evidence, opt: &Options, cat: &catalogue::Catalogue, progr
     }
     let footprints: Vec<Vec<DVec2>> = plan.buildings.iter().map(|b| b.outline.clone()).collect();
     let water: Vec<Vec<DVec2>> = plan.water.iter().map(|w| w.outer.clone()).collect();
-    let keep = green::Keep { corridors: &corridors, buildings: &footprints, water: &water };
+    let plates = plan.roads.as_ref().map(|r| r.plates()).unwrap_or_default();
+    let keep = green::Keep { corridors: &corridors, buildings: &footprints, water: &water, paved: &plates };
     if opt.vegetation {
         progress.set(650, crate::i18n::tr("Vegetation", "Растительность"));
         plan.trees = green::plan(ev, opt, cat, &keep);
     }
     if progress.cancelled() {
         return plan;
-    }
-    if let Some(r) = plan.roads.as_ref() {
-        progress.set(780, crate::i18n::tr("Crossings", "Переходы"));
-        plan.junctions = junctions::plan(ev, opt, r);
     }
     if opt.lamps || opt.furniture || opt.street_trees {
         progress.set(830, crate::i18n::tr("Street lamps, furniture and street trees", "Фонари, уличная мебель и деревья вдоль улиц"));
@@ -284,7 +277,7 @@ pub fn interpret(ev: &Evidence, opt: &Options, cat: &catalogue::Catalogue, progr
         // (a tram stop without its tracks, and a stop by a road not made, would stand alone)
         plan.stops.retain(|s| !s.tram || opt.tracks);
         if let Some(r) = plan.roads.as_ref().filter(|_| opt.bus_routes || !(opt.main_roads && opt.minor_roads && opt.residential && opt.service_roads)) {
-            plan.stops.retain(|s| r.net.streets.iter().any(|st| st.axis.windows(2).any(|w| crate::roads::dist_to_segment(s.at, w[0], w[1]) < 25.0)));
+            plan.stops.retain(|s| r.near_street(s.at, 25.0));
         }
     }
     progress.set(1000, crate::i18n::tr("Plan ready", "План готов"));

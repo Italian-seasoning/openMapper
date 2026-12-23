@@ -6021,3 +6021,26 @@ Edit junction nodes…	Kreuzungsknoten bearbeiten…
 Select tool · drag a blue node on the map or click to edit.	Auswahlwerkzeug · Blauen Knoten auf der Karte ziehen oder zum Bearbeiten anklicken.
 Cannot find all attached roads	Nicht alle angeschlossenen Straßen gefunden
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Ziehe das Quadrat am Straßenende, um den Anschluss ohne Drehung zu verschieben. Ziehe den Kreis zum Drehen.
+Select the splines whose lanes are to become the object's AI paths	Splines wählen, deren Spuren zu den KI-Pfaden des Objekts werden
+The object needs a content folder to be written into	Das Objekt braucht einen Inhaltsordner, in den es geschrieben wird
+The selected splines have no AI paths (their road types have no [path])	Die gewählten Splines haben keine KI-Pfade (ihre Straßentypen haben kein [path])
+The AI paths object could not be written	Das KI-Pfad-Objekt konnte nicht geschrieben werden
+AI paths object	KI-Pfad-Objekt
+AI paths object made, paths:	KI-Pfad-Objekt erstellt, Pfade:
+splines without lanes:	Splines ohne Spuren:
+. The splines are kept: delete them if the object takes their place	. Die Splines bleiben: lösche sie, wenn das Objekt sie ersetzt
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI nicht gefunden: installiere es mit seinem Launcher oder lege openomsi.exe neben openMapper
+The OMSI 2 folder is not set	Der OMSI-2-Ordner ist nicht gesetzt
+AI paths object from the splines	KI-Pfad-Objekt aus den Splines
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Die Spuren der gewählten Splines (unsichtbare KI-Splines oder ganze Straßen) werden zu den [path]s eines eigenen Objekts, eines KI-Würfels, als eigenständige .sco gespeichert und im Kreuzungseditor geöffnet
+openOMSI ended right after the start	openOMSI wurde direkt nach dem Start beendet
+openOMSI ended with an error	openOMSI wurde mit einem Fehler beendet
+Its output	Seine Ausgabe
+Map generator: roads	Kartengenerator: Straßen
+no height picture in the answer	kein Höhenbild in der Antwort
+The height server sent no heights for this place	Der Höhenserver hat für diesen Ort keine Höhen geschickt
+terrain heights	Geländehöhen
+The pictures are loaded, the terrain heights are not:	Die Bilder sind geladen, die Geländehöhen nicht:
+junctions	Kreuzungen
+roundabouts	Kreisverkehre
+Design check:	Entwurfsprüfung:

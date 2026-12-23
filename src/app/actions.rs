@@ -1037,17 +1037,41 @@ impl App {
         if !self.save() {
             return false;
         }
-        let (Some(game), Some(roots), Some(doc)) = (&self.game, &self.roots, &self.ed.doc) else { return false };
+        // (openOMSI installed since openMapper started is found now, not after a restart)
+        if self.game.as_ref().map(|g| !g.is_file()).unwrap_or(true) {
+            self.game = crate::install::find_game();
+        }
+        // (every way out says why: a click on Start that does nothing is the worst answer, #184)
+        let Some(game) = self.game.clone() else {
+            self.ed.error(tr("openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper", "openOMSI не найден: установите его через лаунчер или положите openomsi.exe рядом с openMapper"));
+            return false;
+        };
+        let Some(roots) = self.roots.clone() else {
+            self.ed.error(tr("The OMSI 2 folder is not set", "Папка OMSI 2 не выбрана"));
+            return false;
+        };
+        let Some(doc) = &self.ed.doc else { return false };
         let folder = doc.dir.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
-        let mut cmd = std::process::Command::new(game);
+        let mut cmd = std::process::Command::new(&game);
         cmd.arg("--root").arg(&roots.omsi).arg("--map").arg(format!("maps/{folder}/global.cfg")).args(&extra);
         if let Some(dir) = game.parent() {
             cmd.current_dir(dir);
         }
         cmd.env("OMSI_CONTENT", &roots.content);
+        // (its output into a file: on Windows a program without a console has nowhere else to
+        // write it, and a game that ends at once is then told about with its own words)
+        let log = crate::drive::log_path();
+        let out = std::fs::File::create(&log).ok();
+        if let Some(f) = out {
+            if let Ok(e) = f.try_clone() {
+                cmd.stderr(e);
+            }
+            cmd.stdout(f);
+        }
+        log::info!("test drive: {:?} --root {:?} --map maps/{folder}/global.cfg {}", game, roots.omsi, extra.join(" "));
         match cmd.spawn() {
             Ok(child) => {
-                self.drive.started(child);
+                self.drive.started(child, Some(log));
                 self.ed.toast(tr("Starting openOMSI…", "Запускаем openOMSI…"));
                 true
             }
@@ -1628,6 +1652,18 @@ impl App {
                     self.ed.select(None);
                 } else {
                     self.cj.toggle();
+                }
+            }
+            Action::AiPathsObject => {
+                let made = match self.assets.as_mut() {
+                    Some(a) => self.ed.ai_paths_object(a).is_some(),
+                    None => {
+                        self.ed.toast(tr("The models are not loaded yet", "Модели ещё не загружены"));
+                        false
+                    }
+                };
+                if made {
+                    self.do_action(Action::CrossingPaths, el);
                 }
             }
             Action::CrossingPaths | Action::CrossingLights => {

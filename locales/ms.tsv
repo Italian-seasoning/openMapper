@@ -6023,3 +6023,26 @@ Edit junction nodes…	Edit nod persimpangan…
 Select tool · drag a blue node on the map or click to edit.	Alat pemilihan · Seret nod biru pada peta atau klik untuk mengedit.
 Cannot find all attached roads	Tidak semua jalan yang bersambung ditemui
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Seret petak di hujung jalan untuk mengalihkan sambungan tanpa memutarkannya. Seret bulatan untuk memutar.
+Select the splines whose lanes are to become the object's AI paths	Pilih spline yang lorongnya akan menjadi laluan AI objek
+The object needs a content folder to be written into	Objek memerlukan folder kandungan untuk ditulis
+The selected splines have no AI paths (their road types have no [path])	Spline yang dipilih tiada laluan AI (jenis jalannya tiada [path])
+The AI paths object could not be written	Objek laluan AI tidak dapat ditulis
+AI paths object	Objek laluan AI
+AI paths object made, paths:	Objek laluan AI dibuat, laluan:
+splines without lanes:	spline tanpa lorong:
+. The splines are kept: delete them if the object takes their place	. Spline dikekalkan: padamkannya jika objek menggantikannya
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI tidak ditemui: pasang dengan pelancarnya, atau letak openomsi.exe di sebelah openMapper
+The OMSI 2 folder is not set	Folder OMSI 2 belum ditetapkan
+AI paths object from the splines	Objek laluan AI daripada spline
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Lorong spline yang dipilih (spline AI halimunan atau jalan penuh) menjadi [path] satu objek tersendiri, kiub AI, disimpan sebagai .sco berasingan dan dibuka dalam editor persimpangan
+openOMSI ended right after the start	openOMSI tamat sejurus selepas bermula
+openOMSI ended with an error	openOMSI tamat dengan ralat
+Its output	Outputnya
+Map generator: roads	Penjana peta: jalan
+no height picture in the answer	tiada gambar ketinggian dalam jawapan
+The height server sent no heights for this place	Pelayan ketinggian tidak menghantar ketinggian untuk tempat ini
+terrain heights	ketinggian rupa bumi
+The pictures are loaded, the terrain heights are not:	Gambar telah dimuatkan, ketinggian rupa bumi belum:
+junctions	persimpangan
+roundabouts	bulatan
+Design check:	Semakan reka bentuk:

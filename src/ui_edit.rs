@@ -224,7 +224,6 @@ fn snap_unit_width(ui: &egui::Ui, i: usize) -> f32 {
 /// The widths of the status bar's steps.
 const ANGLE_W: f32 = 52.0;
 const GRID_W: f32 = 62.0;
-const REACH_W: f32 = 56.0;
 
 /// A number as short as it goes (to the thousandth): 15, 22.5, 0.25.
 fn short(v: f64) -> String {
@@ -283,7 +282,13 @@ fn auto_switches(ui: &mut egui::Ui, ed: &mut Editor) {
         row(ui, &mut ed.auto_terrain, tr("Auto-Terrain", "Авто-рельеф"), tr("What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)", "Новое подстраивается под рельеф: дороги, пути и рельсы берут его высоту (выкл.: идут ровно от точки начала)"));
         ui.horizontal(|ui| {
             check(ui, &mut ed.align_to_road, tr("Auto-Align", "Авто-выравнивание"));
-            step_combo(ui, "align reach", &mut ed.align_reach, &[5.0, 10.0, 25.0, 50.0, 100.0], " m", REACH_W, 1.0..=500.0, tr("How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)", "На каком расстоянии от дороги Авто-выравнивание ещё притягивает к ней объект (сверх его собственной глубины; остановки, парковки и куски перекрёстков — в пределах половины)"));
+            ui.add(egui::DragValue::new(&mut ed.align_reach).range(1.0..=500.0).speed(0.5).suffix(" m")).on_hover_text(tr("How far from a road an object is still pulled to it by Auto-Align (past its own depth; stops, car parks and junction pieces within half of it)", "На каком расстоянии от дороги Авто-выравнивание ещё притягивает к ней объект (сверх его собственной глубины; остановки, парковки и куски перекрёстков — в пределах половины)"));
+        });
+        // A ComboBox would replace the enclosing Automation popup in egui.
+        ui.horizontal_wrapped(|ui| {
+            for metres in [5., 10., 25., 50., 100.] {
+                ui.selectable_value(&mut ed.align_reach, metres, format!("{metres} m"));
+            }
         });
         ui.indent("align", |ui| ui.label(RichText::new(tr("Line objects up with the nearest road (Shift: put it freely)", "Выравнивать объекты по ближайшей дороге (Shift: ставить свободно)")).small().color(pal().text_dim)));
     });

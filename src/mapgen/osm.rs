@@ -152,6 +152,8 @@ pub fn query(b: [f64; 4]) -> String {
         "relation[\"water\"]",
         "way[\"amenity\"=\"parking\"]",
         "way[\"area:highway\"]",
+        "relation[\"area:highway\"]",
+        "relation[\"highway\"~\"^(pedestrian|footway)$\"][\"type\"=\"multipolygon\"]",
         "way[\"barrier\"~\"^(hedge|wall|fence)$\"]",
         "node[\"natural\"=\"tree\"]",
         "node[\"highway\"=\"bus_stop\"]",

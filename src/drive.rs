@@ -83,6 +83,27 @@ pub struct Drive {
     read: bool,
     stop_filter: String,
     child: Option<Child>,
+    /// When the session was started and the file its output goes to: a game that ends soon
+    /// after the start (a bad argument, a missing file, a crash while loading) is told about
+    /// with the end of what it wrote, instead of nothing happening (#184).
+    started_at: Option<std::time::Instant>,
+    log: Option<PathBuf>,
+    failure: Option<String>,
+}
+
+/// How soon after the start an end counts as the game failing to start.
+const EARLY_END: std::time::Duration = std::time::Duration::from_secs(20);
+
+/// The file a test drive's output is written to (`~/.openomsi/openmapper-drive.log`).
+pub fn log_path() -> PathBuf {
+    crate::install::openomsi_data_dir().join("openmapper-drive.log")
+}
+
+/// The last lines of a log, for a message.
+fn tail(path: &Path, lines: usize) -> String {
+    let text = std::fs::read(path).map(|b| String::from_utf8_lossy(&b).to_string()).unwrap_or_default();
+    let all: Vec<&str> = text.lines().map(str::trim_end).filter(|l| !l.trim().is_empty()).collect();
+    all[all.len().saturating_sub(lines)..].join("\n")
 }
 
 impl Drive {
@@ -104,8 +125,28 @@ impl Drive {
     /// Notice a session that has ended.
     pub fn poll(&mut self) {
         if let Some(c) = &mut self.child {
-            if !matches!(c.try_wait(), Ok(None)) {
-                self.child = None;
+            match c.try_wait() {
+                Ok(None) => {}
+                Ok(Some(status)) => {
+                    let early = self.started_at.map(|t| t.elapsed() < EARLY_END).unwrap_or(false);
+                    log::info!("openOMSI ended: {status}");
+                    if early || !status.success() {
+                        let log = self.log.clone().unwrap_or_else(log_path);
+                        let what = tail(&log, 8);
+                        self.failure = Some(format!(
+                            "{} ({status}).{}\n{}: {}",
+                            if early { tr("openOMSI ended right after the start", "openOMSI завершился сразу после запуска") } else { tr("openOMSI ended with an error", "openOMSI завершился с ошибкой") },
+                            if what.is_empty() { String::new() } else { format!("\n{what}") },
+                            tr("Its output", "Его вывод"),
+                            log.display()
+                        ));
+                    }
+                    self.child = None;
+                }
+                Err(e) => {
+                    log::warn!("openOMSI: {e}");
+                    self.child = None;
+                }
             }
         }
         RUNNING.store(self.child.is_some(), Ordering::Relaxed);
@@ -117,12 +158,21 @@ impl Drive {
             let _ = c.kill();
             let _ = c.wait();
         }
+        self.started_at = None;
         RUNNING.store(false, Ordering::Relaxed);
     }
 
-    /// Keep the process just started.
-    pub fn started(&mut self, child: Child) {
+    /// Why the last session ended as soon as it started, once.
+    pub fn take_failure(&mut self) -> Option<String> {
+        self.failure.take()
+    }
+
+    /// Keep the process just started; `log` is where its output goes.
+    pub fn started(&mut self, child: Child, log: Option<PathBuf>) {
         self.child = Some(child);
+        self.started_at = Some(std::time::Instant::now());
+        self.log = log;
+        self.failure = None;
         RUNNING.store(true, Ordering::Relaxed);
         self.open = false;
     }
@@ -145,7 +195,7 @@ impl Drive {
         let mut go = None;
         let mut open = true;
         let stops = crate::stops::all(doc);
-        egui::Window::new(icons::labelled(Icon::Play, tr("Test drive", "Тест-драйв"))).open(&mut open).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
+        egui::Window::new(icons::labelled(Icon::Play, tr("Test drive", "Тест-драйв"))).open(&mut open).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
             ui.set_width(380.0);
             let spawn = self.spawn.get_or_insert(Spawn::Camera);
             let name_of = |s: &Spawn| match s {

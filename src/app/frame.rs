@@ -41,6 +41,9 @@ impl App {
         }
         // (what a running openOMSI writes into the content folder is not the catalogue's news)
         let game_runs = self.drive.is_running();
+        if let Some(why) = self.drive.take_failure() {
+            self.ed.error(why);
+        }
         if let Some(changed) = self.hot.as_ref().and_then(|h| h.poll()).filter(|_| !self.prefs.content_watch_off && !game_runs) {
             log::info!("content files changed on disk: reading {} of them again", changed.len());
             self.reload_changed(Some(&changed));

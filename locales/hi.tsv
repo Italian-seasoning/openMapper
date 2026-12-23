@@ -6023,3 +6023,26 @@ Edit junction nodes…	चौराहे के नोड संपादित
 Select tool · drag a blue node on the map or click to edit.	चयन टूल · मानचित्र पर नीला नोड खींचें या संपादन के लिए क्लिक करें।
 Cannot find all attached roads	सभी जुड़ी सड़कें नहीं मिलीं
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	जोड़ को बिना घुमाए खिसकाने के लिए सड़क के अंत का वर्ग खींचें। घुमाने के लिए वृत्त खींचें।
+Select the splines whose lanes are to become the object's AI paths	वे स्प्लाइन चुनें जिनकी लेन ऑब्जेक्ट के AI पथ बनेंगी
+The object needs a content folder to be written into	ऑब्जेक्ट को लिखने के लिए एक कंटेंट फ़ोल्डर चाहिए
+The selected splines have no AI paths (their road types have no [path])	चुने गए स्प्लाइन में कोई AI पथ नहीं है (उनके सड़क प्रकारों में [path] नहीं है)
+The AI paths object could not be written	AI पथ ऑब्जेक्ट लिखा नहीं जा सका
+AI paths object	AI पथ ऑब्जेक्ट
+AI paths object made, paths:	AI पथ ऑब्जेक्ट बना, पथ:
+splines without lanes:	बिना लेन वाले स्प्लाइन:
+. The splines are kept: delete them if the object takes their place	. स्प्लाइन बने रहते हैं: यदि ऑब्जेक्ट उनकी जगह लेता है तो उन्हें हटाएँ
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI नहीं मिला: इसे इसके लॉन्चर से इंस्टॉल करें, या openomsi.exe को openMapper के पास रखें
+The OMSI 2 folder is not set	OMSI 2 फ़ोल्डर सेट नहीं है
+AI paths object from the splines	स्प्लाइन से AI पथ ऑब्जेक्ट
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	चुने गए स्प्लाइन (अदृश्य AI स्प्लाइन या पूरी सड़कें) की लेन एक अलग ऑब्जेक्ट (AI क्यूब) के [path] बनती हैं, जो स्वतंत्र .sco के रूप में सहेजा जाता है और चौराहा संपादक में खुलता है
+openOMSI ended right after the start	openOMSI शुरू होते ही बंद हो गया
+openOMSI ended with an error	openOMSI त्रुटि के साथ बंद हुआ
+Its output	इसका आउटपुट
+Map generator: roads	मैप जनरेटर: सड़कें
+no height picture in the answer	उत्तर में ऊँचाई की तस्वीर नहीं है
+The height server sent no heights for this place	ऊँचाई सर्वर ने इस जगह के लिए कोई ऊँचाई नहीं भेजी
+terrain heights	भू-भाग की ऊँचाइयाँ
+The pictures are loaded, the terrain heights are not:	तस्वीरें लोड हो गईं, भू-भाग की ऊँचाइयाँ नहीं:
+junctions	चौराहे
+roundabouts	गोल चक्कर
+Design check:	डिज़ाइन जाँच:

@@ -6023,3 +6023,26 @@ Edit junction nodes…	Қиылыс түйіндерін өңдеу…
 Select tool · drag a blue node on the map or click to edit.	Таңдау құралы · Картадағы көк түйінді сүйреңіз немесе өңдеу үшін басыңыз.
 Cannot find all attached roads	Қосылған жолдардың барлығы табылмады
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Қосылымды бұрмай жылжыту үшін жол соңындағы шаршыны сүйреңіз. Бұру үшін шеңберді сүйреңіз.
+Select the splines whose lanes are to become the object's AI paths	Жолақтары объектінің ЖИ жолдарына айналатын сплайндарды таңдаңыз
+The object needs a content folder to be written into	Объектіге жазылатын контент қалтасы қажет
+The selected splines have no AI paths (their road types have no [path])	Таңдалған сплайндарда ЖИ жолдары жоқ (жол түрлерінде [path] жоқ)
+The AI paths object could not be written	ЖИ жолдары объектісін жазу мүмкін болмады
+AI paths object	ЖИ жолдары объектісі
+AI paths object made, paths:	ЖИ жолдары объектісі жасалды, жолдар:
+splines without lanes:	жолақсыз сплайндар:
+. The splines are kept: delete them if the object takes their place	. Сплайндар қалды: объект оларды алмастырса, жойыңыз
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI табылмады: оны лаунчер арқылы орнатыңыз немесе openomsi.exe файлын openMapper жанына қойыңыз
+The OMSI 2 folder is not set	OMSI 2 қалтасы таңдалмаған
+AI paths object from the splines	Сплайндардан ЖИ жолдары объектісі
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Таңдалған сплайндардың (көрінбейтін ЖИ сплайндары немесе тұтас жолдар) жолақтары жеке объектінің (ЖИ кубы) [path] жолдарына айналады, дербес .sco ретінде сақталып, қиылыс редакторында ашылады
+openOMSI ended right after the start	openOMSI іске қосылған бойда жабылды
+openOMSI ended with an error	openOMSI қатемен жабылды
+Its output	Оның шығысы
+Map generator: roads	Карта генераторы: жолдар
+no height picture in the answer	жауапта биіктік суреті жоқ
+The height server sent no heights for this place	Биіктік сервері бұл орынға биіктік жібермеді
+terrain heights	жер бедерінің биіктіктері
+The pictures are loaded, the terrain heights are not:	Суреттер жүктелді, жер бедерінің биіктіктері жоқ:
+junctions	қиылыстар
+roundabouts	айналма жолдар
+Design check:	Жобаны тексеру:

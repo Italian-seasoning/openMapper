@@ -6023,3 +6023,26 @@ Edit junction nodes…	交差点のノードを編集…
 Select tool · drag a blue node on the map or click to edit.	選択ツール · 地図上の青いノードをドラッグするか、クリックして編集します。
 Cannot find all attached roads	接続道路の一部が見つかりません
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	道路端の四角をドラッグすると、向きを変えずに接続位置を移動できます。回転するには円をドラッグします。
+Select the splines whose lanes are to become the object's AI paths	レーンをオブジェクトのAIパスにするスプラインを選択してください
+The object needs a content folder to be written into	オブジェクトを書き込むコンテンツフォルダーが必要です
+The selected splines have no AI paths (their road types have no [path])	選択したスプラインにはAIパスがありません（道路タイプに[path]がありません）
+The AI paths object could not be written	AIパスオブジェクトを書き込めませんでした
+AI paths object	AIパスオブジェクト
+AI paths object made, paths:	AIパスオブジェクトを作成しました。パス数:
+splines without lanes:	レーンのないスプライン:
+. The splines are kept: delete them if the object takes their place	。スプラインは残っています。オブジェクトで置き換える場合は削除してください
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSIが見つかりません。ランチャーでインストールするか、openomsi.exeをopenMapperの横に置いてください
+The OMSI 2 folder is not set	OMSI 2フォルダーが設定されていません
+AI paths object from the splines	スプラインからAIパスオブジェクト
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	選択したスプライン（不可視のAIスプラインや道路全体）のレーンが独立したオブジェクト（AIキューブ）の[path]になり、単独の.scoとして保存され、交差点エディターで開きます
+openOMSI ended right after the start	openOMSIが起動直後に終了しました
+openOMSI ended with an error	openOMSIがエラーで終了しました
+Its output	その出力
+Map generator: roads	マップジェネレーター: 道路
+no height picture in the answer	応答に標高画像がありません
+The height server sent no heights for this place	標高サーバーがこの場所の標高を送ってきませんでした
+terrain heights	地形の高さ
+The pictures are loaded, the terrain heights are not:	画像は読み込まれましたが、地形の高さは読み込まれていません:
+junctions	交差点
+roundabouts	ラウンドアバウト
+Design check:	設計チェック:

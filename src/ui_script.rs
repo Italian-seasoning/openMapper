@@ -1298,7 +1298,7 @@ impl ScriptsUi {
             let mut open = true;
             let mut make = false;
             let title = if nf.kind == Kind::Module { tr("New module", "Новый модуль") } else { tr("New script", "Новый скрипт") };
-            egui::Window::new(title).collapsible(false).resizable(false).open(&mut open).show(ctx, |ui| {
+            egui::Window::new(title).collapsible(false).resizable(true).open(&mut open).show(ctx, |ui| {
                 let templates = project::templates();
                 ui.horizontal(|ui| {
                     ui.label(tr("Name", "Имя"));
@@ -1331,7 +1331,7 @@ impl ScriptsUi {
         if let Some((rel, name)) = &mut self.rename {
             let mut open = true;
             let mut done = false;
-            egui::Window::new(tr("Rename", "Переименовать")).collapsible(false).resizable(false).open(&mut open).show(ctx, |ui| {
+            egui::Window::new(tr("Rename", "Переименовать")).collapsible(false).resizable(true).open(&mut open).show(ctx, |ui| {
                 let r = ui.text_edit_singleline(name);
                 r.request_focus();
                 if (r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter))) || ui.button(icons::labelled(Icon::Edit, tr("Rename", "Переименовать"))).clicked() {

@@ -793,7 +793,7 @@ impl SplineEditor {
         egui::Window::new(tr("Changes not saved", "Изменения не сохранены"))
             .id(egui::Id::new("spline_editor_prompt"))
             .collapsible(false)
-            .resizable(false)
+            .resizable(true)
             .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO)
             .show(ui.ctx(), |ui| {
                 ui.label(tr("This spline has changes that are not saved.", "В этом сплайне есть несохранённые изменения."));

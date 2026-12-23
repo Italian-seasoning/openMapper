@@ -6023,3 +6023,26 @@ Edit junction nodes…	Edytuj węzły skrzyżowania…
 Select tool · drag a blue node on the map or click to edit.	Narzędzie wyboru · Przeciągnij niebieski węzeł na mapie lub kliknij, aby go edytować.
 Cannot find all attached roads	Nie znaleziono wszystkich połączonych dróg
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Przeciągnij kwadrat na końcu drogi, aby przesunąć połączenie bez obracania. Przeciągnij koło, aby obrócić.
+Select the splines whose lanes are to become the object's AI paths	Zaznacz splajny, których pasy staną się ścieżkami SI obiektu
+The object needs a content folder to be written into	Obiekt potrzebuje folderu zawartości, do którego zostanie zapisany
+The selected splines have no AI paths (their road types have no [path])	Zaznaczone splajny nie mają ścieżek SI (ich typy dróg nie mają [path])
+The AI paths object could not be written	Nie udało się zapisać obiektu ścieżek SI
+AI paths object	Obiekt ścieżek SI
+AI paths object made, paths:	Utworzono obiekt ścieżek SI, ścieżek:
+splines without lanes:	splajnów bez pasów:
+. The splines are kept: delete them if the object takes their place	. Splajny pozostały: usuń je, jeśli obiekt je zastępuje
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	Nie znaleziono openOMSI: zainstaluj go launcherem lub umieść openomsi.exe obok openMappera
+The OMSI 2 folder is not set	Folder OMSI 2 nie jest ustawiony
+AI paths object from the splines	Obiekt ścieżek SI ze splajnów
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Pasy zaznaczonych splajnów (niewidocznych splajnów SI lub całych dróg) stają się ścieżkami [path] osobnego obiektu, kostki SI, zapisanego jako samodzielny .sco i otwartego w edytorze skrzyżowań
+openOMSI ended right after the start	openOMSI zakończył działanie zaraz po starcie
+openOMSI ended with an error	openOMSI zakończył działanie z błędem
+Its output	Jego wyjście
+Map generator: roads	Generator mapy: drogi
+no height picture in the answer	w odpowiedzi brak obrazu wysokości
+The height server sent no heights for this place	Serwer wysokości nie przesłał wysokości dla tego miejsca
+terrain heights	wysokości terenu
+The pictures are loaded, the terrain heights are not:	Zdjęcia są wczytane, wysokości terenu nie:
+junctions	skrzyżowania
+roundabouts	ronda
+Design check:	Sprawdzenie projektu:

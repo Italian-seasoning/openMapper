@@ -221,8 +221,17 @@ impl MapgenUi {
                 ui.vertical(|ui| {
                     ui.checkbox(&mut o.buildings, tr("Buildings from OSM footprints (with their parts)", "Здания по контурам OSM (с частями)"));
                     ui.add_enabled_ui(o.buildings, |ui| {
-                        ui.checkbox(&mut o.make_buildings, tr("Make 3D buildings (heights, roof shapes)", "Строить 3D-здания (высоты, формы крыш)"));
-                        ui.add(egui::Slider::new(&mut o.model_fit, 0.0..=1.0).text(tr("library models where they fit", "модели библиотеки, где подходят"))).on_hover_text(tr("0: every building made from its footprint. Higher: a model of the installation is put where its size fits the footprint this well", "0 — все здания строятся по контурам. Больше — где модель установки подходит по размеру настолько, ставится она"));
+                        let mut installed = o.model_fit > 0.0;
+                        if ui.checkbox(&mut installed, format!("OMSI · {}", tr("library models where they fit", "модели библиотеки, где подходят"))).changed() {
+                            o.model_fit = if installed { 0.55 } else { 0.0 };
+                            if !installed { o.make_buildings = true; }
+                        }
+                        if installed {
+                            ui.add(egui::Slider::new(&mut o.model_fit, 0.05..=1.0)).on_hover_text(tr("0: every building made from its footprint. Higher: a model of the installation is put where its size fits the footprint this well", "0 — все здания строятся по контурам. Больше — где модель установки подходит по размеру настолько, ставится она"));
+                            ui.checkbox(&mut o.make_buildings, tr("Make 3D buildings (heights, roof shapes)", "Строить 3D-здания (высоты, формы крыш)"));
+                        } else {
+                            o.make_buildings = true;
+                        }
                     });
                 });
                 ui.end_row();
@@ -367,11 +376,11 @@ impl MapgenUi {
 
 /// The plan, a row for each kind of thing in it.
 fn plan_table(ui: &mut egui::Ui, plan: &Plan) {
-    let (streets, divided) = plan.roads.as_ref().map(|r| (r.net.streets.len(), r.net.streets.iter().filter(|s| s.median > 0.0).count())).unwrap_or((0, 0));
+    let (streets, divided) = plan.roads.as_ref().map(|r| r.counts()).unwrap_or((0, 0));
     let made = plan.buildings.iter().filter(|b| b.model.is_none()).count();
     let mut rows: Vec<(&str, String)> = vec![
         (tr("Roads", "Дороги"), format!("{streets} ({divided} {})", tr("divided", "с разделителем"))),
-        (tr("Crossings", "Переходы"), plan.junctions.crossing_count().to_string()),
+        (tr("Crossings", "Переходы"), plan.roads.as_ref().map(|r| r.crossings()).unwrap_or(0).to_string()),
         (tr("Buildings", "Здания"), format!("{} ({made} {})", plan.buildings.len(), tr("made", "строится"))),
         (tr("Trees", "Деревья"), plan.trees.len().to_string()),
     ];

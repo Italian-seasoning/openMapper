@@ -1,0 +1,19 @@
+[package]
+name = "openmapper-roadnet"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "openMapper's road network designer: OpenStreetMap ways in, a road design (streets fitted as straights and arcs, junctions, roundabouts, cross-sections, street furniture) out. Pure data, no editor."
+publish = false
+
+[dependencies]
+glam = { version = "0.30", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+roxmltree = "0.21"
+
+[profile.dev]
+opt-level = 1
+
+[profile.test]
+opt-level = 2

@@ -66,6 +66,8 @@ pub enum Action {
     PlayHere(bool),
     /// A test drive in OMSI 2 itself (the map and what it needs copied into its folder).
     PlayOriginal,
+    /// The selected splines' lanes as one object of AI paths, opened in the crossing editor.
+    AiPathsObject,
     /// Start a test drive as the Test drive window asked.
     DriveStart(crate::drive::Request),
     /// A keyboard command, chosen in the command search instead of pressed.

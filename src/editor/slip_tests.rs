@@ -14,3 +14,12 @@ fn a_slip_road_is_brought_alongside_ending_where_and_how_it_is_asked_to() {
     assert!(crate::street_model::max_break(&segs) < 0.1 && crate::street_model::max_gap(&segs) < 0.05);
     assert!((segs[0].start - axis[0]).length() < 0.01);
 }
+
+#[test]
+fn a_forced_merge_must_not_create_a_tight_reverse_bend() {
+    let axis = [DVec2::ZERO, DVec2::new(0., 50.)];
+    let target = DVec2::new(8., 45.);
+    // Parallel tangents only 10 m apart longitudinally cannot absorb
+    // this offset with bus-sized radii. Keep the ordinary intersection.
+    assert!(slip_axis(&axis, 1, [None, Some((target, 0., 15.))]).is_none());
+}

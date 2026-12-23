@@ -31,6 +31,7 @@ impl Server {
                 *v = b;
             }
         }
+        opt.model_fit = a.f64("model_fit").unwrap_or(0.0).clamp(0.0, 1.0);
         opt.bus_lines = a.strings("bus_lines");
         // the catalogue, read as the window reads it
         let mut reader = crate::mapgen::catalogue::Reader::default();

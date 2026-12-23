@@ -232,8 +232,8 @@ pub fn window(ctx: &egui::Context, sync: &MapSync) -> Option<bool> {
             tr("Keep openMapper's copy", "Оставить копию openMapper"),
         ),
     };
-    egui::Window::new(title).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
-        ui.set_width(400.0);
+    egui::Window::new(title).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
+        ui.set_min_width(400.0);
         ui.label(text);
         ui.label(egui::RichText::new(note).small().color(pal().text_dim));
         ui.add_space(8.0);

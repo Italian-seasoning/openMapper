@@ -6023,3 +6023,26 @@ Edit junction nodes…	แก้ไขโหนดทางแยก…
 Select tool · drag a blue node on the map or click to edit.	เครื่องมือเลือก · ลากโหนดสีน้ำเงินบนแผนที่หรือคลิกเพื่อแก้ไข
 Cannot find all attached roads	พบถนนที่เชื่อมต่อไม่ครบ
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	ลากสี่เหลี่ยมที่ปลายถนนเพื่อย้ายจุดเชื่อมต่อโดยไม่หมุน ลากวงกลมเพื่อหมุน
+Select the splines whose lanes are to become the object's AI paths	เลือกสไปลน์ที่ช่องจราจรจะกลายเป็นเส้นทาง AI ของวัตถุ
+The object needs a content folder to be written into	วัตถุต้องมีโฟลเดอร์เนื้อหาสำหรับเขียน
+The selected splines have no AI paths (their road types have no [path])	สไปลน์ที่เลือกไม่มีเส้นทาง AI (ประเภทถนนไม่มี [path])
+The AI paths object could not be written	เขียนวัตถุเส้นทาง AI ไม่ได้
+AI paths object	วัตถุเส้นทาง AI
+AI paths object made, paths:	สร้างวัตถุเส้นทาง AI แล้ว เส้นทาง:
+splines without lanes:	สไปลน์ที่ไม่มีช่องจราจร:
+. The splines are kept: delete them if the object takes their place	. สไปลน์ยังอยู่: ลบทิ้งหากวัตถุใช้แทน
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	ไม่พบ openOMSI: ติดตั้งด้วยตัวเปิดของมัน หรือวาง openomsi.exe ไว้ข้าง openMapper
+The OMSI 2 folder is not set	ยังไม่ได้ตั้งโฟลเดอร์ OMSI 2
+AI paths object from the splines	วัตถุเส้นทาง AI จากสไปลน์
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	ช่องจราจรของสไปลน์ที่เลือก (สไปลน์ AI ที่มองไม่เห็นหรือถนนทั้งเส้น) จะกลายเป็น [path] ของวัตถุแยก (ลูกบาศก์ AI) บันทึกเป็น .sco แยกต่างหาก และเปิดในตัวแก้ไขทางแยก
+openOMSI ended right after the start	openOMSI ปิดทันทีหลังเริ่ม
+openOMSI ended with an error	openOMSI ปิดพร้อมข้อผิดพลาด
+Its output	ผลลัพธ์ของมัน
+Map generator: roads	ตัวสร้างแผนที่: ถนน
+no height picture in the answer	ไม่มีภาพความสูงในคำตอบ
+The height server sent no heights for this place	เซิร์ฟเวอร์ความสูงไม่ได้ส่งความสูงของที่นี่
+terrain heights	ความสูงภูมิประเทศ
+The pictures are loaded, the terrain heights are not:	โหลดภาพแล้ว แต่ความสูงภูมิประเทศยังไม่ได้:
+junctions	ทางแยก
+roundabouts	วงเวียน
+Design check:	ตรวจสอบการออกแบบ:

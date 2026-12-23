@@ -112,12 +112,12 @@ impl CrossingPaths {
             Tab::Lights => icons::labelled(Icon::Traffic, tr("Traffic lights", "Светофоры")),
         };
         let mut window = egui::Window::new(title)
-            .id(egui::Id::new("crossing paths window"))
+            .id(egui::Id::new(("crossing paths window", beside)))
             .open(&mut open)
             .default_pos(pos)
             .default_size(size)
-            .resizable(!beside);
-        window = if beside { window.current_pos(pos).fixed_size(size) } else { window.min_size(Vec2::new(880.0, 540.0).min(fit)).max_size(fit) };
+            .resizable(true);
+        window = if beside { window.min_size(Vec2::new(300., 240.).min(fit)).max_size(fit) } else { window.min_size(Vec2::new(880.0, 540.0).min(fit)).max_size(fit) };
         let shown = window
             .show(ctx, |ui| {
                 // (a scroll area takes the layout of the ui it is made in, so each half gets
@@ -225,7 +225,7 @@ impl CrossingPaths {
             egui::Window::new(icons::labelled(Icon::Crossing, title))
                 .id(egui::Id::new("crossing close question"))
                 .collapsible(false)
-                .resizable(false)
+                .resizable(true)
                 .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO)
                 .show(ctx, |ui| {
                     ui.set_max_width((screen.width() * 0.5).clamp(280.0, 460.0));

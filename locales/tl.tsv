@@ -6023,3 +6023,26 @@ Edit junction nodes…	I-edit ang mga node ng sangandaan…
 Select tool · drag a blue node on the map or click to edit.	Pangpili · I-drag ang asul na node sa mapa o i-click para i-edit.
 Cannot find all attached roads	Hindi mahanap ang lahat ng nakakonektang kalsada
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	I-drag ang parisukat sa dulo ng kalsada para ilipat ang koneksyon nang hindi iniikot. I-drag ang bilog para paikutin.
+Select the splines whose lanes are to become the object's AI paths	Piliin ang mga spline na ang mga lane ay magiging AI path ng object
+The object needs a content folder to be written into	Kailangan ng object ng content folder na pagsusulatan
+The selected splines have no AI paths (their road types have no [path])	Walang AI path ang mga napiling spline (walang [path] ang mga uri ng kalsada nila)
+The AI paths object could not be written	Hindi maisulat ang AI path object
+AI paths object	AI path object
+AI paths object made, paths:	Nagawa ang AI path object, mga path:
+splines without lanes:	mga spline na walang lane:
+. The splines are kept: delete them if the object takes their place	. Nananatili ang mga spline: burahin kung papalitan sila ng object
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	Hindi nakita ang openOMSI: i-install gamit ang launcher nito, o ilagay ang openomsi.exe katabi ng openMapper
+The OMSI 2 folder is not set	Hindi nakatakda ang folder ng OMSI 2
+AI paths object from the splines	AI path object mula sa mga spline
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Ang mga lane ng mga napiling spline (di-nakikitang AI spline o buong kalsada) ay nagiging [path] ng sariling object, isang AI cube, na sine-save bilang hiwalay na .sco at binubuksan sa crossing editor
+openOMSI ended right after the start	Huminto ang openOMSI pagkatapos mismong magsimula
+openOMSI ended with an error	Huminto ang openOMSI nang may error
+Its output	Ang output nito
+Map generator: roads	Map generator: mga kalsada
+no height picture in the answer	walang larawan ng taas sa sagot
+The height server sent no heights for this place	Walang ipinadalang taas ang height server para sa lugar na ito
+terrain heights	taas ng lupa
+The pictures are loaded, the terrain heights are not:	Na-load ang mga larawan, ang taas ng lupa ay hindi:
+junctions	mga junction
+roundabouts	mga rotonda
+Design check:	Pagsusuri ng disenyo:

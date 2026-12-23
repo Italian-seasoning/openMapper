@@ -998,7 +998,7 @@ impl ComplexJunctions {
         let Some(mut name) = self.naming.clone() else { return };
         let (mut ok, mut cancel) = (false, false);
         let taken = roots.map(crate::cjunction::map::saved).unwrap_or_default().into_iter().any(|(_, rel)| rel.eq_ignore_ascii_case(&crate::cjunction::map::asset_rel(&name)) && Some(&rel) != self.asset.as_ref());
-        egui::Window::new(tr("Save the junction", "Сохранить перекрёсток")).id(egui::Id::new("junction_name")).collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ui.ctx(), |ui| {
+        egui::Window::new(tr("Save the junction", "Сохранить перекрёсток")).id(egui::Id::new("junction_name")).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ui.ctx(), |ui| {
             ui.label(tr("Its name (the object's file is named after it):", "Его имя (по нему назван файл объекта):"));
             let r = ui.add(egui::TextEdit::singleline(&mut name).desired_width(280.0)).on_hover_text(tr("Letters, digits, spaces; it shows in the objects' catalogue", "Буквы, цифры, пробелы; так он будет называться в каталоге объектов"));
             r.request_focus();

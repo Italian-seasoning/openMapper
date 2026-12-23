@@ -146,7 +146,7 @@ impl Guide {
             .open(&mut open)
             .default_pos([ctx.content_rect().right() - 640.0, 80.0])
             .default_width(340.0)
-            .resizable(false)
+            .resizable(true)
             .show(ctx, |ui| {
                 ui.label(RichText::new(format!("{} {done} / {}", tr("A map you can drive in service:", "Карта, по которой можно ездить по расписанию:"), steps.len())).color(pal().text_strong));
                 ui.add(egui::ProgressBar::new(done as f32 / steps.len() as f32).desired_height(6.0));

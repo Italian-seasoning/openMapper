@@ -6023,3 +6023,26 @@ Edit junction nodes…	Kavşak düğümlerini düzenle…
 Select tool · drag a blue node on the map or click to edit.	Seçim aracı · Haritada mavi düğümü sürükleyin veya düzenlemek için tıklayın.
 Cannot find all attached roads	Bağlı yolların tümü bulunamadı
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Bağlantıyı döndürmeden taşımak için yolun sonundaki kareyi sürükleyin. Döndürmek için daireyi sürükleyin.
+Select the splines whose lanes are to become the object's AI paths	Şeritleri nesnenin YZ yolları olacak spline'ları seçin
+The object needs a content folder to be written into	Nesnenin yazılacağı bir içerik klasörü gerekiyor
+The selected splines have no AI paths (their road types have no [path])	Seçili spline'ların YZ yolu yok (yol türlerinde [path] yok)
+The AI paths object could not be written	YZ yolları nesnesi yazılamadı
+AI paths object	YZ yolları nesnesi
+AI paths object made, paths:	YZ yolları nesnesi oluşturuldu, yol:
+splines without lanes:	şeritsiz spline:
+. The splines are kept: delete them if the object takes their place	. Spline'lar duruyor: nesne onların yerini alıyorsa silin
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI bulunamadı: başlatıcısıyla kurun ya da openomsi.exe'yi openMapper'ın yanına koyun
+The OMSI 2 folder is not set	OMSI 2 klasörü ayarlanmadı
+AI paths object from the splines	Spline'lardan YZ yolları nesnesi
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Seçili spline'ların (görünmez YZ spline'ları ya da tüm yollar) şeritleri ayrı bir nesnenin, bir YZ küpünün [path]'leri olur, bağımsız .sco olarak kaydedilir ve kavşak düzenleyicide açılır
+openOMSI ended right after the start	openOMSI başladıktan hemen sonra kapandı
+openOMSI ended with an error	openOMSI bir hatayla kapandı
+Its output	Çıktısı
+Map generator: roads	Harita oluşturucu: yollar
+no height picture in the answer	yanıtta yükseklik resmi yok
+The height server sent no heights for this place	Yükseklik sunucusu bu yer için yükseklik göndermedi
+terrain heights	arazi yükseklikleri
+The pictures are loaded, the terrain heights are not:	Resimler yüklendi, arazi yükseklikleri yüklenmedi:
+junctions	kavşaklar
+roundabouts	dönel kavşaklar
+Design check:	Tasarım denetimi:

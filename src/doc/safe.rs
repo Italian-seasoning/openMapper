@@ -220,7 +220,7 @@ pub fn versions_window(ctx: &egui::Context, open: &mut bool, map_dir: &Path, act
         return;
     }
     let list = backups(map_dir);
-    egui::Window::new(icons::labelled(Icon::Backup, tr("Earlier versions", "Прошлые версии"))).open(open).collapsible(false).resizable(false).show(ctx, |ui| {
+    egui::Window::new(icons::labelled(Icon::Backup, tr("Earlier versions", "Прошлые версии"))).open(open).collapsible(false).resizable(true).show(ctx, |ui| {
         ui.set_width(380.0);
         ui.label(egui::RichText::new(tr("Before every save, the files it replaces are kept (the last 10 saves). Going back puts the map as it was before that save; later changes go.", "Перед каждым сохранением файлы, которые оно заменяет, сохраняются (последние 10 сохранений). Возврат вернёт карту к виду до того сохранения; более поздние изменения пропадут.")).small().color(pal().text_dim));
         ui.add_space(6.0);

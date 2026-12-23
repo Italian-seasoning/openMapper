@@ -6021,3 +6021,26 @@ Edit junction nodes…	Редагувати вузли перехрестя…
 Select tool · drag a blue node on the map or click to edit.	Інструмент вибору · Перетягніть синій вузол на карті або натисніть для редагування.
 Cannot find all attached roads	Не вдалося знайти всі приєднані дороги
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Перетягніть квадрат на кінці дороги, щоб змістити з’єднання без повороту. Для повороту перетягніть коло.
+Select the splines whose lanes are to become the object's AI paths	Виділіть сплайни, смуги яких стануть шляхами ШІ об'єкта
+The object needs a content folder to be written into	Для об'єкта потрібна тека контенту
+The selected splines have no AI paths (their road types have no [path])	У виділених сплайнів немає шляхів ШІ (у їхніх типах доріг немає [path])
+The AI paths object could not be written	Не вдалося записати об'єкт шляхів ШІ
+AI paths object	Об'єкт шляхів ШІ
+AI paths object made, paths:	Об'єкт шляхів ШІ створено, шляхів:
+splines without lanes:	сплайнів без смуг:
+. The splines are kept: delete them if the object takes their place	. Сплайни залишилися: видаліть їх, якщо об'єкт їх замінює
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI не знайдено: встановіть його через лаунчер або покладіть openomsi.exe поруч з openMapper
+The OMSI 2 folder is not set	Теку OMSI 2 не вибрано
+AI paths object from the splines	Об'єкт шляхів ШІ зі сплайнів
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Смуги виділених сплайнів (невидимих сплайнів ШІ або цілих доріг) стають шляхами [path] окремого об'єкта (куба ШІ), зберігаються як самостійний .sco і відкриваються в редакторі перехресть
+openOMSI ended right after the start	openOMSI завершився одразу після запуску
+openOMSI ended with an error	openOMSI завершився з помилкою
+Its output	Його вивід
+Map generator: roads	Генератор карт: дороги
+no height picture in the answer	у відповіді немає зображення висот
+The height server sent no heights for this place	Сервер висот не надіслав висот для цього місця
+terrain heights	висоти рельєфу
+The pictures are loaded, the terrain heights are not:	Знімки завантажено, висоти рельєфу — ні:
+junctions	перехрестя
+roundabouts	кільця
+Design check:	Перевірка проєкту:

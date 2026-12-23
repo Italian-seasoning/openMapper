@@ -5,7 +5,7 @@
 
 use glam::DVec2;
 
-use super::catalogue::{BuildingModel, Catalogue};
+use super::catalogue::Catalogue;
 use super::{Evidence, Options};
 use crate::roads;
 
@@ -89,10 +89,10 @@ pub fn usage_of(building: &str, amenity: &str, shop: &str) -> Use {
     match building {
         "house" | "detached" | "semidetached_house" | "bungalow" | "terrace" | "farm" | "cabin" | "villa" => Use::House,
         "apartments" | "residential" | "dormitory" => Use::Apartments,
-        "commercial" | "retail" | "supermarket" | "office" | "kiosk" | "hotel" => Use::Commercial,
+        "commercial" | "retail" | "supermarket" | "office" | "hotel" => Use::Commercial,
         "industrial" | "warehouse" | "factory" | "manufacture" | "hangar" | "barn" | "farm_auxiliary" | "storage_tank" => Use::Industrial,
         "school" | "university" | "hospital" | "public" | "civic" | "government" | "train_station" | "kindergarten" | "college" => Use::Public,
-        "garage" | "garages" | "carport" | "shed" | "hut" | "roof" => Use::Garage,
+        "garage" | "garages" | "carport" | "shed" | "hut" | "roof" | "service" | "transformer_tower" | "kiosk" => Use::Garage,
         "church" | "chapel" | "cathedral" | "mosque" | "temple" | "synagogue" => Use::Church,
         _ if !shop.is_empty() => Use::Commercial,
         _ if matches!(amenity, "school" | "hospital" | "townhall" | "library" | "kindergarten") => Use::Public,
@@ -100,11 +100,17 @@ pub fn usage_of(building: &str, amenity: &str, shop: &str) -> Use {
     }
 }
 
+/// A small utility building: a substation, a pump house, a kiosk, a shed with no use said.
+pub fn is_booth(kind: &str, power: &str, man_made: &str, area: f64) -> bool {
+    area < 90.0 && (matches!(kind, "service" | "transformer_tower" | "kiosk") || !power.is_empty() || matches!(man_made, "pumping_station" | "wastewater_plant" | "water_works") || (kind == "yes" && area < 30.0))
+}
+
 /// How high (to the eaves) a building of this use usually is, and its storeys.
 pub fn usual_height(u: Use, area: f64) -> (f64, u32) {
     match u {
         Use::House => (6.0, 2),
         Use::Apartments => if area > 600.0 { (15.0, 5) } else { (12.0, 4) },
+        Use::Commercial if area < 60.0 => (3.2, 1),
         Use::Commercial => (8.0, 2),
         Use::Industrial => (7.0, 1),
         Use::Public => (11.0, 3),
@@ -115,7 +121,8 @@ pub fn usual_height(u: Use, area: f64) -> (f64, u32) {
 }
 
 fn colour(s: &str) -> Option<[u8; 3]> {
-    let s = s.trim().to_lowercase();
+    // (a list, "white;blue": the first is the walls' main colour)
+    let s = s.split([';', ',']).next().unwrap_or("").trim().to_lowercase();
     if let Some(h) = s.strip_prefix('#') {
         if h.len() == 6 {
             let v = u32::from_str_radix(h, 16).ok()?;
@@ -127,7 +134,7 @@ fn colour(s: &str) -> Option<[u8; 3]> {
         "grey" | "gray" => [150, 150, 150],
         "red" => [160, 60, 50],
         "brown" => [120, 80, 55],
-        "yellow" => [220, 200, 120],
+        "yellow" => [226, 208, 150],
         "beige" => [215, 200, 170],
         "black" => [40, 40, 40],
         "blue" => [80, 100, 150],
@@ -227,12 +234,27 @@ fn front(c: DVec2, poly: &[DVec2], corridors: &[(Vec<DVec2>, f64)]) -> (f64, Opt
 }
 
 /// The best model for a footprint (fitted along `heading`), its misfit; None: none comes near.
-fn best_model<'a>(cat: &'a Catalogue, w: f64, d: f64, h: f64, known: bool, pick: f64) -> Option<(&'a BuildingModel, f64)> {
-    let fits: Vec<(f64, &BuildingModel)> = cat.buildings.iter().filter_map(|m| crate::osm_buildings::misfit(m.size, (w, d, h), known).map(|e| (e, m))).collect();
+fn best_model(cat: &Catalogue, poly: &[DVec2], facing: f64, height: f64, known: bool, limit: f64, pick: f64) -> Option<Placed> {
+    // Align with the walls even on a diagonal lot. Try both orientations,
+    // facing the nearer street, and never fill a courtyard with a box.
+    let axis = crate::osm_buildings::own_heading(poly);
+    let mut fits = Vec::new();
+    for angle in [axis, axis + 90.] {
+        let heading = roads::norm_deg(if roads::signed_deg(angle - facing).abs() > 90. { angle + 180. } else { angle });
+        let (centre, w, d) = crate::osm_buildings::footprint(poly, heading);
+        if w.min(d) < 2. { continue; }
+        for m in &cat.buildings {
+            let Some(err) = crate::osm_buildings::misfit(m.size, (w, d, height), known) else { continue };
+            if err > limit || m.size.0 > w + 0.5 || m.size.1 > d + 0.5 { continue; }
+            let score = err + 0.1 * roads::signed_deg(heading - facing).abs() / 90.;
+            fits.push((score, m, centre, heading));
+        }
+    }
     let best = fits.iter().map(|f| f.0).fold(f64::MAX, f64::min);
-    let near: Vec<&(f64, &BuildingModel)> = fits.iter().filter(|f| f.0 <= best + 0.08).collect();
-    let f = near.get(((pick * near.len() as f64) as usize).min(near.len().saturating_sub(1)))?;
-    Some((f.1, f.0))
+    fits.retain(|f| f.0 <= best + 0.06);
+    let &(_, m, centre, heading) = fits.get((pick * fits.len() as f64) as usize)?;
+    let at = centre - roads::right(heading) * m.centre.x - roads::dir(heading) * m.centre.y;
+    Some(Placed { rel: m.rel.clone(), at, heading })
 }
 
 /// The buildings of the plan.
@@ -261,6 +283,16 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
         total > 0.0 && by_parts >= total * 0.5
     };
     // (a part takes its building's kind and colours where it has none of its own)
+    // (every footprint's middle and area: a lone booth is told by having no building near)
+    let all: Vec<(DVec2, f64)> = ev
+        .osm
+        .areas
+        .iter()
+        .filter(|a| !a.tag("building").is_empty() && a.tag("building") != "no")
+        .flat_map(|a| a.outer.iter().map(|r| r.iter().map(|p| ev.world(*p)).collect::<Vec<DVec2>>()))
+        .filter(|r| r.len() >= 3)
+        .map(|r| (r.iter().copied().sum::<DVec2>() / r.len() as f64, area(&r).abs()))
+        .collect();
     let parent_of = |c: DVec2| ev.osm.areas.iter().find(|b| !b.tag("building").is_empty() && b.tag("building") != "no" && b.outer.iter().any(|r| inside(&r.iter().map(|p| ev.world(*p)).collect::<Vec<_>>(), c)));
     for a in ev.osm.areas.iter().filter(|a| (!a.tag("building").is_empty() && a.tag("building") != "no") || is_part(a)) {
         // (parts underground or a roof over a petrol station's pumps stand on nothing here)
@@ -298,6 +330,16 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
             if corridors.iter().any(|(ax, half)| ax.windows(2).any(|w| roads::dist_to_segment(c, w[0], w[1]) < half * 0.8)) {
                 continue;
             }
+            // a utility booth (a substation, a pump house, a kiosk) standing alone, away from
+            // every house, reads as a stray box in a field: it is left out (one by houses stays,
+            // a low plain block)
+            let booth = is_booth(&kind, &tag("power"), &tag("man_made"), ar);
+            // (a roof on posts over a car park or a petrol station's pumps: a slab up in the
+            // air, as blosm makes it, not a box standing in the car park)
+            let canopy = matches!(kind.as_str(), "roof" | "carport");
+            if booth && !all.iter().any(|(q, qa)| *qa >= 100.0 && (*q - c).length() < 45.0) {
+                continue;
+            }
             let usage = usage_of(&kind, &tag("amenity"), &tag("shop"));
             let (uh, ul) = usual_height(usage, ar);
             let levels_tag = num(a.tag("building:levels")).map(|l| l.round() as u32);
@@ -306,6 +348,8 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
             let tagged = num(a.tag("height")).map(|h| (h, num(a.tag("roof:height")).unwrap_or(0.0))).or_else(|| levels_tag.map(|l| (l as f64 * 3.0 + 0.5 + roof_levels * 2.5, roof_levels * 2.5)));
             let (total, roof_h, from) = match tagged {
                 Some((h, r)) => (h, r, HeightFrom::Tags),
+                None if booth => (3.2, 0.0, HeightFrom::Usual),
+                None if canopy => (if ar > 150.0 { 5.0 } else { 2.9 }, 0.0, HeightFrom::Usual),
                 None => match ev.lidar.as_ref().and_then(|l| lidar_height(l, &poly)) {
                     Some((mid, top)) => (top.max(mid), (top - mid).max(0.0), HeightFrom::Lidar),
                     None => (uh + if usage == Use::House { 3.0 } else { 0.0 }, if usage == Use::House { 3.0 } else { 0.0 }, HeightFrom::Usual),
@@ -314,7 +358,7 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
             let roof = match Roof::from_osm(roof_tag) {
                 Some(r) => r,
                 // (a part says its roof where it has one: else it is flat, as blosm makes it)
-                _ if part => Roof::Flat,
+                _ if part || booth || canopy => Roof::Flat,
                 // (a ridge a LiDAR scan saw, else the kind's usual roof)
                 _ if roof_h > 1.5 => Roof::Gabled,
                 _ => match usage {
@@ -331,13 +375,13 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
             let height = (total - roof_height).max(2.2);
             let levels = levels_tag.unwrap_or_else(|| ((height / 3.0).round() as u32).max(1).max(if from == HeightFrom::Usual { ul } else { 1 }));
             let (heading, _) = front(c, &poly, corridors);
-            let (fc, w, d) = crate::osm_buildings::footprint(&poly, heading);
+            let (_, w, d) = crate::osm_buildings::footprint(&poly, crate::osm_buildings::own_heading(&poly));
             // a catalogue model where one fits well (and the footprint is a plain block: an L or a
             // courtyard is made, a box would stick out of it)
-            let blocky = ar / (w * d).max(1.0) > 0.8 && holes.is_empty() && !part;
+            let blocky = ar / (w * d).max(1.0) > 0.8 && holes.is_empty() && !part && !canopy;
             let pick = chance(a.id, opt.seed, 1);
             let model = if blocky && opt.model_fit > 0.0 {
-                best_model(cat, w, d, total, from != HeightFrom::Usual, pick).filter(|(_, e)| *e <= opt.model_fit).map(|(m, _)| Placed { rel: m.rel.clone(), at: fc - roads::right(heading) * m.centre.x - roads::dir(heading) * m.centre.y, heading })
+                best_model(cat, &poly, heading, total, from != HeightFrom::Usual, opt.model_fit, pick)
             } else {
                 None
             };
@@ -356,9 +400,10 @@ pub fn plan(ev: &Evidence, opt: &Options, cat: &Catalogue, corridors: &[(Vec<DVe
                 roof,
                 heading,
                 model,
-                wall_colour: colour(&tag("building:colour")),
+                // (a booth with no colour said: the plastered white-grey they mostly are)
+                wall_colour: colour(&tag("building:colour")).or(booth.then_some([214, 212, 204])),
                 roof_colour: colour(&tag("roof:colour")),
-                min_height: num(a.tag("min_height")).or_else(|| num(a.tag("building:min_level")).map(|l| l * 3.0)).unwrap_or(0.0).min(height - 0.5).max(0.0),
+                min_height: num(a.tag("min_height")).or_else(|| num(a.tag("building:min_level")).map(|l| l * 3.0)).unwrap_or(if canopy { height - 0.4 } else { 0.0 }).min(height - 0.3).max(0.0),
                 roof_direction: direction(a.tag("roof:direction")),
                 roof_across: a.tag("roof:orientation") == "across",
                 roof_material: tag("roof:material"),
@@ -386,4 +431,18 @@ mod tests {
         assert!(inside(&sq, DVec2::new(5.0, 5.0)) && !inside(&sq, DVec2::new(15.0, 5.0)));
         assert!(chance(5, 1, 1) != chance(6, 1, 1) && chance(5, 1, 1) == chance(5, 1, 1));
     }
+}
+
+#[test]
+fn installed_model_must_fit_both_walls_after_rotation() {
+    let mut cat = Catalogue::default();
+    cat.buildings.push(super::catalogue::BuildingModel {
+        rel: "house.sco".into(), size: (10., 20., 9.), centre: DVec2::ZERO,
+    });
+    let poly = [DVec2::ZERO, DVec2::new(20.,0.), DVec2::new(20.,10.), DVec2::new(0.,10.), DVec2::ZERO];
+    let m = best_model(&cat, &poly, 0., 9., true, 0.55, 0.).unwrap();
+    assert!(m.at.distance(DVec2::new(10., 5.)) < 0.01);
+    assert!((m.heading % 180. - 90.).abs() < 0.01);
+    cat.buildings[0].size.0 = 11.;
+    assert!(best_model(&cat, &poly, 0., 9., true, 0.55, 0.).is_none());
 }

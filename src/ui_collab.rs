@@ -15,7 +15,7 @@ pub fn window(ctx: &egui::Context, c: &mut Collab, ed: &mut Editor) {
         return;
     }
     let mut open = c.open;
-    egui::Window::new(icons::labelled(Icon::People, tr("Multiplayer", "Совместная правка"))).id(egui::Id::new("collab window")).open(&mut open).default_pos([380.0, 110.0]).default_width(360.0).resizable(false).show(ctx, |ui| {
+    egui::Window::new(icons::labelled(Icon::People, tr("Multiplayer", "Совместная правка"))).id(egui::Id::new("collab window")).open(&mut open).default_pos([380.0, 110.0]).default_width(360.0).resizable(true).show(ctx, |ui| {
         if c.live().is_some() {
             live(ui, c, ed);
         } else if c.joining() {

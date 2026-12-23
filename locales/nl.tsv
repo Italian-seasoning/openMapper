@@ -6024,3 +6024,26 @@ Edit junction nodes…	Knooppunten van kruispunt bewerken…
 Select tool · drag a blue node on the map or click to edit.	Selectiegereedschap · Sleep een blauw knooppunt op de kaart of klik om het te bewerken.
 Cannot find all attached roads	Niet alle aangesloten wegen zijn gevonden
 Drag the square at the road end to move the connection without turning it. Drag the circle to turn.	Sleep het vierkant aan het einde van de weg om de aansluiting zonder draaien te verplaatsen. Sleep de cirkel om te draaien.
+Select the splines whose lanes are to become the object's AI paths	Selecteer de splines waarvan de rijstroken de AI-paden van het object worden
+The object needs a content folder to be written into	Het object heeft een contentmap nodig om in geschreven te worden
+The selected splines have no AI paths (their road types have no [path])	De geselecteerde splines hebben geen AI-paden (hun wegtypen hebben geen [path])
+The AI paths object could not be written	Het AI-padenobject kon niet worden geschreven
+AI paths object	AI-padenobject
+AI paths object made, paths:	AI-padenobject gemaakt, paden:
+splines without lanes:	splines zonder rijstroken:
+. The splines are kept: delete them if the object takes their place	. De splines blijven: verwijder ze als het object ze vervangt
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI niet gevonden: installeer het met de launcher, of zet openomsi.exe naast openMapper
+The OMSI 2 folder is not set	De OMSI 2-map is niet ingesteld
+AI paths object from the splines	AI-padenobject uit de splines
+The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	De rijstroken van de geselecteerde splines (onzichtbare AI-splines of hele wegen) worden de [path]s van een eigen object, een AI-kubus, opgeslagen als losse .sco en geopend in de kruispunteditor
+openOMSI ended right after the start	openOMSI stopte direct na het starten
+openOMSI ended with an error	openOMSI stopte met een fout
+Its output	De uitvoer
+Map generator: roads	Kaartgenerator: wegen
+no height picture in the answer	geen hoogteafbeelding in het antwoord
+The height server sent no heights for this place	De hoogteserver stuurde geen hoogtes voor deze plek
+terrain heights	terreinhoogtes
+The pictures are loaded, the terrain heights are not:	De afbeeldingen zijn geladen, de terreinhoogtes niet:
+junctions	kruispunten
+roundabouts	rotondes
+Design check:	Ontwerpcontrole:

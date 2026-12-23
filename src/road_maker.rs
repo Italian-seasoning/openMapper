@@ -105,11 +105,28 @@ pub struct RoadSpec {
     /// be plain asphalt, instead of being the ones the texture has.
     pub marked: bool,
     pub markings: Vec<Marking>,
+    /// A strip of roadway outside the outer lanes, left and right (a parking strip, a paved
+    /// shoulder, a gutter) (m). The spline's line stays the middle of the lanes (and median):
+    /// shoulders of different widths make the roadway lie off it.
+    pub shoulder: [f32; 2],
+    /// A strip between the kerb and the footway, left and right (grass, gravel) (m), at the
+    /// footway's height, in `verge_tex`.
+    pub verge: [f32; 2],
+    pub verge_tex: PathBuf,
+    /// The roadway's picture laid at its real size: one picture of the texture covers this
+    /// many metres each way, repeated across and along the roadway (0: the picture stretched
+    /// once across the whole roadway, as the stock lane textures are). A road type with it
+    /// gets a roadway texture of its own, as one with markings does.
+    pub roadway_tile: f32,
+    /// The roadway's picture made lighter (above 1) or darker (below 1).
+    pub roadway_shade: f32,
+    /// Old asphalt: the roadway's picture greyed, with darker patched strips and repairs.
+    pub roadway_worn: bool,
 }
 
 impl Default for RoadSpec {
     fn default() -> Self {
-        RoadSpec { name: String::new(), lanes_fwd: 1, lanes_back: 1, lane_width: 3.5, median: 0.0, median_raised: false, footway: 3.0, footway_right: None, kerb: 0.15, pocket: 0.0, roadway_tex: PathBuf::new(), footway_tex: PathBuf::new(), footway_right_tex: PathBuf::new(), median_tex: PathBuf::new(), marked: false, markings: Vec::new(), left_hand: false }
+        RoadSpec { name: String::new(), lanes_fwd: 1, lanes_back: 1, lane_width: 3.5, median: 0.0, median_raised: false, footway: 3.0, footway_right: None, kerb: 0.15, pocket: 0.0, roadway_tex: PathBuf::new(), footway_tex: PathBuf::new(), footway_right_tex: PathBuf::new(), median_tex: PathBuf::new(), marked: false, markings: Vec::new(), left_hand: false, shoulder: [0.0; 2], verge: [0.0; 2], verge_tex: PathBuf::new(), roadway_tile: 0.0, roadway_shade: 1.0, roadway_worn: false }
     }
 }
 
@@ -119,7 +136,22 @@ fn num(v: f32) -> String {
 
 impl RoadSpec {
     pub fn roadway_width(&self) -> f32 {
-        (self.lanes_fwd + self.lanes_back) as f32 * self.lane_width + self.median_width()
+        (self.lanes_fwd + self.lanes_back) as f32 * self.lane_width + self.median_width() + self.shoulder[0] + self.shoulder[1]
+    }
+
+    /// The roadway's left and right edges (the kerbs), across from the spline's line: the
+    /// lanes and median centred on it, the shoulders outside them.
+    pub fn edges(&self) -> (f32, f32) {
+        let core = (self.lanes_fwd + self.lanes_back) as f32 * self.lane_width + self.median_width();
+        (-core / 2.0 - self.shoulder[0], core / 2.0 + self.shoulder[1])
+    }
+
+    /// The verges' widths that are drawn (none without a texture or a footway past them).
+    fn verges(&self) -> [f32; 2] {
+        if self.verge_tex.as_os_str().is_empty() {
+            return [0.0; 2];
+        }
+        [self.verge[0].max(0.0), self.verge[1].max(0.0)]
     }
 
     /// The middle strip's width (none on a one-way road).
@@ -141,7 +173,8 @@ impl RoadSpec {
     }
 
     pub fn total_width(&self) -> f32 {
-        self.roadway_width() + self.pocket + self.footway_left() + self.footway_right()
+        let v = self.verges();
+        self.roadway_width() + self.pocket + self.footway_left() + self.footway_right() + v[0] + v[1]
     }
 
     /// Where the two ways meet across the roadway (m from its middle): off the middle when one
@@ -159,7 +192,7 @@ impl RoadSpec {
     /// Where a place across the roadway (m from its middle) lies in the roadway texture (0..1).
     pub fn roadway_u(&self, x: f32) -> f32 {
         let rw = self.roadway_width();
-        let (xl, mid) = (-rw / 2.0, self.median_width());
+        let (xl, mid) = (self.edges().0, self.median_width());
         if mid > 0.0 && !self.median_tex.as_os_str().is_empty() {
             let lanes_w = (rw - mid).max(0.1);
             let (ml, mr) = self.median_edges();
@@ -192,11 +225,17 @@ impl RoadSpec {
     /// The v scale of the roadway's profiles: 0.1 (ten metres to the texture), or the painted
     /// texture's own length.
     fn roadway_v(&self) -> f32 {
-        if self.marked { 1.0 / self.mark_period() } else { 0.1 }
+        if self.painted() { 1.0 / self.mark_period() } else { 0.1 }
+    }
+
+    /// The roadway gets a texture of its own: painted lines, or its picture laid at its real
+    /// size, shaded or worn.
+    pub fn painted(&self) -> bool {
+        self.marked || self.roadway_tile > 0.0 || self.roadway_worn || (self.roadway_shade - 1.0).abs() > 0.01
     }
 
     fn roadway_tex_name(&self) -> String {
-        if self.marked {
+        if self.painted() {
             format!("{}_lines.bmp", self.file_stem())
         } else {
             self.roadway_tex.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default()
@@ -212,8 +251,11 @@ impl RoadSpec {
         let mut v = Vec::new();
         let edge = if self.pocket > 0.0 { MarkStyle::Dashed } else { MarkStyle::Solid };
         let offset = self.centerline();
-        v.push(line(-rw / 2.0 + 0.2, MarkStyle::Solid, WHITE));
-        v.push(line(rw / 2.0 - 0.2, edge, WHITE));
+        let (xl, xr) = self.edges();
+        let (xl, xr) = (xl + self.shoulder[0], xr - self.shoulder[1]);
+        let _ = rw;
+        v.push(line(xl + 0.2, MarkStyle::Solid, WHITE));
+        v.push(line(xr - 0.2, edge, WHITE));
         if two_way {
             let gap = mid / 2.0;
             if mid <= 0.0 {
@@ -230,7 +272,7 @@ impl RoadSpec {
             }
         } else {
             for i in 1..(self.lanes_fwd + self.lanes_back) {
-                v.push(line(-rw / 2.0 + i as f32 * lw, MarkStyle::Dashed, WHITE));
+                v.push(line(xl + i as f32 * lw, MarkStyle::Dashed, WHITE));
             }
         }
         v
@@ -243,8 +285,18 @@ impl RoadSpec {
         let img = omsi_texture::decode_file(&self.roadway_tex).ok()?;
         let src = image::RgbaImage::from_raw(img.width as u32, img.height as u32, img.rgba.clone())?;
         let (w, h) = (1024usize, 512usize);
-        let mut buf = image::imageops::resize(&src, w as u32, h as u32, image::imageops::FilterType::Triangle);
         let len = self.mark_period();
+        let mut buf = if self.roadway_tile > 0.0 { self.tiled_roadway(&src, w, h, len) } else { image::imageops::resize(&src, w as u32, h as u32, image::imageops::FilterType::Triangle) };
+        if self.roadway_worn {
+            self.wear(&mut buf, len);
+        }
+        if (self.roadway_shade - 1.0).abs() > 0.01 {
+            for p in buf.pixels_mut() {
+                for c in 0..3 {
+                    p.0[c] = (p.0[c] as f32 * self.roadway_shade).round().clamp(0.0, 255.0) as u8;
+                }
+            }
+        }
         for m in &self.markings {
             let period = self.dash_period(m);
             for (x, dashed) in m.lines_at() {
@@ -270,6 +322,84 @@ impl RoadSpec {
         Some(buf)
     }
 
+    /// The roadway's picture repeated at its real size (`roadway_tile` metres) over the
+    /// roadway as its texture is laid (u across the roadway, `len` metres along), a whole
+    /// number of times along so the texture runs on without a seam.
+    fn tiled_roadway(&self, src: &image::RgbaImage, w: usize, h: usize, len: f32) -> image::RgbaImage {
+        let rw = self.roadway_width().max(0.5);
+        let t = self.roadway_tile.max(0.5);
+        let ty = len / (len / t).round().max(1.0);
+        let (sw, sh) = (src.width() as f32, src.height() as f32);
+        // (bilinear, wrapping round the source picture)
+        let at = |u: f32, v: f32| -> [f32; 3] {
+            let (x, y) = (u.rem_euclid(1.0) * sw - 0.5, v.rem_euclid(1.0) * sh - 0.5);
+            let (x0, y0) = (x.floor(), y.floor());
+            let (fx, fy) = (x - x0, y - y0);
+            let px = |i: f32, j: f32| src.get_pixel((i.rem_euclid(sw)) as u32 % src.width(), (j.rem_euclid(sh)) as u32 % src.height()).0;
+            let (a, b, c, d) = (px(x0, y0), px(x0 + 1.0, y0), px(x0, y0 + 1.0), px(x0 + 1.0, y0 + 1.0));
+            let mut o = [0.0; 3];
+            for k in 0..3 {
+                let top = a[k] as f32 * (1.0 - fx) + b[k] as f32 * fx;
+                let bot = c[k] as f32 * (1.0 - fx) + d[k] as f32 * fx;
+                o[k] = top * (1.0 - fy) + bot * fy;
+            }
+            o
+        };
+        let mut out = image::RgbaImage::new(w as u32, h as u32);
+        for py in 0..h {
+            let along = (py as f32 + 0.5) / h as f32 * len;
+            for px in 0..w {
+                let across = (px as f32 + 0.5) / w as f32 * rw;
+                let c = at(across / t, along / ty);
+                out.put_pixel(px as u32, py as u32, image::Rgba([c[0] as u8, c[1] as u8, c[2] as u8, 255]));
+            }
+        }
+        out
+    }
+
+    /// Old asphalt: greyed and a little lighter, a darker strip of resurfacing along one wheel
+    /// track, and patches of repair (within the picture, so it repeats without a seam).
+    fn wear(&self, buf: &mut image::RgbaImage, len: f32) {
+        let (w, h) = (buf.width() as usize, buf.height() as usize);
+        let mut seed: u64 = 0x9E37_79B9_7F4A_7C15;
+        for b in self.name.bytes() {
+            seed = (seed ^ b as u64).wrapping_mul(0x100_0000_01b3);
+        }
+        let mut rnd = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            (seed >> 11) as f32 / (1u64 << 53) as f32
+        };
+        for p in buf.pixels_mut() {
+            let g = (p.0[0] as f32 + p.0[1] as f32 + p.0[2] as f32) / 3.0;
+            for c in 0..3 {
+                p.0[c] = ((p.0[c] as f32 * 0.4 + g * 0.6) * 1.12 + 6.0).clamp(0.0, 255.0) as u8;
+            }
+        }
+        // patches: rectangles of darker, newer asphalt (m across and along)
+        let rw = self.roadway_width().max(0.5);
+        let n = (rw * len / 25.0).round().clamp(1.0, 6.0) as usize;
+        for _ in 0..n {
+            let (pw, ph) = (0.8 + rnd() * 2.2, 0.8 + rnd() * (len * 0.4).max(1.0));
+            let (x0, y0) = (rnd() * (rw - pw).max(0.0), rnd() * (len - ph).max(0.0));
+            let (ax, bx) = ((x0 / rw * w as f32) as usize, (((x0 + pw) / rw) * w as f32).min(w as f32) as usize);
+            let (ay, by) = ((y0 / len * h as f32) as usize, (((y0 + ph) / len) * h as f32).min(h as f32 - 1.0) as usize);
+            let k = 0.78 + rnd() * 0.1;
+            for y in ay..by {
+                for x in ax..bx {
+                    let p = buf.get_pixel_mut(x as u32, y as u32);
+                    // (a seam of tar round the patch)
+                    let edge = x == ax || x + 1 == bx || y == ay || y + 1 == by;
+                    let f = if edge { k * 0.8 } else { k };
+                    for c in 0..3 {
+                        p.0[c] = (p.0[c] as f32 * f) as u8;
+                    }
+                }
+            }
+        }
+    }
+
     /// The file name it is saved as.
     pub fn file_stem(&self) -> String {
         let s = crate::omsi_name::ascii_stem(&self.name);
@@ -279,8 +409,11 @@ impl RoadSpec {
     /// The `.sli` text (OMSI's own keywords; `\n`, turned into CR LF when written).
     pub fn sli(&self) -> String {
         let rw = self.roadway_width();
-        let (xl, xr) = (-rw / 2.0, rw / 2.0);
+        let (xl, xr) = self.edges();
         let (fl, fr) = (self.footway_left(), self.footway_right());
+        // (the verges lie between the kerbs and the footways: a footway starts past its verge)
+        let [vl, vr] = self.verges();
+        let (vl, vr) = (if fl > 0.0 { vl } else { 0.0 }, if fr > 0.0 { vr } else { 0.0 });
         let pw = self.pocket.max(0.0);
         // (the right footway and its kerb start past the pocket)
         let xr2 = xr + pw;
@@ -296,7 +429,7 @@ impl RoadSpec {
             let _ = write!(s, "[heightprofile]\n{}\n{}\n{}\n{}\n\n", num(a), num(b), num(h), num(h));
         };
         if fl > 0.0 {
-            height(&mut s, xl - fl, xl, side_h);
+            height(&mut s, xl - vl - fl, xl, side_h);
         }
         let (ml, mr) = self.median_edges();
         if raised {
@@ -310,7 +443,7 @@ impl RoadSpec {
             height(&mut s, xr, xr2, road_h);
         }
         if fr > 0.0 {
-            height(&mut s, xr2, xr2 + fr, side_h);
+            height(&mut s, xr2, xr2 + vr + fr, side_h);
         }
         let name = |p: &Path| p.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
         let _ = write!(s, "[texture]\n{}\n\n", self.roadway_tex_name());
@@ -333,6 +466,12 @@ impl RoadSpec {
         if own_median {
             let _ = write!(s, "[texture]\n{}\n\n", name(&self.median_tex));
             median_ix = next;
+            next += 1;
+        }
+        let mut verge_ix = 0;
+        if side_tex && vl + vr > 0.0 {
+            let _ = write!(s, "[texture]\n{}\n\n", name(&self.verge_tex));
+            verge_ix = next;
         }
         let profile = |s: &mut String, tex: u32, a: (f32, f32, f32, f32), b: (f32, f32, f32, f32)| {
             let _ = write!(s, "[profile]\n{tex}\n\n");
@@ -366,13 +505,26 @@ impl RoadSpec {
             // kerb face and footway top, on the stock footway texture's kerb and pavement parts
             let t = side_ix;
             if fl > 0.0 {
-                profile(&mut s, t, (xl - fl, side_h, 0.187, 0.2), (xl, side_h, 0.953, 0.2));
+                if vl > 0.0 {
+                    // (the kerb's top, the verge, then the footway)
+                    profile(&mut s, t, (xl - 0.2, side_h, 0.900, 0.2), (xl, side_h, 0.953, 0.2));
+                    profile(&mut s, verge_ix, (xl - vl, side_h, 0.0, 0.2), (xl - 0.2, side_h, (vl - 0.2).max(0.1) / 2.0, 0.2));
+                    profile(&mut s, t, (xl - vl - fl, side_h, 0.187, 0.2), (xl - vl, side_h, 0.900, 0.2));
+                } else {
+                    profile(&mut s, t, (xl - fl, side_h, 0.187, 0.2), (xl, side_h, 0.953, 0.2));
+                }
                 profile(&mut s, t, (xl, side_h, 0.953, 0.2), (xl, road_h, 0.995, 0.2));
             }
             if fr > 0.0 {
                 let t = right_ix;
                 profile(&mut s, t, (xr2, road_h, 0.995, 0.2), (xr2, side_h, 0.953, 0.2));
-                profile(&mut s, t, (xr2, side_h, 0.953, 0.2), (xr2 + fr, side_h, 0.187, 0.2));
+                if vr > 0.0 {
+                    profile(&mut s, t, (xr2, side_h, 0.953, 0.2), (xr2 + 0.2, side_h, 0.900, 0.2));
+                    profile(&mut s, verge_ix, (xr2 + 0.2, side_h, 0.0, 0.2), (xr2 + vr, side_h, (vr - 0.2).max(0.1) / 2.0, 0.2));
+                    profile(&mut s, t, (xr2 + vr, side_h, 0.900, 0.2), (xr2 + vr + fr, side_h, 0.187, 0.2));
+                } else {
+                    profile(&mut s, t, (xr2, side_h, 0.953, 0.2), (xr2 + fr, side_h, 0.187, 0.2));
+                }
             }
         }
         if pw > 0.0 {
@@ -392,14 +544,14 @@ impl RoadSpec {
         // (path direction 0 runs with the road's way, 1 against it; traffic keeping left has them swapped)
         let (with, against) = if self.left_hand && !one_way { (1, 0) } else { (0, 1) };
         if fl > 0.0 {
-            let _ = write!(s, "[path]\n1\n{}\n{}\n{}\n2\n\n", num(xl - fl / 2.0), num(side_h), num(fl * 0.4));
+            let _ = write!(s, "[path]\n1\n{}\n{}\n{}\n2\n\n", num(xl - vl - fl / 2.0), num(side_h), num(fl * 0.4));
         }
         for i in 0..self.lanes_back {
-            let x = if one_way { xl + (i as f32 + 0.5) * self.lane_width } else { offset - mid_gap - (self.lanes_back - i) as f32 * self.lane_width + self.lane_width / 2.0 };
+            let x = if one_way { xl + self.shoulder[0] + (i as f32 + 0.5) * self.lane_width } else { offset - mid_gap - (self.lanes_back - i) as f32 * self.lane_width + self.lane_width / 2.0 };
             let _ = write!(s, "[path]\n0\n{}\n{}\n{}\n{against}\n\n", num(x), num(road_h), num(self.lane_width * 0.9));
         }
         for i in 0..self.lanes_fwd {
-            let x = if one_way { xl + (i as f32 + 0.5) * self.lane_width } else { offset + mid_gap + (i as f32 + 0.5) * self.lane_width };
+            let x = if one_way { xl + self.shoulder[0] + (i as f32 + 0.5) * self.lane_width } else { offset + mid_gap + (i as f32 + 0.5) * self.lane_width };
             let _ = write!(s, "[path]\n0\n{}\n{}\n{}\n{with}\n\n", num(x), num(road_h), num(self.lane_width * 0.9));
         }
         if pw > 0.0 {
@@ -407,7 +559,7 @@ impl RoadSpec {
             let _ = write!(s, "[path]\n0\n{}\n{}\n{}\n{with}\n\n", num(xr + pw / 2.0), num(road_h), num(pw * 0.9));
         }
         if fr > 0.0 {
-            let _ = write!(s, "[path]\n1\n{}\n{}\n{}\n2\n\n", num(xr2 + fr / 2.0), num(side_h), num(fr * 0.4));
+            let _ = write!(s, "[path]\n1\n{}\n{}\n{}\n2\n\n", num(xr2 + vr + fr / 2.0), num(side_h), num(fr * 0.4));
         }
         s
     }
@@ -420,7 +572,7 @@ impl RoadSpec {
         let dir = content.join("Splines").join("openMapper");
         let tex_dir = dir.join("texture");
         std::fs::create_dir_all(&tex_dir)?;
-        for t in [&self.roadway_tex, &self.footway_tex, &self.footway_right_tex, &self.median_tex].into_iter().filter(|t| t.is_file()) {
+        for t in [&self.roadway_tex, &self.footway_tex, &self.footway_right_tex, &self.median_tex, &self.verge_tex].into_iter().filter(|t| t.is_file()) {
             let name = t.file_name().unwrap();
             if t.parent() != Some(tex_dir.as_path()) {
                 std::fs::copy(t, tex_dir.join(name))?;
@@ -434,7 +586,7 @@ impl RoadSpec {
             }
         }
         let stem = self.file_stem();
-        if self.marked {
+        if self.painted() {
             let img = self.painted_roadway().ok_or_else(|| anyhow::anyhow!("the roadway texture could not be read"))?;
             image::DynamicImage::ImageRgba8(img).to_rgb8().save(tex_dir.join(self.roadway_tex_name()))?;
         }

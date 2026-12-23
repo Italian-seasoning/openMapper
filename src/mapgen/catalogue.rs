@@ -60,7 +60,7 @@ const BUSH: &[&str] = &["bush", "busch", "strauch", "shrub", "hedge", "hecke", "
 /// Words in a file's name that make it no tree whatever folder it lies in (a folder named
 /// for a wood holds its houses too; "Baumarkt" has "baum" in it).
 const NOT_TREE: &[&str] = &[
-    "haus", "house", "markt", "market", "shop", "laden", "station", "sign", "schild", "kiosk", "garage", "halle", "zaun", "fence", "lamp", "laterne", "bench", "bank", "wall", "mauer", "kuebel", "kübel", "planter", "pot_", "topf", "dach", "roof", "build", "gebaeude", "gebäude", "дом", "здан", "забор",
+    "haus", "house", "markt", "market", "shop", "laden", "station", "sign", "schild", "kiosk", "garage", "halle", "zaun", "fence", "lamp", "laterne", "bench", "bank", "wall", "mauer", "kuebel", "kübel", "planter", "flowerpot", "blumenkasten", "potted", "pot_", "topf", "dach", "roof", "build", "gebaeude", "gebäude", "дом", "здан", "забор",
     // (an arbor is a garden plot with its shed and hedges, a "Laube"; a six-pack is six of them)
     "arbor_", "arbors", "laube", "garten", "garden", "allotment", "sixpack", "parzelle", "дача", "сад_",
 ];
@@ -283,7 +283,7 @@ impl Catalogue {
         // not of the one model nearest each height)
         let err = |t: &TreeModel| (t.height.max(0.1) / height.max(0.1)).ln().abs();
         let best = pool.iter().map(|t| err(t)).fold(f64::MAX, f64::min);
-        let near: Vec<(&&TreeModel, f64)> = pool.iter().filter(|t| err(t) <= (best + 0.15).max(0.45)).map(|t| (t, 1.0 / (0.15 + err(t)))).collect();
+        let near: Vec<(&&TreeModel, f64)> = pool.iter().filter(|t| err(t) <= (best + 0.15).max(0.45)).map(|t| (t, 1.0 / (0.35 + err(t)))).collect();
         let total: f64 = near.iter().map(|x| x.1).sum();
         let mut at = pick.clamp(0.0, 0.999_999) * total;
         let t = near.iter().find(|x| {

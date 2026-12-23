@@ -264,6 +264,51 @@ pub fn bez_pts(p: &[DVec2; 4], step: f64) -> Vec<DVec2> {
     (0..=n).map(|k| bez(p, k as f64 / n as f64)).collect()
 }
 
+/// Check the swept body on a shallow fork. The front axle follows the
+/// lane, the rear axle trails six metres behind. Continue past the exit
+/// until the rear overhang has cleared it. Beyond the gates the adjoining
+/// straight roads supply the pavement.
+fn bus_turn(road: &[DVec2], start: DVec2, u: DVec2, end: DVec2, v: DVec2, pull: f64) -> [f64; 2] {
+    let mut best = [pull; 2];
+    let mut score = f64::INFINITY;
+    for (a, b) in [(1., 1.), (1.2, 1.2), (1.4, 1.4), (1.55, 1.55), (1.6, 1.6),
+                   (1.3, 1.75), (1.75, 1.3), (0.7, 1.35), (1.35, 0.7), (0.8, 1.2), (1.2, 0.8)] {
+        let ctrl = [start, start + u * (pull*a), end - v * (pull*b), end];
+        let mut rear = start - 6. * u;
+        let mut prev = start;
+        let mut tangent = u;
+        let mut curvature: f64 = 0.;
+        let mut misses = 0;
+        let steps = (start.distance(end)*2.).ceil().clamp(24., 128.) as usize;
+        for i in 1..=steps+18 {
+            let front = if i <= steps { bez(&ctrl, i as f64 / steps as f64) }
+                        else { end + v * ((i-steps) as f64 * 0.5) };
+            let delta = front-prev;
+            let dir = delta.normalize_or_zero();
+            curvature = curvature.max((dir-tangent).length() / delta.length().max(1e-6));
+            tangent = dir;
+            prev = front;
+            let axis = (front-rear).normalize_or_zero();
+            rear = front - 6. * axis;
+            for x in [-9., -6., -3., 0., 3.] {
+                for side in [-1.36, 1.36] {
+                    let q = front + axis*x + axis.perp()*side;
+                    if (q-start).dot(u) > 0. && (q-end).dot(v) < 0. && !inside(road,q) {
+                        misses += 1;
+                    }
+                }
+            }
+        }
+        let cost = misses as f64 + curvature;
+        if cost < score && (a == 1. || curvature < 1./14.) {
+            score = cost;
+            best = [pull*a,pull*b];
+        }
+        if a == 1. && misses == 0 && curvature <= 1./18. { break; }
+    }
+    best
+}
+
 /// The handles' pull of a smooth turn from `p0` leaving along `d0` to `p3` arriving along `d3`.
 pub fn pull(p0: DVec2, d0: DVec2, p3: DVec2, d3: DVec2) -> f64 {
     let c = (p3 - p0).length();
@@ -651,6 +696,13 @@ impl Junction {
                 (None, Some((_, c1))) => c1 + GAP,
                 (None, None) => mark_from[i] + GAP,
             };
+            // On a wide single-lane exit a long vehicle must finish
+            // turning before the path is pinned to the exit centreline.
+            if self.ring.is_none() && arm.length.is_none() && ap.stop.is_none() && ap.crosswalk.is_none()
+                && arm.profile.roadway_width() >= 5. && arm.profile.cars(Way::In).next().is_none()
+                && arm.profile.cars(Way::Out).count() == 1 {
+                ap.gate_t = ap.gate_t.max(8.);
+            }
             let marks = ap.crosswalk.map(|c| c.1).unwrap_or(0.0).max(ap.stop.map(|s| s.1).unwrap_or(0.0)).max(ap.gate_t);
             let differs = ap.taper > 0.0;
             let hold = arm.hold.unwrap_or(if differs { HOLD } else { 0.0 }).max(0.0);
@@ -971,7 +1023,11 @@ impl Junction {
             let p3 = b.at(pb.gate_t, lb.x);
             let (d0, d3) = (-a.dir(), b.dir());
             let auto_pull = pull(p0, d0, p3, d3);
-            let [s0, s1] = self.bends.iter().find(|(k, _)| *k == key).map(|(_, b)| *b).unwrap_or([auto_pull, auto_pull]);
+            let [s0, s1] = self.bends.iter().find(|(k, _)| *k == key).map(|(_, b)| *b).unwrap_or_else(|| {
+                if auto && self.ring.is_none() && lb.width > 4. && (0.5..0.97).contains(&d0.dot(d3)) {
+                    bus_turn(&plan.roadway, p0, d0, p3, d3, auto_pull)
+                } else { [auto_pull, auto_pull] }
+            });
             let ctrl = [p0, p0 + d0 * s0.max(0.0), p3 - d3 * s1.max(0.0), p3];
             let pts = bez_pts(&ctrl, 1.0);
             plan.links.push(PlanLink { key, from, to, blinker, ctrl, slip: None, auto, pts, width, ring: false });
@@ -1215,6 +1271,29 @@ fn self_crosses(ring: &[DVec2]) -> bool {
 mod tests {
     use super::super::{Arm, Junction, Profile};
     use super::*;
+
+    #[test]
+    fn bus_body_stays_inside_a_shallow_exit() {
+        let road = [(-23.,-14.3),(-12.4,-6.),(-9.5,-2.7),(-6.3,3.2),(-3.3,13.9),
+            (10.,10.),(0.,-33.),(-15.,-29.5),(-15.,-25.),(-16.,-23.),(-18.,-21.4),
+            (-22.,-21.2),(-25.2,-23.),(-28.6,-18.7)].map(|(x,y)| DVec2::new(x,y));
+        let (start,end) = (DVec2::new(-1.78,12.99),DVec2::new(-26.41,-20.44));
+        let (u,v) = (roads::dir(195.1),roads::dir(232.27));
+        let [a,b] = bus_turn(&road,start,u,end,v,pull(start,u,end,v));
+        let ctrl = [start,start+u*a,end-v*b,end];
+        let mut rear = start-u*6.;
+        for front in bez_pts(&ctrl,0.1) {
+            let axis = (front-rear).normalize();
+            rear = front-axis*6.;
+            if front.distance(start)>10. && front.distance(end)>4. {
+                for side in [-1.275,1.275] {
+                    for x in [-9.,-6.,-3.,0.,3.] {
+                        assert!(inside(&road,front+axis*x+axis.perp()*side));
+                    }
+                }
+            }
+        }
+    }
 
     fn arm(h: f64) -> Arm {
         Arm { heading: h, ..Default::default() }
