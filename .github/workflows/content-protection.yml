@@ -20,7 +20,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-26-intel, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    # The Intel macOS runner can need longer to finish both release tests and the release build.
+    timeout-minutes: ${{ matrix.os == 'macos-26-intel' && 120 || 60 }}
     env:
       CARGO_BUILD_JOBS: 4
       CARGO_TERM_COLOR: always
