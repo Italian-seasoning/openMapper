@@ -7,7 +7,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 const INDEX: &str = ".openmapper-provenance.json";
-const LIMIT: u64 = 4 * 1024 * 1024;
+// shortcut: one JSON file read whole; past these limits new imports go unrecorded, shard it if that happens.
+const LIMIT: u64 = 64 * 1024 * 1024;
+const MAX_ENTRIES: usize = 1 << 18;
 static WRITER: Mutex<()> = Mutex::new(());
 
 pub fn file_hash(path: &Path) -> io::Result<String> {
@@ -49,7 +51,7 @@ impl History {
             return Err(io::Error::other("provenance index exceeds its size limit"));
         }
         let history: Self = serde_json::from_slice(&bytes).map_err(io::Error::other)?;
-        if history.format_version != 1 || history.entries.len() > 32768 {
+        if history.format_version != 1 || history.entries.len() > MAX_ENTRIES {
             return Err(io::Error::other(
                 "unsupported or oversized provenance index",
             ));
@@ -120,14 +122,13 @@ impl Source {
                     .entry(file_hash(&path)?)
                     .or_default()
                     .extend(self.hashes.clone());
-                if history.entries.len() > 32768 {
-                    return Err(io::Error::other("provenance index has too many entries"));
-                }
             }
         }
         let bytes = serde_json::to_vec(&history).map_err(io::Error::other)?;
-        if bytes.len() as u64 > LIMIT {
-            return Err(io::Error::other("provenance index exceeds its size limit"));
+        // The converted files are already written: a full index must not fail the import.
+        if history.entries.len() > MAX_ENTRIES || bytes.len() as u64 > LIMIT {
+            log::warn!("provenance index is full; {} was not recorded", output.display());
+            return Ok(());
         }
         let target = content.join(INDEX);
         let temporary = content.join(format!("{INDEX}.{}.new", std::process::id()));
@@ -161,6 +162,24 @@ mod tests {
         std::fs::write(root.join("output/mesh.x"), b"converted bytes").unwrap();
         assert!(provenance.record(&root, &root.join("output")).is_err());
         assert!(!root.join(super::INDEX).exists());
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_full_index_does_not_fail_the_import() {
+        let root = std::env::temp_dir().join(format!("om-full-index-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("output")).unwrap();
+        std::fs::write(root.join("source.obj"), b"owned original").unwrap();
+        std::fs::write(root.join("output/mesh.x"), b"converted bytes").unwrap();
+        let full = super::History {
+            format_version: 1,
+            entries: (0..super::MAX_ENTRIES).map(|i| (format!("{i:064x}"), Default::default())).collect(),
+        };
+        let before = serde_json::to_vec(&full).unwrap();
+        std::fs::write(root.join(super::INDEX), &before).unwrap();
+        let provenance = super::Source::capture(&root.join("source.obj")).unwrap();
+        provenance.record(&root, &root.join("output")).unwrap();
+        assert_eq!(std::fs::read(root.join(super::INDEX)).unwrap(), before);
         std::fs::remove_dir_all(root).unwrap();
     }
 }

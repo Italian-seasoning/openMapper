@@ -10,7 +10,7 @@
 //!   `model\`, its textures and their PBR maps (`_nn`, `_orm`, ...) into `texture\`, and a
 //!   `.sco` is written for it.
 
-use std::io::{BufRead, BufReader, Read};
+use std::io::Read;
 use std::path::{Path, PathBuf};
 
 use crate::i18n::tr;
@@ -84,15 +84,16 @@ fn include_gltf_sources(path: &Path, provenance: &mut crate::provenance::Source)
 
 fn include_obj_sources(path: &Path, provenance: &mut crate::provenance::Source) -> anyhow::Result<()> {
     let dir = path.parent().unwrap_or(Path::new("."));
-    for line in BufReader::new(std::fs::File::open(path)?).lines() {
-        let line = line?;
+    // Lossy, as the OBJ loader reads them: older exporters write names and comments in other code pages.
+    let bytes = std::fs::read(path)?;
+    for line in String::from_utf8_lossy(&bytes).lines() {
         let line = line.trim_start();
         if line.split_whitespace().next() == Some("mtllib") {
             let source = dir.join(line[6..].trim());
             if source.is_file() {
                 provenance.include(&source)?;
-                for row in BufReader::new(std::fs::File::open(&source)?).lines() {
-                    let row = row?;
+                let bytes = std::fs::read(&source)?;
+                for row in String::from_utf8_lossy(&bytes).lines() {
                     let mut parts = row.split_whitespace();
                     if parts.next().is_some_and(|k| k.eq_ignore_ascii_case("map_Kd")) {
                         let tex = source.parent().unwrap_or(dir).join(parts.collect::<Vec<_>>().join(" "));
@@ -842,6 +843,10 @@ mod provenance_tests {
         let hash: String = Sha256::digest(source).iter().map(|b| format!("{b:02x}")).collect();
         let report = super::import(&file, &content).unwrap();
         assert_eq!(report.objects.len(), 1);
+        // A comment in another code page (Windows-1251 here) must not stop the import.
+        let legacy = root.join("legacy.obj");
+        std::fs::write(&legacy, [b"# \xec\xee\xf1\xf2\n".as_slice(), source].concat()).unwrap();
+        assert_eq!(super::import(&legacy, &content).unwrap().objects.len(), 1);
         let history: serde_json::Value = serde_json::from_slice(&std::fs::read(content.join(".openmapper-provenance.json")).unwrap()).unwrap();
         assert_eq!(history["format_version"], 1);
         assert!(history["entries"].as_object().unwrap().values().any(|v| v.as_array().unwrap().iter().any(|s| s == &hash)));
