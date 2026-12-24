@@ -217,6 +217,7 @@ impl Server {
 
     /// A map in the editor, as the window opens one.
     pub fn put(&mut self, doc: Document) {
+        self.assets.set_map_scope(doc.source.as_deref().unwrap_or(&doc.dir), doc._publisher_mounts.clone());
         self.ed.open(doc);
         self.ed.set_tool(crate::editor::Tool::Select);
         self.ed.toasts.clear();

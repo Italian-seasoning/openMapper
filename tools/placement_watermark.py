@@ -9,6 +9,7 @@ which buyer a copy belongs to. See docs/PLACEMENT_WATERMARKS.md.
 """
 
 import argparse
+from collections import Counter
 import hmac
 import json
 import math
@@ -341,12 +342,17 @@ def inspect(master, content, key_path, candidates, suspect, offset_mm=DEFAULT_OF
         except ValueError:
             skipped += 1
             continue
-        found: dict[bytes, Placement] = {}
-        for placement in copies:
-            found.setdefault(placement.ident, placement)
+        # A repeated identity cannot be paired up, and would count one chip as several.
+        repeated = {
+            ident
+            for placements in (originals, copies)
+            for ident, count in Counter(p.ident for p in placements).items()
+            if count > 1
+        }
+        found = {placement.ident: placement for placement in copies}
         for original in originals:
             copy = found.get(original.ident)
-            if copy is None or not models.movable(original.model):
+            if copy is None or original.ident in repeated or not models.movable(original.model):
                 continue
             rx, ry = (
                 max(-RESIDUAL_LIMIT, min(RESIDUAL_LIMIT, float((after - before) / offset)))

@@ -50,6 +50,13 @@ fn read(path: &Path, limit: u64) -> anyhow::Result<Vec<u8>> {
     Ok(bytes)
 }
 
+/// A bare file name has an empty parent, which means the current folder.
+fn folder_holding(path: &Path) -> &Path {
+    path.parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .unwrap_or(Path::new("."))
+}
+
 fn input_path(base: &Path, relative: &Path) -> anyhow::Result<PathBuf> {
     anyhow::ensure!(
         !relative.is_absolute()
@@ -90,10 +97,7 @@ fn load_inputs(
     Vec<omsi_pack::AssetInput>,
     omsi_pack::SigningKey,
 )> {
-    let base = specification
-        .parent()
-        .unwrap_or(Path::new("."))
-        .canonicalize()?;
+    let base = folder_holding(specification).canonicalize()?;
     let signing_path = signing_file.canonicalize()?;
     #[cfg(unix)]
     {
@@ -172,8 +176,14 @@ pub fn publish(
             return Err(error.into());
         }
     }
+    // The engine needs a named parent folder.
+    let destination = folder_holding(destination).join(
+        destination
+            .file_name()
+            .ok_or_else(|| anyhow::anyhow!("the pack destination needs a file name"))?,
+    );
     let result = omsi_pack::create_pack(
-        destination,
+        &destination,
         metadata,
         &inputs,
         &signer,
@@ -485,6 +495,13 @@ mod tests {
         assert!(super::publish(&spec, &out, &signing, Some(&key_path)).is_err());
         omsi_cfg::vfs::unmount_sealed(&mount);
         std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_bare_file_name_is_in_the_current_folder() {
+        use std::path::Path;
+        assert_eq!(super::folder_holding(Path::new("spec.json")), Path::new("."));
+        assert_eq!(super::folder_holding(Path::new("a/spec.json")), Path::new("a"));
     }
 
     #[derive(Default)]

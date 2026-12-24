@@ -120,6 +120,16 @@ class PlacementWatermarkTests(unittest.TestCase):
                 self.assertLess(abs(row["score"]), 0.15, other)
         self.assertEqual(report["matched_objects"], TILES * (OBJECTS_PER_TILE + 1))
 
+    def test_repeated_identities_are_not_evidence(self):
+        for tile in self.master.glob("tile_*.map"):
+            # Sixty objects, then the same identities again somewhere else.
+            again = "".join(_object(14, "Sceneryobjects\\Fixture\\tree.sco", n, Decimal(n + 50), Decimal(n)) for n in range(60))
+            first = "".join(_object(14, "Sceneryobjects\\Fixture\\tree.sco", n, Decimal(n), Decimal(n)) for n in range(60))
+            tile.write_text("[version]\n14\n\n" + first + again, encoding="utf-8")
+        report = self._inspect(self.master)
+        self.assertEqual(report["matches"], [])
+        self.assertEqual(report["matched_objects"], 0)
+
     def test_only_the_horizontal_position_of_eligible_objects_changes(self):
         copy = self._embed(BUYER, "buyer")
         offset = Decimal("0.0003")

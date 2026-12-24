@@ -60,6 +60,7 @@ impl History {
     }
 }
 
+#[derive(Clone, Default)]
 pub struct Source {
     hashes: BTreeSet<String>,
     inputs: BTreeMap<PathBuf, String>,
@@ -94,12 +95,18 @@ impl Source {
         Ok(())
     }
 
-    pub fn record(&self, content: &Path, output: &Path) -> io::Result<()> {
+    /// Fails if an input is no longer the bytes that were read.
+    pub fn unchanged(&self) -> io::Result<()> {
         for (path, hash) in &self.inputs {
             if file_hash(path)? != *hash {
-                return Err(io::Error::other("source changed during conversion; provenance was not recorded"));
+                return Err(io::Error::other("the source changed since it was read; import it again"));
             }
         }
+        Ok(())
+    }
+
+    pub fn record(&self, content: &Path, output: &Path) -> io::Result<()> {
+        self.unchanged()?;
         let _writer = WRITER
             .lock()
             .map_err(|_| io::Error::other("provenance index is busy"))?;
